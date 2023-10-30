@@ -1,0 +1,180 @@
+<?= $this->extend('layout/main') ?>
+<?= $this->section('content') ?>
+<div class="row">
+  <div class="page-title-box">
+    <h4 class="page-title "><?= $title .  ' (' . $start_date . ' - ' . $end_date . ') ' ?></h4>
+  </div>
+</div>
+<div class="row">
+  <div class="col-12">
+    <div class="card">
+      <div class="card-body">
+        <div class="table-responsive">
+          <table class="table table-bordered" id="pencairan">
+            <thead class="thead-light">
+              <tr>
+                <th rowspan="2" class="text-center">No</th>
+                <th rowspan="2" class="text-center">Unit</th>
+                <th rowspan="2" class="text-center">Komitmen</th>
+                <th rowspan="2" class="text-center">Pencairan</th>
+                <th rowspan="2" class="text-center">NOA</th>
+                <th rowspan="2" class="text-center">%</th>
+                <th rowspan="2" class="text-center">FL</th>
+                <th colspan="3" class="text-center">PK menunggu cair</th>
+                <th colspan="3" class="text-center">PK</th>
+                <th colspan="3" class="text-center">SPPK</th>
+                <th colspan="2" class="text-center">MAK</th>
+                <th colspan="2" class="text-center">IA +</th>
+                <th colspan="2" class="text-center">SLIK</th>
+                <th colspan="2" class="text-center">IA</th>
+              </tr>
+              <tr>
+                <th>Plafond</th>
+                <th>Rekomendasi Plafond</th>
+                <th>NOA</th>
+                <th>Plafond</th>
+                <th>Rekomendasi Plafond</th>
+                <th>NOA</th>
+                <th>Plafond</th>
+                <th>Rekomendasi Plafond</th>
+                <th>NOA</th>
+                <th>Plafond</th>
+                <th>NOA</th>
+                <th>Plafond</th>
+                <th>NOA</th>
+                <th>Plafond</th>
+                <th>NOA</th>
+                <th>Plafond</th>
+                <th>NOA</th>
+              </tr>
+            </thead>
+            <tbody>
+              <?php
+              $plafondIA = 0;
+              $countIA = 0;
+              $plafondSLIK = 0;
+              $countSLIK = 0;
+              $plafondIA_P = 0;
+              $countIA_P = 0;
+              $plafondMak = 0;
+              $countMak = 0;
+              $plafondMak = 0;
+              $countMak = 0;
+              $plafondSPPK = 0;
+              $countSPPK = 0;
+              $rekPlafondSPPK = 0;
+              $plafondPK = 0;
+              $countPK = 0;
+              $rekPlafondPK = 0;
+              $plafond_pk_menunggu_cair = 0;
+              $count_pk_menunggu_cair = 0;
+              $rekPlafond_pk_menunggu_cair = 0;
+              $plafond_pk_cair = 0;
+              $count_pk_cair = 0;
+              foreach ($pencairan['nasabah'] as $nasabah) {
+                if ($nasabah['ti_progress_id'] == '1' && $nasabah['ti_plan'] == 'IA') { // IA 
+                  $plafondIA +=  $nasabah['ti_plafond'];
+                  $countIA++;
+                }
+                if ($nasabah['ti_progress_id'] == '1S') { // IA 
+                  $plafondSLIK +=  $nasabah['ti_plafond'];
+                  $countSLIK++;
+                }
+                if ($nasabah['ti_progress_id'] == '1' && $nasabah['ti_plan'] == 'IA_P') { // IA +
+                  $plafondIA_P +=  $nasabah['ti_plafond'];
+                  $countIA_P++;
+                }
+                if ($nasabah['ti_progress_id'] == '2') { // MAK
+                  $plafondMak +=  $nasabah['ti_plafond'];
+                  $countMak++;
+                }
+                if ($nasabah['ti_progress_id'] == '3') { // SPPK
+                  $plafondSPPK +=  $nasabah['ti_plafond'];
+                  $countSPPK++;
+                  $rekPlafondSPPK += $nasabah['progress']['tp_plafond'];
+                }
+                if ($nasabah['ti_progress_id'] == '4') { // PK
+                  $plafondPK +=  $nasabah['ti_plafond'];
+                  $countPK++;
+                  $rekPlafondPK += $nasabah['progress']['tp_plafond'];
+                }
+                if ($nasabah['ti_progress_id'] == '5') { // PK
+                  $plafond_pk_menunggu_cair +=  $nasabah['ti_plafond'];
+                  $count_pk_menunggu_cair++;
+                  $rekPlafond_pk_menunggu_cair +=  $nasabah['progress']['tp_plafond'];
+                }
+                if ($nasabah['ti_progress_id'] == '6') { // PK Cair
+                  $plafond_pk_cair +=  $nasabah['ti_plafond'];
+                  $count_pk_cair++;
+                }
+              ?>
+              <?php  } ?>
+              <tr>
+                <td>
+                  1
+                </td>
+                <td>
+                  <?= $pencairan['pb_brncd'] . '-' .  $pencairan['pb_brnnm'] ?>
+                </td>
+                <td class="text-end">
+                  <?= $pencairan['pb_target'] == 0 ? '-' : number_format($pencairan['pb_target'])  ?>
+                </td>
+                <?php if ($plafond_pk_cair >= $pencairan['pb_target']) { ?>
+                  <td class="text-end bg-success"><?= number_format($plafond_pk_cair) ?></td>
+                <?php } else { ?>
+                  <td class="text-end bg-danger"><?= number_format($plafond_pk_cair) ?></td>
+                <?php } ?>
+                <td class="text-end"><?= $count_pk_cair ?></td>
+                <td class="text-end">-</td>
+                <td>
+                  <?= $pencairan['count_ao'] == 0 ? '-' : $pencairan['count_ao']  ?>
+                </td>
+                <td class="text-end"><?= number_format($plafond_pk_menunggu_cair) ?></td>
+                <td class="text-end"> <?= number_format($rekPlafond_pk_menunggu_cair) ?></td>
+                <td class="text-end"> <?= $count_pk_menunggu_cair ?></td>
+                <td class="text-end"> <?= number_format($plafondPK) ?></td>
+                <td class="text-end"> <?= number_format($rekPlafondPK)  ?></td>
+                <td class="text-end"> <?= $countPK ?></td>
+                <td class="text-end"><?= number_format($plafondSPPK) ?> </td>
+                <td class="text-end"> <?= number_format($rekPlafondSPPK)  ?></td>
+                <td class="text-end"> <?= $countSPPK ?></td>
+                <td class="text-end"><?= number_format($plafondMak); ?> </td>
+                <td class="text-end"><?= $countMak; ?></td>
+                <td class="text-end"><?= number_format($plafondIA_P); ?> </td>
+                <td class="text-end"><?= $countIA_P; ?></td>
+                <td class="text-end"><?= number_format($plafondSLIK); ?> </td>
+                <td class="text-end"><?= $countSLIK; ?></td>
+                <td class="text-end"><?= number_format($plafondIA); ?> </td>
+                <td class="text-end"><?= $countIA; ?></td>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<style>
+  #pencairan {
+    table-layout: auto;
+    width: 100%;
+  }
+
+  #pencairan td:nth-child(2) {
+    position: sticky;
+    left: 0;
+    background-color: white;
+    z-index: 1;
+  }
+
+  #pencairan th:nth-child(2) {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+  }
+</style>
+<?= $this->endSection() ?>
+<?= $this->section('script') ?>
+<script src="<?= base_url(''); ?>/assets/plugins/datatables/simple-datatables.js"></script>
+<script src="<?= base_url(''); ?>/assets/pages/datatable.init.js"></script>
+<script src="<?= base_url(''); ?>/assets/plugins/datepicker/datepicker-full.min.js"></script>
+<?= $this->endSection() ?>
