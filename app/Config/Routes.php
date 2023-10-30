@@ -45,119 +45,21 @@ $routes->group('nasabah', ['filter' => 'auth'], function ($routes) {
 	$routes->post('update/(:num)', 'Main\Nasabah::update/$1');
 });
 
-$routes->get('slik', 'Main\Slik::index', ['filter' => 'auth']);
-$routes->group('slik', ['filter' => 'auth'], function ($routes) {
-	$routes->get('detail/(:segment)/(:segment)', 'Main\Slik::detail/$1/$2');
-	$routes->get('create/(:segment)', 'Main\Slik::create/$1');
-	$routes->post('save/(:segment)', 'Main\Slik::save/$1');
-	$routes->post('update/(:segment)/(:segment)', 'Main\Slik::update/$1/$2');
+$routes->get('fds', 'Main\Fds::index', ['filter' => 'auth']);
+$routes->group('fds', ['filter' => 'auth'], function ($routes) {
+	$routes->get('import', 'Main\Fds::import');
+	$routes->post('save', 'Main\Fds::save',);
+	$routes->post('find', 'Main\Fds::find',);
+	$routes->get('result', 'Main\Fds::result',);
 });
 
-$routes->get('dokumen-lengkap', 'Main\DokumenLengkap::index', ['filter' => 'auth']);
-$routes->group('dokumen-lengkap', ['filter' => 'auth'], function ($routes) {
-	$routes->get('detail/(:segment)/(:segment)', 'Main\DokumenLengkap::detail/$1/$2');
-	$routes->get('create/(:segment)', 'Main\DokumenLengkap::create/$1');
-	$routes->post('save/(:segment)', 'Main\DokumenLengkap::save/$1');
-	$routes->post('update/(:segment)/(:segment)', 'Main\DokumenLengkap::update/$1/$2');
+$routes->get('rekonsiliasi', 'Main\Rekonsiliasi::index', ['filter' => 'auth']);
+$routes->group('rekonsiliasi', ['filter' => 'auth'], function ($routes) {
+	$routes->get('import', 'Main\Rekonsiliasi::import');
+	$routes->post('save', 'Main\Rekonsiliasi::save',);
+	$routes->post('find', 'Main\Rekonsiliasi::find',);
 });
 
-
-$routes->get('mak', 'Main\MAK::index', ['filter' => 'auth']);
-$routes->group('mak', ['filter' => 'auth'], function ($routes) {
-	$routes->get('detail/(:segment)/(:segment)', 'Main\MAK::detail/$1/$2');
-	$routes->get('create/(:segment)', 'Main\MAK::create/$1');
-	$routes->post('save/(:segment)', 'Main\MAK::save/$1');
-	$routes->post('update/(:segment)/(:segment)', 'Main\MAK::update/$1/$2');
-});
-
-$routes->get('sme', 'Main\Sme::index', ['filter' => 'auth']);
-$routes->group('sme', ['filter' => 'auth'], function ($routes) {
-	$routes->get('detail/(:segment)/(:segment)', 'Main\Sme::detail/$1/$2');
-	$routes->get('create/(:segment)', 'Main\Sme::create/$1');
-	$routes->post('save/(:segment)', 'Main\Sme::save/$1');
-	$routes->post('update/(:segment)/(:segment)', 'Main\Sme::update/$1/$2');
-});
-
-$routes->get('kcu', 'Main\Kcu::index', ['filter' => 'auth']);
-$routes->group('kcu', ['filter' => 'auth'], function ($routes) {
-	$routes->get('detail/(:segment)/(:segment)', 'Main\Kcu::detail/$1/$2');
-	$routes->get('create/(:segment)', 'Main\Kcu::create/$1');
-	$routes->post('save/(:segment)', 'Main\Kcu::save/$1');
-	$routes->post('update/(:segment)/(:segment)', 'Main\Kcu::update/$1/$2');
-});
-
-$routes->get('pk', 'Main\Pk::index', ['filter' => 'auth']);
-$routes->group('pk', ['filter' => 'auth'], function ($routes) {
-	$routes->get('detail/(:segment)/(:segment)', 'Main\Pk::detail/$1/$2');
-	$routes->get('create/(:segment)', 'Main\Pk::create/$1');
-	$routes->post('save/(:segment)', 'Main\Pk::save/$1');
-	$routes->post('update/(:segment)/(:segment)', 'Main\Pk::update/$1/$2');
-});
-
-$routes->get('pk-done', 'Main\PkDone::index', ['filter' => 'auth']);
-$routes->group('pk-done', ['filter' => 'auth'], function ($routes) {
-	$routes->get('detail/(:segment)/(:segment)', 'Main\PkDone::detail/$1/$2');
-	$routes->get('create/(:segment)', 'Main\PkDone::create/$1');
-	$routes->post('save/(:segment)', 'Main\PkDone::save/$1');
-	$routes->post('update/(:segment)/(:segment)', 'Main\PkDone::update/$1/$2');
-});
-
-$routes->get('pk-cair', 'Main\PkCair::index', ['filter' => 'auth']);
-$routes->group('pk-cair', ['filter' => 'auth'], function ($routes) {
-	$routes->get('detail/(:segment)/(:segment)', 'Main\PkCair::detail/$1/$2');
-	$routes->get('create/(:segment)', 'Main\PkCair::create/$1');
-	$routes->post('save/(:segment)', 'Main\PkCair::save/$1');
-	$routes->post('update/(:segment)/(:segment)', 'Main\PkCair::update/$1/$2');
-});
-
-// Scoreboard
-
-$routes->get('master-score', 'Scoreboard\Master::index', ['filter' => 'auth']);
-$routes->group('master-score', ['filter' => 'auth'], function ($routes) {
-	$routes->post('save', 'Scoreboard\Master::save');
-});
-
-$routes->get('realisasi-score', 'Scoreboard\Realisasi::index', ['filter' => 'auth']);
-$routes->group('realisasi-score', ['filter' => 'auth'], function ($routes) {
-	$routes->post('save', 'Scoreboard\Realisasi::save');
-});
-
-// Report
-$routes->get('laporan-cab', 'Report\LaporanCabang::index', ['filter' => 'auth']);
-$routes->group('laporan-cab', ['filter' => 'auth'], function ($routes) {
-	$routes->add('find', 'Report\LaporanCabang::find');
-	$routes->get('upload', 'Report\LaporanCabang::upload');
-	$routes->post('save', 'Report\LaporanCabang::save');
-	$routes->get('download/(:segment)', 'Report\LaporanCabang::download/$1');
-});
-
-$routes->get('compare-report', 'Report\LaporanKomparasi::index', ['filter' => 'auth']);
-$routes->group('compare-report', ['filter' => 'auth'], function ($routes) {
-	$routes->add('find', 'Report\LaporanKomparasi::find');
-	$routes->get('import', 'Report\LaporanKomparasi::import');
-	$routes->post('save', 'Report\LaporanKomparasi::save');
-});
-
-$routes->get('laporan-nasabah', 'Report\ReportNasabah::index', ['filter' => 'auth']);
-$routes->group('laporan-nasabah', ['filter' => 'auth'], function ($routes) {
-	$routes->add('report', 'Report\ReportNasabah::report');
-	$routes->get('detail/(:segment)', 'Report\ReportNasabah::detail/$1cl');
-	$routes->get('form-detail/(:segment)', 'Report\ReportNasabah::formDetail/$1');
-});
-$routes->get('pipeline', 'Report\Pipeline::index', ['filter' => 'auth']);
-$routes->group('pipeline', ['filter' => 'auth'], function ($routes) {
-	$routes->post('find', 'Report\Pipeline::find');
-	$routes->get('detail/(:segment)', 'Report\Pipeline::detail/$1');
-});
-// $routes->get('pipeline-summary', 'Report\PipelineSummary::index', ['filter' => 'auth']);
-$routes->get('pencairan', 'Report\Pencairan::index', ['filter' => 'auth']);
-$routes->group('pencairan', ['filter' => 'auth'], function ($routes) {
-	$routes->post('find', 'Report\Pencairan::find');
-});
-$routes->get('laporan-score', 'Report\LaporanScoreboard::index', ['filter' => 'auth']);
-$routes->group('laporan-score', ['filter' => 'auth'], function ($routes) {
-	$routes->post('find', 'Report\LaporanScoreboard::find');
-});
 // master
 $routes->get('user', 'Master\User::index', ['filter' => 'auth']);
 $routes->group('user', ['filter' => 'auth'], function ($routes) {
@@ -169,30 +71,10 @@ $routes->group('user', ['filter' => 'auth'], function ($routes) {
 	$routes->post('updateProfile/(:num)', 'Master\User::updateProfile/$1');
 });
 
-$routes->get('ao-cabang', 'Master\AoCabang::index', ['filter' => 'auth']);
-$routes->group('ao-cabang', ['filter' => 'auth'], function ($routes) {
-	$routes->get('create', 'Master\AoCabang::create');
-	$routes->post('save', 'Master\AoCabang::save');
-	$routes->get('edit/(:segment)', 'Master\AoCabang::edit/$1');
-	$routes->post('update/(:segment)', 'Master\AoCabang::update/$1');
-	$routes->delete('delete/(:num)', 'Master\AoCabang::delete/$1');
-});
 
-$routes->get('compare', 'Master\Compare::index', ['filter' => 'auth']);
-$routes->group('compare', ['filter' => 'auth'], function ($routes) {
-	$routes->get('import', 'Master\Compare::import');
-	$routes->post('save', 'Master\Compare::save',);
-	$routes->post('find', 'Master\Compare::find',);
-});
 
-$routes->get('fds', 'Master\Fds::index', ['filter' => 'auth']);
-$routes->get('fds2', 'Master\Fds::index2', ['filter' => 'auth']);
-$routes->group('fds', ['filter' => 'auth'], function ($routes) {
-	$routes->get('import', 'Master\Fds::import');
-	$routes->post('save', 'Master\Fds::save',);
-	$routes->post('find', 'Master\Fds::find',);
-	$routes->get('result', 'Master\Fds::result',);
-});
+
+
 
 /*
  * --------------------------------------------------------------------

@@ -24,10 +24,10 @@
               <div class="collapse " id="rekonsiliasi">
                 <ul class="nav flex-column">
                   <li class="nav-item">
-                    <a class="nav-link" href="<?= base_url('compare/import') ?>">Import Rekonsiliasi</a>
+                    <a class="nav-link" href="<?= base_url('rekonsiliasi/import') ?>">Import Rekonsiliasi</a>
                   </li>
                   <li class="nav-item">
-                    <a class="nav-link" href="<?= base_url('compare') ?>">Laporan Rekonsiliasi</a>
+                    <a class="nav-link" href="<?= base_url('rekonsiliasi') ?>">Laporan Rekonsiliasi</a>
                   </li>
                 </ul>
               </div>

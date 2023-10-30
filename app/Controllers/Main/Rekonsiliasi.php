@@ -1,12 +1,12 @@
 <?php
 
-namespace App\Controllers\Master;
+namespace App\Controllers\Main;
 
 use App\Controllers\BaseController;
 use App\Models\TCoreBankingModel;
 use App\Models\TMobileBankingModel;
 
-class Compare extends BaseController
+class Rekonsiliasi extends BaseController
 {
   protected $tCoreBanking;
   protected $tMobileBanking;
@@ -18,7 +18,7 @@ class Compare extends BaseController
     $this->tCoreBanking = new TCoreBankingModel();
     $this->tMobileBanking = new TMobileBankingModel();
     $this->title = "Data Core Banking & Data Mobile Banking";
-    $this->route = "compare";
+    $this->route = "rekonsiliasi";
   }
 
   public function index()
@@ -28,7 +28,7 @@ class Compare extends BaseController
       'route' => $this->route,
       'title' => $this->title,
     ];
-    return view('pages/master/compare/index', $data);
+    return view('pages/main/rekonsiliasi/index', $data);
   }
 
   public function find()
@@ -47,7 +47,7 @@ class Compare extends BaseController
         'route' => $this->route,
         'title' => $this->title,
       ];
-      return view('pages/master/compare/index', $data);
+      return view('pages/main/rekonsiliasi/index', $data);
     } else {
       $var_date = $this->request->getVar('tanggal_transaksi');
       $date = str_replace('/', '-', $var_date);
@@ -64,7 +64,7 @@ class Compare extends BaseController
           'route' => $this->route,
           'title' => $this->title,
         ];
-        return view('pages/master/compare/result', $data);
+        return view('pages/main/rekonsiliasi/result', $data);
       }else{
         session()->setFlashdata('error', 'Tidak dapat menemukan data tanggal transaksi');
         return redirect()->to(base_url($this->route));
@@ -79,7 +79,7 @@ class Compare extends BaseController
       'route' => $this->route,
       'title' => $this->title,
     ];
-    return view('pages/master/compare/import', $data);
+    return view('pages/main/rekonsiliasi/import', $data);
   }
 
   public function save()
@@ -106,7 +106,7 @@ class Compare extends BaseController
     ]);
 
     if (!$validation) {
-      return view('pages/master/compare/import', [
+      return view('pages/main/rekonsiliasi/import', [
         'title' => $this->title,
         'route' => $this->route,
         'validation' => $this->validator,
@@ -122,7 +122,7 @@ class Compare extends BaseController
       $this->readAndInsertData($mb_file, $conv, $this->tMobileBanking, "mb_noref", "mb_tgl_transaksi");
 
       session()->setFlashdata('message', 'Data berhasil diimport');
-      return redirect()->to(base_url('compare/import'));
+      return redirect()->to(base_url('rekonsiliasi/import'));
     }
   }
 
