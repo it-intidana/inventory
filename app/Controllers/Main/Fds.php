@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Controllers\Master;
+namespace App\Controllers\Main;
 
 use App\Controllers\BaseController;
 use App\Models\HTransactionModel;
@@ -33,7 +33,7 @@ class Fds extends BaseController
       'route' => $this->route,
       'title' => $this->title,
     ];
-    return view('pages/master/fds/index', $data);
+    return view('pages/main/fds/index', $data);
   }
 
   public function find()
@@ -59,7 +59,7 @@ class Fds extends BaseController
         'title' => $this->title,
         'validation' => $this->validator,
       ];
-      return view('pages/master/fds/index', $data);
+      return view('pages/main/fds/index', $data);
     } else {
       $var_s_date = $this->request->getVar('start_date');
       $var_e_date = $this->request->getVar('end_date');
@@ -89,7 +89,7 @@ class Fds extends BaseController
           'anomalies' => $this->tTransaction->detect_anomalies_date($start_date, $end_date),
           'entry' => $this->tTransaction->user_entry_date($start_date, $end_date),
         ];
-        return view('pages/master/fds/result', $data);
+        return view('pages/main/fds/result', $data);
       } else {
         session()->setFlashdata('error', 'Tidak ada data yang sesuai dengan rentang waktu dari ' .  $var_s_date . ' hingga ' . $var_e_date . '.');
         return redirect()->to(base_url($this->route));
@@ -104,7 +104,7 @@ class Fds extends BaseController
       'title' => $this->title,
       'max_off_us' => $this->tTransaction->max_off_us(),
     ];
-    return view('pages/master/fds/result', $data);
+    return view('pages/main/fds/result', $data);
   }
 
 
@@ -114,7 +114,7 @@ class Fds extends BaseController
       'route' => $this->route,
       'title' => $this->title,
     ];
-    return view('pages/master/fds/import', $data);
+    return view('pages/main/fds/import', $data);
   }
 
   public function save()
@@ -129,7 +129,7 @@ class Fds extends BaseController
     ]);
 
     if (!$validation) {
-      return view('pages/master/fds/import', [
+      return view('pages/main/fds/import', [
         'title' => $this->title,
         'route' => $this->route,
         'validation' => $this->validator,

@@ -9,7 +9,7 @@
   <div class="col-lg-12">
     <div class="d-flex justify-content-between mb-3">
       <div class="align-self-center">
-        <a class="btn btn-sm btn-primary" href="<?= base_url('compare/import') ?>">Import data <?= $title ?></a>
+        <a class="btn btn-sm btn-primary" href="<?= base_url('rekonsiliasi/import') ?>">Import data <?= $title ?></a>
       </div>
     </div>
   </div>
