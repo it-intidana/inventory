@@ -34,11 +34,11 @@
             <tbody>
               <?php $no = 1;
               foreach ($na_cb as $item) : ?>
-                <tr>
+                <ftr>
                   <td><?= $no++ ?></td>
                   <td><?= $item['mb_noref'] ?></td>
-                  <td><?= $item['cb_noref'] == null ? "-" : $item['cb_noref'] ?></td>
-                </tr>
+                  <td><?= $item['cb_no_reff'] == null ? "-" : $item['cb_no_reff'] ?></td>
+                _</ftr>
               <?php endforeach; ?>
             </tbody>
           </table>
@@ -70,8 +70,8 @@
               foreach ($na_mb as $item) : ?>
                 <tr>
                   <td><?= $no++ ?></td>
-                  <td><?= $item['cb_noref'] ?></td>
-                  <td><?= $item['mb_noref'] == null ? "-" : $item['mb_noref'] ?></td>
+                  <td><?= $item['cb_no_reff'] ?></td>
+                  <td><?= $item['mb_no_reff'] == null ? "-" : $item['mb_no_reff'] ?></td>
                 </tr>
               <?php endforeach; ?>
             </tbody>
@@ -95,8 +95,16 @@
             <thead class="thead-light">
               <tr>
                 <th>No</th>
-                <th>Core Banking</th>
-                <th>Mobile Banking</th>
+                <th>No Reff Core Banking</th>
+                <th>No Reff Mobile Banking</th>
+                <th>Amount Core Banking</th>
+                <th>Amount Mobile Banking</th>
+                <th>Date Core Banking</th>
+                <th>Date Mobile Banking</th>
+                <th>GHGLCO Core Banking</th>
+                <th>Description Core Banking</th>
+                <th>Department Core Banking</th>
+                <th>User Core Banking</th>
               </tr>
             </thead>
             <tbody>
@@ -104,8 +112,16 @@
               foreach ($same as $item) : ?>
                 <tr>
                   <td><?= $no++ ?></td>
-                  <td><?= $item['cb_noref'] ?></td>
-                  <td><?= $item['mb_noref'] ?></td>
+                  <td><?= $item['cb_no_reff'] ?></td>
+                  <td><?= $item['mb_no_reff'] ?></td>
+                  <td><?= $item['cb_ghamnt'] ?></td>
+                  <td><?= $item['mb_harga_pokok'] ?></td>
+                  <td><?= $item['cb_ghdtpo'] ?></td>
+                  <td><?= $item['mb_date'] ?></td>
+                  <td><?= $item['cb_ghglco'] ?></td>
+                  <td><?= $item['cb_ghdesc'] ?></td>
+                  <td><?= $item['cb_ghdept'] ?></td>
+                  <td><?= $item['cb_ghuser'] ?></td>
                 </tr>
               <?php endforeach; ?>
             </tbody>
