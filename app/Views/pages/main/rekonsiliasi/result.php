@@ -34,7 +34,7 @@
                 <th>Amount Core Banking</th>
                 <th>Date Mobile Banking</th>
                 <th>Date Core Banking</th>
-                <th>GHGLCO Core Banking</th>
+                <th>COA Core Banking</th>
                 <th>Description Core Banking</th>
                 <th>Department Core Banking</th>
                 <th>User Core Banking</th>
@@ -100,7 +100,7 @@
                 <th>Amount Mobile Banking</th>
                 <th>Date Core Banking</th>
                 <th>Date Mobile Banking</th>
-                <th>GHGLCO Core Banking</th>
+                <th>COA Core Banking</th>
                 <th>Description Core Banking</th>
                 <th>Department Core Banking</th>
                 <th>User Core Banking</th>
@@ -177,7 +177,7 @@
                 <th>Amount Core Banking</th>
                 <th>Date Core Banking</th>
                 <th>Date Mobile Banking</th>
-                <th>GHGLCO Core Banking</th>
+                <th>COA Core Banking</th>
                 <th>Description Core Banking</th>
                 <th>Department Core Banking</th>
                 <th>User Core Banking</th>
