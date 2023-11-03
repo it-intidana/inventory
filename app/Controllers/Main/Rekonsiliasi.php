@@ -19,7 +19,7 @@ class Rekonsiliasi extends BaseController
     $this->tCoreBanking = new TCoreBankingModel();
     $this->tMobileBanking = new TMobileBankingModel();
     $this->employeeID = session()->get('employee_id');
-    $this->title = "Data Core Banking & Data Mobile Banking";
+    $this->title = "Core Banking & Mobile Banking";
     $this->route = "rekonsiliasi";
   }
 
@@ -58,15 +58,15 @@ class Rekonsiliasi extends BaseController
       $check_cb = $this->tCoreBanking->getDate($conv);
       $check_mb = $this->tMobileBanking->getDate($conv);
 
-      if ($check_mb) {
+      if ($check_mb ) {
         $data = [
           'same' => $this->tCoreBanking->getDataSame($conv),
           'na_cb' => $this->tCoreBanking->getDataNotFoundInCB($conv),
           'na_mb' => $this->tCoreBanking->getDataNotFoundInMB($conv),
+          'cb' => $this->tCoreBanking->findAll(),
           'route' => $this->route,
           'title' => $this->title,
         ];
-        dd($data);
         return view('pages/main/rekonsiliasi/result', $data);
       } else {
         session()->setFlashdata('error', 'Tidak dapat menemukan data tanggal transaksi');

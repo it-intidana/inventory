@@ -19,59 +19,57 @@
   <div class="col-12">
     <div class="card">
       <div class="card-header">
-        <h4 class="card-title fw-normal">Tidak ada di <strong>Core Banking</strong> Ada Di <strong>Mobile Banking</strong></h4>
+        <h4 class="card-title fw-normal"> Ada Di <strong>Mobile Banking</strong> Tidak ada di <strong>Core Banking</strong></h4>
       </div><!--end card-header-->
       <div class="card-body">
         <div class="table-responsive">
-          <table class="table" id="same">
+          <table class="table" id="na_cb">
             <thead class="thead-light">
               <tr>
                 <th>No</th>
-                <th>Mobile Banking</th>
-                <th>Core Banking</th>
+                <th>No Reff Mobile Banking</th>
+                <th>Amount Mobile Banking</th>
+                <th>Biaya Admin Mobile Banking</th>
+                <th>No Reff Core Banking</th>
+                <th>Amount Core Banking</th>
+                <th>Date Mobile Banking</th>
+                <th>Date Core Banking</th>
+                <th>GHGLCO Core Banking</th>
+                <th>Description Core Banking</th>
+                <th>Department Core Banking</th>
+                <th>User Core Banking</th>
               </tr>
             </thead>
             <tbody>
               <?php $no = 1;
               foreach ($na_cb as $item) : ?>
-                <ftr>
-                  <td><?= $no++ ?></td>
-                  <td><?= $item['mb_noref'] ?></td>
-                  <td><?= $item['cb_no_reff'] == null ? "-" : $item['cb_no_reff'] ?></td>
-                _</ftr>
-              <?php endforeach; ?>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </div>
-  </div> <!-- end col -->
-</div>
-<!-- End Not Found In CB -->
-<!-- Start Not Found In MB -->
-<div class="row">
-  <div class="col-12">
-    <div class="card">
-      <div class="card-header">
-      <h4 class="card-title fw-normal">Tidak ada di <strong>Mobile Banking</strong> Ada Di <strong>Core Banking</strong></h4>
-      </div><!--end card-header-->
-      <div class="card-body">
-        <div class="table-responsive">
-          <table class="table" id="same">
-            <thead class="thead-light">
-              <tr>
-                <th>No</th>
-                <th>Core Banking</th>
-                <th>Mobile Banking</th>
-              </tr>
-            </thead>
-            <tbody>
-              <?php $no = 1;
-              foreach ($na_mb as $item) : ?>
                 <tr>
                   <td><?= $no++ ?></td>
-                  <td><?= $item['cb_no_reff'] ?></td>
-                  <td><?= $item['mb_no_reff'] == null ? "-" : $item['mb_no_reff'] ?></td>
+                  <td><?= $item['mb_no_reff'] ?></td>
+                  <td><?= number_format($item['mb_harga_pokok'], 0, '', '.')  ?></td>
+                  <td><?= number_format($item['mb_biaya_admin'], 0, '', '.')  ?></td>
+                  <td class="<?= $item['cb_no_reff'] === null ? 'text-danger' : '' ?>">
+                    <?= $item['cb_no_reff'] === null ? "Tidak Ditemukan" : $item['cb_no_reff'] ?>
+                  </td>
+                  <td class="<?= $item['cb_ghamnt'] === null ? 'text-danger' : '' ?>">
+                    <?= $item['cb_ghamnt'] === null ? 'Tidak Ditemukan' :  number_format($item['cb_ghamnt'], 0, '', '.')   ?>
+                  </td>
+                  <td><?= date('Y-m-d', strtotime($item['mb_tgl_eksekusi']))  ?> </td>
+                  <td class="text-danger">
+                    <?= $item['cb_ghdtpo'] === null ? 'Tidak Ditemukan' : $item['cb_ghdtpo'] ?>
+                  </td>
+                  <td class="<?= $item['cb_ghglco'] === null ? 'text-danger' : '' ?>">
+                    <?= $item['cb_ghglco'] === null ? 'Tidak Ditemukan' :   number_format($item['cb_ghglco'], 0, '', '.') ?>
+                  </td>
+                  <td class="<?= $item['cb_ghdesc'] === null ? 'text-danger' : '' ?>">
+                    <?= $item['cb_ghdesc'] === null ? 'Tidak Ditemukan' : $item['cb_ghdesc'] ?>
+                  </td>
+                  <td class="<?= $item['cb_ghdept'] === null ? 'text-danger' : '' ?>">
+                    <?= $item['cb_ghdept'] === null ? 'Tidak Ditemukan' : $item['cb_ghdept'] ?>
+                  </td>
+                  <td class="<?= $item['cb_ghuser'] === null ? 'text-danger' : '' ?>">
+                    <?= $item['cb_ghuser'] === null ? 'Tidak Ditemukan' : $item['cb_ghuser'] ?>
+                  </td>
                 </tr>
               <?php endforeach; ?>
             </tbody>
@@ -79,7 +77,85 @@
         </div>
       </div>
     </div>
-  </div> <!-- end col -->
+  </div>
+</div>
+<!-- End Not Found In CB -->
+<!-- Start Not Found In MB -->
+<div class="row">
+  <div class="col-12">
+    <div class="card">
+      <div class="card-header">
+        <h4 class="card-title fw-normal">Ada Di <strong>Core Banking</strong>Tidak ada di <strong>Mobile Banking</strong></h4>
+      </div><!--end card-header-->
+      <div class="card-body">
+        <div class="table-responsive">
+          <table class="table" id="na_mb">
+            <thead class="thead-light">
+              <tr>
+                <th>No</th>
+                <th>No Reff Core Banking</th>
+                <th>Amount Core Banking</th>
+                <th>Biaya Admin Core Banking</th>
+                <th>No Reff Mobile Banking</th>
+                <th>Amount Mobile Banking</th>
+                <th>Date Core Banking</th>
+                <th>Date Mobile Banking</th>
+                <th>GHGLCO Core Banking</th>
+                <th>Description Core Banking</th>
+                <th>Department Core Banking</th>
+                <th>User Core Banking</th>
+              </tr>
+            </thead>
+            <tbody>
+              <?php $no = 1;
+              foreach ($na_mb as $item) : ?>
+                <?php foreach ($item['fee'] as $fee) { ?>
+                  <tr>
+                    <td><?= $no++ ?></td>
+                    <td>
+                      <?= $item['cb_no_reff'] ?>
+                    </td>
+                    <td>
+                      <?= number_format($item['cb_ghamnt'], 0, '', '.')   ?>
+                    </td>
+                    <td>
+                      <?= $fee['cb_no_reff'] ?> <br>
+                      <?= number_format($fee['cb_ghamnt'], 0, '', '.')   ?>
+
+                    </td>
+                    <td class="<?= $item['mb_no_reff'] === null ? 'text-danger' : '' ?>">
+                      <?= $item['mb_no_reff'] === null ? "Tidak Ditemukan" : $item['mb_no_reff'] ?>
+                    </td>
+                    <td class="<?= $item['mb_harga_pokok'] === null ? 'text-danger' : '' ?>">
+                      <?= $item['mb_harga_pokok'] === null ? 'Tidak Ditemukan' : number_format($item['mb_harga_pokok'], 0, '', '.')  ?>
+                    </td>
+                    <td>
+                      <?= $item['cb_ghdtpo'] === null ? 'Tidak Ditemukan' : $item['cb_ghdtpo'] ?>
+                    </td>
+                    <td class="text-danger">
+                      <?= $item['mb_tgl_eksekusi'] === null ? 'Tidak Ditemukan' : date('Y-m-d', strtotime($item['mb_tgl_eksekusi']))  ?>
+                    </td>
+                    <td>
+                      <?= $item['cb_ghglco'] ?>
+                    </td>
+                    <td>
+                      <?= $item['cb_ghdesc'] ?>
+                    </td>
+                    <td>
+                      <?= $item['cb_ghdept'] ?>
+                    </td>
+                    <td>
+                      <?= $item['cb_ghuser'] ?>
+                    </td>
+                  </tr>
+                <?php } ?>
+              <?php endforeach; ?>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
 </div>
 <!-- End Not Found In MB -->
 <!-- Start data same -->
@@ -95,10 +171,10 @@
             <thead class="thead-light">
               <tr>
                 <th>No</th>
-                <th>No Reff Core Banking</th>
                 <th>No Reff Mobile Banking</th>
-                <th>Amount Core Banking</th>
                 <th>Amount Mobile Banking</th>
+                <th>No Reff Core Banking</th>
+                <th>Amount Core Banking</th>
                 <th>Date Core Banking</th>
                 <th>Date Mobile Banking</th>
                 <th>GHGLCO Core Banking</th>
@@ -110,33 +186,61 @@
             <tbody>
               <?php $no = 1;
               foreach ($same as $item) : ?>
-                <tr>
-                  <td><?= $no++ ?></td>
-                  <td><?= $item['cb_no_reff'] ?></td>
-                  <td><?= $item['mb_no_reff'] ?></td>
-                  <td><?= $item['cb_ghamnt'] ?></td>
-                  <td><?= $item['mb_harga_pokok'] ?></td>
-                  <td><?= $item['cb_ghdtpo'] ?></td>
-                  <td><?= $item['mb_date'] ?></td>
-                  <td><?= $item['cb_ghglco'] ?></td>
-                  <td><?= $item['cb_ghdesc'] ?></td>
-                  <td><?= $item['cb_ghdept'] ?></td>
-                  <td><?= $item['cb_ghuser'] ?></td>
-                </tr>
+                <?php foreach ($item['fee'] as $fee) { ?>
+                  <tr>
+                    <td><?= $no++ ?></td>
+                    <td><?= $item['mb_no_reff'] ?></td>
+                    <td>
+                      <?= number_format($item['mb_harga_pokok'],  0, '', '.')  ?><br>
+                      <?= number_format($item['mb_biaya_admin'],  0, '', '.')  ?>
+
+                    </td>
+                    <td><?= $item['cb_no_reff'] ?> <br>
+                      <?= $fee['cb_no_reff'] ?>
+                    </td>
+                    <td><?= number_format($item['cb_ghamnt'],  0, '', '.') ?> <br>
+                      <?= number_format($fee['cb_ghamnt'],  0, '', '.')  ?>
+                    </td>
+                    <td><?= date('Y-m-d', strtotime($item['mb_tgl_eksekusi'])) ?></td>
+                    <td><?= $item['cb_ghdtpo'] ?></td>
+                    <td><?= $item['cb_ghglco'] ?></td>
+                    <td><?= $item['cb_ghdesc'] ?></td>
+                    <td><?= $item['cb_ghdept'] ?></td>
+                    <td><?= $item['cb_ghuser'] ?></td>
+                  </tr>
+                <?php } ?>
               <?php endforeach; ?>
             </tbody>
           </table>
         </div>
       </div>
     </div>
-  </div> <!-- end col -->
+  </div>
 </div>
-<!-- End data same -->
-
-
-
 <?= $this->endSection() ?>
 <?= $this->section('script') ?>
 <script src="<?= base_url(''); ?>/assets/plugins/datatables/simple-datatables.js"></script>
 <script src="<?= base_url(''); ?>/assets/pages/datatable.init.js"></script>
+<script>
+  const na_cb = new simpleDatatables.DataTable("#na_cb", {
+    searchable: false,
+    fixedHeight: true,
+    sortable: false,
+    perPageSelect: false,
+  })
+
+  const na_mb = new simpleDatatables.DataTable("#na_mb", {
+    searchable: false,
+    fixedHeight: true,
+    sortable: false,
+    perPageSelect: false,
+  })
+
+  const same = new simpleDatatables.DataTable("#same", {
+    searchable: false,
+    fixedHeight: true,
+    sortable: false,
+    perPageSelect: false,
+  })
+</script>
 <?= $this->endSection() ?>

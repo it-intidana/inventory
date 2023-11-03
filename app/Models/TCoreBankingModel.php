@@ -23,343 +23,51 @@ class TCoreBankingModel extends Model
             ->getRowArray();
     }
 
+
     public function getDataSame($date)
     {
-        $t_cb = $this->db->table('t_core_banking')
+        $same = $this->db->table('t_core_banking')
+            ->select('cb_no_reff, mb_no_reff, cb_ghamnt, mb_harga_pokok, cb_ghglco, cb_ghdtpo, cb_ghdesc, cb_ghdept, cb_ghuser, mb_tgl_eksekusi, mb_biaya_admin')
+            ->join('t_mobile_banking', 'cb_no_reff = mb_no_reff', 'left')
             ->where('cb_tgl_transaksi', $date)
             ->where('cb_ghamnt >=', 0)
+            ->where('cb_ghamnt = mb_harga_pokok')
+            ->where('DATE(cb_ghdtpo) = DATE(mb_tgl_eksekusi)', null, false)
             ->get()
             ->getResultArray();
 
-        $t_mb = $this->db->table('t_mobile_banking')
-            ->where('mb_tgl_transaksi', $date)
-            ->get()
-            ->getResultArray();
-
-        $same = [];
-
-        foreach ($t_cb as $rowA) {
-            $cb_no_reff = $rowA['cb_no_reff'];
-            $cb_date = $rowA['cb_ghdtpo'];
-            $cb_fee = $rowA['cb_ghamnt'];
-            foreach ($t_mb as $rowB) {
-                $mb_no_reff = $rowB['mb_no_reff'];
-                $mb_date = date('Y-m-d', strtotime($rowB['mb_tgl_eksekusi']));
-                $mb_fee = $rowB['mb_biaya_admin'];
-
-                if ($cb_no_reff === $mb_no_reff  && $cb_date === $mb_date) {
-
-                    $same[] = [
-                        'cb_no_reff' => $rowA['cb_no_reff'],
-                        'mb_no_reff' => $rowB['mb_no_reff'],
-                        'cb_ghamnt' => $rowA['cb_ghamnt'],
-                        'mb_harga_pokok' => $rowB['mb_harga_pokok'],
-                        'cb_ghglco' => $rowA['cb_ghglco'],
-                        'cb_ghdtpo' => $rowA['cb_ghdtpo'],
-                        'cb_ghdesc' => $rowA['cb_ghdesc'],
-                        'cb_ghdept' => $rowA['cb_ghdept'],
-                        'cb_ghuser' => $rowA['cb_ghuser'],
-                        'mb_date' => $mb_date,
-                        'result' => 'Sesuai',
-                    ];
-                    break;
-                }
-            }
-        }
-
-        return $same;
-    }
-
-    public function getDataSame2($date)
-    {
-        $t_cb = $this->db->table('t_core_banking')
+        $fee = $this->db->table('t_core_banking')
+            ->select('cb_no_reff, cb_ghamnt, mb_no_reff, mb_biaya_admin')
+            ->join('t_mobile_banking', 'cb_no_reff =  CONCAT(mb_no_reff, "F")', 'left')
             ->where('cb_tgl_transaksi', $date)
             ->where('cb_ghamnt >=', 0)
+            ->where('cb_ghamnt = mb_biaya_admin')
+            ->where('DATE(cb_ghdtpo) = DATE(mb_tgl_eksekusi)', null, false)
             ->get()
             ->getResultArray();
 
-        $t_mb = $this->db->table('t_mobile_banking')
-            ->where('mb_tgl_transaksi', $date)
-            ->get()
-            ->getResultArray();
+        $result = [];
 
-        $same = [];
+        foreach ($same as $itemA) {
+            $cb_no_reff = $itemA['cb_no_reff'];
+            $cb_fee = $itemA['cb_ghamnt'];
 
-        // Create a dictionary to store CB transactions for easy lookup
-        $cbTransactions = [];
-        foreach ($t_cb as $rowA) {
-            $cb_no_reff = $rowA['cb_no_reff'];
-            $cb_fee = $rowA['cb_ghamnt'];
-            $cbTransactions[$cb_no_reff] = [
-                'cb_no_reff' => $cb_no_reff,
-                'cb_fee' => $cb_fee,
-                'cb_date' => $rowA['cb_ghdtpo'],
-            ];
-        }
 
-        foreach ($t_mb as $rowB) {
-            $mb_no_reff = $rowB['mb_no_reff'];
-            $mb_fee = $rowB['mb_biaya_admin'];
-            $mb_date = date('Y-m-d', strtotime($rowB['mb_tgl_eksekusi']));
+            $resultFee = [];
+            foreach ($fee as $itemB) {
+                $mb_no_reff = $itemB['mb_no_reff'];
+                if ($cb_no_reff == $mb_no_reff) {
 
-            // Check if there's a corresponding CB transaction
-            if (array_key_exists($mb_no_reff, $cbTransactions) || array_key_exists($mb_no_reff . 'F', $cbTransactions)) {
-                $nominal = null;
-                if (array_key_exists($mb_no_reff . 'F', $cbTransactions)) {
-                    $nominal = [
-                        'cb_no_reff' => $cbTransactions[$mb_no_reff . 'F']['cb_no_reff'],
-                        'fee' => $cbTransactions[$mb_no_reff . 'F']['cb_fee'],
-                    ];
-                }
-
-                $same[] = [
-                    'mb_no_reff' => $mb_no_reff,
-                    'tgl_eksekusi' => $mb_date,
-                    'nominal' => $nominal,
-                    'result' => 'Sesuai',
-                ];
-            }
-        }
-
-        return $same;
-    }
-
-    public function getDataSame3($date)
-    {
-        $t_cb = $this->db->table('t_core_banking')
-            ->where('cb_tgl_transaksi', $date)
-            ->where('cb_ghamnt >=', 0)
-            ->get()
-            ->getResultArray();
-
-        $t_mb = $this->db->table('t_mobile_banking')
-            ->where('mb_tgl_transaksi', $date)
-            ->get()
-            ->getResultArray();
-
-        $same = [];
-
-        // Create a dictionary to store CB transactions for easy lookup
-        $cbTransactions = [];
-        foreach ($t_cb as $rowA) {
-            $cb_no_reff = $rowA['cb_no_reff'];
-            $cb_fee = $rowA['cb_ghamnt'];
-            $cbTransactions[$cb_no_reff] = [
-                'cb_no_reff' => $cb_no_reff,
-                'cb_fee' => $cb_fee,
-                'cb_date' => $rowA['cb_ghdtpo'],
-            ];
-        }
-
-        foreach ($t_mb as $rowB) {
-            $mb_no_reff = $rowB['mb_no_reff'];
-            $mb_fee = $rowB['mb_biaya_admin'];
-            $mb_date = date('Y-m-d', strtotime($rowB['mb_tgl_eksekusi']));
-
-            // Check if there's a corresponding CB transaction
-            if (array_key_exists($mb_no_reff, $cbTransactions) || array_key_exists($mb_no_reff . 'F', $cbTransactions)) {
-                $nominal = null;
-                if (array_key_exists($mb_no_reff . 'F', $cbTransactions)) {
-                    $nominal = [
-                        'cb_no_reff' => $mb_no_reff . 'F',
-                        'fee' => $cbTransactions[$mb_no_reff . 'F']['cb_fee'],
-                    ];
-                }
-
-                $same[] = [
-                    'cb_no_reff' => $cb_no_reff,
-                    'mb_no_reff' => $mb_no_reff,
-                    'tgl_eksekusi' => $mb_date,
-                    'nominal' => $nominal,
-                    'result' => 'Sesuai',
-                ];
-            }
-        }
-
-        return $same;
-    }
-
-    public function getDataSame4($date)
-    {
-        $t_cb = $this->db->table('t_core_banking')
-            ->where('cb_tgl_transaksi', $date)
-            ->where('cb_ghamnt >=', 0)
-            ->get()
-            ->getResultArray();
-
-        $t_mb = $this->db->table('t_mobile_banking')
-            ->where('mb_tgl_transaksi', $date)
-            ->get()
-            ->getResultArray();
-
-        $same = [];
-
-        // Create a dictionary to store CB transactions for easy lookup
-        $cbTransactions = [];
-        foreach ($t_cb as $rowA) {
-            $cb_no_reff = $rowA['cb_no_reff'];
-            $cb_fee = $rowA['cb_ghamnt'];
-            $cbTransactions[$cb_no_reff] = [
-                'cb_no_reff' => $cb_no_reff,
-                'cb_fee' => $cb_fee,
-                'cb_date' => $rowA['cb_ghdtpo'],
-            ];
-        }
-
-        foreach ($t_mb as $rowB) {
-            $mb_no_reff = $rowB['mb_no_reff'];
-            $mb_fee = $rowB['mb_biaya_admin'];
-            $mb_date = date('Y-m-d', strtotime($rowB['mb_tgl_eksekusi']));
-
-            // Check if there's a corresponding CB transaction or CB transaction with flag 'F'
-            if (array_key_exists($mb_no_reff, $cbTransactions) || array_key_exists($mb_no_reff . 'F', $cbTransactions)) {
-                $nominal = null;
-
-                if (array_key_exists($mb_no_reff . 'F', $cbTransactions)) {
-                    $nominal = [
-                        'cb_no_reff' => $mb_no_reff . 'F',
-                        'fee' => $cbTransactions[$mb_no_reff . 'F']['cb_fee'],
-                    ];
-                } elseif (array_key_exists($mb_no_reff . 'F', $cbTransactions)) {
-                    $nominal = [
-                        'cb_no_reff' => $mb_no_reff,
-                        'fee' => $cbTransactions[$mb_no_reff]['cb_fee'],
-                    ];
-                }
-
-                $same[] = [
-                    'cb_no_reff' => $cb_no_reff,
-                    'mb_no_reff' => $mb_no_reff,
-                    'tgl_eksekusi' => $mb_date,
-                    'nominal' => $nominal,
-                    'result' => 'Sesuai',
-                ];
-            }
-        }
-
-        return $same;
-    }
-
-    public function getDataSame5($date)
-    {
-        // Get core banking transactions for the specified date with a positive amount
-        $cbTransactions = $this->db->table('t_core_banking')
-            ->select('cb_no_reff, cb_ghamnt, cb_ghdtpo')
-            ->where('cb_tgl_transaksi', $date)
-            ->where('cb_ghamnt >=', 0)
-            ->get()
-            ->getResultArray();
-
-        // Get mobile banking transactions for the specified date
-        $mbTransactions = $this->db->table('t_mobile_banking')
-            ->select('mb_no_reff, mb_biaya_admin, mb_tgl_eksekusi')
-            ->where('mb_tgl_transaksi', $date)
-            ->get()
-            ->getResultArray();
-
-        $same = [];
-
-        foreach ($mbTransactions as $mbTransaction) {
-            $mb_no_reff = $mbTransaction['mb_no_reff'];
-            $mb_fee = $mbTransaction['mb_biaya_admin'];
-            $mb_date = date('Y-m-d', strtotime($mbTransaction['mb_tgl_eksekusi']));
-
-            // Check if there's a corresponding CB transaction or CB transaction with flag 'F'
-            $matchingCBTransaction = $cbTransactions[$mb_no_reff] ?? null;
-            $matchingCBTransactionF = $cbTransactions[$mb_no_reff . 'F'] ?? null;
-
-            if ($matchingCBTransaction || $matchingCBTransactionF) {
-                $nominal = null;
-
-                if ($matchingCBTransactionF) {
-                    $nominal = [
-                        'cb_no_reff' => $mb_no_reff . 'F',
-                        'fee' => $matchingCBTransactionF['cb_ghamnt'],
-                    ];
-                } elseif ($matchingCBTransaction) {
-                    $nominal = [
-                        'cb_no_reff' => $mb_no_reff,
-                        'fee' => $matchingCBTransaction['cb_ghamnt'],
-                    ];
-                }
-
-                $result = ($mb_date == $date && $mb_no_reff == $matchingCBTransaction['cb_no_reff'] && $mb_fee == $matchingCBTransaction['cb_ghamnt']) ? 'Sesuai' : 'Tidak Sesuai';
-
-                $same[] = [
-                    'cb_no_reff' => $matchingCBTransaction['cb_no_reff'],
-                    'mb_no_reff' => $mb_no_reff,
-                    'tgl_eksekusi' => $mb_date,
-                    'nominal' => $nominal,
-                    'result' => $result,
-                ];
-            }
-        }
-
-        return $same;
-    }
-
-    public function getDataSame6($date)
-    {
-        $t_cb = $this->db->table('t_core_banking')
-            ->where('cb_tgl_transaksi', $date)
-            ->where('cb_ghamnt >=', 0)
-            ->get()
-            ->getResultArray();
-
-        $t_mb = $this->db->table('t_mobile_banking')
-            ->where('mb_tgl_transaksi', $date)
-            ->get()
-            ->getResultArray();
-
-        $same = [];
-
-        // Create a dictionary to store CB transactions for easy lookup
-        $cbTransactions = [];
-        foreach ($t_cb as $rowA) {
-            $cb_no_reff = $rowA['cb_no_reff'];
-            $cb_fee = $rowA['cb_ghamnt'];
-            $cb_date = $rowA['cb_ghdtpo'];
-            $cbTransactions[$cb_no_reff] = [
-                'cb_no_reff' => $cb_no_reff,
-                'cb_fee' => $cb_fee,
-                'cb_date' => $rowA['cb_ghdtpo'],
-            ];
-        }
-
-        foreach ($t_mb as $rowB) {
-            $mb_no_reff = $rowB['mb_no_reff'];
-            $mb_fee = $rowB['mb_biaya_admin'];
-            $mb_date = date('Y-m-d', strtotime($rowB['mb_tgl_eksekusi']));
-
-            $nominal = null;
-
-            if (array_key_exists($mb_no_reff, $cbTransactions) || array_key_exists($mb_no_reff . 'F', $cbTransactions)) {
-                // Check if there's a corresponding CB transaction or CB transaction with flag 'F'
-                if (array_key_exists($mb_no_reff . 'F', $cbTransactions)) {
-                    $nominal = [
-                        'cb_no_reff' => $cbTransactions[$mb_no_reff . 'F']['cb_no_reff'],
-                        'fee' => $cbTransactions[$mb_no_reff . 'F']['cb_fee'],
-                    ];
-                } elseif (array_key_exists($mb_no_reff, $cbTransactions)) {
-                    $nominal = [
-                        'cb_no_reff' => $mb_no_reff,
-                        'fee' => $cbTransactions[$mb_no_reff]['cb_fee'],
-                    ];
-                }
-
-                // Include a check for cb_no_reff == mb_no_reff and cb_date == mb_date
-                if ($cb_no_reff === $mb_no_reff && $cb_date === $mb_date) {
-                    $same[] = [
-                        'mb_no_reff' => $mb_no_reff,
-                        'tgl_eksekusi' => $mb_date,
-                        'nominal' => $nominal,
-                        'result' => 'Sesuai',
+                    $resultFee[] = [
+                        'cb_no_reff' => $itemB['cb_no_reff'],
+                        'cb_ghamnt' => $cb_fee,
                     ];
                 }
             }
+            $itemA['fee'] = $resultFee;
+            $result[] = $itemA;
         }
-
-        return $same;
+        return $result;
     }
 
 
@@ -367,22 +75,75 @@ class TCoreBankingModel extends Model
 
     public function getDataNotFoundInCB($date)
     {
-        return $this->db->table('t_mobile_banking')
-            ->select('mb_no_reff, mb_tgl_transaksi, mb_no_rekening, mb_user_id, mb_tujuan, mb_nama_pelanggan, mb_harga_pokok, mb_biaya_admin, mb_jumlah, mb_tgl_eksekusi, mb_status')
+
+        $data =  $this->db->table('t_mobile_banking')
+            ->select('mb_no_reff, DATE(mb_tgl_eksekusi) as mb_tgl_eksekusi, cb_no_reff, DATE(cb_ghdtpo) as cb_ghdtpo, mb_status, cb_ghamnt, mb_harga_pokok, cb_ghglco, cb_ghdesc, cb_ghdept, cb_ghuser, mb_biaya_admin')
             ->join('t_core_banking', 't_core_banking.cb_no_reff = t_mobile_banking.mb_no_reff', 'left')
             ->where('mb_tgl_transaksi', $date)
-            ->where('t_core_banking.cb_no_reff', null)
-            ->get()->getResultArray();
+            ->where('(t_core_banking.cb_no_reff IS NULL)')
+            ->where('(cb_ghamnt > 0 OR cb_ghamnt IS NULL)')
+            ->groupBy('mb_no_reff')
+            ->get()
+            ->getResultArray();
+
+        // wirh check date
+        // $data2 =  $this->db->table('t_mobile_banking')
+        //     ->select('mb_no_reff, DATE(mb_tgl_eksekusi) as mb_tgl_eksekusi, cb_no_reff, DATE(cb_ghdtpo) as cb_ghdtpo, mb_status, cb_ghamnt, mb_harga_pokok, cb_ghglco, cb_ghdesc, cb_ghdept, cb_ghuser, mb_biaya_admin')
+        //     ->join('t_core_banking', 't_core_banking.cb_no_reff = t_mobile_banking.mb_no_reff', 'left')
+        //     ->where('mb_tgl_transaksi', $date)
+        //     ->where('(DATE(t_core_banking.cb_ghdtpo) != DATE(mb_tgl_eksekusi) OR t_core_banking.cb_no_reff IS NULL)')
+        //     ->where('(cb_ghamnt > 0 OR cb_ghamnt IS NULL)')
+        //     ->groupBy('mb_no_reff')
+        //     ->get()
+        //     ->getResultArray();
+
+
+        return $data;
     }
 
     public function getDataNotFoundInMB($date)
     {
-        return $this->db->table('t_core_banking')
-            ->select('cb_no_reff, cb_ghamnt, cb_ghglco, cb_ghdtpo, cb_ghdesc, cb_ghdept, cb_ghuser, cb_ghcyco')
+
+        $data = $this->db->table('t_core_banking')
+            ->select('mb_no_reff, DATE(mb_tgl_eksekusi) as mb_tgl_eksekusi, cb_no_reff, DATE(cb_ghdtpo) as cb_ghdtpo, mb_status, cb_ghamnt, mb_harga_pokok, cb_ghglco, cb_ghdesc, cb_ghdept, cb_ghuser, mb_biaya_admin')
             ->join('t_mobile_banking', 't_mobile_banking.mb_no_reff = t_core_banking.cb_no_reff', 'left')
+            ->where('cb_ghamnt >=', 0)
             ->where('cb_tgl_transaksi', $date)
-            ->where('t_mobile_banking.mb_no_reff', null)
+            ->where('t_mobile_banking.mb_no_reff IS NULL')
             ->where("SUBSTRING(cb_no_reff, -1) != 'F'")
+            ->groupBy('cb_no_reff')
             ->get()->getResultArray();
+
+
+        $result = [];
+
+        foreach ($data as $item) {
+            $cb_no_reff = $item['cb_no_reff'];
+
+            $fee = $this->db->table('t_core_banking')
+                ->select('cb_no_reff, cb_ghamnt')
+                ->where('cb_no_reff', $cb_no_reff.'F')
+                ->where('cb_ghamnt >=', 0)
+                ->get()
+                ->getResultArray();
+            
+            $item['fee'] = $fee;
+            $result[] = $item;
+        }
+
+
+
+        // with check date
+        // $data2 = $this->db->table('t_core_banking')
+        // ->select('mb_no_reff, DATE(mb_tgl_eksekusi) as mb_tgl_eksekusi, cb_no_reff, DATE(cb_ghdtpo) as cb_ghdtpo, mb_status, cb_ghamnt, mb_harga_pokok, cb_ghglco, cb_ghdesc, cb_ghdept, cb_ghuser, mb_biaya_admin')
+        // ->join('t_mobile_banking', 't_mobile_banking.mb_no_reff = t_core_banking.cb_no_reff', 'left')
+        // ->where('cb_ghamnt >=', 0)
+        // ->where('cb_tgl_transaksi', $date)
+        // ->where('(DATE(t_core_banking.cb_ghdtpo) != DATE(mb_tgl_eksekusi)) OR t_mobile_banking.mb_no_reff IS NULL')
+        // ->where("SUBSTRING(cb_no_reff, -1) != 'F'")
+        // ->groupBy('cb_no_reff')
+        // ->get()->getResultArray();
+
+        return $result;
     }
 }
