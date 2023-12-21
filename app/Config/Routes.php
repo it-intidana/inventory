@@ -48,16 +48,16 @@ $routes->group('nasabah', ['filter' => 'auth'], function ($routes) {
 $routes->get('fds', 'Main\Fds::index', ['filter' => 'auth']);
 $routes->group('fds', ['filter' => 'auth'], function ($routes) {
 	$routes->get('import', 'Main\Fds::import');
-	$routes->post('save', 'Main\Fds::save',);
-	$routes->post('find', 'Main\Fds::find',);
-	$routes->get('result', 'Main\Fds::result',);
+	$routes->post('save', 'Main\Fds::save');
+	$routes->post('find', 'Main\Fds::find');
+	$routes->get('result', 'Main\Fds::result');
 });
 
 $routes->get('rekonsiliasi', 'Main\Rekonsiliasi::index', ['filter' => 'auth']);
 $routes->group('rekonsiliasi', ['filter' => 'auth'], function ($routes) {
 	$routes->get('import', 'Main\Rekonsiliasi::import');
-	$routes->post('save', 'Main\Rekonsiliasi::save',);
-	$routes->post('find', 'Main\Rekonsiliasi::find',);
+	$routes->post('save', 'Main\Rekonsiliasi::save');
+	$routes->post('find', 'Main\Rekonsiliasi::find');
 });
 
 // master
