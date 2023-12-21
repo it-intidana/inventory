@@ -146,7 +146,7 @@ class Rekonsiliasi extends BaseController
 
 
       $mb_record = $this->tMobileBanking->countAllResults();
-      $cb_record = $this->tMobileBanking->countAllResults();
+      $cb_record = $this->tCoreBanking->countAllResults();
 
       if ($mb_record > 0) {
         // Truncate Mobile Banking data
@@ -155,7 +155,7 @@ class Rekonsiliasi extends BaseController
 
       if ($cb_record > 0) {
         // Truncate Core Banking data
-        $this->tMobileBanking->truncate();
+        $this->tCoreBanking->truncate();
       }
 
       foreach ($mb_data as $x => $row) {
