@@ -3,9 +3,9 @@
 
 <head>
     <meta charset="utf-8" />
-    <title>IBI - Intidana Business Integration</title>
+    <title>ABS - Advanced Banking System</title>
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <meta content="Intidana Business Integration" name="description" />
+    <meta content="Advanced Banking System" name="description" />
     <meta content="" name="author" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <link rel="shortcut icon" href="<?= base_url(''); ?>/assets/images/favicon.ico">
