@@ -53,6 +53,14 @@ $routes->group('fds', ['filter' => 'auth'], function ($routes) {
 	$routes->get('result', 'Main\Fds::result');
 });
 
+$routes->get('aktivitas-nasabah', 'Main\AktivitasNasabah::index', ['filter' => 'auth']);
+$routes->group('aktivitas-nasabah', ['filter' => 'auth'], function ($routes) {
+	$routes->get('import', 'Main\AktivitasNasabah::import');
+	$routes->post('save', 'Main\AktivitasNasabah::save');
+	$routes->post('find', 'Main\AktivitasNasabah::find');
+	$routes->get('result', 'Main\AktivitasNasabah::result');
+});
+
 $routes->get('rekonsiliasi', 'Main\Rekonsiliasi::index', ['filter' => 'auth']);
 $routes->group('rekonsiliasi', ['filter' => 'auth'], function ($routes) {
 	$routes->get('import', 'Main\Rekonsiliasi::import');
