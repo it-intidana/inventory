@@ -63,10 +63,11 @@ class Rekonsiliasi extends BaseController
           'same' => $this->tCoreBanking->getDataSame($conv),
           'na_cb' => $this->tCoreBanking->getDataNotFoundInCB($conv),
           'na_mb' => $this->tCoreBanking->getDataNotFoundInMB($conv),
-          'cb' => $this->tCoreBanking->findAll(),
           'route' => $this->route,
           'title' => $this->title,
         ];
+      // dd($data);
+
         return view('pages/main/rekonsiliasi/result', $data);
       } else {
         session()->setFlashdata('error', 'Tidak dapat menemukan data tanggal transaksi');
@@ -141,7 +142,8 @@ class Rekonsiliasi extends BaseController
       $cb_spreadsheet = $reader->load($cb_file);
 
       $cb_worksheet = $cb_spreadsheet->getActiveSheet();
-      $cb_range = 'A1:Q300';
+      $lastRow = $cb_worksheet->getHighestRow();
+      $cb_range = 'A1:Q'.$lastRow;
       $cb_data = $cb_worksheet->rangeToArray($cb_range);
 
 
