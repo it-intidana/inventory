@@ -112,7 +112,7 @@ class TTransactionModel extends Model
         $likeCondition = implode(' OR ', $likeConditions);
 
         $result = [];
-        $transaction = $transaction = $this->transaction_fds($row['pf_parameter'], $likeCondition, $start_date, $end_date);
+        $transaction = $this->transaction_fds($row['pf_parameter'], $likeCondition, $start_date, $end_date);
 
         $result = [
             'pf_parameter' => $p_fraud_mb[0]['pf_parameter'],
