@@ -3,8 +3,7 @@
 namespace App\Controllers\Main;
 
 use App\Controllers\BaseController;
-use App\Models\AOCabangModel;
-use App\Models\PBranchModel;
+use App\Models\TLogPeminjamMobilModel;
 use App\Models\TMobilModel;
 use App\Models\TPeminjamMobilModel;
 
@@ -12,6 +11,7 @@ class BookingMobil extends BaseController
 {
     protected $tMobil;
     protected $tPeminjamMobil;
+    protected $tLogPeminjamMobil;
     protected $title;
     protected $route;
 
@@ -19,6 +19,7 @@ class BookingMobil extends BaseController
     {
         $this->tMobil = new TMobilModel();
         $this->tPeminjamMobil = new TPeminjamMobilModel();
+        $this->tLogPeminjamMobil = new TLogPeminjamMobilModel();
         $this->title = "Peminjaman Mobil";
         $this->route = "booking-mobil";
     }
@@ -99,12 +100,21 @@ class BookingMobil extends BaseController
                         'tpm_user' => $this->request->getVar('nama_peminjam'),
                         "tpm_posisi" => $this->request->getVar('posisi'),
                         "tpm_keperluan" => $this->request->getVar('keperluan'),
+                        "tpm_status" => 0,
                     ];
 
-                    $this->tPeminjamMobil->insert($data);
+                    $tpm_id = $this->tPeminjamMobil->insert($data);
+
+                    $log = [
+                        'tpm_id' => $tpm_id,
+                        'tlpm_useride' => session()->get('user_name'),
+                        'tlpm_message' => 'Request Peminjaman Mobil'
+                    ];
+
+                    $this->tLogPeminjamMobil->insert($log);
 
                     $this->tPeminjamMobil->db->transCommit(); // Commit transaction
-                    session()->setFlashdata('message', 'Berhasil menambahkan mobil');
+                    session()->setFlashdata('message', 'Berhasil melakukan request booking mobil');
                 } else {
                     $this->tPeminjamMobil->db->transRollback(); // Rollback transaction
                     session()->setFlashdata('error', 'Mobil tidak tersedia untuk rentang waktu yang dipilih.');

@@ -3,8 +3,7 @@
 namespace App\Controllers\Main;
 
 use App\Controllers\BaseController;
-use App\Models\AOCabangModel;
-use App\Models\PBranchModel;
+use App\Models\TLogPeminjamMobilModel;
 use App\Models\TMobilModel;
 use App\Models\TPeminjamMobilModel;
 
@@ -12,6 +11,7 @@ class ApprovalBookingMobil extends BaseController
 {
   protected $tMobil;
   protected $tPeminjamMobil;
+  protected $tLogPeminjamMobil;
   protected $title;
   protected $route;
 
@@ -19,6 +19,7 @@ class ApprovalBookingMobil extends BaseController
   {
     $this->tMobil = new TMobilModel();
     $this->tPeminjamMobil = new TPeminjamMobilModel();
+    $this->tLogPeminjamMobil = new TLogPeminjamMobilModel();
     $this->title = "Approval Peminjaman Mobil";
     $this->route = "approval-mobil";
   }
@@ -88,6 +89,14 @@ class ApprovalBookingMobil extends BaseController
           "tpm_status" => 1,
         ];
         $this->tPeminjamMobil->update($id, $data);
+
+        $log = [
+          'tpm_id' => $id,
+          'tlpm_useride' => session()->get('user_name'),
+          'tlpm_message' => 'Approval Peminjaman Mobil'
+        ];
+
+        $this->tLogPeminjamMobil->insert($log);
 
         $data_mobil = [
           'tm_is_booked' => 1,
