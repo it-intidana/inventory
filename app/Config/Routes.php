@@ -98,11 +98,8 @@ $routes->group('booking-mobil', ['filter' => 'auth'], function ($routes) {
 
 $routes->get('approval-mobil', 'Main\ApprovalBookingMobil::index', ['filter' => 'auth']);
 $routes->group('approval-mobil', ['filter' => 'auth'], function ($routes) {
-	$routes->post('save', 'Main\ApprovalBookingMobil::save');
-	$routes->get('request/(:segment)', 'Main\ApprovalBookingMobil::request/$1');
-	$routes->get('find/(:segment)', 'Main\ApprovalBookingMobil::getBookedTimeRanges/$1');
-	$routes->post('save/(:segment)', 'Main\ApprovalBookingMobil::save/$1');
-	$routes->post('update/(:segment)', 'Main\ApprovalBookingMobil::update/$1');
+	$routes->get('form/(:segment)', 'Main\ApprovalBookingMobil::create/$1');
+	$routes->post('save/(:segment)', 'Main\ApprovalBookingMobil::approval_booking/$1');
 });
 
 
