@@ -95,7 +95,9 @@
                 <th>No</th>
                 <th>No Reff Core Banking</th>
                 <th>Amount Core Banking</th>
-                <th>Biaya Admin Core Banking</th>
+                <?php if (!empty($item['fee'])) : ?>
+                  <th>Biaya Admin Core Banking</th>
+                <?php endif ?>
                 <th>No Reff Mobile Banking</th>
                 <th>Amount Mobile Banking</th>
                 <th>Date Core Banking</th>
@@ -109,46 +111,49 @@
             <tbody>
               <?php $no = 1;
               foreach ($na_mb as $item) : ?>
-                <?php foreach ($item['fee'] as $fee) { ?>
-                  <tr>
-                    <td><?= $no++ ?></td>
-                    <td>
-                      <?= $item['cb_no_reff'] ?>
-                    </td>
-                    <td>
-                      <?= number_format($item['cb_ghamnt'], 0, '', '.')   ?>
-                    </td>
-                    <td>
-                      <?= $fee['cb_no_reff'] ?> <br>
-                      <?= number_format($fee['cb_ghamnt'], 0, '', '.')   ?>
+                <tr>
+                  <td><?= $no++ ?></td>
+                  <td>
+                    <?= $item['cb_no_reff'] ?>
+                  </td>
+                  <td>
+                    <?= number_format($item['cb_ghamnt'], 0, '', '.')   ?>
+                  </td>
+                  <?php if (!empty($item['fee'])) : ?>
+                    <?php foreach ($item['fee'] as $fee) { ?>
+                      <td>
+                        <?= $fee['cb_no_reff'] ?> <br>
+                        <?= number_format($fee['cb_ghamnt'], 0, '', '.')   ?>
 
-                    </td>
-                    <td class="<?= $item['mb_no_reff'] === null ? 'text-danger' : '' ?>">
-                      <?= $item['mb_no_reff'] === null ? "Tidak Ditemukan" : $item['mb_no_reff'] ?>
-                    </td>
-                    <td class="<?= $item['mb_harga_pokok'] === null ? 'text-danger' : '' ?>">
-                      <?= $item['mb_harga_pokok'] === null ? 'Tidak Ditemukan' : number_format($item['mb_harga_pokok'], 0, '', '.')  ?>
-                    </td>
-                    <td>
-                      <?= $item['cb_ghdtpo'] === null ? 'Tidak Ditemukan' : $item['cb_ghdtpo'] ?>
-                    </td>
-                    <td class="text-danger">
-                      <?= $item['mb_tgl_eksekusi'] === null ? 'Tidak Ditemukan' : date('Y-m-d', strtotime($item['mb_tgl_eksekusi']))  ?>
-                    </td>
-                    <td>
-                      <?= $item['cb_ghglco'] ?>
-                    </td>
-                    <td>
-                      <?= $item['cb_ghdesc'] ?>
-                    </td>
-                    <td>
-                      <?= $item['cb_ghdept'] ?>
-                    </td>
-                    <td>
-                      <?= $item['cb_ghuser'] ?>
-                    </td>
-                  </tr>
-                <?php } ?>
+                      </td>
+                    <?php } ?>
+                  <?php endif; ?>
+                  <td class="<?= $item['mb_no_reff'] === null ? 'text-danger' : '' ?>">
+                    <?= $item['mb_no_reff'] === null ? "Tidak Ditemukan" : $item['mb_no_reff'] ?>
+                  </td>
+                  <td class="<?= $item['mb_harga_pokok'] === null ? 'text-danger' : '' ?>">
+                    <?= $item['mb_harga_pokok'] === null ? 'Tidak Ditemukan' : number_format($item['mb_harga_pokok'], 0, '', '.')  ?>
+                  </td>
+                  <td>
+                    <?= $item['cb_ghdtpo'] === null ? 'Tidak Ditemukan' : $item['cb_ghdtpo'] ?>
+                  </td>
+                  <td class="text-danger">
+                    <?= $item['mb_tgl_eksekusi'] === null ? 'Tidak Ditemukan' : date('Y-m-d', strtotime($item['mb_tgl_eksekusi']))  ?>
+                  </td>
+                  <td>
+                    <?= $item['cb_ghglco'] ?>
+                  </td>
+                  <td>
+                    <?= $item['cb_ghdesc'] ?>
+                  </td>
+                  <td>
+                    <?= $item['cb_ghdept'] ?>
+                  </td>
+                  <td>
+                    <?= $item['cb_ghuser'] ?>
+                  </td>
+                </tr>
+
               <?php endforeach; ?>
             </tbody>
           </table>

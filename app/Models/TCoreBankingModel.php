@@ -24,6 +24,50 @@ class TCoreBankingModel extends Model
     }
 
 
+    public function getDataSame_2($date)
+    {
+        $result = $this->db->table('t_core_banking')
+            ->select('cb_no_reff, mb_no_reff, cb_ghamnt, mb_harga_pokok, cb_ghglco, cb_ghdtpo, cb_ghdesc, cb_ghdept, cb_ghuser, mb_tgl_eksekusi, mb_biaya_admin')
+            ->join('t_mobile_banking', 'cb_no_reff = CONCAT(mb_no_reff, "F")', 'left')
+            ->where('cb_tgl_transaksi', $date)
+            ->where('cb_ghamnt >=', 0)
+            ->where('DATE(cb_ghdtpo) = DATE(mb_tgl_eksekusi)', null, false)
+            ->get()
+            ->getResultArray();
+
+        $resultGrouped = [];
+        foreach ($result as $item) {
+            $cb_no_reff = $item['cb_no_reff'];
+            $feeType = ($item['cb_ghamnt'] == $item['mb_harga_pokok']) ? 'harga_pokok' : 'biaya_admin';
+
+            $resultGrouped[$cb_no_reff]['cb_no_reff'] = $cb_no_reff;
+            $resultGrouped[$cb_no_reff]['cb_ghamnt'] = $item['cb_ghamnt'];
+            $resultGrouped[$cb_no_reff]['mb_no_reff'] = $item['mb_no_reff'];
+            $resultGrouped[$cb_no_reff]['mb_harga_pokok'] = $item['mb_harga_pokok'];
+            $resultGrouped[$cb_no_reff]['mb_biaya_admin'] = $item['mb_biaya_admin'];
+            $resultGrouped[$cb_no_reff]['mb_tgl_eksekusi'] = $item['mb_tgl_eksekusi'];
+            $resultGrouped[$cb_no_reff]['cb_ghdtpo'] = $item['cb_ghdtpo'];
+            $resultGrouped[$cb_no_reff]['cb_ghglco'] = $item['cb_ghglco'];
+            $resultGrouped[$cb_no_reff]['cb_ghdept'] = $item['cb_ghdept'];
+            $resultGrouped[$cb_no_reff]['cb_ghuser'] = $item['cb_ghuser'];
+            $resultGrouped[$cb_no_reff]['cb_ghdesc'] = $item['cb_ghdesc'];
+            $resultGrouped[$cb_no_reff]['fee'] = [];
+
+            $resultGrouped[$cb_no_reff]['fee'][] = [
+                'cb_no_reff' => $item['cb_no_reff'],
+                'cb_ghamnt' => $item['cb_ghamnt'],
+                'fee_type' => $feeType,
+            ];
+
+            $resultGrouped[] = $item;
+        }
+
+        $resultGroupedWithFee = array_filter($resultGrouped, function ($item) {
+            return !empty($item['fee']);
+        });
+        return array_values($resultGroupedWithFee);
+    }
+
     public function getDataSame($date)
     {
         $same = $this->db->table('t_core_banking')
@@ -60,7 +104,7 @@ class TCoreBankingModel extends Model
 
                     $resultFee[] = [
                         'cb_no_reff' => $itemB['cb_no_reff'],
-                        'cb_ghamnt' => $cb_fee,
+                        'cb_ghamnt' => $itemB['cb_ghamnt'],
                     ];
                 }
             }
@@ -122,11 +166,11 @@ class TCoreBankingModel extends Model
 
             $fee = $this->db->table('t_core_banking')
                 ->select('cb_no_reff, cb_ghamnt')
-                ->where('cb_no_reff', $cb_no_reff.'F')
+                ->where('cb_no_reff', $cb_no_reff . 'F')
                 ->where('cb_ghamnt >=', 0)
                 ->get()
                 ->getResultArray();
-            
+
             $item['fee'] = $fee;
             $result[] = $item;
         }
