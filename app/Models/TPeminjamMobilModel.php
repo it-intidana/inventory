@@ -11,8 +11,8 @@ class TPeminjamMobilModel extends Model
 
     protected $useAutoIncrement = true;
     protected $allowedFields = [
-        'tpm_user', 'tm_id', 'tpm_posisi', 'tpm_keperluan', 'tpm_start_date', 'tpm_end_date', 'tpm_start_km', 'tpm_end_km',
-        'tpm_actual_start', 'tpm_actual_end', 'tpm_start_bbm', 'tpm_end_bbm', 'tpm_status'
+        'tpm_nama', 'tm_id', 'tpm_posisi', 'tpm_keperluan', 'tpm_start_date', 'tpm_end_date', 'tpm_start_km', 'tpm_end_km',
+        'tpm_actual_start', 'tpm_actual_end', 'tpm_start_bbm', 'tpm_end_bbm', 'tpm_status', 'tpm_user_id'
     ];
 
     public function user_request($id)
@@ -20,16 +20,38 @@ class TPeminjamMobilModel extends Model
         return $this->db->table('t_peminjam_mobil')
             ->where('tm_id', $id)
             ->orderBy('tpm_id', 'DESC')
+            ->where('tpm_start_date >=', date('Y-m-d'))
             ->get()
             ->getResultArray();
     }
 
-    public function list_approval()
+    public function my_booking($id)
+    {
+        return $this->db->table('t_peminjam_mobil')
+            ->where('tpm_user_id', $id)
+            ->orderBy('tpm_id', 'DESC')
+            ->join('t_mobil', 't_mobil.tm_id = t_peminjam_mobil.tm_id')
+            ->get()
+            ->getResultArray();
+    }
+
+    public function list_booking()
     {
 
         return $this->db->table('t_peminjam_mobil')
             ->join('t_mobil', 't_mobil.tm_id = t_peminjam_mobil.tm_id')
             ->orderBy('tpm_id', 'DESC')
+            ->get()
+            ->getResultArray();
+    }
+
+    public function pengembalian()
+    {
+
+        return $this->db->table('t_peminjam_mobil')
+            ->join('t_mobil', 't_mobil.tm_id = t_peminjam_mobil.tm_id')
+            ->orderBy('tpm_id', 'DESC')
+            ->where('tpm_status >', 0)
             ->get()
             ->getResultArray();
     }
@@ -48,6 +70,7 @@ class TPeminjamMobilModel extends Model
     {
         return $this->db->table('t_peminjam_mobil')
             ->where('tm_id', $id)
+            ->whereNotIn('tpm_status', [2])
             ->get()
             ->getResultArray();
     }
