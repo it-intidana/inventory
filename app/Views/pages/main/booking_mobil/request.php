@@ -73,7 +73,7 @@
                             <td><?= date('d/m/Y H:i', strtotime($request['tpm_start_date'])) ?></td>
                             <td><?= date('d/m/Y H:i', strtotime($request['tpm_end_date'])) ?></td>
                             <td><?= $request['tpm_user'] ?></td>
-                            <td><?= $request['tpm_status'] == 1 ? 'Menunggu' : 'Dipakai' ?></td>
+                            <td><?= $request['tpm_status'] == 0 ? 'Menunggu' : 'Dipakai' ?></td>
                           </tr>
                         <?php    } ?>
                       </tbody>
