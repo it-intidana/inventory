@@ -9,7 +9,7 @@
 </div>
 <?= $this->include('layout/listErrors') ?>
 <div class="row">
-  <form action="<?= base_url('booking-mobil/save/' . $peminjam['tpm_id']) ?>" class="mb-4" method="POST">
+  <form action="<?= base_url('approval-mobil/save/' . $peminjam['tpm_id']) ?>" class="mb-4" method="POST">
     <?= csrf_field() ?>
     <div class="col-md-12">
       <div class="card">
@@ -21,16 +21,16 @@
             </div>
             <div class="col-md-3 mb-3">
               <label class="form-label">Odometer Saat Ini</label>
-              <input class="form-control" name="actual_km" type="text" maxlength="10" required>
+              <input class="form-control" oninput="validateNumericInput(this)"  name="odometer" type="text" maxlength="10" required>
             </div>
             <div class="col-md-6 mb-3">
               <label class="form-label">Bensin Saat Ini</label>
               <div class="p-3 mb-5">
                 <div id="bensin"></div>
               </div>
-              <div class="col-md-2 col-sm-2">
+              <div class="col-md-3">
                 <div class="input-group">
-                  <input class="form-control" type="text" readonly name="slider_value" id="sliderValueInput">
+                  <input class="form-control" type="text" readonly name="bensin" id="sliderValueInput">
                   <span class="input-group-text">%</span>
                 </div>
               </div>
@@ -50,10 +50,16 @@
 <script src="<?= base_url(''); ?>/assets/plugins/ui-slider/nouislider.min.js"></script>
 <script src="<?= base_url(''); ?>/assets/plugins/ui-slider/wNumb.js"></script>
 <script>
-  // Slider pips
-
+  function validateNumericInput(input) {
+    // Remove any non-numeric characters and the decimal point
+    input.value = input.value.replace(/[^0-9]/g, '');
+  }
+</script>
+<script>
   var pipsSlider = document.getElementById('bensin');
+  var sliderValueInput = document.getElementById('sliderValueInput');
   var bbm = <?= json_encode($peminjam['tm_bbm']) ?>;
+
   noUiSlider.create(pipsSlider, {
     range: {
       min: 0,

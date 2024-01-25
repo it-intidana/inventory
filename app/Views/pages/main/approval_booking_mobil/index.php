@@ -39,7 +39,7 @@
                   <td><?= date('d/m/Y H:i', strtotime($peminjam['tpm_end_date'])) ?></td>
                   <td><?= $peminjam['tpm_status'] == '0' ? '<span class="badge bg-warning">Menunggu</span>' : '<span class="badge bg-warning">Dipakai</span>' ?></td>
                   <td ><?php if ($peminjam['tpm_status'] == '0') { ?>
-                    <a href="<?= base_url('approval-mobil/request/' . $peminjam['tpm_id']) ?>" class="btn btn-sm btn-primary">Konfirmasi</a>
+                    <a href="<?= base_url('approval-mobil/form/' . $peminjam['tpm_id']) ?>" class="btn btn-sm btn-primary">Konfirmasi</a>
                     <?php } ?></td>
                 </tr>
               <?php  } ?>
