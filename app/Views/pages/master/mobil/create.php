@@ -54,7 +54,7 @@
                 <label class="col-sm-3 col-form-label text-end">Odometer</label>
                 <div class="col-sm-9">
                   <div class="input-group">
-                    <input class="form-control" oninput="validateNumericInput(this)" value="<?= set_value('odometer') ?>" type="text" name="odometer">
+                    <input class="form-control" oninput="validateNumericInput(this)" maxlength="10" value="<?= set_value('odometer') ?>" type="text" name="odometer">
                     <span class="input-group-text">km</span>
                   </div>
                 </div>
