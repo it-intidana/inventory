@@ -9,7 +9,7 @@
   <div class="col-12">
     <div class="card">
       <div class="card-header">
-        <h4 class="card-title">List <?= $title ?></h4>
+        <h4 class="card-title">List Mobil</h4>
       </div>
       <div class="card-body">
         <div class="table-responsive">
@@ -35,9 +35,12 @@
                   <td><?= $item['tm_model'] ?></td>
                   <td><?= $item['tm_nomor_polisi'] ?></td>
                   <td><?= $item['tm_km'] ?></td>
-                  <td><?= $item['tm_is_booked'] == 0 ? 'Tersedia' : 'Dipakai' ?></td>
+                  <td><?= $item['tm_is_booked'] == 0 ? '<span class="badge rounded-pill badge-soft-success">Tersedia</span>' : '<span class="badge rounded-pill badge-soft-danger">Dipakai</span>' ?></td>
                   <td>
-                    <a href="<?= base_url('booking-mobil/request/' . $item['tm_id']) ?>" class="btn btn-sm btn-primary">Booking</a>
+                    <?php if ($item['tm_is_booked'] != 1) { ?>
+                      <a href="<?= base_url('booking-mobil/request/' . $item['tm_id']) ?>" class="btn btn-sm btn-primary">Booking</a>
+                    <?php   } ?>
+
                   </td>
                 </tr>
               <?php } ?>

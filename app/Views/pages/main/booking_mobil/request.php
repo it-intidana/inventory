@@ -48,7 +48,7 @@
                 <div class="card-header">
                   <div class="row align-items-center">
                     <div class="col">
-                      <h4 class="card-title">List User Request Peminjaman Mobil</h4>
+                      <h4 class="card-title">List Peminjaman Mobil Hari Ini</h4>
                     </div>
                   </div>
                 </div>
@@ -72,8 +72,8 @@
                             <td><?= $no++ ?></td>
                             <td><?= date('d/m/Y H:i', strtotime($request['tpm_start_date'])) ?></td>
                             <td><?= date('d/m/Y H:i', strtotime($request['tpm_end_date'])) ?></td>
-                            <td><?= $request['tpm_user'] ?></td>
-                            <td><?= $request['tpm_status'] == 0 ? 'Menunggu' : 'Dipakai' ?></td>
+                            <td><?= $request['tpm_nama'] ?></td>
+                            <td><?= $request['tpm_status'] == 0 ? 'Menunggu' : ($request['tpm_status'] == 1 ? 'Dipakai' : 'Selesai') ?></td>
                           </tr>
                         <?php    } ?>
                       </tbody>
@@ -84,15 +84,16 @@
             </div>
           </div>
         </div>
+      </div>
+    </div>
   </form>
-</div>
 </div>
 <?= $this->endSection() ?>
 <?= $this->section('script') ?>
 <script src="<?= base_url(''); ?>/assets/plugins/datatables/simple-datatables.js"></script>
 <script src="<?= base_url(''); ?>/assets/plugins/datepicker/datepicker-full.min.js"></script>
 <script>
-  const ia = new simpleDatatables.DataTable("#history_peminjaman", {
+  const history_peminjaman = new simpleDatatables.DataTable("#history_peminjaman", {
     searchable: true,
     fixedWidth: true,
     sortable: false
