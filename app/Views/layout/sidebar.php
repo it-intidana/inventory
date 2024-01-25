@@ -15,7 +15,13 @@
           <li class="nav-item">
             <a class="nav-link" href="<?= base_url('dashboard') ?>"> <i class="ti ti-device-desktop-analytics menu-icon"></i><span>Dashboard</span></a>
           </li>
-          <?php if (session()->get('user_department') == "0000" || session()->get('user_department') == "0007") : ?>
+          <li class="nav-item">
+            <a class="nav-link" href="<?= base_url('booking-mobil') ?>"> <i class="ti ti-clipboard-list menu-icon"></i><span>Booking Mobil</span></a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="<?= base_url('approval-mobil') ?>"> <i class="ti ti-file-report menu-icon"></i><span>Approval Booking Mobil</span></a>
+          </li>
+          <?php if (session()->get('user_department') == "0000") : ?>
             <li class="nav-item">
               <a class="nav-link" href="#rekonsiliasi" data-bs-toggle="collapse" role="button" aria-expanded="false" aria-controls="rekonsiliasi">
                 <i class="ti ti-scale menu-icon"></i>
@@ -47,6 +53,12 @@
                   <li class="nav-item">
                     <a class="nav-link" href="<?= base_url('fds') ?>">Laporan Fraud</a>
                   </li>
+                  <li class="nav-item">
+                    <a class="nav-link" href="<?= base_url('aktivitas-nasabah/import') ?>">Import Aktivitas Nasabah</a>
+                  </li>
+                  <li class="nav-item">
+                    <a class="nav-link" href="<?= base_url('aktivitas-nasabah/result') ?>">Laporan Aktivitas Nasabah</a>
+                  </li>
                 </ul>
               </div>
             </li>
@@ -71,6 +83,9 @@
               </div>
             </li>
           <?php endif; ?>
+          <li class="nav-item">
+            <a class="nav-link" href="<?= base_url('mobil') ?>"> <i class="ti ti-car menu-icon"></i><span>Mobil</span></a>
+          </li>
           <li class="nav-item">
             <a class="nav-link" href="<?= base_url('user/edit/' . session()->get('user_id')) ?>"> <i class="ti ti-lock-access menu-icon"></i><span>Ubah Password</span></a>
           </li>
