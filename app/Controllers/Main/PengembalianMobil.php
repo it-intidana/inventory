@@ -1,0 +1,120 @@
+<?php
+
+namespace App\Controllers\Main;
+
+use App\Controllers\BaseController;
+use App\Models\TLogPeminjamMobilModel;
+use App\Models\TMobilModel;
+use App\Models\TPeminjamMobilModel;
+
+class PengembalianMobil extends BaseController
+{
+  protected $tMobil;
+  protected $tPeminjamMobil;
+  protected $tLogPeminjamMobil;
+  protected $title;
+  protected $route;
+
+  public function __construct()
+  {
+    $this->tMobil = new TMobilModel();
+    $this->tPeminjamMobil = new TPeminjamMobilModel();
+    $this->tLogPeminjamMobil = new TLogPeminjamMobilModel();
+    $this->title = "Pengembalian Mobil";
+    $this->route = "pengembalian-mobil";
+  }
+
+  public function index()
+  {
+
+    $data = [
+      'title' => $this->title,
+      'peminjams' => $this->tPeminjamMobil->pengembalian(),
+    ];
+
+    return view('pages/main/pengembalian_mobil/index', $data);
+  }
+
+  public function create($id)
+  {
+    $data = [
+      'title' => $this->title,
+      'validation' => $this->validator,
+      'peminjam' => $this->tPeminjamMobil->find_peminjam_mobil($id)
+    ];
+
+    return view('pages/main/pengembalian_mobil/create', $data);
+  }
+
+  public function approval_booking($id)
+  {
+    helper(['form', 'url']);
+
+    $validation = $this->validate([
+      'actual_end' => [
+        'rules'  => 'required',
+        'errors' => [
+          'required' => 'Pengembalian kunci harus diisi.'
+        ]
+      ],
+      'odometer' => [
+        'rules'  => 'required',
+        'errors' => [
+          'required' => 'Odometer saat ini harus diisi.'
+        ]
+      ],
+    ]);
+
+    $peminjam_mobil = $this->tPeminjamMobil->find($id);
+    if (!$peminjam_mobil) {
+      session()->setFlashdata('error', 'Peminjam mobil tidak ditemukan');
+      return redirect()->back();
+    }
+
+    if (!$validation) {
+      $data = [
+        'title' => $this->title,
+        'validation' => $this->validator,
+      ];
+      session()->setFlashdata('error', 'Gagal melakukan approval peminjaman mobil');
+      return view('pages/main/approval_booking_mobil/create', $data);
+    } else {
+      try {
+        $this->tPeminjamMobil->db->transBegin(); // init 
+
+        $actual_end = date("Y-m-d H:i:s", strtotime(str_replace('/', '-', $this->request->getVar('actual_end'))));
+
+        $data = [
+          "tpm_actual_end" => $actual_end,
+          "tpm_end_km" => $this->request->getVar('odometer'),
+          "tpm_end_bbm" => $this->request->getVar('bensin'),
+          "tpm_status" => 2,
+        ];
+        $this->tPeminjamMobil->update($id, $data);
+
+        $log = [
+          'tpm_id' => $id,
+          'tlpm_useride' => session()->get('user_name'),
+          'tlpm_message' => 'Approval Pengembalian Mobil'
+        ];
+
+        $this->tLogPeminjamMobil->insert($log);
+
+        $data_mobil = [
+          'tm_is_booked' => 0,
+          'tm_km' => $this->request->getVar('odometer'),
+          'tm_bbm' => $this->request->getVar('bensin'),
+        ];
+        $this->tMobil->update($peminjam_mobil['tm_id'], $data_mobil);
+        $this->tPeminjamMobil->db->transCommit(); // Commit transaction
+        session()->setFlashdata('message', 'Berhasil melakukan approval peminjaman mobil');
+        return redirect()->to(base_url($this->route));
+      } catch (\Exception $e) {
+        $this->tMobil->db->transRollback(); // rollback data
+        log_message('error', $e->getMessage()); // Log the error
+        session()->setFlashdata('error', 'Gagal menambahkan mobil');
+        return redirect()->back();
+      }
+    }
+  }
+}

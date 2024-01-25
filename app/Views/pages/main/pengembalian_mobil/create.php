@@ -1,0 +1,100 @@
+<?= $this->extend('layout/main') ?>
+<?= $this->section('content') ?>
+<div class="row">
+    <div class="col-sm-12">
+        <div class="page-title-box">
+            <h4 class="page-title">Form <?= $title ?></h4>
+        </div>
+    </div>
+</div>
+<?= $this->include('layout/listErrors') ?>
+<div class="row">
+    <form action="<?= base_url('pengembalian-mobil/save/' . $peminjam['tpm_id']) ?>" class="mb-4" method="POST">
+        <?= csrf_field() ?>
+        <div class="col-md-12">
+            <div class="card">
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-3 mb-3">
+                            <label class="form-label">Pengembalian Kunci</label>
+                            <input class="form-control" name="actual_end" type="datetime-local" min="<?= date('Y-m-d 00:00') ?>" required>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <label class="form-label">Odometer Saat Ini</label>
+                            <div class="input-group">
+                                <input class="form-control" oninput="validateNumericInput(this)" type="text" maxlength="10" name="odometer">
+                                <span class="input-group-text">km</span>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Bensin Saat Ini</label>
+                            <div class="p-3 mb-5">
+                                <div id="bensin"></div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="input-group">
+                                    <input class="form-control" type="text" readonly name="bensin" id="sliderValueInput">
+                                    <span class="input-group-text">%</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-12 mb-3 mt-5  text-end">
+                            <button type="submit" class="btn btn-primary px-4 me-2">Simpan</button>
+                            <a href="<?= base_url('approval-mobil') ?>" class="btn btn-secondary px-4">Kembali</a>
+                        </div>
+                    </div>
+                </div>
+    </form>
+</div>
+</div>
+<?= $this->endSection() ?>
+<?= $this->section('script') ?>
+<script src="<?= base_url(''); ?>/assets/plugins/datepicker/datepicker-full.min.js"></script>
+<script src="<?= base_url(''); ?>/assets/plugins/ui-slider/nouislider.min.js"></script>
+<script src="<?= base_url(''); ?>/assets/plugins/ui-slider/wNumb.js"></script>
+<script>
+    function validateNumericInput(input) {
+        // Remove any non-numeric characters and the decimal point
+        input.value = input.value.replace(/[^0-9]/g, '');
+    }
+</script>
+<script>
+    var pipsSlider = document.getElementById('bensin');
+    var sliderValueInput = document.getElementById('sliderValueInput');
+    var bbm = <?= json_encode($peminjam['tm_bbm']) ?>;
+
+    noUiSlider.create(pipsSlider, {
+        range: {
+            min: 0,
+            max: 100
+        },
+        start: [bbm],
+        connect: [true, false],
+        pips: {
+            mode: 'count',
+            values: 5
+        }
+    });
+    var pips = pipsSlider.querySelectorAll('.noUi-value');
+
+    function clickOnPip() {
+        var value = Number(this.getAttribute('data-value'));
+        pipsSlider.noUiSlider.set(value);
+        sliderValueInput.value = value;
+    }
+
+    pipsSlider.noUiSlider.on('update', function(values) {
+        var currentValue = values[0];
+
+        // Set the slider value in the hidden input field as the slider is being moved
+        sliderValueInput.value = currentValue;
+    });
+
+    for (var i = 0; i < pips.length; i++) {
+
+        // For this example. Do this in CSS!
+        pips[i].style.cursor = 'pointer';
+        pips[i].addEventListener('click', clickOnPip);
+    }
+</script>
+<?= $this->endSection() ?>
