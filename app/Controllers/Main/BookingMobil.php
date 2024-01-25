@@ -12,6 +12,7 @@ class BookingMobil extends BaseController
     protected $tMobil;
     protected $tPeminjamMobil;
     protected $tLogPeminjamMobil;
+    protected $userID;
     protected $title;
     protected $route;
 
@@ -20,18 +21,37 @@ class BookingMobil extends BaseController
         $this->tMobil = new TMobilModel();
         $this->tPeminjamMobil = new TPeminjamMobilModel();
         $this->tLogPeminjamMobil = new TLogPeminjamMobilModel();
-        $this->title = "Peminjaman Mobil";
+        $this->userID = session()->get('user_id');
+        $this->title = "Request Booking Mobil";
         $this->route = "booking-mobil";
     }
 
     public function index()
     {
-
         $data = [
             'title' => $this->title,
             'mobils' => $this->tMobil->findAll(),
         ];
         return view('pages/main/booking_mobil/index', $data);
+    }
+
+    public function booked_list()
+    {
+        $data = [
+            'title' => $this->title,
+            'bookings' => $this->tPeminjamMobil->my_booking($this->userID),
+        ];
+        return view('pages/main/booking_mobil/booking_list', $data);
+    }
+
+    public function detail($id)
+    {
+        $data = [
+            'title' => $this->title,
+            'peminjam' => $this->tPeminjamMobil->find_peminjam_mobil($id),
+            'histories' => $this->tLogPeminjamMobil->get_all_log_peminjam($id),
+        ];
+        return view('pages/main/booking_mobil/detail', $data);
     }
 
     public function request($id)
@@ -97,10 +117,11 @@ class BookingMobil extends BaseController
                         "tm_id" => $mobil['tm_id'],
                         "tpm_start_date" => $start_date,
                         "tpm_end_date" => $end_date,
-                        'tpm_user' => $this->request->getVar('nama_peminjam'),
+                        'tpm_nama' => $this->request->getVar('nama_peminjam'),
                         "tpm_posisi" => $this->request->getVar('posisi'),
                         "tpm_keperluan" => $this->request->getVar('keperluan'),
                         "tpm_status" => 0,
+                        "tpm_user_id" =>  $this->userID,
                     ];
 
                     $tpm_id = $this->tPeminjamMobil->insert($data);
