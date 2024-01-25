@@ -11,7 +11,8 @@ class TPeminjamMobilModel extends Model
 
     protected $useAutoIncrement = true;
     protected $allowedFields = [
-        'tpm_user', 'tm_id', 'tpm_posisi', 'tpm_keperluan', 'tpm_start_date', 'tpm_end_date', 'tpm_start_km', 'tpm_end_km', 'tpm_actual_date', 'tpm_status'
+        'tpm_user', 'tm_id', 'tpm_posisi', 'tpm_keperluan', 'tpm_start_date', 'tpm_end_date', 'tpm_start_km', 'tpm_end_km',
+        'tpm_actual_start', 'tpm_actual_end', 'tpm_start_bbm', 'tpm_end_bbm', 'tpm_status'
     ];
 
     public function user_request($id)
