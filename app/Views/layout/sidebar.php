@@ -12,15 +12,6 @@
         <ul class="navbar-nav tab-pane active" role="tablist">
           <!-- Main Start -->
           <li class="menu-label mt-0 text-primary font-12 fw-semibold">M<span>ain</span><br><span class="font-10 text-secondary fw-normal"></span></li>
-          <li class="nav-item">
-            <a class="nav-link" href="<?= base_url('dashboard') ?>"> <i class="ti ti-device-desktop-analytics menu-icon"></i><span>Dashboard</span></a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="<?= base_url('booking-mobil') ?>"> <i class="ti ti-clipboard-list menu-icon"></i><span>Booking Mobil</span></a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="<?= base_url('approval-mobil') ?>"> <i class="ti ti-file-report menu-icon"></i><span>Approval Booking Mobil</span></a>
-          </li>
           <?php if (session()->get('user_department') == "0000") : ?>
             <li class="nav-item">
               <a class="nav-link" href="#rekonsiliasi" data-bs-toggle="collapse" role="button" aria-expanded="false" aria-controls="rekonsiliasi">
@@ -64,6 +55,31 @@
             </li>
           <?php endif; ?>
           <!-- Main End -->
+          <!-- Booking System Start -->
+          <li class="menu-label mt-0 text-primary font-12 fw-semibold">B<span>ooking</span><br><span class="font-10 text-secondary fw-normal"></span></li>
+          <li class="nav-item">
+            <a class="nav-link" href="#booking-mobil" data-bs-toggle="collapse" role="button" aria-expanded="false" aria-controls="booking-mobil">
+              <i class="ti ti-calendar-time menu-icon"></i>
+              <span>Mobil</span>
+            </a>
+            <div class="collapse " id="booking-mobil">
+              <ul class="nav flex-column">
+                <li class="nav-item">
+                  <a class="nav-link" href="<?= base_url('booking-mobil') ?>">Request Booking</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="<?= base_url('booking-mobil/list') ?>">List Booking</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="<?= base_url('approval-mobil') ?>">Approval Booking</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="<?= base_url('pengembalian-mobil') ?>">Pengembalian Booking</a>
+                </li>
+              </ul>
+            </div>
+          </li>
+          <!-- Booking System End -->
           <li class="menu-label mt-0 text-primary font-12 fw-semibold">M<span>aster</span><br><span class="font-10 text-secondary fw-normal"></span></li>
           <?php if (session()->get('user_department') == "0000") : ?>
             <li class="nav-item">
