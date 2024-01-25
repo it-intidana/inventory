@@ -21,7 +21,10 @@
             </div>
             <div class="col-md-3 mb-3">
               <label class="form-label">Odometer Saat Ini</label>
-              <input class="form-control" oninput="validateNumericInput(this)"  name="odometer" type="text" maxlength="10" required>
+              <div class="input-group">
+                <input class="form-control" oninput="validateNumericInput(this)"  type="text" maxlength="10" name="odometer">
+                <span class="input-group-text">km</span>
+              </div>
             </div>
             <div class="col-md-6 mb-3">
               <label class="form-label">Bensin Saat Ini</label>

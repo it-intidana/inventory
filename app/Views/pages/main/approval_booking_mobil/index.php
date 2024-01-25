@@ -29,17 +29,17 @@
             <tbody>
               <?php
               $no = 1;
-              foreach ($peminjams as $peminjam) { ?>
+              foreach ($peminjams as $item) { ?>
                 <tr>
                   <td><?= $no++ ?></td>
-                  <td><?= $peminjam['tpm_user'] ?></td>
-                  <td><?= $peminjam['tm_merk'] . ' ' . $peminjam['tm_model'] ?></td>
-                  <td><?= $peminjam['tm_nomor_polisi'] ?></td>
-                  <td><?= date('d/m/Y H:i', strtotime($peminjam['tpm_start_date'])) ?></td>
-                  <td><?= date('d/m/Y H:i', strtotime($peminjam['tpm_end_date'])) ?></td>
-                  <td><?= $peminjam['tpm_status'] == '0' ? '<span class="badge bg-warning">Menunggu</span>' : '<span class="badge bg-warning">Dipakai</span>' ?></td>
-                  <td ><?php if ($peminjam['tpm_status'] == '0') { ?>
-                    <a href="<?= base_url('approval-mobil/form/' . $peminjam['tpm_id']) ?>" class="btn btn-sm btn-primary">Konfirmasi</a>
+                  <td><?= $item['tpm_nama'] ?></td>
+                  <td><?= $item['tm_merk'] . ' ' . $item['tm_model'] ?></td>
+                  <td><?= $item['tm_nomor_polisi'] ?></td>
+                  <td><?= date('d/m/Y H:i', strtotime($item['tpm_start_date'])) ?></td>
+                  <td><?= date('d/m/Y H:i', strtotime($item['tpm_end_date'])) ?></td>
+                  <td><?= $item['tpm_status'] == 0 ? '<span class="badge rounded-pill badge-soft-warning">Menunggu</span>' : ($item['tpm_status'] == 1 ? '<span class="badge rounded-pill badge-soft-danger">Dipakai</span>' : '<span class="badge rounded-pill badge-soft-success">Selesai</span>') ?></td>
+                  <td ><?php if ($item['tpm_status'] == '0') { ?>
+                    <a href="<?= base_url('approval-mobil/form/' . $item['tpm_id']) ?>" class="btn btn-sm btn-primary">Konfirmasi</a>
                     <?php } ?></td>
                 </tr>
               <?php  } ?>
