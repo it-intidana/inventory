@@ -45,6 +45,16 @@ class TPeminjamMobilModel extends Model
             ->getResultArray();
     }
 
+    public function list_process($status)
+    {
+        return $this->db->table('t_peminjam_mobil')
+            ->join('t_mobil', 't_mobil.tm_id = t_peminjam_mobil.tm_id')
+            ->orderBy('tpm_id', 'DESC')
+            ->whereIn('tpm_status',[$status])
+            ->get()
+            ->getResultArray();
+    }
+
     public function pengembalian()
     {
 

@@ -29,7 +29,7 @@ class ApprovalBookingMobil extends BaseController
 
     $data = [
       'title' => $this->title,
-      'peminjams' => $this->tPeminjamMobil->list_booking(),
+      'peminjams' => $this->tPeminjamMobil->list_process(0),
     ];
     return view('pages/main/approval_booking_mobil/index', $data);
   }
