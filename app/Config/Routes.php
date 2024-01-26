@@ -95,7 +95,7 @@ $routes->group('booking-mobil', ['filter' => 'auth'], function ($routes) {
 	$routes->get('list', 'Main\BookingMobil::booked_list');
 	$routes->get('find/(:segment)', 'Main\BookingMobil::getBookedTimeRanges/$1');
 	$routes->post('save/(:segment)', 'Main\BookingMobil::save/$1');
-	$routes->post('update/(:segment)', 'Main\BookingMobil::update/$1');
+	$routes->put('update/(:segment)', 'Main\BookingMobil::update/$1');
 });
 
 $routes->get('approval-mobil', 'Main\ApprovalBookingMobil::index', ['filter' => 'auth']);
@@ -107,7 +107,7 @@ $routes->group('approval-mobil', ['filter' => 'auth'], function ($routes) {
 $routes->get('pengembalian-mobil', 'Main\PengembalianMobil::index', ['filter' => 'auth']);
 $routes->group('pengembalian-mobil', ['filter' => 'auth'], function ($routes) {
 	$routes->get('form/(:segment)', 'Main\PengembalianMobil::create/$1');
-	$routes->post('save/(:segment)', 'Main\PengembalianMobil::approval_booking/$1');
+	$routes->post('save/(:segment)', 'Main\PengembalianMobil::approval_pengembalian/$1');
 });
 
 
