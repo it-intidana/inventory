@@ -22,7 +22,7 @@ class BookingMobil extends BaseController
         $this->tPeminjamMobil = new TPeminjamMobilModel();
         $this->tLogPeminjamMobil = new TLogPeminjamMobilModel();
         $this->userID = session()->get('user_id');
-        $this->title = "Request Booking Mobil";
+        $this->title = "Request Pemakaian Mobil";
         $this->route = "booking-mobil";
     }
 
