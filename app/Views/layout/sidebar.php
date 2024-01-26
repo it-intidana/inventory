@@ -65,16 +65,16 @@
             <div class="collapse " id="booking-mobil">
               <ul class="nav flex-column">
                 <li class="nav-item">
-                  <a class="nav-link" href="<?= base_url('booking-mobil') ?>">Request Booking</a>
+                  <a class="nav-link" href="<?= base_url('booking-mobil') ?>">Request Peminjaman</a>
                 </li>
                 <li class="nav-item">
-                  <a class="nav-link" href="<?= base_url('booking-mobil/list') ?>">List Booking</a>
+                  <a class="nav-link" href="<?= base_url('booking-mobil/list') ?>">List Peminjaman</a>
                 </li>
                 <li class="nav-item">
-                  <a class="nav-link" href="<?= base_url('approval-mobil') ?>">Approval Booking</a>
+                  <a class="nav-link" href="<?= base_url('approval-mobil') ?>">Approval Peminjaman</a>
                 </li>
                 <li class="nav-item">
-                  <a class="nav-link" href="<?= base_url('pengembalian-mobil') ?>">Pengembalian Booking</a>
+                  <a class="nav-link" href="<?= base_url('pengembalian-mobil') ?>">Pengembalian Peminjaman</a>
                 </li>
               </ul>
             </div>

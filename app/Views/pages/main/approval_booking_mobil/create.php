@@ -3,26 +3,33 @@
 <div class="row">
   <div class="col-sm-12">
     <div class="page-title-box">
-      <h4 class="page-title">Form <?= $title ?></h4>
+      <h4 class="page-title"><?= $title ?></h4>
     </div>
   </div>
 </div>
 <?= $this->include('layout/listErrors') ?>
 <div class="row">
-  <form action="<?= base_url('approval-mobil/save/' . $peminjam['tpm_id']) ?>" class="mb-4" method="POST">
+  <form action="<?= base_url('approval-mobil/save/' . $peminjam['tpm_id']) ?>" class="mb-4" id="approval" method="POST">
     <?= csrf_field() ?>
     <div class="col-md-12">
       <div class="card">
+        <div class="card-header">
+          <div class="row align-items-center">
+            <div class="col">
+              <h4 class="card-title">Form Approval Peminjaman Mobil</h4>
+            </div>
+          </div>
+        </div>
         <div class="card-body">
           <div class="row">
             <div class="col-md-3 mb-3">
               <label class="form-label">Pengambilan Kunci</label>
-              <input class="form-control" name="actual_start" type="datetime-local" min="<?= date('Y-m-d 00:00') ?>" required>
+              <input class="form-control" name="actual_start" type="datetime-local" min="<?= date('Y-m-d 00:00') ?>">
             </div>
             <div class="col-md-3 mb-3">
               <label class="form-label">Odometer Saat Ini</label>
               <div class="input-group">
-                <input class="form-control" oninput="validateNumericInput(this)"  type="text" maxlength="10" name="odometer">
+                <input class="form-control" oninput="validateNumericInput(this)" type="text" maxlength="10" name="odometer">
                 <span class="input-group-text">km</span>
               </div>
             </div>
@@ -39,8 +46,8 @@
               </div>
             </div>
             <div class="col-sm-12 mb-3 mt-5  text-end">
-              <button type="submit" class="btn btn-primary px-4 me-2">Simpan</button>
-              <a href="<?= base_url('approval-mobil') ?>" class="btn btn-secondary px-4">Kembali</a>
+              <button type="submit" name="action" onclick="setRequired()" value="A" class="btn btn-primary px-4 me-2">Approve</button>
+              <button type="submit" name="action" value="R" class="btn btn-secondary px-4">Reject</button>
             </div>
           </div>
         </div>
@@ -52,6 +59,21 @@
 <script src="<?= base_url(''); ?>/assets/plugins/datepicker/datepicker-full.min.js"></script>
 <script src="<?= base_url(''); ?>/assets/plugins/ui-slider/nouislider.min.js"></script>
 <script src="<?= base_url(''); ?>/assets/plugins/ui-slider/wNumb.js"></script>
+<script>
+  function setRequired() {
+    var form = document.getElementById('approval');
+    var inputs = form.getElementsByTagName('input');
+
+    for (var i = 0; i < inputs.length; i++) {
+      inputs[i].setAttribute('required', 'true');
+    }
+
+    var textareas = form.getElementsByTagName('textarea');
+    for (var i = 0; i < textareas.length; i++) {
+      textareas[i].setAttribute('required', 'true');
+    }
+  }
+</script>
 <script>
   function validateNumericInput(input) {
     // Remove any non-numeric characters and the decimal point

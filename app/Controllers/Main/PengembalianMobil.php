@@ -29,7 +29,7 @@ class PengembalianMobil extends BaseController
 
     $data = [
       'title' => $this->title,
-      'peminjams' => $this->tPeminjamMobil->pengembalian(),
+      'peminjams' => $this->tPeminjamMobil->list_process(1),
     ];
 
     return view('pages/main/pengembalian_mobil/index', $data);
@@ -46,7 +46,7 @@ class PengembalianMobil extends BaseController
     return view('pages/main/pengembalian_mobil/create', $data);
   }
 
-  public function approval_booking($id)
+  public function approval_pengembalian($id)
   {
     helper(['form', 'url']);
 
@@ -88,7 +88,9 @@ class PengembalianMobil extends BaseController
           "tpm_actual_end" => $actual_end,
           "tpm_end_km" => $this->request->getVar('odometer'),
           "tpm_end_bbm" => $this->request->getVar('bensin'),
-          "tpm_status" => 2,
+          "tpm_progress" => 2,
+          "tpm_status" => 'Selesai',
+          "tpm_is_active" => 0,
         ];
         $this->tPeminjamMobil->update($id, $data);
 

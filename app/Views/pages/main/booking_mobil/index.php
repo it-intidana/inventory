@@ -37,9 +37,11 @@
                   <td><?= $item['tm_km'] ?></td>
                   <td><?= $item['tm_is_booked'] == 0 ? '<span class="badge rounded-pill badge-soft-success">Tersedia</span>' : '<span class="badge rounded-pill badge-soft-danger">Dipakai</span>' ?></td>
                   <td>
-                    <?php if ($item['tm_is_booked'] != 1) { ?>
+                    <?php if ($item['tm_is_booked'] == 0) { ?>
                       <a href="<?= base_url('booking-mobil/request/' . $item['tm_id']) ?>" class="btn btn-sm btn-primary">Booking</a>
-                    <?php   } ?>
+                    <?php   } else { ?>
+                      <a href="<?= base_url('booking-mobil/request/' . $item['tm_id']) ?>" class="btn btn-sm btn-primary">Check</a>
+                    <?php  } ?>
 
                   </td>
                 </tr>

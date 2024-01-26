@@ -37,7 +37,24 @@
                   <td><?= $item['tm_nomor_polisi'] ?></td>
                   <td><?= date('d/m/y H:i', strtotime($item['tpm_start_date'])) ?></td>
                   <td><?= date('d/m/y H:i', strtotime($item['tpm_end_date'])) ?></td>
-                  <td><?= $item['tpm_status'] == 0 ? '<span class="badge rounded-pill badge-soft-warning">Menunggu</span>' : ($item['tpm_status'] == 1 ? '<span class="badge rounded-pill badge-soft-danger">Dipakai</span>' : '<span class="badge rounded-pill badge-soft-success">Selesai</span>') ?></td>
+                  <td>
+                    <?php
+                    $status = $item['tpm_status'];
+                    $color = '';
+
+                    switch ($status) {
+                      case 'Menunggu':
+                        $color = 'warning';
+                        break;
+                      case 'Dipakai':
+                        $color = 'danger';
+                        break;
+                      default:
+                        $color = 'success';
+                    }
+                    ?>
+                   <span class="badge rounded-pill badge-soft-<?= $color ?>"><?= $status ?></span>
+                  </td>
                   <td>
                     <div class="dropdown d-inline-block">
                       <a class="dropdown-toggle arrow-none" id="dLabel11" data-bs-toggle="dropdown" href="#" role="button" aria-haspopup="false" aria-expanded="false">
