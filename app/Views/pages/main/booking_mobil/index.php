@@ -34,7 +34,7 @@
                   <td><?= $item['tm_merk'] ?></td>
                   <td><?= $item['tm_model'] ?></td>
                   <td><?= $item['tm_nomor_polisi'] ?></td>
-                  <td><?= $item['tm_km'] ?></td>
+                  <td><?= $item['tm_km'] ?> km</td>
                   <td><?= $item['tm_is_booked'] == 0 ? '<span class="badge rounded-pill badge-soft-success">Tersedia</span>' : '<span class="badge rounded-pill badge-soft-danger">Dipakai</span>' ?></td>
                   <td>
                     <?php if ($item['tm_is_booked'] == 0) { ?>
