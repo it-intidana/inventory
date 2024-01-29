@@ -5,17 +5,20 @@ namespace App\Controllers\Master;
 use App\Controllers\BaseController;
 use App\Models\PBranchModel;
 use App\Models\TMobilModel;
+use App\Models\TPeminjamMobilModel;
 
 class Mobil extends BaseController
 {
 
     protected $tMobil;
+    protected $tPeminjamMobil;
     protected $title;
     protected $route;
 
     public function __construct()
     {
         $this->tMobil = new TMobilModel();
+        $this->tPeminjamMobil = new TPeminjamMobilModel();
         $this->title = "Mobil";
         $this->route = "mobil";
     }
@@ -174,5 +177,17 @@ class Mobil extends BaseController
                 return redirect()->back();
             }
         }
+    }
+
+    public function detail($id)
+    {
+        $data = [
+            'title' => $this->title,
+            'mobil' => $this->tMobil->find($id),
+            'peminjam' => $this->tPeminjamMobil->getSuccessPeminjamanMobil($id),
+            'validation' => $this->validator,
+        ];
+        // dd($data);
+        return view('pages/master/mobil/detail', $data);
     }
 }

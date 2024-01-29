@@ -44,15 +44,15 @@
                   <td><?= $item['tm_model'] ?></td>
                   <td><?= $item['tm_nomor_polisi'] ?></td>
                   <td><?= $item['tm_km'] ?> km</td>
-                  <td><?= $item['tm_is_booked'] == 0 ? '<span class="badge bg-success">Tersedia</span>' : '<span class="badge bg-danger">Dipakai</span>' ?></td>
-                  <td class="text-end">
+                  <td><?= $item['tm_is_booked'] == 0 ? '<span class="badge badge-soft-success">Tersedia</span>' : '<span class="badge badge-soft-danger">Dipakai</span>' ?></td>
+                  <td>
                     <div class="dropdown d-inline-block">
                       <a class="dropdown-toggle arrow-none" id="dLabel11" data-bs-toggle="dropdown" href="#" role="button" aria-haspopup="false" aria-expanded="false">
-                        <i class="las la-ellipsis-v font-20 text-muted"></i>
+                        <i class="las la-ellipsis-v font-16 text-muted"></i>
                       </a>
                       <div class="dropdown-menu dropdown-menu-end" aria-labelledby="dLabel11">
                         <a class="dropdown-item" href="<?= base_url('mobil/edit/' . $item['tm_id']) ?>">Edit</a>
-                        <a class="dropdown-item" href="#">Detail</a>
+                        <a class="dropdown-item" href="<?= base_url('mobil/detail/' . $item['tm_id']) ?>">Detail</a>
                       </div>
                     </div>
                   </td>

@@ -26,6 +26,16 @@ class TPeminjamMobilModel extends Model
             ->getResultArray();
     }
 
+    public function getSuccessPeminjamanMobil($id)
+    {
+        return $this->db->table('t_peminjam_mobil')
+            ->where('tm_id', $id)
+            ->where('tpm_status','Selesai')
+            ->orderBy('tpm_id', 'DESC')
+            ->get()
+            ->getResultArray();
+    }
+
     public function getAllListPeminjamanMobil($id)
     {
         return $this->db->table('t_peminjam_mobil')
@@ -40,6 +50,17 @@ class TPeminjamMobilModel extends Model
         return $this->db->table('t_peminjam_mobil')
             ->where('tpm_user_id', $id)
             ->orderBy('tpm_id', 'DESC')
+            ->join('t_mobil', 't_mobil.tm_id = t_peminjam_mobil.tm_id')
+            ->get()
+            ->getResultArray();
+    }
+
+
+    public function riwayatPeminjamanMobil()
+    {
+        return $this->db->table('t_peminjam_mobil')
+            ->orderBy('tpm_id', 'DESC')
+            ->where('tpm_status','Selesai')
             ->join('t_mobil', 't_mobil.tm_id = t_peminjam_mobil.tm_id')
             ->get()
             ->getResultArray();

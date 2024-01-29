@@ -47,7 +47,7 @@
             </div>
             <div class="col-sm-12 mb-3 mt-5  text-end">
               <button type="submit" name="action" onclick="setRequired()" value="A" class="btn btn-primary px-4 me-2">Approve</button>
-              <button type="submit" name="action" value="R" class="btn btn-secondary px-4">Reject</button>
+              <button type="submit" name="action" onclick="unsetRequired()" value="R" class="btn btn-secondary px-4">Reject</button>
             </div>
           </div>
         </div>
@@ -71,6 +71,20 @@
     var textareas = form.getElementsByTagName('textarea');
     for (var i = 0; i < textareas.length; i++) {
       textareas[i].setAttribute('required', 'true');
+    }
+  }
+
+  function unsetRequired() {
+    var form = document.getElementById('approval');
+    var inputs = form.getElementsByTagName('input');
+
+    for (var i = 0; i < inputs.length; i++) {
+      inputs[i].removeAttribute('required');
+    }
+
+    var textareas = form.getElementsByTagName('textarea');
+    for (var i = 0; i < textareas.length; i++) {
+      textareas[i].removeAttribute('required');
     }
   }
 </script>

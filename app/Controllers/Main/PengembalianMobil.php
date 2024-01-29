@@ -109,12 +109,12 @@ class PengembalianMobil extends BaseController
         ];
         $this->tMobil->update($peminjam_mobil['tm_id'], $data_mobil);
         $this->tPeminjamMobil->db->transCommit(); // Commit transaction
-        session()->setFlashdata('message', 'Berhasil melakukan approval peminjaman mobil');
+        session()->setFlashdata('message', 'Berhasil melakukan approval pengembalian mobil');
         return redirect()->to(base_url($this->route));
       } catch (\Exception $e) {
         $this->tMobil->db->transRollback(); // rollback data
         log_message('error', $e->getMessage()); // Log the error
-        session()->setFlashdata('error', 'Gagal menambahkan mobil');
+        session()->setFlashdata('error', 'Gagal melakukan pengembalian mobil');
         return redirect()->back();
       }
     }

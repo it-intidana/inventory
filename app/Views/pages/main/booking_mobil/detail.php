@@ -103,7 +103,7 @@
 <script>
   var form = document.getElementById('form');
   var progress_peminjam = <?= json_encode($peminjam['tpm_progress']) ?>;
-  if (progress_peminjam !== 0) {
+  if (progress_peminjam != 0) {
     var inputs = form.getElementsByTagName('input');
     for (var i = 0; i < inputs.length; i++) {
       inputs[i].readOnly = true; // Use readOnly property directly

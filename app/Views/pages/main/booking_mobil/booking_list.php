@@ -9,7 +9,7 @@
   <div class="col-12">
     <div class="card">
       <div class="card-header">
-        <h4 class="card-title">List Booking</h4>
+        <h4 class="card-title">List Peminjaman</h4>
       </div>
       <div class="card-body">
         <div class="table-responsive">
@@ -49,11 +49,14 @@
                       case 'Dipakai':
                         $color = 'danger';
                         break;
+                      case 'Reject':
+                        $color = 'danger';
+                        break;
                       default:
                         $color = 'success';
                     }
                     ?>
-                   <span class="badge rounded-pill badge-soft-<?= $color ?>"><?= $status ?></span>
+                    <span class="badge rounded-pill badge-soft-<?= $color ?>"><?= $status ?></span>
                   </td>
                   <td>
                     <div class="dropdown d-inline-block">

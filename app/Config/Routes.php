@@ -84,6 +84,7 @@ $routes->group('mobil', ['filter' => 'auth'], function ($routes) {
 	$routes->get('create', 'Master\Mobil::create',);
 	$routes->post('save', 'Master\Mobil::save');
 	$routes->get('edit/(:segment)', 'Master\Mobil::edit/$1');
+	$routes->get('detail/(:segment)', 'Master\Mobil::detail/$1');
 	$routes->post('update/(:segment)', 'Master\Mobil::update/$1');
 });
 
@@ -109,6 +110,13 @@ $routes->group('pengembalian-mobil', ['filter' => 'auth'], function ($routes) {
 	$routes->get('form/(:segment)', 'Main\PengembalianMobil::create/$1');
 	$routes->post('save/(:segment)', 'Main\PengembalianMobil::approval_pengembalian/$1');
 });
+
+$routes->get('mobil/history', 'Booking\RiwayatPeminjamanMobil::index', ['filter' => 'auth']);
+$routes->group('pengembalian-mobil', ['filter' => 'auth'], function ($routes) {
+	$routes->get('form/(:segment)', 'Main\PengembalianMobil::create/$1');
+	$routes->post('save/(:segment)', 'Main\PengembalianMobil::approval_pengembalian/$1');
+});
+
 
 
 

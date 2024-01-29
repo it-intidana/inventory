@@ -22,7 +22,7 @@ class BookingMobil extends BaseController
     $this->tPeminjamMobil = new TPeminjamMobilModel();
     $this->tLogPeminjamMobil = new TLogPeminjamMobilModel();
     $this->userID = session()->get('user_id');
-    $this->title = "Request Peminjaman Mobil";
+    $this->title = "Request Pemakaian Mobil";
     $this->route = "booking-mobil";
   }
 
@@ -125,7 +125,7 @@ class BookingMobil extends BaseController
         $log = [
           'tpm_id' => $id,
           'tlpm_useride' => session()->get('user_name'),
-          'tlpm_message' => 'Update Form Peminjaman Mobil'
+          'tlpm_message' => 'Update Pemakaian Mobil'
         ];
 
         $this->tLogPeminjamMobil->insert($log);
@@ -232,7 +232,7 @@ class BookingMobil extends BaseController
         $log = [
           'tpm_id' => $tpm_id,
           'tlpm_useride' => session()->get('user_name'),
-          'tlpm_message' => 'Request Peminjaman Mobil'
+          'tlpm_message' => 'Request Pemakaian Mobil'
         ];
 
         $this->tLogPeminjamMobil->insert($log);
