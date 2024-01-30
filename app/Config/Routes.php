@@ -118,6 +118,12 @@ $routes->group('pengembalian-mobil', ['filter' => 'auth'], function ($routes) {
 });
 
 
+$routes->get('surat', 'Surat\Surat::index', ['filter' => 'auth']);
+$routes->group('surat', ['filter' => 'auth'], function ($routes) {
+	$routes->get('request', 'Surat\Surat::request');
+	$routes->post('save/(:segment)', 'Main\PengembalianMobil::approval_pengembalian/$1');
+});
+
 
 
 

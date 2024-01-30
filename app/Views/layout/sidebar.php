@@ -83,6 +83,34 @@
             </div>
           </li>
           <!-- Booking System End -->
+          <!-- Booking System Start -->
+          <li class="menu-label mt-0 text-primary font-12 fw-semibold">S<span>urat</span><br><span class="font-10 text-secondary fw-normal"></span></li>
+          <li class="nav-item">
+            <a class="nav-link" href="#surat" data-bs-toggle="collapse" role="button" aria-expanded="false" aria-controls="surat">
+              <i class="ti ti-calendar-time menu-icon"></i>
+              <span>Penomoran Surat</span>
+            </a>
+            <div class="collapse " id="surat">
+              <ul class="nav flex-column">
+                <li class="nav-item">
+                  <a class="nav-link" href="<?= base_url('surat/request') ?>">Request Penomoran Surat</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="<?= base_url('booking-mobil/list') ?>">List Request</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="<?= base_url('approval-mobil') ?>">Approval Peminjaman</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="<?= base_url('pengembalian-mobil') ?>">Pengembalian Peminjaman</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="<?= base_url('mobil/history') ?>">Riwayat Peminjaman</a>
+                </li>
+              </ul>
+            </div>
+          </li>
+          <!-- Booking System End -->
           <li class="menu-label mt-0 text-primary font-12 fw-semibold">M<span>aster</span><br><span class="font-10 text-secondary fw-normal"></span></li>
           <?php if (session()->get('user_department') == "0000") : ?>
             <li class="nav-item">
