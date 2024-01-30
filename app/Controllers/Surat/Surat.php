@@ -32,7 +32,7 @@ class Surat extends BaseController
     $this->tDepartment = new PCommonModel();
     $this->userID = session()->get('user_id');
     $this->title = "Surat";
-    $this->route = "history";
+    $this->route = "surat";
   }
 
   public function index()
@@ -48,11 +48,105 @@ class Surat extends BaseController
   {
     $data = [
       'title' => $this->title,
-      'validation' => $this->validator,
       'divisi' => $this->tDepartment->getAllDepartment(),
     ];
     return view('pages/surat/request', $data);
   }
 
+  public function save()
+  {
+    helper(['form', 'url']);
 
+    $validation = $this->validate([
+      'tujuan' => [
+        'rules'  => 'required',
+        'errors' => [
+          'required' => 'Tujuan harus diisi.'
+        ]
+      ],
+      'nama' => [
+        'rules'  => 'required',
+        'errors' => [
+          'required' => 'Diminta oleh harus diisi.'
+        ]
+      ],
+      'perihal' => [
+        'rules'  => 'required',
+        'errors' => [
+          'required' => 'Perihal harus diisi.'
+        ]
+      ],
+    ]);
+
+    if (!$validation) {
+      $data = [
+        'title' => $this->title,
+        'validation' => $this->validator,
+        'divisi' => $this->tDepartment->getAllDepartment(),
+      ];
+      session()->setFlashdata('error', 'Gagal melakukan request nomor surat');
+      return view('pages/surat/request', $data);
+    }
+
+    try {
+      $tujuan = $this->request->getVar('tujuan');
+      $db = \Config\Database::connect();
+      if ($tujuan == '1') {
+        $db->transBegin(); // init surat internal
+        $data = [
+          'tsi_diminta_oleh' => $this->request->getVar('nama'),
+          'tsi_divisi' => $this->request->getVar('divisi'),
+          'tsi_perihal' => $this->request->getVar('perihal'),
+          'tsi_status' => 0,
+        ];
+
+        $tsiID = $this->tSuratInternal->insert($data);
+
+        if (!$tsiID) {
+          throw new \Exception('Failed to insert data into tSuratInternal.');
+        }
+
+        $log = [
+          'tsi_id' => $tsiID,
+          'tlsi_useride' => session()->get('user_name'),
+          'tlsi_keterangan' => 'Request Penomoran Surat'
+        ];
+        $this->tLogSuratInternal->insert($log);
+
+        $db->transCommit(); // Commit transaction
+        session()->setFlashdata('message', 'Berhasil melakukan request penomoran surat');
+        return redirect()->to(base_url('surat/internal'));
+      } else {
+        $db->transBegin(); // init surat internal
+        $data = [
+          'tse_diminta_oleh' => $this->request->getVar('nama'),
+          'tse_divisi' => $this->request->getVar('divisi'),
+          'tse_perihal' => $this->request->getVar('perihal'),
+          'tse_status' => 0,
+        ];
+
+        $tseID = $this->tSuratEksternal->insert($data);
+
+        if (!$tseID) {
+          throw new \Exception('Failed to insert data into tSuratEksternal.');
+        }
+
+        $log = [
+          'tse_id' => $tseID,
+          'tlse_useride' => session()->get('user_name'),
+          'tlse_keterangan' => 'Request Penomoran Surat'
+        ];
+        $this->tLogSuratEksternal->insert($log);
+
+        $db->transCommit(); // Commit transaction
+        session()->setFlashdata('message', 'Berhasil melakukan request penomoran surat');
+        return redirect()->to(base_url('surat/eksternal'));
+      }
+    } catch (\Exception $e) {
+      $db->transRollback(); // rollback data
+      log_message('error', $e->getMessage()); // Log the error
+      session()->setFlashdata('error', 'Terjadi kesalahan saat melakukan request penomoran surat');
+      return redirect()->back();
+    }
+  }
 }

@@ -9,8 +9,59 @@ class TSuratInternalModel extends Model
     protected $table = 't_surat_internal';
     protected $primaryKey = 'tsi_id';
 
+    protected $defaultConditions = ['tsi_deleted_at' => null];
     protected $useAutoIncrement = true;
+    protected $useSoftDeletes = true;
     protected $allowedFields = [
-        'tsi_nomor', 'tsi_perihal', 'tsi_divisi', 'tsi_bulan', 'tsi_tahun', 'tsi_diminta_oleh', 'tsi_disetujui_oleh', 'tsi_created_at', 'tsi_updated_at'
+        'tsi_nomor', 'tsi_perihal', 'tsi_req_initial', 'tsi_status', 'tsi_divisi', 'tsi_bulan', 'tsi_tahun', 'tsi_diminta_oleh', 'tsi_disetujui_oleh', 'tsi_created_at', 'tsi_updated_at'
     ];
+    protected $deletedField  = 'tsi_deleted_at';
+
+    public function divisiRequest($id)
+    {
+        $data = $this->db->table('t_surat_internal')
+            ->select('tsi_perihal,tsi_id,tsi_nomor, tsi_status, tsi_req_initial, tsi_bulan, tsi_tahun, tsi_disetujui_oleh ,tsi_diminta_oleh, pc_descrip')
+            ->where('tsi_id', $id)
+            ->where($this->defaultConditions)
+            ->join('p_common', 'p_common.pc_fieldcd = t_surat_internal.tsi_divisi')
+            ->get()
+            ->getRowArray();
+
+        $words = explode(' ', $data['tsi_diminta_oleh']);
+
+        $initials = '';
+        foreach ($words as $word) {
+            $initials .= strtoupper(substr($word, 0, 1));
+        }
+        $data['initial'] = $initials;
+        return $data;
+    }
+
+    public function list()
+    {
+        $data = $this->db->table('t_surat_internal')
+            ->select('tsi_perihal,tsi_diminta_oleh, tsi_id,tsi_nomor, tsi_status, tsi_req_initial, tsi_bulan, tsi_tahun, tsi_disetujui_oleh ,tsi_diminta_oleh, pc_descrip')
+            ->join('p_common', 'p_common.pc_fieldcd = t_surat_internal.tsi_divisi')
+            ->where($this->defaultConditions)
+            ->orderBy('FIELD(tsi_status, "0", "1")', '', false) // custom order
+            ->orderBy('tsi_nomor', 'DESC')
+            ->get()
+            ->getResultArray();
+
+        return $data;
+    }
+
+    public function lastNomorSurat()
+    {
+        $data = $this->db->table('t_surat_internal')
+            ->select('tsi_nomor')
+            ->where($this->defaultConditions)
+            ->where('tsi_nomor !=', null)
+            ->orderBy('tsi_nomor', 'DESC')
+            ->limit(1)
+            ->get()
+            ->getRowArray();
+
+        return $data;
+    }
 }

@@ -87,25 +87,19 @@
           <li class="menu-label mt-0 text-primary font-12 fw-semibold">S<span>urat</span><br><span class="font-10 text-secondary fw-normal"></span></li>
           <li class="nav-item">
             <a class="nav-link" href="#surat" data-bs-toggle="collapse" role="button" aria-expanded="false" aria-controls="surat">
-              <i class="ti ti-calendar-time menu-icon"></i>
+              <i class="ti ti-clipboard-list menu-icon"></i>
               <span>Penomoran Surat</span>
             </a>
             <div class="collapse " id="surat">
               <ul class="nav flex-column">
                 <li class="nav-item">
-                  <a class="nav-link" href="<?= base_url('surat/request') ?>">Request Penomoran Surat</a>
+                  <a class="nav-link" href="<?= base_url('surat/request') ?>">Request Nomor Surat</a>
                 </li>
                 <li class="nav-item">
-                  <a class="nav-link" href="<?= base_url('booking-mobil/list') ?>">List Request</a>
+                  <a class="nav-link" href="<?= base_url('surat/internal') ?>">List Request Internal</a>
                 </li>
                 <li class="nav-item">
-                  <a class="nav-link" href="<?= base_url('approval-mobil') ?>">Approval Peminjaman</a>
-                </li>
-                <li class="nav-item">
-                  <a class="nav-link" href="<?= base_url('pengembalian-mobil') ?>">Pengembalian Peminjaman</a>
-                </li>
-                <li class="nav-item">
-                  <a class="nav-link" href="<?= base_url('mobil/history') ?>">Riwayat Peminjaman</a>
+                  <a class="nav-link" href="<?= base_url('surat/eksternal') ?>">List Request Eksternal</a>
                 </li>
               </ul>
             </div>

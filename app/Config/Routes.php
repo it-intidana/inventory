@@ -121,7 +121,25 @@ $routes->group('pengembalian-mobil', ['filter' => 'auth'], function ($routes) {
 $routes->get('surat', 'Surat\Surat::index', ['filter' => 'auth']);
 $routes->group('surat', ['filter' => 'auth'], function ($routes) {
 	$routes->get('request', 'Surat\Surat::request');
-	$routes->post('save/(:segment)', 'Main\PengembalianMobil::approval_pengembalian/$1');
+	$routes->post('request/save/', 'Surat\Surat::save');
+});
+
+$routes->get('surat/internal', 'Surat\SuratInternal::index', ['filter' => 'auth']);
+$routes->group('surat/internal', ['filter' => 'auth'], function ($routes) {
+	$routes->get('edit/(:segment)', 'Surat\SuratInternal::edit/$1');
+	$routes->post('update/(:segment)', 'Surat\SuratInternal::update/$1');
+	$routes->get('detail/(:segment)', 'Surat\SuratInternal::detail/$1');
+	$routes->post('approve/(:segment)', 'Surat\SuratInternal::approval/$1');
+	$routes->delete('delete/(:num)', 'Surat\SuratInternal::delete/$1');
+});
+
+$routes->get('surat/eksternal', 'Surat\SuratEksternal::index', ['filter' => 'auth']);
+$routes->group('surat/eksternal', ['filter' => 'auth'], function ($routes) {
+	$routes->get('edit/(:segment)', 'Surat\SuratEksternal::edit/$1');
+	$routes->post('update/(:segment)', 'Surat\SuratEksternal::update/$1');
+	$routes->get('detail/(:segment)', 'Surat\SuratEksternal::detail/$1');
+	$routes->post('approve/(:segment)', 'Surat\SuratEksternal::approval/$1');
+	$routes->delete('delete/(:num)', 'Surat\SuratEksternal::delete/$1');
 });
 
 

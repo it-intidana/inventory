@@ -13,4 +13,12 @@ class TLogSuratEksternalModel extends Model
     protected $allowedFields = [
         'tse_id', 'tlse_keterangan', 'tlse_useride', 'tlse_created_at'
     ];
+
+    public function findLogEksternal($id)
+    {
+        return $this->db->table('t_log_surat_eksternal')
+            ->where('tse_id', $id)
+            ->get()
+            ->getResultArray();
+    }
 }
