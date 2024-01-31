@@ -1,0 +1,36 @@
+<?php
+
+namespace App\Models;
+
+use CodeIgniter\Model;
+
+class TPeminjamRoomModel extends Model
+{
+    protected $table      = 't_peminjam_room';
+    protected $primaryKey = 'tpr_id';
+
+    protected $useAutoIncrement = true;
+    protected $allowedFields = [
+        'tmr_id', 'tpr_nama', 'tpr_posisi', 'tpr_keperluan', 'tpr_start_date','tp_end_date' ,'tpr_actual_start',
+        'tpr_actual_end', 'tpr_user_id', 'tpr_progress', 'tpr_is_active', 'tpr_status'
+    ];
+
+    public function peminjamRoom($id)
+    {
+        return $this->db->table('t_peminjam_room')
+            ->where('tmr_id', $id)
+            ->orderBy('tpr_id', 'DESC')
+            ->where('tpr_start_date >=', date('Y-m-d'))
+            ->get()
+            ->getResultArray();
+    }
+
+    public function getBookingsForRoom($id)
+    {
+        return $this->db->table('t_peminjam_room')
+            ->where('tmr_id', $id)
+            ->where('tpr_is_active', 1)
+            ->get()
+            ->getResultArray();
+    }
+}
