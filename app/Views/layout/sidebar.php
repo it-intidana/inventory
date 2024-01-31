@@ -57,6 +57,7 @@
           <!-- Main End -->
           <!-- Booking System Start -->
           <li class="menu-label mt-0 text-primary font-12 fw-semibold">B<span>ooking</span><br><span class="font-10 text-secondary fw-normal"></span></li>
+          <!-- Mobil Start -->
           <li class="nav-item">
             <a class="nav-link" href="#booking-mobil" data-bs-toggle="collapse" role="button" aria-expanded="false" aria-controls="booking-mobil">
               <i class="ti ti-calendar-time menu-icon"></i>
@@ -65,7 +66,7 @@
             <div class="collapse " id="booking-mobil">
               <ul class="nav flex-column">
                 <li class="nav-item">
-                  <a class="nav-link" href="<?= base_url('booking-mobil') ?>">Request Pemakaian</a>
+                  <a class="nav-link" href="<?= base_url('booking-mobil') ?>">List Mobil</a>
                 </li>
                 <li class="nav-item">
                   <a class="nav-link" href="<?= base_url('booking-mobil/list') ?>">List Peminjaman</a>
@@ -82,8 +83,36 @@
               </ul>
             </div>
           </li>
+          <!-- Mobil End -->
+          <!-- Ruangan Meeting Start -->
+          <li class="nav-item">
+            <a class="nav-link" href="#ruangan-meeting" data-bs-toggle="collapse" role="button" aria-expanded="false" aria-controls="ruangan-meeting">
+              <i class="ti ti-calendar-time menu-icon"></i>
+              <span>Ruangan Meeting</span>
+            </a>
+            <div class="collapse " id="ruangan-meeting">
+              <ul class="nav flex-column">
+                <li class="nav-item">
+                  <a class="nav-link" href="<?= base_url('room/meeting') ?>">List Ruangan</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="<?= base_url('booking-mobil/list') ?>">List Peminjaman</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="<?= base_url('approval-mobil') ?>">Approval Peminjaman</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="<?= base_url('pengembalian-mobil') ?>">Pengembalian Peminjaman</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="<?= base_url('mobil/history') ?>">Riwayat Peminjaman</a>
+                </li>
+              </ul>
+            </div>
+          </li>
+          <!-- Ruangan Meeting End -->
           <!-- Booking System End -->
-          <!-- Booking System Start -->
+          <!-- Penomoran Surat Start -->
           <li class="menu-label mt-0 text-primary font-12 fw-semibold">S<span>urat</span><br><span class="font-10 text-secondary fw-normal"></span></li>
           <li class="nav-item">
             <a class="nav-link" href="#surat" data-bs-toggle="collapse" role="button" aria-expanded="false" aria-controls="surat">
@@ -104,7 +133,7 @@
               </ul>
             </div>
           </li>
-          <!-- Booking System End -->
+          <!-- Penomoran Surat End -->
           <li class="menu-label mt-0 text-primary font-12 fw-semibold">M<span>aster</span><br><span class="font-10 text-secondary fw-normal"></span></li>
           <?php if (session()->get('user_department') == "0000") : ?>
             <li class="nav-item">
@@ -126,6 +155,9 @@
           <?php endif; ?>
           <li class="nav-item">
             <a class="nav-link" href="<?= base_url('mobil') ?>"> <i class="ti ti-car menu-icon"></i><span>Mobil</span></a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="<?= base_url('room') ?>"> <i class="ti ti-home menu-icon"></i><span>Meeting Room</span></a>
           </li>
           <li class="nav-item">
             <a class="nav-link" href="<?= base_url('user/edit/' . session()->get('user_id')) ?>"> <i class="ti ti-lock-access menu-icon"></i><span>Ubah Password</span></a>
