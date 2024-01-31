@@ -63,7 +63,7 @@
           </div>
           <div class="col-sm-12 text-end">
             <button type="submit" class="btn btn-primary px-4 me-2">Simpan</button>
-            <a href="<?= base_url('mobil') ?>" class="btn btn-secondary px-4">Kembali</a>
+            <a href="<?= base_url('mobil') ?>" class="btn btn-de-secondary px-4">Kembali</a>
           </div>
         </div>
       </div>
