@@ -1,0 +1,70 @@
+<?= $this->extend('layout/main') ?>
+<?= $this->section('content') ?>
+<div class="row">
+  <div class="page-title-box">
+    <h4 class="page-title"><?= $title ?></h4>
+  </div>
+</div>
+<div class="row">
+  <div class="col-lg-12">
+    <div class="d-flex justify-content-between mb-3">
+      <div class="align-self-center">
+        <a class="btn btn-sm btn-primary" href="<?= base_url('room/create') ?>">Tambah Ruangan</a>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="row">
+  <div class="col-12">
+    <div class="card">
+      <div class="card-header">
+        <h4 class="card-title">List <?= $title ?></h4>
+      </div>
+      <div class="card-body">
+        <div class="table-responsive">
+          <table class="table" id="datatable_1">
+            <thead class="thead-light">
+              <tr>
+                <th>No</th>
+                <th>Nama Ruangan</th>
+                <th>Lantai</th>
+                <th>Seat</th>
+                <th>Fasilitas</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody>
+              <?php
+              $no = 1;
+              foreach ($rooms as $item) { ?>
+                <tr>
+                  <td><?= $no++; ?></td>
+                  <td><?= $item['tmr_nama']; ?></td>
+                  <td><?= $item['tmr_lantai']; ?></td>
+                  <td><?= $item['tmr_seat']; ?></td>
+                  <td><?= $item['tmr_fasilitas']; ?></td>
+                  <td>
+                    <div class="dropdown d-inline-block">
+                      <a class="dropdown-toggle arrow-none" id="dLabel11" data-bs-toggle="dropdown" href="#" role="button" aria-haspopup="false" aria-expanded="false">
+                        <i class="las la-ellipsis-v font-16 text-muted"></i>
+                      </a>
+                      <div class="dropdown-menu dropdown-menu-end" aria-labelledby="dLabel11">
+                        <a class="dropdown-item" href="<?= base_url('room/edit/' . $item['tmr_id']) ?>">Edit</a>
+                        <a class="dropdown-item" href="<?= base_url('room/detail/' . $item['tmr_id']) ?>">Detail</a>
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+              <?php } ?>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<?= $this->endSection() ?>
+<?= $this->section('script') ?>
+<script src="<?= base_url(''); ?>/assets/plugins/datatables/simple-datatables.js"></script>
+<script src="<?= base_url(''); ?>/assets/pages/datatable.init.js"></script>
+<?= $this->endSection() ?>
