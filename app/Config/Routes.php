@@ -143,9 +143,20 @@ $routes->group('surat/eksternal', ['filter' => 'auth'], function ($routes) {
 });
 
 
+$routes->get('room', 'Master\MeetingRoom::index', ['filter' => 'auth']);
+$routes->group('room', ['filter' => 'auth'], function ($routes) {
+	$routes->get('create', 'Master\MeetingRoom::create');
+	$routes->post('save', 'Master\MeetingRoom::save');
+	$routes->get('edit/(:segment)', 'Master\MeetingRoom::edit/$1');
+	$routes->post('update/(:segment)', 'Master\MeetingRoom::update/$1');
+});
 
-
-
+$routes->get('room/meeting', 'Booking\MeetingRoom::index', ['filter' => 'auth']);
+$routes->group('room', ['filter' => 'auth'], function ($routes) {
+	$routes->post('request/save/(:segment)', 'Booking\MeetingRoom::storeRequest/$1');
+	$routes->get('request/(:segment)', 'Booking\MeetingRoom::request/$1');
+	$routes->post('update/(:segment)', 'Booking\MeetingRoom::update/$1');
+});
 
 
 
