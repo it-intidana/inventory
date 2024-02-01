@@ -11,7 +11,7 @@ class TPeminjamRoomModel extends Model
 
     protected $useAutoIncrement = true;
     protected $allowedFields = [
-        'tmr_id', 'tpr_nama', 'tpr_posisi', 'tpr_keperluan', 'tpr_start_date','tp_end_date' ,'tpr_actual_start',
+        'tmr_id', 'tpr_nama', 'tpr_posisi', 'tpr_keperluan', 'tpr_start_date','tpr_end_date' ,'tpr_actual_start',
         'tpr_actual_end', 'tpr_user_id', 'tpr_progress', 'tpr_is_active', 'tpr_status'
     ];
 
