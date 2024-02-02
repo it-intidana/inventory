@@ -96,16 +96,16 @@
                   <a class="nav-link" href="<?= base_url('room/meeting') ?>">List Ruangan</a>
                 </li>
                 <li class="nav-item">
-                  <a class="nav-link" href="<?= base_url('booking-mobil/list') ?>">List Peminjaman</a>
+                  <a class="nav-link" href="<?= base_url('room/list') ?>">List Peminjaman</a>
                 </li>
                 <li class="nav-item">
-                  <a class="nav-link" href="<?= base_url('approval-mobil') ?>">Approval Peminjaman</a>
+                  <a class="nav-link" href="<?= base_url('') ?>">Approval Peminjaman</a>
                 </li>
                 <li class="nav-item">
-                  <a class="nav-link" href="<?= base_url('pengembalian-mobil') ?>">Pengembalian Peminjaman</a>
+                  <a class="nav-link" href="<?= base_url('') ?>">Pengembalian Peminjaman</a>
                 </li>
                 <li class="nav-item">
-                  <a class="nav-link" href="<?= base_url('mobil/history') ?>">Riwayat Peminjaman</a>
+                  <a class="nav-link" href="<?= base_url('') ?>">Riwayat Peminjaman</a>
                 </li>
               </ul>
             </div>

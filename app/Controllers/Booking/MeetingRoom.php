@@ -40,7 +40,7 @@ class MeetingRoom extends BaseController
     $data = [
       'title' => $this->title,
       'room' => $this->tMeetingRoom->find($id),
-      'peminjams' => $this->tPeminjamRoom->peminjamRoom($id),
+      'peminjams' => $this->tPeminjamRoom->peminjamByRoom($id),
     ];
     return view('pages/booking/meeting_room/request', $data);
   }
@@ -102,6 +102,7 @@ class MeetingRoom extends BaseController
         'title' => $this->title,
         'validation' => $this->validator,
         'room' => $room,
+        'peminjams' => $this->tPeminjamRoom->peminjamByRoom($id),
       ];
       session()->setFlashdata('error', 'Gagal melakukan peminjaman ruangan');
       return view('pages/booking/meeting_room/request', $data);
@@ -163,6 +164,11 @@ class MeetingRoom extends BaseController
 
   public function listPeminjaman()
   {
+    $data = [
+      'title' => $this->title,
+      'peminjams' => $this->tPeminjamRoom->getAllPeminjamRoom(),
+    ];
+    return view('pages/booking/meeting_room/list_peminjam', $data);
   }
 
   public function edit($id)

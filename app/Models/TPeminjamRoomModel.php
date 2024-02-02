@@ -11,11 +11,11 @@ class TPeminjamRoomModel extends Model
 
     protected $useAutoIncrement = true;
     protected $allowedFields = [
-        'tmr_id', 'tpr_nama', 'tpr_posisi', 'tpr_keperluan', 'tpr_start_date','tpr_end_date' ,'tpr_actual_start',
+        'tmr_id', 'tpr_nama', 'tpr_posisi', 'tpr_keperluan', 'tpr_start_date', 'tpr_end_date', 'tpr_actual_start',
         'tpr_actual_end', 'tpr_user_id', 'tpr_progress', 'tpr_is_active', 'tpr_status'
     ];
 
-    public function peminjamRoom($id)
+    public function peminjamByRoom($id)
     {
         return $this->db->table('t_peminjam_room')
             ->where('tmr_id', $id)
@@ -30,6 +30,15 @@ class TPeminjamRoomModel extends Model
         return $this->db->table('t_peminjam_room')
             ->where('tmr_id', $id)
             ->where('tpr_is_active', 1)
+            ->get()
+            ->getResultArray();
+    }
+
+    public function getAllPeminjamRoom()
+    {
+        return $this->db->table('t_peminjam_room')
+            ->orderBy('tpr_id', 'DESC')
+            ->join('t_meeting_room', 't_meeting_room.tmr_id = t_peminjam_room.tmr_id')
             ->get()
             ->getResultArray();
     }

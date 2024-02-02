@@ -36,6 +36,10 @@ class RiwayatPeminjamanMobil extends BaseController
     return view('pages/booking/mobil/riwayat_peminjaman/index', $data);
   }
 
+  public function find(){
+    
+  }
+
   public function detail($id)
   {
     $data = [

@@ -18,10 +18,10 @@
               <tr>
                 <th>No</th>
                 <th>Nama Peminjam</th>
-                <th>Mobil</th>
-                <th>Nomor Polisi</th>
-                <th>Dari Tanggal</th>
-                <th>Sampai Tanggal</th>
+                <th>Ruangan</th>
+                <th>Lantai</th>
+                <th>Dari</th>
+                <th>Sampai</th>
                 <th>Status</th>
                 <th>Aksi</th>
               </tr>
@@ -29,17 +29,17 @@
             <tbody>
               <?php
               $no = 1;
-              foreach ($bookings as $item) { ?>
+              foreach ($peminjams as $item) { ?>
                 <tr>
-                  <td><?= $no++ ?></td>
-                  <td><?= $item['tpm_nama'] ?></td>
-                  <td><?= $item['tm_merk'] ?> <?= $item['tm_model'] ?></td>
-                  <td><?= $item['tm_nomor_polisi'] ?></td>
-                  <td><?= date('d/m/y H:i', strtotime($item['tpm_start_date'])) ?></td>
-                  <td><?= date('d/m/y H:i', strtotime($item['tpm_end_date'])) ?></td>
+                  <td><?= $no++; ?></td>
+                  <td><?= $item['tpr_nama']; ?></td>
+                  <td><?= $item['tmr_nama']; ?></td>
+                  <td><?= $item['tmr_lantai']; ?></td>
+                  <td><?= date('d/m/Y H:i', strtotime($item['tpr_start_date'])) ?></td>
+                  <td><?= date('d/m/Y H:i', strtotime($item['tpr_end_date'])) ?></td>
                   <td>
                     <?php
-                    $status = $item['tpm_status'];
+                    $status = $item['tpr_status'];
                     $color = '';
 
                     switch ($status) {
@@ -64,12 +64,11 @@
                         <i class="las la-ellipsis-v font-18 text-muted"></i>
                       </a>
                       <div class="dropdown-menu dropdown-menu-end" aria-labelledby="dLabel11">
-                        <a class="dropdown-item" href="<?= base_url('booking-mobil/detail/' . $item['tpm_id']) ?>">Detail</a>
+                        <a class="dropdown-item" href="<?= base_url('room/detail/' . $item['tpr_id']) ?>">Detail</a>
                       </div>
                     </div>
                   </td>
-                </tr>
-              <?php } ?>
+                <?php } ?>
             </tbody>
           </table>
         </div>

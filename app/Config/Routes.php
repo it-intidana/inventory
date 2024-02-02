@@ -156,6 +156,7 @@ $routes->group('room', ['filter' => 'auth'], function ($routes) {
 	$routes->post('request/save/(:segment)', 'Booking\MeetingRoom::storeRequest/$1');
 	$routes->get('request/(:segment)', 'Booking\MeetingRoom::request/$1');
 	$routes->post('update/(:segment)', 'Booking\MeetingRoom::update/$1');
+	$routes->get('list', 'Booking\MeetingRoom::listPeminjaman');
 });
 
 
