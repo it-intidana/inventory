@@ -1,0 +1,40 @@
+<?php
+
+namespace App\Database\Migrations;
+
+use CodeIgniter\Database\Migration;
+
+class PCommonTable extends Migration
+{
+    public function up()
+    {
+        $this->forge->addField([
+            'pc_fieldnm' => [
+                'type' => 'varchar',
+                'constraint' => 15,
+            ],
+            'pc_fieldcd' => [
+                'type' => 'varchar',
+                'constraint' => 6,
+            ],
+            'pc_descrip' => [
+                'type' => 'varchar',
+                'constraint' => 100,
+            ],
+            'pc_useride' => [
+                'type' => 'varchar',
+                'constraint' => 20,
+            ],
+            'pc_updatedte' => [
+                'type' => 'datetime',
+            ],
+        ]);
+        $this->forge->addPrimaryKey('pc_fieldnm');
+        $this->forge->createTable('p_common');
+    }
+
+    public function down()
+    {
+        $this->forge->dropTable('p_common');
+    }
+}
