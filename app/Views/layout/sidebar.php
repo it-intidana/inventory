@@ -11,21 +11,25 @@
       <div class="navbar-collapse tab-content" id="sidebarCollapse">
         <ul class="navbar-nav tab-pane active" role="tablist">
           <!-- Main Start -->
-          <li class="menu-label mt-0 text-primary font-12 fw-semibold">M<span>ain</span><br><span class="font-10 text-secondary fw-normal"></span></li>
+          <li class="menu-label mt-0 text-primary font-12 fw-semibold">M<span>ain</span><br><span
+              class="font-10 text-secondary fw-normal"></span></li>
           <li class="nav-item">
-            <a class="nav-link" href="<?= base_url('dashboard') ?>"> <i class="ti ti-device-desktop-analytics menu-icon"></i><span>Dashboard</span></a>
+            <a class="nav-link" href="<?= base_url('dashboard') ?>"> <i
+                class="ti ti-device-desktop-analytics menu-icon"></i><span>Dashboard</span></a>
           </li>
-          <?php if (session()->get('user_department') == "0000" || session()->get('user_department') == "0007") : ?>
+          <?php if (session()->get('user_department') == "0000" || session()->get('user_department') == "0007"): ?>
             <li class="nav-item">
-              <a class="nav-link" href="#rekonsiliasi" data-bs-toggle="collapse" role="button" aria-expanded="false" aria-controls="rekonsiliasi">
+              <a class="nav-link" href="#rekonsiliasi" data-bs-toggle="collapse" role="button" aria-expanded="false"
+                aria-controls="rekonsiliasi">
                 <i class="ti ti-scale menu-icon"></i>
                 <span>Rekonsiliasi</span>
               </a>
               <div class="collapse " id="rekonsiliasi">
                 <ul class="nav flex-column">
-                  <li class="nav-item">
-                    <a class="nav-link" href="<?= base_url('rekonsiliasi/import') ?>">Import Rekonsiliasi</a>
-                  </li>
+                    <li class="nav-item">
+                      <a class="nav-link" href="<?= base_url('rekonsiliasi/import') ?>"> <i
+                          class="ti ti-import menu-icon"></i><span>Import Rekonsiliasi</span></a>
+                    </li>
                   <li class="nav-item">
                     <a class="nav-link" href="<?= base_url('rekonsiliasi') ?>">Laporan Rekonsiliasi</a>
                   </li>
@@ -33,9 +37,10 @@
               </div>
             </li>
           <?php endif; ?>
-          <?php if (session()->get('user_department') == "0000" || session()->get('user_department') == "0007" || session()->get('user_department') == "0008" || session()->get('user_department') == "0010") : ?>
+          <?php if (session()->get('user_department') == "0000" || session()->get('user_department') == "0007" || session()->get('user_department') == "0008" || session()->get('user_department') == "0010"): ?>
             <li class="nav-item">
-              <a class="nav-link" href="#fds" data-bs-toggle="collapse" role="button" aria-expanded="false" aria-controls="fds">
+              <a class="nav-link" href="#fds" data-bs-toggle="collapse" role="button" aria-expanded="false"
+                aria-controls="fds">
                 <i class="ti ti-shield-check menu-icon"></i>
                 <span>FDS</span>
               </a>
@@ -52,10 +57,12 @@
             </li>
           <?php endif; ?>
           <!-- Main End -->
-          <li class="menu-label mt-0 text-primary font-12 fw-semibold">M<span>aster</span><br><span class="font-10 text-secondary fw-normal"></span></li>
-          <?php if (session()->get('user_department') == "0000") : ?>
+          <li class="menu-label mt-0 text-primary font-12 fw-semibold">M<span>aster</span><br><span
+              class="font-10 text-secondary fw-normal"></span></li>
+          <?php if (session()->get('user_department') == "0000"): ?>
             <li class="nav-item">
-              <a class="nav-link" href="#user" data-bs-toggle="collapse" role="button" aria-expanded="false" aria-controls="user">
+              <a class="nav-link" href="#user" data-bs-toggle="collapse" role="button" aria-expanded="false"
+                aria-controls="user">
                 <i class="ti ti-user menu-icon"></i>
                 <span>User</span>
               </a>
@@ -67,16 +74,21 @@
                   <li class="nav-item">
                     <a class="nav-link" href="<?= base_url('user/register') ?>">Register User</a>
                   </li>
+                  <li class="nav-item">
+                    <a class="nav-link" href="<?= base_url('user/permission') ?>">Permission User</a>
+                  </li>
                 </ul>
               </div>
             </li>
           <?php endif; ?>
           <li class="nav-item">
-            <a class="nav-link" href="<?= base_url('user/edit/' . session()->get('user_id')) ?>"> <i class="ti ti-lock-access menu-icon"></i><span>Ubah Password</span></a>
+            <a class="nav-link" href="<?= base_url('user/edit/' . session()->get('user_id')) ?>"> <i
+                class="ti ti-lock-access menu-icon"></i><span>Ubah Password</span></a>
           </li>
 
           <li class="nav-item">
-            <a class="nav-link" href="<?= base_url('logout') ?>"> <i class="ti ti-logout menu-icon"></i><span>Logout</span></a>
+            <a class="nav-link" href="<?= base_url('logout') ?>"> <i
+                class="ti ti-logout menu-icon"></i><span>Logout</span></a>
           </li>
         </ul>
       </div>

@@ -26,6 +26,7 @@ class User extends BaseController
     $this->title = "User";
     $this->route = "user";
     $this->role = session()->get('user_department');
+    $this->tu_level = session()->get('tu_level');
   }
 
   public function index()
@@ -110,8 +111,7 @@ class User extends BaseController
     }
   }
 
-  public function edit($id)
-  {
+  public function edit($id){
     if (session('user_id') == $id || $this->role == '0000') {
       $data = array(
         'user' => $this->tUser->find($id),
@@ -124,7 +124,6 @@ class User extends BaseController
 
   public function update($id)
   {
-
     $validation = $this->validate([
       'password' => [
         'rules'  => 'required|min_length[8]|max_length[200]',
@@ -224,4 +223,33 @@ class User extends BaseController
       return redirect()->to(base_url('user'));
     }
   }
+
+  public function permission()
+    {
+      if ($this->role != "0000") {
+        return view('errors/html/error_404');
+      }
+      $data = [
+        'title' => $this->title,
+        'users' => $this->tUser->getAllUser(),
+      ];
+        return view('pages/master/user/permission', $data);
+    }
+
+    public function akses($id)
+  {
+    if (session('user_id') == $id || $this->role == '0000') {
+      $data = array(
+        'user' => $this->tUser->find($id),
+        'department' => $this->tDepartment->getAllDepartment(),
+        'title' => $this->title,
+        'cabang'=>$this->pBranch->getAllBranchName()
+      );
+      return view('pages/master/user/akses', $data);
+    }
+    return view('errors/html/error_404');
+  }
+
+
+
 }
