@@ -40,6 +40,7 @@ class Login extends BaseController
                     'user_email'    => $data['tu_email'],
                     'user_cabang'    => $data['tu_kode_cabang'],
                     'user_department'    => $data['tu_department_id'],
+                    'tu_level'      => $data['tu_level'],
                     'logged_in'     => TRUE
                 ];
                 $update_data = [

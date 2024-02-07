@@ -75,6 +75,7 @@ $routes->group('user', ['filter' => 'auth'], function ($routes) {
 	$routes->get('permission', 'Master\User::permission');
 	$routes->post('register/save', 'Master\User::save');
 	$routes->get('akses/(:segment)', 'Master\User::akses/$1');
+	$routes->get('beriAkses/(:segment)', 'Master\User::beriAkses/$1');
 	$routes->get('edit/(:segment)', 'Master\User::edit/$1');
 	$routes->get('profile/(:segment)', 'Master\User::profile/$1');
 	$routes->post('update/(:segment)', 'Master\User::update/$1');

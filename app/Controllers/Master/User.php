@@ -250,6 +250,8 @@ class User extends BaseController
     return view('errors/html/error_404');
   }
 
-
+  public function beriAkses(){
+    
+  }
 
 }

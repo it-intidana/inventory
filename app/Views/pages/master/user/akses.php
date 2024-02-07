@@ -8,19 +8,14 @@
   </div>
 </div>
 <?= $this->include('layout/listErrors') ?>
+<!-- data user -->
 <div class="row">
-  <form action="<?php echo base_url('user/updateProfile/' . $user['tu_id']) ?>" class="mb-4" method="POST">
+  <form action=" " class="mb-4" method="POST">
     <div class="col-lg-12">
       <div class="card">
         <div class="card-body">
           <div class="row">
             <div class="col-lg-6 mt-4">
-              <div class="mb-4 row">
-                <label for="email" class="col-sm-3 col-form-label text-end">User ID</label>
-                <div class="col-sm-8">
-                  <input class="form-control" type="text" value="<?= $user['tu_email'] ?>" disabled id="email" name="email" placeholder="Masukkan User ID">
-                </div>
-              </div>
               <div class="mb-4 row">
                 <label for="nama" class="col-sm-3 col-form-label text-end">Nama Lengkap</label>
                 <div class="col-sm-8">
@@ -63,6 +58,7 @@
       </div>
   </form>
 
+  <!-- data Permission -->
   <div class="row">
   <div class="col-sm-12">
     <div class="page-title-box">
@@ -75,7 +71,9 @@
   <div class="col-12">
     <div class="card">
       <div class="card-header">
-        <h4 class="card-title">List <?= $title ?></h4>
+        <div class="col-sm-12 text-end">
+        <button class="btn btn-warning px-4">Tambah Permission</button>
+      </div>
       </div>
       <div class="card-body">
         <div class="table-responsive">
@@ -97,8 +95,6 @@
     </div>
   </div>
 </div>
-
-
 
 </div>
 </div>

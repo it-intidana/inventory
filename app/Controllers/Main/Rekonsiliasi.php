@@ -11,6 +11,7 @@ class Rekonsiliasi extends BaseController
   protected $tCoreBanking;
   protected $tMobileBanking;
   protected $employeeID;
+  protected $userLevel;
   protected $title;
   protected $route;
 
@@ -21,6 +22,7 @@ class Rekonsiliasi extends BaseController
     $this->employeeID = session()->get('employee_id');
     $this->title = "Core Banking & Mobile Banking";
     $this->route = "rekonsiliasi";
+    $this->userLevel = session()->get('tu_level');
   }
 
   public function index()
@@ -35,6 +37,7 @@ class Rekonsiliasi extends BaseController
 
   public function find()
   {
+    $level = $this->userLevel;
     $validation = $this->validate([
       'tanggal_transaksi' => [
         'rules' => 'required',
@@ -43,8 +46,9 @@ class Rekonsiliasi extends BaseController
         ],
       ]
     ]);
-
-    if (!$validation) {
+    // kasih akses
+    if($level == 507 || $level == 0) {
+if (!$validation) {
       $data = [
         'route' => $this->route,
         'title' => $this->title,
@@ -74,16 +78,25 @@ class Rekonsiliasi extends BaseController
         return redirect()->to(base_url($this->route));
       }
     }
+    } else {
+      return view('errors/html/error_404');
+    }
+    
   }
-
 
   public function import()
   {
-    $data = [
+    $level = $this->userLevel;
+    // kasih akses 
+    if ($level == 505 || $level == 0) {
+      $data = [
       'route' => $this->route,
       'title' => $this->title,
     ];
-    return view('pages/main/rekonsiliasi/import', $data);
+      return view('pages/main/rekonsiliasi/import', $data);
+  } else {
+      return view('errors/html/error_404');
+  }
   }
 
   public function save()
@@ -109,7 +122,10 @@ class Rekonsiliasi extends BaseController
       ]
     ]);
 
-    if (!$validation) {
+    $level = $this->userLevel;
+    // kasih akses 
+    if ($level == 506 || $level == 0) {
+ if (!$validation) {
       return view('pages/main/rekonsiliasi/import', [
         'title' => $this->title,
         'route' => $this->route,
@@ -253,6 +269,10 @@ class Rekonsiliasi extends BaseController
       session()->setFlashdata('message', 'Data berhasil diimport');
       return redirect()->to(base_url('rekonsiliasi/import'));
     }
+    } else {
+      return view('errors/html/error_404');
+    }
+   
   }
 
   private function readAndInsertData($file, $date, $table, $column, $column_date)
