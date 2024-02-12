@@ -6,14 +6,18 @@ use App\Controllers\BaseController;
 use App\Models\PBranchModel;
 use App\Models\PCommonModel;
 use App\Models\TUserModel;
+use App\Models\TAksesModel;
 
+use CodeIgniter\API\ResponseTrait;
 
 class User extends BaseController
 {
+  use ResponseTrait;
 
   protected $tUser;
   protected $tDepartment;
   protected $pBranch;
+  protected $tAkses;
   protected $role;
   protected $title;
   protected $route;
@@ -23,6 +27,7 @@ class User extends BaseController
     $this->tUser = new TUserModel();
     $this->tDepartment = new PCommonModel();
     $this->pBranch = new PBranchModel();
+    $this->tAkses = new TAksesModel();
     $this->title = "User";
     $this->route = "user";
     $this->role = session()->get('user_department');
@@ -61,8 +66,8 @@ class User extends BaseController
     helper(['form']);
 
     $rules = [
-      'nama'          => 'required|min_length[3]|max_length[20]',
-      'email'         => [
+      'nama' => 'required|min_length[3]|max_length[20]',
+      'email' => [
         'rules' => 'required|max_length[50]|is_unique[t_users.tu_email]',
         'errors' => [
           'required' => 'Masukkan User ID.',
@@ -70,7 +75,7 @@ class User extends BaseController
         ]
       ],
       'password' => 'required|min_length[6]|max_length[200]',
-      'confpassword'  => [
+      'confpassword' => [
         'rules' => 'required|matches[password]',
         'errors' => [
           'required' => 'Masukkan konfirmasi password.',
@@ -89,9 +94,9 @@ class User extends BaseController
 
     if ($this->validate($rules)) {
       $data = [
-        'tu_nama'     => $this->request->getVar('nama'),
-        'tu_email'    => strtoupper($this->request->getVar('email')),
-        'tu_employee_id'    => $this->request->getVar('employee_id'),
+        'tu_nama' => $this->request->getVar('nama'),
+        'tu_email' => strtoupper($this->request->getVar('email')),
+        'tu_employee_id' => $this->request->getVar('employee_id'),
         'tu_password' => password_hash($this->request->getVar('password'), PASSWORD_DEFAULT),
         'tu_department_id' => $this->request->getVar('department'),
         'tu_kode_cabang' => $this->request->getVar('cabang'),
@@ -111,7 +116,8 @@ class User extends BaseController
     }
   }
 
-  public function edit($id){
+  public function edit($id)
+  {
     if (session('user_id') == $id || $this->role == '0000') {
       $data = array(
         'user' => $this->tUser->find($id),
@@ -126,13 +132,13 @@ class User extends BaseController
   {
     $validation = $this->validate([
       'password' => [
-        'rules'  => 'required|min_length[8]|max_length[200]',
+        'rules' => 'required|min_length[8]|max_length[200]',
         'errors' => [
           'required' => 'Masukkan Password Baru.'
         ]
       ],
       'confpassword' => [
-        'rules'  => 'matches[password]',
+        'rules' => 'matches[password]',
         'errors' => [
           'matches' => 'Password yang anda masukkan berbeda'
         ]
@@ -147,7 +153,7 @@ class User extends BaseController
       ]);
     } else {
       $this->tUser->update($id, [
-        "tu_password" =>  password_hash($this->request->getVar('password'), PASSWORD_DEFAULT),
+        "tu_password" => password_hash($this->request->getVar('password'), PASSWORD_DEFAULT),
       ]);
       session()->setFlashdata('message', 'Password Berhasil Diubah');
       return redirect()->to(base_url('dashboard'));
@@ -161,7 +167,7 @@ class User extends BaseController
         'user' => $this->tUser->find($id),
         'department' => $this->tDepartment->getAllDepartment(),
         'title' => $this->title,
-        'cabang'=>$this->pBranch->getAllBranchName()
+        'cabang' => $this->pBranch->getAllBranchName()
       );
       return view('pages/master/user/profile', $data);
     }
@@ -225,33 +231,93 @@ class User extends BaseController
   }
 
   public function permission()
-    {
-      if ($this->role != "0000") {
-        return view('errors/html/error_404');
-      }
-      $data = [
-        'title' => $this->title,
-        'users' => $this->tUser->getAllUser(),
-      ];
-        return view('pages/master/user/permission', $data);
+  {
+    if ($this->role != "0000") {
+      return view('errors/html/error_404');
     }
+    $data = [
+      'title' => $this->title,
+      'users' => $this->tUser->getAllUser(),
+    ];
+    return view('pages/master/user/permission', $data);
+  }
 
-    public function akses($id)
+  public function akses($id)
   {
     if (session('user_id') == $id || $this->role == '0000') {
       $data = array(
         'user' => $this->tUser->find($id),
         'department' => $this->tDepartment->getAllDepartment(),
         'title' => $this->title,
-        'cabang'=>$this->pBranch->getAllBranchName()
+        'cabang' => $this->pBranch->getAllBranchName()
       );
       return view('pages/master/user/akses', $data);
     }
     return view('errors/html/error_404');
   }
+  
+  public function addAkses($id)
+{      
+    $user = $this->tUser->find($id);
+    if (!$user) {          
+        return redirect()->back()->with('error', 'User not found.');
+    }
 
-  public function beriAkses(){
-    
+    // Mendapatkan data ta_karyawan berdasarkan ta_user_id
+    $ta_karyawan = $this->tAkses->where('ta_user_id', $id)->first()['ta_karyawan'];
+
+    // Mendapatkan data ta_department berdasarkan ta_department_id
+    $ta_department_id = $this->request->getPost('ta_department_id');
+    $ta_department = $this->tDepartment->find($ta_department_id)['pc_descrip'];
+
+    if ($this->request->getMethod() === 'post') {          
+        $formData = [
+            'ta_karyawan' => $ta_karyawan,
+            'ta_department' => $ta_department,
+            'ta_department_id' => $this->request->getPost('ta_department_id'),
+            'ta_level' => $this->request->getPost('ta_level'),
+            'ta_user_id' => $id, 
+        ];          
+        $this->tAkses->insert($formData);
+    }
+    return $this->response->setJSON($formData);
+}
+
+  public function getAkses($id) {
+    $data = $this->tAkses->find($id);
+    return $this->response->setJSON($data);
   }
 
+  public function getAllAkses() {
+    $data = $this->tAkses->findAll();
+    return $this->response->setJSON($data);
+  }
+
+  public function getAksesUser($ta_user_id){
+    $data = $this->tAkses->where('ta_user_id', $ta_user_id)->findAll();
+        return $this->response->setJSON($data);
+  }
+
+  public function updateAkses($id) {
+    $ta_karyawan = $this->tAkses->where('ta_user_id', $id)->first()['ta_karyawan'];
+
+    // Mendapatkan data ta_department berdasarkan ta_department_id
+    $ta_department_id = $this->request->getPost('ta_department_id');
+    $ta_department = $this->tDepartment->find($ta_department_id)['pc_descrip'];
+
+    $data = array(
+      'ta_karyawan' => $ta_karyawan,
+      'ta_department' =>$ta_department,
+      'ta_department_id' => $this->request->getPost('ta_department_id'),
+      'ta_level' => $this->request->getPost('ta_level'),
+    );
+    $this->tAkses->update($id, $data);
+    return $this->response->setJSON($data);
+  }
+
+  public function deleteAkses($id) {
+    $this->tAkses->delete($id);
+    return $this->response->setJSON($id);
+  }
+  
 }

@@ -72,7 +72,7 @@
     <div class="card">
       <div class="card-header">
         <div class="col-sm-12 text-end">
-        <button class="btn btn-warning px-4">Tambah Permission</button>
+        <button a href="<?= base_url('user/beriAkses/' . $user['tu_id']) ?>" class="btn btn-warning px-4">Tambah Permission</button>
       </div>
       </div>
       <div class="card-body">
