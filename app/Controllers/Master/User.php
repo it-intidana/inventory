@@ -278,15 +278,15 @@ class User extends BaseController
           return redirect()->back()->with('error', 'User not found.');
       }
 
-      $data = [
-        'title' => $this->title,
-        'user' => $user,
-        'users' => $this->tAkses->getUserAccess($id),
-        'department' => $this->tDepartment->getAllDepartment(),
-      ];
+      // $data = [
+      //   'title' => $this->title,
+      //   'user' => $user,
+      //   'users' => $this->tAkses->getUserAccess($id),
+      //   'department' => $this->tDepartment->getAllDepartment(),
+      // ];
   
-      return view('pages/master/user/addAkses', $data);
-      
+      // return view('pages/master/user/addAkses', $data);
+
       // Mendapatkan data ta_karyawan berdasarkan ta_user_id      
       $ta_karyawan = $user['tu_nama'];
   
