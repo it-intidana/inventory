@@ -3,6 +3,7 @@
 namespace App\Controllers\Main;
 
 use App\Controllers\BaseController;
+use App\Models\TAksesModel;
 use App\Models\TCoreBankingModel;
 use App\Models\TMobileBankingModel;
 
@@ -23,6 +24,7 @@ class Rekonsiliasi extends BaseController
     $this->title = "Core Banking & Mobile Banking";
     $this->route = "rekonsiliasi";
     $this->userLevel = session()->get('tu_level');
+    // $this->userLevel = new TAksesModel();
   }
 
   public function index()
@@ -37,7 +39,7 @@ class Rekonsiliasi extends BaseController
 
   public function find()
   {
-    $level = $this->userLevel;
+    $level = $this->userLevel;    
     $validation = $this->validate([
       'tanggal_transaksi' => [
         'rules' => 'required',

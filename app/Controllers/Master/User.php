@@ -241,7 +241,6 @@ class User extends BaseController
     ];
     return view('pages/master/user/permission', $data);
   }
-
   public function akses($id)
   {
     if (session('user_id') == $id || $this->role == '0000') {
@@ -249,65 +248,90 @@ class User extends BaseController
         'user' => $this->tUser->find($id),
         'department' => $this->tDepartment->getAllDepartment(),
         'title' => $this->title,
-        'cabang' => $this->pBranch->getAllBranchName()
+        'cabang' => $this->pBranch->getAllBranchName(),
+        'users' => $this->tAkses->getUserAccess($id)
       );
       return view('pages/master/user/akses', $data);
     }
     return view('errors/html/error_404');
   }
   
+  public function beriAkses()
+  {
+    if ($this->role != "0000") {
+      return view('errors/html/error_404');
+    }
+    $data = [
+      'title' => $this->title,
+      // 'user' => $this->tUser->find($id),
+      // 'users' => $this->tAkses->getUserAccess($id),
+      'department' => $this->tDepartment->getAllDepartment(),      
+    ];
+
+    return view('pages/master/user/addAkses', $data);
+  }
+
   public function addAkses($id)
-{      
-    $user = $this->tUser->find($id);
-    if (!$user) {          
-        return redirect()->back()->with('error', 'User not found.');
-    }
+  {      
+      $user = $this->tUser->find($id);
+      if (!$user) {          
+          return redirect()->back()->with('error', 'User not found.');
+      }
 
-    // Mendapatkan data ta_karyawan berdasarkan ta_user_id
-    $ta_karyawan = $this->tAkses->where('ta_user_id', $id)->first()['ta_karyawan'];
+      $data = [
+        'title' => $this->title,
+        'user' => $user,
+        'users' => $this->tAkses->getUserAccess($id),
+        'department' => $this->tDepartment->getAllDepartment(),
+      ];
+  
+      return view('pages/master/user/addAkses', $data);
+      
+      // Mendapatkan data ta_karyawan berdasarkan ta_user_id      
+      $ta_karyawan = $user['tu_nama'];
+  
+      // Mendapatkan data ta_department berdasarkan ta_department_id
+      $ta_department_id = $this->request->getPost('ta_department_id');
+      $ta_department = $this->tDepartment->find($ta_department_id)['pc_descrip'];
+  
+      if ($this->request->getMethod() === 'post') {          
+          $formData = [
+              'ta_karyawan' => $ta_karyawan,
+              'ta_department' => $ta_department,
+              'ta_department_id' => $this->request->getPost('ta_department_id'),
+              'ta_level' => $this->request->getPost('ta_level'),
+              'ta_user_id' => $id, 
+          ];          
+          $this->tAkses->insert($formData);
+      }
+      return $this->response->setJSON($formData);
+  }
 
-    // Mendapatkan data ta_department berdasarkan ta_department_id
-    $ta_department_id = $this->request->getPost('ta_department_id');
-    $ta_department = $this->tDepartment->find($ta_department_id)['pc_descrip'];
-
-    if ($this->request->getMethod() === 'post') {          
-        $formData = [
-            'ta_karyawan' => $ta_karyawan,
-            'ta_department' => $ta_department,
-            'ta_department_id' => $this->request->getPost('ta_department_id'),
-            'ta_level' => $this->request->getPost('ta_level'),
-            'ta_user_id' => $id, 
-        ];          
-        $this->tAkses->insert($formData);
-    }
-    return $this->response->setJSON($formData);
-}
-
-  public function getAkses($id) {
+  public function getAkses($id)
+  {
     $data = $this->tAkses->find($id);
     return $this->response->setJSON($data);
   }
 
-  public function getAllAkses() {
+  public function getAllAkses()
+  {
     $data = $this->tAkses->findAll();
     return $this->response->setJSON($data);
   }
 
-  public function getAksesUser($ta_user_id){
+  public function getAksesUser($ta_user_id)
+  {
     $data = $this->tAkses->where('ta_user_id', $ta_user_id)->findAll();
-        return $this->response->setJSON($data);
+    return $this->response->setJSON($data);
   }
 
-  public function updateAkses($id) {
-    $ta_karyawan = $this->tAkses->where('ta_user_id', $id)->first()['ta_karyawan'];
-
-    // Mendapatkan data ta_department berdasarkan ta_department_id
+  public function updateAkses($id)
+  {
     $ta_department_id = $this->request->getPost('ta_department_id');
     $ta_department = $this->tDepartment->find($ta_department_id)['pc_descrip'];
 
     $data = array(
-      'ta_karyawan' => $ta_karyawan,
-      'ta_department' =>$ta_department,
+      'ta_department' => $ta_department,
       'ta_department_id' => $this->request->getPost('ta_department_id'),
       'ta_level' => $this->request->getPost('ta_level'),
     );
@@ -315,9 +339,10 @@ class User extends BaseController
     return $this->response->setJSON($data);
   }
 
-  public function deleteAkses($id) {
+  public function deleteAkses($id)
+  {
     $this->tAkses->delete($id);
     return $this->response->setJSON($id);
   }
-  
+
 }

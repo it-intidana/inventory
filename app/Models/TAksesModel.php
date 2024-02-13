@@ -15,15 +15,15 @@ class TAksesModel extends Model
     protected $createdField  = 'created_at';
     protected $updatedField  = 'updated_at';
 
-    public function getUserAccess()
-    {
-        return $this->db->table('t_akses')
-            ->join('t_users', 't_users.tu_employee_id = t_akses.ta_user_id')
-            ->join('p_common', 'p_common.pc_fieldcd = t_akses.ta_department_id')
-            ->join('p_common', 'p_common.pc_descrip = t_akses.ta_department')
-            ->join('t_users', 't_users.tu_nama = t_akses.ta_karyawan')
-            ->join('p_common', 'p_common.pc_fieldcd = t_akses.ta_level')
-            ->select('t_akses.ta_id, t_users.tu_nama as ta_karyawan, p_common.pc_descrip as ta_department, p_common.pc_fieldcd as ta_department_id, p_common.pc_fieldcd as ta_level, t_akses.ta_user_id')
-            ->get()->getResultArray();
-    }
+    public function getUserAccess($id)
+{
+    return $this->db->table('t_akses')
+        ->join('t_users', 't_users.tu_id = t_akses.ta_user_id')
+        ->where('t_akses.ta_user_id', $id)
+        ->join('p_common AS department', 'department.pc_fieldcd = t_akses.ta_department_id')
+        ->join('p_common AS level', 'level.pc_fieldcd = t_akses.ta_level')
+        ->select('t_akses.ta_id, t_users.tu_nama as ta_karyawan, department.pc_descrip as ta_department, department.pc_fieldcd as ta_department_id, level.pc_descrip as ta_level, t_akses.ta_user_id')
+        ->get()->getResultArray();
+}
+
 }

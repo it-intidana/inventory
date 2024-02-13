@@ -72,7 +72,8 @@
     <div class="card">
       <div class="card-header">
         <div class="col-sm-12 text-end">
-        <button a href="<?= base_url('user/beriAkses/' . $user['tu_id']) ?>" class="btn btn-warning px-4">Tambah Permission</button>
+        <!-- <a href="<?= base_url('beriAkses/' . $user['tu_id']) ?>" class="btn btn-warning px-4">Tambah Permission</a> -->
+        <a href="<?= base_url('beriAkses') ?>" class="btn btn-warning px-4">Tambah Permission</a>
       </div>
       </div>
       <div class="card-body">
@@ -80,14 +81,25 @@
           <table class="table" id="datatable_1">
             <thead class="thead-light">
               <tr>
-                <th>No</th>
-                <th>Nama Permission</th>
+                <th>No</th>                
+                <th>Department</th>
                 <th>Level</th>
                 <th>Aksi</th>
               </tr>
             </thead>
             <tbody>
-    
+            <?php $no = 1;
+    foreach ($users as $item) { ?>
+        <tr>
+            <td><?= $no++ ?></td>                  
+            <td><?= $item['ta_department'] ?></td>
+            <td><?= $item['ta_level'] ?></td> 
+            <td>
+                <a href="<?= base_url('updateAkses/' . $item['ta_id']) ?>" class="btn btn-info btn-sm">Update</a>
+                <a href="<?= base_url('deleteAkses/' . $item['ta_id']) ?>" class="btn btn-danger btn-sm">Delete</a>
+            </td>                   
+        </tr>
+    <?php } ?>
             </tbody>
           </table>
         </div>
