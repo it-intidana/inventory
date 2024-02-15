@@ -12,7 +12,7 @@
 
 <?= $this->include('layout/listErrors') ?>
 <div class="row">
-  <form action="<?= base_url('') ?>" class="mb-4" method="POST">
+<form action="<?= base_url('addAkses/' . $user['tu_id']) ?>" class="mb-4" method="POST">
     <div class="col-lg-12">
       <div class="card">
         <div class="card-body">
@@ -35,10 +35,10 @@
                 <div class="mb-3 row">
                   <label class="col-sm-3 col-form-label text-end">Level</label>
                   <div class="col-sm-9">
-                    <select class="form-select" name="cabang">
+                    <select class="form-select" name="level">
                       <option selected disabled>-PILIH-</option>
-                      <?php foreach ($department as $item) { ?>
-                      <option value="<?= $item['pc_fieldcd'] ?>" <?= set_select('department', $item['pc_fieldcd']) ?>>
+                      <?php foreach ($level as $item) { ?>
+                      <option value="<?= $item['pc_fieldcd'] ?>" <?= set_select('level', $item['pc_fieldcd']) ?>>
                         <?= $item['pc_descrip'] ?>
                       </option>
                     <?php } ?>

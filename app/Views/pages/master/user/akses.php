@@ -72,8 +72,7 @@
     <div class="card">
       <div class="card-header">
         <div class="col-sm-12 text-end">
-        <!-- <a href="<?= base_url('beriAkses/' . $user['tu_id']) ?>" class="btn btn-warning px-4">Tambah Permission</a> -->
-        <a href="<?= base_url('beriAkses') ?>" class="btn btn-warning px-4">Tambah Permission</a>
+        <a href="<?= base_url('beriAkses/' . $user['tu_id']) ?>" class="btn btn-warning px-4">Tambah Permission</a>
       </div>
       </div>
       <div class="card-body">
@@ -89,14 +88,14 @@
             </thead>
             <tbody>
             <?php $no = 1;
-    foreach ($users as $item) { ?>
+    foreach ($users as $items) { ?>
         <tr>
             <td><?= $no++ ?></td>                  
-            <td><?= $item['ta_department'] ?></td>
-            <td><?= $item['ta_level'] ?></td> 
+            <td><?= $items['ta_department'] ?></td>
+            <td><?= $items['ta_level'] ?></td> 
             <td>
-                <a href="<?= base_url('updateAkses/' . $item['ta_id']) ?>" class="btn btn-info btn-sm">Update</a>
-                <a href="<?= base_url('deleteAkses/' . $item['ta_id']) ?>" class="btn btn-danger btn-sm">Delete</a>
+                <a href="<?= base_url('ubahAkses/' . $items['ta_id']) ?>" class="btn btn-info btn-sm">Update</a>
+                <a href="<?= base_url('deleteAkses/' . $items['ta_id']) ?>" class="btn btn-danger btn-sm">Delete</a>
             </td>                   
         </tr>
     <?php } ?>

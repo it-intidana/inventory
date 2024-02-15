@@ -13,7 +13,7 @@ class TUserModel extends Model
     protected $allowedFields = ['tu_nama', 'tu_email', 'tu_password', 'tu_department_id', 'tu_kode_cabang','tu_employee_id', 'tu_level', 'tu_last_login'];
     protected $useTimestamps = true;
     protected $createdField  = 'tu_created_at';
-    protected $updatedField  = 'tu_updated_at';
+    // protected $updatedField  = 'tu_updated_at';
 
     public function getAllUser()
     {

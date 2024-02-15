@@ -30,7 +30,7 @@ class User extends BaseController
     $this->tAkses = new TAksesModel();
     $this->title = "User";
     $this->route = "user";
-    $this->role = session()->get('user_department');
+    $this->role = session()->get('user_department');    
     $this->tu_level = session()->get('tu_level');
   }
 
@@ -256,56 +256,57 @@ class User extends BaseController
     return view('errors/html/error_404');
   }
   
-  public function beriAkses()
+  public function beriAkses($id)
   {
-    if ($this->role != "0000") {
-      return view('errors/html/error_404');
-    }
-    $data = [
-      'title' => $this->title,
-      // 'user' => $this->tUser->find($id),
-      // 'users' => $this->tAkses->getUserAccess($id),
-      'department' => $this->tDepartment->getAllDepartment(),      
-    ];
-
-    return view('pages/master/user/addAkses', $data);
+      if ($this->role != "0000") {
+          return view('errors/html/error_404');
+      }
+  
+      // Jika data dipost, panggil fungsi addAkses untuk menyimpan data
+      if ($this->request->getMethod() === 'post') {
+          return $this->addAkses($id);
+      }
+  
+      // Jika tidak, tampilkan halaman
+      $data = [
+          'title' => $this->title,
+          'user' => $this->tUser->find($id),
+          'department' => $this->tDepartment->getAllDepartment(),      
+          'level' => $this->tDepartment->getAllLevel(),
+      ];
+  
+      return view('pages/master/user/addAkses', $data);
   }
-
+  
   public function addAkses($id)
   {      
       $user = $this->tUser->find($id);
       if (!$user) {          
           return redirect()->back()->with('error', 'User not found.');
       }
-
-      // $data = [
-      //   'title' => $this->title,
-      //   'user' => $user,
-      //   'users' => $this->tAkses->getUserAccess($id),
-      //   'department' => $this->tDepartment->getAllDepartment(),
-      // ];
   
-      // return view('pages/master/user/addAkses', $data);
-
       // Mendapatkan data ta_karyawan berdasarkan ta_user_id      
       $ta_karyawan = $user['tu_nama'];
   
       // Mendapatkan data ta_department berdasarkan ta_department_id
-      $ta_department_id = $this->request->getPost('ta_department_id');
+      $ta_department_id = $this->request->getPost('department');
       $ta_department = $this->tDepartment->find($ta_department_id)['pc_descrip'];
   
+      $ta_level = $this->request->getPost('level');
+        
       if ($this->request->getMethod() === 'post') {          
           $formData = [
               'ta_karyawan' => $ta_karyawan,
               'ta_department' => $ta_department,
-              'ta_department_id' => $this->request->getPost('ta_department_id'),
-              'ta_level' => $this->request->getPost('ta_level'),
+              'ta_department_id' => $ta_department_id,
+              'ta_level' => $ta_level,
               'ta_user_id' => $id, 
           ];          
-          $this->tAkses->insert($formData);
-      }
-      return $this->response->setJSON($formData);
+          $this->tAkses->insert($formData);          
+          return redirect()->to(base_url('user/permission'))->with('success', 'Data akses berhasil disimpan.');
+      }      
   }
+  
 
   public function getAkses($id)
   {
@@ -325,24 +326,51 @@ class User extends BaseController
     return $this->response->setJSON($data);
   }
 
+  public function ubahAkses($id)
+  {
+    
+      if ($this->role != "0000") {
+          return view('errors/html/error_404');
+      }
+  
+      // Jika data dipost, panggil fungsi addAkses untuk menyimpan data
+      if ($this->request->getMethod() === 'post') {
+          return $this->updateAkses($id);
+      }
+  
+      // Jika tidak, tampilkan halaman
+      $data = [
+          'title' => $this->title,
+          'user' => $this->tUser->find($id),
+          'access' => $this->tAkses->find($id),
+          'akses' =>$this->tAkses->getUserAccess($id),
+          'department' => $this->tDepartment->getAllDepartment(),      
+          'level' => $this->tDepartment->getAllLevel(),
+      ];
+  
+      return view('pages/master/user/updateAkses', $data);
+  }
+
   public function updateAkses($id)
   {
-    $ta_department_id = $this->request->getPost('ta_department_id');
+    $ta_department_id = $this->request->getPost('department');
     $ta_department = $this->tDepartment->find($ta_department_id)['pc_descrip'];
+
+    $ta_level = $this->request->getPost('level');
 
     $data = array(
       'ta_department' => $ta_department,
-      'ta_department_id' => $this->request->getPost('ta_department_id'),
-      'ta_level' => $this->request->getPost('ta_level'),
+      'ta_department_id' => $ta_department_id,
+      'ta_level' => $ta_level,
     );
     $this->tAkses->update($id, $data);
-    return $this->response->setJSON($data);
+    return redirect()->to(base_url('user/permission'))->with('success', 'Data akses berhasil disimpan.');
   }
 
   public function deleteAkses($id)
   {
     $this->tAkses->delete($id);
-    return $this->response->setJSON($id);
+    return redirect()->to(base_url('user/permission'))->with('success', 'Data akses berhasil disimpan.');
   }
 
 }

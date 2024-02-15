@@ -81,13 +81,15 @@ $routes->group('user', ['filter' => 'auth'], function ($routes) {
 	$routes->post('updateProfile/(:num)', 'Master\User::updateProfile/$1');
 });
 
-$routes->get('beriAkses', 'Master\User::beriAkses');
+$routes->get('beriAkses/(:segment)', 'Master\User::beriAkses/$1');
 $routes->post('addAkses/(:segment)', 'Master\User::addAkses/$1');
 $routes->get('getAkses/(:segment)', 'Master\User::getAkses/$1');
 $routes->get('getAllAkses', 'Master\User::getAllAkses');
 $routes->get('getAksesUser/(:segment)', 'Master\User::getAksesUser/$1');
+$routes->get('ubahAkses/(:segment)', 'Master\User::ubahAkses/$1');
 $routes->post('updateAkses/(:segment)', 'Master\User::updateAkses/$1');
-$routes->delete('deleteAkses/(:segment)', 'Master\User::deleteAkses/$1');
+$routes->get('deleteAkses/(:segment)', 'Master\User::deleteAkses/$1');
+$routes->post('deleteAkses/(:segment)', 'Master\User::deleteAkses/$1');
 
 
 

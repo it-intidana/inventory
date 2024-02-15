@@ -17,7 +17,7 @@
             <a class="nav-link" href="<?= base_url('dashboard') ?>"> <i
                 class="ti ti-device-desktop-analytics menu-icon"></i><span>Dashboard</span></a>
           </li>
-          <?php if (session()->get('user_department') == "0000" || session()->get('user_department') == "0007" || session()->get('user_department') == "0013" ): ?>
+          <?php if (session()->get('user_department') == "0000"): ?>
             <li class="nav-item">
               <a class="nav-link" href="#rekonsiliasi" data-bs-toggle="collapse" role="button" aria-expanded="false"
                 aria-controls="rekonsiliasi">
@@ -37,7 +37,7 @@
               </div>
             </li>
           <?php endif; ?>
-          <?php if (session()->get('user_department') == "0000" || session()->get('user_department') == "0007" || session()->get('user_department') == "0008" || session()->get('user_department') == "0010"): ?>
+          <?php if (session()->get('user_department') == "0000" || session()->get('user_department') == "0009"): ?>
             <li class="nav-item">
               <a class="nav-link" href="#fds" data-bs-toggle="collapse" role="button" aria-expanded="false"
                 aria-controls="fds">
