@@ -17,11 +17,12 @@
             <a class="nav-link" href="<?= base_url('dashboard') ?>"> <i
                 class="ti ti-device-desktop-analytics menu-icon"></i><span>Dashboard</span></a>
           </li>
-          <?php
+
+          <!-- baru bisa terbaca 1 data ta_department_id doang -->
+          <?php 
           $user_department = session()->get('user_department');
-          $user_akses = session()->get('user_akses');
-          $allowed_ta_departments = ['0000', '0016'];
-          if (($user_department == "0000") || in_array($user_akses, $allowed_ta_departments)): ?>
+          $user_akses = session()->get('user_akses');                             
+          if (($user_department == "0000" || $user_akses == "0008")) : ?>
             <li class="nav-item">
               <a class="nav-link" href="#rekonsiliasi" data-bs-toggle="collapse" role="button" aria-expanded="false"
                 aria-controls="rekonsiliasi">
@@ -30,10 +31,10 @@
               </a>
               <div class="collapse " id="rekonsiliasi">
                 <ul class="nav flex-column">
-                  <li class="nav-item">
-                    <a class="nav-link" href="<?= base_url('rekonsiliasi/import') ?>"> <i
-                        class="ti ti-import menu-icon"></i><span>Import Rekonsiliasi</span></a>
-                  </li>
+                    <li class="nav-item">
+                      <a class="nav-link" href="<?= base_url('rekonsiliasi/import') ?>"> <i
+                          class="ti ti-import menu-icon"></i><span>Import Rekonsiliasi</span></a>
+                    </li>
                   <li class="nav-item">
                     <a class="nav-link" href="<?= base_url('rekonsiliasi') ?>">Laporan Rekonsiliasi</a>
                   </li>
@@ -42,12 +43,10 @@
             </li>
           <?php endif; ?>
 
-          <!-- masih cuma detect satu ta_department_id blm bisa ambil banyak -->
-          <?php
-          $user_department = session()->get('user_department');
-          $user_akses = session()->get('user_akses');          
-          $allowed_ta_departments = ['0023'];
-          if (($user_department == "0000") || in_array($user_akses, $allowed_ta_departments)): ?>
+          <!-- baru bisa baca 1 data department paling awal, yang kedua blmm bisa terbaca -->
+          <?php $user_department = session()->get('user_department');
+          $user_akses = session()->get('user_akses');                              
+          if ($user_department == "0000" || $user_akses == "0023") : ?>
             <li class="nav-item">
               <a class="nav-link" href="#fds" data-bs-toggle="collapse" role="button" aria-expanded="false"
                 aria-controls="fds">
@@ -66,6 +65,7 @@
               </div>
             </li>
           <?php endif; ?>
+
           <!-- Main End -->
           <li class="menu-label mt-0 text-primary font-12 fw-semibold">M<span>aster</span><br><span
               class="font-10 text-secondary fw-normal"></span></li>
