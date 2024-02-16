@@ -2,15 +2,19 @@
 
 namespace App\Controllers;
 
+use App\Models\TAksesModel;
 use App\Models\TUserModel;
 
 class Login extends BaseController
 {
     protected $tUser;
 
+    protected $tAkses;
+
     public function __construct()
     {
         $this->tUser = new TUserModel();
+        $this->tAkses = new TAksesModel();
     }
 
 
@@ -33,12 +37,16 @@ class Login extends BaseController
             $verify_pass = password_verify($password, $pass);
             if ($verify_pass) {
                 $id = $data['tu_id'];
+                $taAksesData = $this->tAkses->getUserAccess($id);
+                $ta_department_id = $taAksesData['department_id'];
+                
                 $ses_data = [
                     'user_id'  => $id,
                     'employee_id' => $data['tu_employee_id'],
                     'user_name'     => $data['tu_nama'],
                     'user_email'    => $data['tu_email'],
                     'user_cabang'    => $data['tu_kode_cabang'],
+                    'user_akses'    => $ta_department_id,
                     'user_department'    => $data['tu_department_id'],
                     'tu_level'      => $data['tu_level'],
                     'logged_in'     => TRUE

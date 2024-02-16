@@ -12,7 +12,7 @@
 
 <?= $this->include('layout/listErrors') ?>
 <div class="row">
-<form action="<?= base_url('updateAkses/' . $user['tu_id']) ?>" class="mb-4" method="POST">
+<form action="<?= base_url('user/updateAkses/' . $user['tu_id']) ?>" class="mb-4" method="POST">
     <div class="col-lg-12">
       <div class="card">
         <div class="card-body">

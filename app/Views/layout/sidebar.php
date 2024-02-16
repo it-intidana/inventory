@@ -17,7 +17,11 @@
             <a class="nav-link" href="<?= base_url('dashboard') ?>"> <i
                 class="ti ti-device-desktop-analytics menu-icon"></i><span>Dashboard</span></a>
           </li>
-          <?php if (session()->get('user_department') == "0000"): ?>
+          <?php
+          $user_department = session()->get('user_department');
+          $user_akses = session()->get('user_akses');
+          $allowed_ta_departments = ['0000', '0016'];
+          if (($user_department == "0000") || in_array($user_akses, $allowed_ta_departments)): ?>
             <li class="nav-item">
               <a class="nav-link" href="#rekonsiliasi" data-bs-toggle="collapse" role="button" aria-expanded="false"
                 aria-controls="rekonsiliasi">
@@ -26,10 +30,10 @@
               </a>
               <div class="collapse " id="rekonsiliasi">
                 <ul class="nav flex-column">
-                    <li class="nav-item">
-                      <a class="nav-link" href="<?= base_url('rekonsiliasi/import') ?>"> <i
-                          class="ti ti-import menu-icon"></i><span>Import Rekonsiliasi</span></a>
-                    </li>
+                  <li class="nav-item">
+                    <a class="nav-link" href="<?= base_url('rekonsiliasi/import') ?>"> <i
+                        class="ti ti-import menu-icon"></i><span>Import Rekonsiliasi</span></a>
+                  </li>
                   <li class="nav-item">
                     <a class="nav-link" href="<?= base_url('rekonsiliasi') ?>">Laporan Rekonsiliasi</a>
                   </li>
@@ -37,7 +41,13 @@
               </div>
             </li>
           <?php endif; ?>
-          <?php if (session()->get('user_department') == "0000" || session()->get('user_department') == "0009"): ?>
+
+          <!-- masih cuma detect satu ta_department_id blm bisa ambil banyak -->
+          <?php
+          $user_department = session()->get('user_department');
+          $user_akses = session()->get('user_akses');          
+          $allowed_ta_departments = ['0023'];
+          if (($user_department == "0000") || in_array($user_akses, $allowed_ta_departments)): ?>
             <li class="nav-item">
               <a class="nav-link" href="#fds" data-bs-toggle="collapse" role="button" aria-expanded="false"
                 aria-controls="fds">

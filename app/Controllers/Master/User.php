@@ -261,13 +261,11 @@ class User extends BaseController
       if ($this->role != "0000") {
           return view('errors/html/error_404');
       }
-  
-      // Jika data dipost, panggil fungsi addAkses untuk menyimpan data
+        
       if ($this->request->getMethod() === 'post') {
           return $this->addAkses($id);
       }
-  
-      // Jika tidak, tampilkan halaman
+        
       $data = [
           'title' => $this->title,
           'user' => $this->tUser->find($id),
@@ -302,7 +300,9 @@ class User extends BaseController
               'ta_level' => $ta_level,
               'ta_user_id' => $id, 
           ];          
-          $this->tAkses->insert($formData);          
+          $this->tAkses->insert($formData);      
+          $userData = $this->tAkses->find($id);
+          $userId = $userData['ta_user_id'];    
           return redirect()->to(base_url('user/permission'))->with('success', 'Data akses berhasil disimpan.');
       }      
   }
@@ -332,13 +332,11 @@ class User extends BaseController
       if ($this->role != "0000") {
           return view('errors/html/error_404');
       }
-  
-      // Jika data dipost, panggil fungsi addAkses untuk menyimpan data
+        
       if ($this->request->getMethod() === 'post') {
           return $this->updateAkses($id);
       }
-  
-      // Jika tidak, tampilkan halaman
+        
       $data = [
           'title' => $this->title,
           'user' => $this->tUser->find($id),
@@ -364,13 +362,18 @@ class User extends BaseController
       'ta_level' => $ta_level,
     );
     $this->tAkses->update($id, $data);
-    return redirect()->to(base_url('user/permission'))->with('success', 'Data akses berhasil disimpan.');
+    $userData = $this->tAkses->find($id);
+    $userId = $userData['ta_user_id'];
+    return redirect()->to(base_url('user/akses/' . $userId))->with('success', 'Data akses berhasil disimpan.');
   }
 
   public function deleteAkses($id)
   {
-    $this->tAkses->delete($id);
-    return redirect()->to(base_url('user/permission'))->with('success', 'Data akses berhasil disimpan.');
+    $userData = $this->tAkses->find($id);
+    $userId = $userData['ta_user_id'];
+    $this->tAkses->delete($id);    
+    $script = "<script>window.location.href = '" . base_url('user/akses/' . $userId) . "';</script>";        
+    return $script;
   }
 
 }

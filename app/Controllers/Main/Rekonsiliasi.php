@@ -12,6 +12,8 @@ class Rekonsiliasi extends BaseController
   protected $tCoreBanking;
   protected $tMobileBanking;
   protected $employeeID;
+
+  protected $tAkses;
   protected $userLevel;
   protected $title;
   protected $route;
@@ -20,11 +22,11 @@ class Rekonsiliasi extends BaseController
   {
     $this->tCoreBanking = new TCoreBankingModel();
     $this->tMobileBanking = new TMobileBankingModel();
+    $this->tAkses = new TAksesModel();
     $this->employeeID = session()->get('employee_id');
     $this->title = "Core Banking & Mobile Banking";
     $this->route = "rekonsiliasi";
-    $this->userLevel = session()->get('tu_level');
-    // $this->userLevel = new TAksesModel();
+    $this->userLevel = session()->get('tu_level');    
   }
 
   public function index()

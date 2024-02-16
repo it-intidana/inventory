@@ -71,7 +71,7 @@ $routes->group('rekonsiliasi', ['filter' => 'auth'], function ($routes) {
 // master
 $routes->get('user', 'Master\User::index', ['filter' => 'auth']);
 $routes->group('user', ['filter' => 'auth'], function ($routes) {
-	$routes->get('register', 'Master\User::register',);
+	$routes->get('register', 'Master\User::register', );
 	$routes->get('permission', 'Master\User::permission');
 	$routes->post('register/save', 'Master\User::save');
 	$routes->get('akses/(:segment)', 'Master\User::akses/$1');
@@ -79,17 +79,18 @@ $routes->group('user', ['filter' => 'auth'], function ($routes) {
 	$routes->get('profile/(:segment)', 'Master\User::profile/$1');
 	$routes->post('update/(:segment)', 'Master\User::update/$1');
 	$routes->post('updateProfile/(:num)', 'Master\User::updateProfile/$1');
+	$routes->get('beriAkses/(:segment)', 'Master\User::beriAkses/$1');
+	$routes->post('addAkses/(:segment)', 'Master\User::addAkses/$1');
+	$routes->get('getAkses/(:segment)', 'Master\User::getAkses/$1');
+	$routes->get('getAllAkses', 'Master\User::getAllAkses');
+	$routes->get('getAksesUser/(:segment)', 'Master\User::getAksesUser/$1');
+	$routes->get('ubahAkses/(:segment)', 'Master\User::ubahAkses/$1');
+	$routes->post('updateAkses/(:segment)', 'Master\User::updateAkses/$1');
+	$routes->get('deleteAkses/(:segment)', 'Master\User::deleteAkses/$1');
+	$routes->post('deleteAkses/(:segment)', 'Master\User::deleteAkses/$1');
 });
 
-$routes->get('beriAkses/(:segment)', 'Master\User::beriAkses/$1');
-$routes->post('addAkses/(:segment)', 'Master\User::addAkses/$1');
-$routes->get('getAkses/(:segment)', 'Master\User::getAkses/$1');
-$routes->get('getAllAkses', 'Master\User::getAllAkses');
-$routes->get('getAksesUser/(:segment)', 'Master\User::getAksesUser/$1');
-$routes->get('ubahAkses/(:segment)', 'Master\User::ubahAkses/$1');
-$routes->post('updateAkses/(:segment)', 'Master\User::updateAkses/$1');
-$routes->get('deleteAkses/(:segment)', 'Master\User::deleteAkses/$1');
-$routes->post('deleteAkses/(:segment)', 'Master\User::deleteAkses/$1');
+
 
 
 
