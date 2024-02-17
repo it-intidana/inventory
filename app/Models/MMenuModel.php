@@ -27,17 +27,13 @@ class MMenuModel extends Model
     {
         $menuModel = new MMenuModel();
         $subMenuModel = new MSubMenuModel();
-    
         $menus = $menuModel->getAllMenu();
-    
         foreach ($menus as &$menu) {
             $menu['sub_menus'] = $subMenuModel->getSubMenuByMenuId($menu['m_id']);
-        }
-    
+        }    
         $data = [
             'menus' => $menus,
-        ];
-    
+        ];    
         return view('sidebar', $data);
     }
     
@@ -50,12 +46,12 @@ class MMenuModel extends Model
         ->get()->getResultArray();
     }
 
-    public function getSubMenuByMenuId($menuId)
+    public function getSubMenuByMenuId($id)
     {
         return $this->db->table('m_sub_menu')
             ->join('m_menu', 'm_menu.m_id = m_sub_menu.ms_menu_id')
-            ->select('m_sub_menu.ms_id, m_sub_menu.ms_name, m_sub_menu.ms_class, m_sub_menu.ms_url, m_sub_menu.ms_menu_id')
-            ->where('m_sub_menu.ms_menu_id', $menuId)
+            ->select('ms_id, ms_name, ms_class, ms_url, ms_menu_id')
+            ->where('m_sub_menu.ms_menu_id', $id)
             ->get()->getResultArray();
     }
 }

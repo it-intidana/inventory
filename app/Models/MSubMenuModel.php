@@ -23,12 +23,12 @@ class MSubMenuModel extends Model
     protected $updatedField = 'updated_at';
     protected $deletedField = 'deleted_at';
 
-    public function getAllSubMenu()
+    public function getSubMenuByMenuId($menuId)
     {
         return $this->db->table('m_sub_menu')
             ->join('m_menu', 'm_menu.m_id = m_sub_menu.ms_menu_id')
-            ->select('m_sub_menu.ms_id, m_sub_menu.ms_name, m_sub_menu.ms_class, m_sub_menu.ms_url, m_sub_menu.ms_menu_id')
+            ->select('ms_id, ms_name, ms_class, ms_url, ms_menu_id')
+            ->where('m_sub_menu.ms_menu_id', $menuId)
             ->get()->getResultArray();
     }
-
 }
