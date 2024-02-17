@@ -87,6 +87,9 @@
                   <li class="nav-item">
                     <a class="nav-link" href="<?= base_url('user/permission') ?>">Permission User</a>
                   </li>
+                  <li class="nav-item">
+                    <a class="nav-link" href="<?= base_url('menu') ?>">Menu</a>
+                  </li>
                 </ul>
               </div>
             </li>

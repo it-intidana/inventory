@@ -1,0 +1,116 @@
+<?php
+
+namespace App\Controllers\Master;
+
+use App\Controllers\BaseController;
+use App\Models\MMenuModel;
+use App\Models\MSubMenuModel;
+use App\Models\TUserModel;
+
+use CodeIgniter\API\ResponseTrait;
+
+class Menu extends BaseController
+{
+    use ResponseTrait;
+    protected $tUser;
+
+    protected $mMenu;
+
+    protected $msMenu;
+
+    protected $title;    
+
+    protected $role;
+
+  public function __construct()
+  {
+    $this->tUser = new TUserModel();
+    $this->mMenu = new MMenuModel();
+    $this->msMenu = new MSubMenuModel();
+    $this->title = "Menu";
+    $this->route = "menu";
+    $this->role = session()->get('user_department');    
+    $this->tu_level = session()->get('tu_level');
+  }
+
+  public function index()
+  {
+    if ($this->role != "0000") {
+        return view('errors/html/error_404');
+      }
+      $data = [
+        'title' => $this->title, 
+        'menu' => $this->mMenu->getAllMenu(),             
+      ];
+      return view('pages/master/menu/menu', $data);
+  }
+
+  public function add(){
+    $data = [
+      'title' => $this->title,
+    ];
+    return view('pages/master/menu/addMenu', $data);
+  }
+
+  public function addMenu()
+  {
+    $m_name = $this->request->getPost('m_name');
+    $m_url = $this->request->getPost('m_url');
+    $m_icon = $this->request->getPost('m_icon');
+    $m_class = $this->request->getPost('m_class');
+
+    $this->mMenu->insert([
+        'm_name' => $m_name,
+        'm_url' => $m_url,
+        'm_icon' => $m_icon,
+        'm_class' => $m_class,
+    ]);
+
+    return redirect()->to('menu');
+  }
+
+  public function update($id)
+  {
+    $data = [
+      'title' => $this->title,
+      'menu' => $this->mMenu->find($id),
+    ];
+    return view('pages/master/menu/updateMenu', $data);
+  }
+
+  public function updateMenu($id)
+  {
+    $m_name = $this->request->getPost('m_name');
+    $m_url = $this->request->getPost('m_url');
+    $m_icon = $this->request->getPost('m_icon');
+    $m_class = $this->request->getPost('m_class');
+
+    $data = array(
+      'm_name' => $m_name,
+      'm_url' => $m_url,
+      'm_icon' => $m_icon,
+      'm_class' => $m_class,      
+    );
+    $this->mMenu->update($id, $data);
+    
+    return redirect()->to('menu');
+  }
+
+  public function getAllMenu()
+  {
+    $data = $this->mMenu->findAll();
+    return $this->response->setJSON($data);
+  }
+
+  public function getMenu($id)
+  {
+    $data = $this->mMenu->find($id);
+    return $this->response->setJSON($data);
+  }
+
+  public function deleteMenu($id)
+  {
+    $this->mMenu->delete($id);
+    return redirect()->to('menu');
+  }
+}

@@ -90,9 +90,21 @@ $routes->group('user', ['filter' => 'auth'], function ($routes) {
 	$routes->post('deleteAkses/(:segment)', 'Master\User::deleteAkses/$1');
 });
 
+$routes->get('menu', 'Master\Menu::index');
+$routes->get('add', 'Master\Menu::add');
+$routes->get('update/(:segment)', 'Master\Menu::update/$1');
+$routes->post('addMenu', 'Master\Menu::addMenu');
+$routes->post('updateMenu/(:segment)', 'Master\Menu::updateMenu/$1');
+$routes->get('allMenu', 'Master\Menu::getAllMenu');
+$routes->get('delete/(:segment)', 'Master\Menu::deleteMenu/$1');
+$routes->post('delete/(:segment)', 'Master\Menu::deleteMenu/$1');
 
-
-
+$routes->post('addSubMenu/(:segment)', 'Master\SubMenu::addSubMenu/$1');
+$routes->post('updateSubMenu/(:segment)', 'Master\SubMenu::updateSubMenu/$1');
+$routes->get('allSubMenu', 'Master\SubMenu::getAllSubMenu');
+$routes->get('getSubMenu/(:segment)', 'Master\SubMenu::getSubMenu/$1');
+$routes->get('getMenuId/(:segment)', 'Master\SubMenu::getMenuId/$1');
+$routes->get('deleteSubMenu/(:segment)', 'Master\SubMenu::deleteSubMenu/$1');
 
 
 /*
