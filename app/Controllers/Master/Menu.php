@@ -18,6 +18,8 @@ class Menu extends BaseController
 
     protected $msMenu;
 
+    protected $submenu;
+
     protected $title;    
 
     protected $role;
@@ -28,6 +30,7 @@ class Menu extends BaseController
     $this->mMenu = new MMenuModel();
     $this->msMenu = new MSubMenuModel();
     $this->title = "Menu";
+    $this->submenu = "Submenu";
     $this->route = "menu";
     $this->role = session()->get('user_department');    
     $this->tu_level = session()->get('tu_level');
@@ -48,53 +51,71 @@ class Menu extends BaseController
   public function add(){
     $data = [
       'title' => $this->title,
+      'submenu' => $this->submenu,
     ];
     return view('pages/master/menu/addMenu', $data);
   }
 
   public function addMenu()
   {
-    $m_name = $this->request->getPost('m_name');
-    $m_url = $this->request->getPost('m_url');
-    $m_icon = $this->request->getPost('m_icon');
-    $m_class = $this->request->getPost('m_class');
-
-    $this->mMenu->insert([
-        'm_name' => $m_name,
-        'm_url' => $m_url,
-        'm_icon' => $m_icon,
-        'm_class' => $m_class,
-    ]);
-
-    return redirect()->to('menu');
-  }
+      $m_name = $this->request->getPost('m_name');
+      $m_url = $this->request->getPost('m_url');
+      $m_icon = $this->request->getPost('m_icon');
+      $m_class = $this->request->getPost('m_class');
+      $cabang = $this->request->getPost('cabang');
+  
+      $this->mMenu->insert([
+          'm_name' => $m_name,
+          'm_url' => $m_url,
+          'm_icon' => $m_icon,
+          'm_class' => $m_class,
+      ]);
+  
+      $menu = $this->mMenu->where('m_name', $m_name)->first();
+      $menu_id = $menu['m_id'];
+  
+      if ($cabang == 'iya') {
+          return redirect()->to('submenu/' . $menu_id);
+      }
+  
+      return redirect()->to('menu');
+  }  
 
   public function update($id)
   {
     $data = [
       'title' => $this->title,
       'menu' => $this->mMenu->find($id),
+      'msMenu' => $this->msMenu->where('ms_menu_id', $id)->findAll(),
+      'submenu' => $this->submenu,
     ];
     return view('pages/master/menu/updateMenu', $data);
   }
 
   public function updateMenu($id)
   {
-    $m_name = $this->request->getPost('m_name');
-    $m_url = $this->request->getPost('m_url');
-    $m_icon = $this->request->getPost('m_icon');
-    $m_class = $this->request->getPost('m_class');
-
-    $data = array(
-      'm_name' => $m_name,
-      'm_url' => $m_url,
-      'm_icon' => $m_icon,
-      'm_class' => $m_class,      
-    );
-    $this->mMenu->update($id, $data);
-    
-    return redirect()->to('menu');
+      $m_name = $this->request->getPost('m_name');
+      $m_url = $this->request->getPost('m_url');
+      $m_icon = $this->request->getPost('m_icon');
+      $m_class = $this->request->getPost('m_class');
+      $cabang = $this->request->getPost('cabang');
+  
+      $data = [
+          'm_name' => $m_name,
+          'm_url' => $m_url,
+          'm_icon' => $m_icon,
+          'm_class' => $m_class,
+      ];
+  
+      $this->mMenu->update($id, $data);
+  
+      if ($cabang == 'iya') {
+          return redirect()->to('submenu/' . $id);
+      }
+  
+      return redirect()->to('update/' . $id);
   }
+  
 
   public function getAllMenu()
   {

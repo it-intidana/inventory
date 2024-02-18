@@ -19,6 +19,8 @@ class SubMenu extends BaseController
 
     protected $title;    
 
+    protected $submenu;
+
     protected $role;
 
     public function __construct()
@@ -27,26 +29,32 @@ class SubMenu extends BaseController
     $this->mMenu = new MMenuModel();
     $this->msMenu = new MSubMenuModel();    
     $this->title = "User";
+    $this->submenu = "Submenu";
     $this->route = "user";
     $this->role = session()->get('user_department');    
     $this->tu_level = session()->get('tu_level');
   }
 
-  public function index()
+  public function index($id)
   {
+    $menu = $this->mMenu->find($id);
+    if (!$menu) {          
+      return redirect()->back()->with('error', 'menu not found.');
+  }
     if ($this->role != "0000") {
         return view('errors/html/error_404');
       }
       $data = [
-        'title' => $this->title, 
-        'menu' => $this->mMenu->getAllMenu(),             
+        'title' => $this->title,         
+        'menu' => $menu,
+        'submenu' => $this->submenu,           
       ];
       return view('pages/master/menu/submenu', $data);
   }
 
   public function addSubMenu($id)
   {
-      $menu = $this->msMenu->find($id);
+      $menu = $this->mMenu->find($id);
       if (!$menu) {          
           return redirect()->back()->with('error', 'menu not found.');
       }
@@ -64,8 +72,21 @@ class SubMenu extends BaseController
       ];
   
       $this->msMenu->insert($data);
-      // return redirect()->to('menu');
-      return $this->response->setJSON($data);
+      return redirect()->to('update/' . $id);      
+  }
+
+  public function updateSub($id)
+  {
+    $menu = $this->msMenu->find($id);
+    if (!$menu) {          
+        return redirect()->back()->with('error', 'menu not found.');
+    }
+    $data = [
+      'title' => $this->title,
+      'menu' => $menu,      
+      'submenu' => $this->submenu,
+    ];
+    return view('pages/master/menu/updateSub', $data);
   }
 
   public function updateSubMenu($id)
@@ -83,8 +104,7 @@ class SubMenu extends BaseController
       'ms_class' => $ms_class,      
     );
     $this->msMenu->update($id, $data);
-    // return redirect()->to('menu');
-    return $this->response->setJSON($data);
+    return redirect()->to('menu');    
   }
 
   public function getMenuId($id)

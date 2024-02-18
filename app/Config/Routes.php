@@ -101,10 +101,13 @@ $routes->post('delete/(:segment)', 'Master\Menu::deleteMenu/$1');
 
 $routes->post('addSubMenu/(:segment)', 'Master\SubMenu::addSubMenu/$1');
 $routes->post('updateSubMenu/(:segment)', 'Master\SubMenu::updateSubMenu/$1');
+$routes->get('submenu/(:segment)', 'Master\SubMenu::index/$1');
+$routes->get('updateSub/(:segment)', 'Master\SubMenu::updateSub/$1');
 $routes->get('allSubMenu', 'Master\SubMenu::getAllSubMenu');
 $routes->get('getSubMenu/(:segment)', 'Master\SubMenu::getSubMenu/$1');
 $routes->get('getMenuId/(:segment)', 'Master\SubMenu::getMenuId/$1');
 $routes->get('deleteSubMenu/(:segment)', 'Master\SubMenu::deleteSubMenu/$1');
+$routes->post('deleteSubMenu/(:segment)', 'Master\SubMenu::deleteSubMenu/$1');
 
 
 /*
