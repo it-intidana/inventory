@@ -18,10 +18,6 @@ class MSubMenu extends Migration
                 'type' => 'varchar',
                 'constraint' => 255
             ],
-            'ms_class' => [
-                'type' => 'varchar',
-                'constraint' => 255,
-            ],
             'ms_url' => [
                 'type' => 'varchar',
                 'constraint' => 255,

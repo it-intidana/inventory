@@ -21,11 +21,7 @@ class MMenu extends Migration
             'm_url' => [
                 'type' => 'varchar',
                 'constraint' => 255,
-            ],
-            'm_class' => [
-                'type' => 'varchar',
-                'constraint' => 255,
-            ],
+            ],            
             'm_icon' => [
                 'type' => 'varchar',
                 'constraint' => 255,

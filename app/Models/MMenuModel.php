@@ -14,7 +14,7 @@ class MMenuModel extends Model
     protected $returnType       = 'array';
     protected $useSoftDeletes   = false;
     protected $protectFields    = true;
-    protected $allowedFields    = ['m_name', 'm_url', 'm_icon', 'm_class'];
+    protected $allowedFields    = ['m_name', 'm_url', 'm_icon',];
 
     // Dates
     protected $useTimestamps = false;
@@ -42,7 +42,7 @@ class MMenuModel extends Model
     public function getAllMenu()
     {
         return $this->db->table('m_menu')
-        ->select('m_id, m_name, m_url, m_icon, m_class')
+        ->select('m_id, m_name, m_url, m_icon,')
         ->get()->getResultArray();
     }
 
@@ -50,7 +50,7 @@ class MMenuModel extends Model
     {
         return $this->db->table('m_sub_menu')
             ->join('m_menu', 'm_menu.m_id = m_sub_menu.ms_menu_id')
-            ->select('ms_id, ms_name, ms_class, ms_url, ms_menu_id')
+            ->select('ms_id, ms_name, ms_url, ms_menu_id')
             ->where('m_sub_menu.ms_menu_id', $id)
             ->get()->getResultArray();
     }

@@ -14,7 +14,7 @@ class MSubMenuModel extends Model
     protected $returnType = 'array';
     protected $useSoftDeletes = false;
     protected $protectFields = true;
-    protected $allowedFields = ['ms_name', 'ms_url', 'ms_menu_id', 'm_class'];
+    protected $allowedFields = ['ms_name', 'ms_url', 'ms_menu_id'];
 
     // Dates
     protected $useTimestamps = false;
@@ -23,12 +23,20 @@ class MSubMenuModel extends Model
     protected $updatedField = 'updated_at';
     protected $deletedField = 'deleted_at';
 
-    public function getSubMenuByMenuId($menuId)
+    public function getSubMenuByMenuId($id)
     {
         return $this->db->table('m_sub_menu')
             ->join('m_menu', 'm_menu.m_id = m_sub_menu.ms_menu_id')
-            ->select('ms_id, ms_name, ms_class, ms_url, ms_menu_id')
-            ->where('m_sub_menu.ms_menu_id', $menuId)
+            ->select('ms_id, ms_name, ms_url, ms_menu_id')
+            ->where('m_sub_menu.ms_menu_id', $id)
+            ->get()->getResultArray();
+    }
+
+    public function getAllSubmenu()
+    {
+        return $this->db->table('m_sub_menu')
+            ->join('m_menu', 'm_menu.m_id = m_sub_menu.ms_menu_id')
+            ->select('ms_id, ms_name, ms_url, ms_menu_id')
             ->get()->getResultArray();
     }
 }

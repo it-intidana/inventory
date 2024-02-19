@@ -36,12 +36,6 @@
               </div>               
             </div>
             <div class="col-lg-6 mt-4">              
-              <div class="mb-3 row">
-                <label for="ms_class" class="col-sm-3 col-form-label text-end">Submenu Class</label>
-                <div class="col-sm-8">
-                  <input class="form-control" type="text" id="ms_class" name="ms_class" value="<?= set_value('ms_class') ?>" placeholder="Masukkan Submenu Class" >
-                </div>
-              </div>
             </div>
 
           </div>

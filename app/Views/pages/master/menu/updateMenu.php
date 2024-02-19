@@ -50,13 +50,7 @@
                     placeholder="Masukkan Menu Icon">
                 </div>
               </div>
-              <div class="mb-3 row">
-                <label for="m_class" class="col-sm-3 col-form-label text-end">Menu Class</label>
-                <div class="col-sm-9">
-                  <input class="form-control" type="text" id="m_class" name="m_class" value="<?= $menu['m_class'] ?>"
-                    placeholder="Masukkan Menu Class">
-                </div>
-              </div>
+
             </div>
           </div>
         </div>
@@ -81,8 +75,7 @@
               <tr>
                 <th>No</th>
                 <th>Nama Submenu</th>
-                <th>Url Submenu</th>
-                <th>Class Submenu</th>
+                <th>Url Submenu</th>                
                 <th>Aksi</th>
               </tr>
             </thead>
@@ -92,8 +85,7 @@
                 <tr>
                   <td><?= $no++ ?></td>
                   <td><?= $item['ms_name'] ?></td>
-                  <td><?= $item['ms_url'] ?></td>
-                  <td><?= $item['ms_class'] ?></td>                  
+                  <td><?= $item['ms_url'] ?></td>                                
                   <td>
                   <a href="<?= base_url('updateSub/' . $item['ms_id']) ?>" class="btn btn-sm btn-warning">Update Submenu</a>
                   <a href="<?= base_url('deleteSubMenu/' . $item['ms_id']) ?>" class="btn btn-sm btn-danger">Hapus Submenu</a>

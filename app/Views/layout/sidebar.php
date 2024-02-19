@@ -39,8 +39,7 @@
                 echo '<ul class="nav flex-column">';
                 foreach ($subMenus as $subMenu) {
                     echo '<li class="nav-item">';
-                    echo '<a class="nav-link" href="' . base_url($subMenu['ms_url']) . '">';
-                    echo '<i class="' . $subMenu['ms_class'] . '"></i>';
+                    echo '<a class="nav-link" href="' . base_url($subMenu['ms_url']) . '">';                    
                     echo '<span>' . $subMenu['ms_name'] . '</span>';
                     echo '</a>';
                     echo '</li>';

@@ -45,12 +45,6 @@
                   <input class="form-control" type="text" id="m_icon" name="m_icon" value="<?= set_value('m_icon') ?>" placeholder="Masukkan Menu Icon" >
                 </div>
               </div>
-              <div class="mb-3 row">
-                <label for="m_class" class="col-sm-3 col-form-label text-end">Menu Class</label>
-                <div class="col-sm-8">
-                  <input class="form-control" type="text" id="m_class" name="m_class" value="<?= set_value('m_class') ?>" placeholder="Masukkan Menu Class" >
-                </div>
-              </div>
             </div>
 
           </div>

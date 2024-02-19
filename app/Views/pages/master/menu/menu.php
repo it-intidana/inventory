@@ -29,8 +29,7 @@
                 <th>No</th>
                 <th>Menu Name</th>
                 <th>Menu Url</th>
-                <th>Menu Icon</th>
-                <th>Menu Class</th>                
+                <th>Menu Icon</th>                
                 <th>Aksi</th>
               </tr>
             </thead>
@@ -41,8 +40,7 @@
                   <td><?= $no++ ?></td>
                   <td><?= $item['m_name'] ?></td>
                   <td><?= $item['m_url'] ?></td>
-                  <td><?= $item['m_icon'] ?></td>
-                  <td><?= $item['m_class'] ?></td>                  
+                  <td><?= $item['m_icon'] ?></td>                  
                   <td>
                     <a href="<?= base_url('update/' . $item['m_id']) ?>" class="btn btn-sm btn-info">Update Menu</a>
                     <a href="<?= base_url('delete/' . $item['m_id']) ?>" class="btn btn-sm btn-danger">Delete Menu</a>

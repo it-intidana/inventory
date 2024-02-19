@@ -61,14 +61,12 @@ class SubMenu extends BaseController
   
       $ms_name = $this->request->getPost('ms_name');
       $ms_url = $this->request->getPost('ms_url');
-      $ms_menu_id = $id;
-      $ms_class = $this->request->getPost('ms_class');
+      $ms_menu_id = $id;      
   
       $data = [
           'ms_name' => $ms_name,
           'ms_url' => $ms_url,
-          'ms_menu_id' => $ms_menu_id,
-          'ms_class' => $ms_class,
+          'ms_menu_id' => $ms_menu_id,          
       ];
   
       $this->msMenu->insert($data);
@@ -96,12 +94,10 @@ class SubMenu extends BaseController
         return redirect()->back()->with('error', 'menu not found.');
     }
     $ms_name = $this->request->getPost('ms_name');
-    $ms_url = $this->request->getPost('ms_url');
-    $ms_class = $this->request->getPost('ms_class');
+    $ms_url = $this->request->getPost('ms_url');    
     $data = array(
       'ms_name' => $ms_name,
-      'ms_url' => $ms_url,
-      'ms_class' => $ms_class,      
+      'ms_url' => $ms_url,      
     );
     $this->msMenu->update($id, $data);
     return redirect()->to('menu');    

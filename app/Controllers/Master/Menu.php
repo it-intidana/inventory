@@ -60,15 +60,13 @@ class Menu extends BaseController
   {
       $m_name = $this->request->getPost('m_name');
       $m_url = $this->request->getPost('m_url');
-      $m_icon = $this->request->getPost('m_icon');
-      $m_class = $this->request->getPost('m_class');
+      $m_icon = $this->request->getPost('m_icon');      
       $cabang = $this->request->getPost('cabang');
   
       $this->mMenu->insert([
           'm_name' => $m_name,
           'm_url' => $m_url,
-          'm_icon' => $m_icon,
-          'm_class' => $m_class,
+          'm_icon' => $m_icon,          
       ]);
   
       $menu = $this->mMenu->where('m_name', $m_name)->first();
@@ -96,15 +94,13 @@ class Menu extends BaseController
   {
       $m_name = $this->request->getPost('m_name');
       $m_url = $this->request->getPost('m_url');
-      $m_icon = $this->request->getPost('m_icon');
-      $m_class = $this->request->getPost('m_class');
+      $m_icon = $this->request->getPost('m_icon');      
       $cabang = $this->request->getPost('cabang');
   
       $data = [
           'm_name' => $m_name,
           'm_url' => $m_url,
-          'm_icon' => $m_icon,
-          'm_class' => $m_class,
+          'm_icon' => $m_icon,          
       ];
   
       $this->mMenu->update($id, $data);
