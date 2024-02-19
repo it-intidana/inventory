@@ -3,10 +3,14 @@
 namespace App\Controllers\Master;
 
 use App\Controllers\BaseController;
+
+use App\Models\MMenuModel;
+use App\Models\MSubMenuModel;
 use App\Models\PBranchModel;
 use App\Models\PCommonModel;
 use App\Models\TUserModel;
 use App\Models\TAksesModel;
+use App\Models\TPermission;
 
 use CodeIgniter\API\ResponseTrait;
 
@@ -18,9 +22,13 @@ class User extends BaseController
   protected $tDepartment;
   protected $pBranch;
   protected $tAkses;
+  protected $mMenu;
+  protected $msMenu;
   protected $role;
   protected $title;
   protected $route;
+
+  protected $tPermission;
 
   public function __construct()
   {
@@ -28,9 +36,12 @@ class User extends BaseController
     $this->tDepartment = new PCommonModel();
     $this->pBranch = new PBranchModel();
     $this->tAkses = new TAksesModel();
+    $this->tPermission = new TPermission();
+    $this->mMenu = new MMenuModel();
+    $this->msMenu = new MSubMenuModel();
     $this->title = "User";
     $this->route = "user";
-    $this->role = session()->get('user_department');    
+    $this->role = session()->get('user_department');
     $this->tu_level = session()->get('tu_level');
   }
 
@@ -249,64 +260,64 @@ class User extends BaseController
         'department' => $this->tDepartment->getAllDepartment(),
         'title' => $this->title,
         'cabang' => $this->pBranch->getAllBranchName(),
-        'users' => $this->tAkses->getUserAccess($id)
+        'users' => $this->tAkses->getUserAccess($id),
+        'permission' => $this->tPermission->getPermission($id)
       );
       return view('pages/master/user/akses', $data);
     }
     return view('errors/html/error_404');
   }
-  
+
   public function beriAkses($id)
   {
-      if ($this->role != "0000") {
-          return view('errors/html/error_404');
-      }
-        
-      if ($this->request->getMethod() === 'post') {
-          return $this->addAkses($id);
-      }
-        
-      $data = [
-          'title' => $this->title,
-          'user' => $this->tUser->find($id),
-          'department' => $this->tDepartment->getAllDepartment(),      
-          'level' => $this->tDepartment->getAllLevel(),
-      ];
-  
-      return view('pages/master/user/addAkses', $data);
+    if ($this->role != "0000") {
+      return view('errors/html/error_404');
+    }
+
+    if ($this->request->getMethod() === 'post') {
+      return $this->addAkses($id);
+    }
+
+    $data = [
+      'title' => $this->title,
+      'user' => $this->tUser->find($id),
+      'department' => $this->tDepartment->getAllDepartment(),
+      'level' => $this->tDepartment->getAllLevel(),
+      'menu' => $this->mMenu->getAllMenu(),
+      // 'submenu' => $this->msMenu->getSubMenuByMenuId($this->request->getPost('menu')),
+      'submenu' => $this->msMenu->getAllSubmenu(),
+    ];
+
+    return view('pages/master/user/addAkses', $data);
   }
-  
+
+
   public function addAkses($id)
-  {      
-      $user = $this->tUser->find($id);
-      if (!$user) {          
-          return redirect()->back()->with('error', 'User not found.');
-      }
-  
-      // Mendapatkan data ta_karyawan berdasarkan ta_user_id      
-      $ta_karyawan = $user['tu_nama'];
-  
-      // Mendapatkan data ta_department berdasarkan ta_department_id
-      $ta_department_id = $this->request->getPost('department');
-      $ta_department = $this->tDepartment->find($ta_department_id)['pc_descrip'];
-  
-      $ta_level = $this->request->getPost('level');
-        
-      if ($this->request->getMethod() === 'post') {          
-          $formData = [
-              'ta_karyawan' => $ta_karyawan,
-              'ta_department' => $ta_department,
-              'ta_department_id' => $ta_department_id,
-              'ta_level' => $ta_level,
-              'ta_user_id' => $id, 
-          ];          
-          $this->tAkses->insert($formData);      
-          $userData = $this->tAkses->find($id);
-          $userId = $userData['ta_user_id'];    
-          return redirect()->to(base_url('user/permission'))->with('success', 'Data akses berhasil disimpan.');
-      }      
+  {
+    $user = $this->tUser->find($id);
+    if (!$user) {
+      return redirect()->back()->with('error', 'User not found.');
+    }
+
+    $tp_department_id = $this->request->getPost('department');
+    $tp_menu_id = $this->request->getPost('menu');
+    $tp_submenu_id = $this->request->getPost('submenu');
+    $tp_level_id = $this->request->getPost('level');
+
+    if ($this->request->getMethod() === 'post') {
+      $formData = [
+        'tp_department_id' => $tp_department_id,
+        'tp_menu_id' => $tp_menu_id,
+        'tp_submenu_id' => $tp_submenu_id,
+        'tp_level_id' => $tp_level_id,
+        'tp_user_id' => $id,
+      ];
+      $this->tPermission->insert($formData);
+      $userData = $this->tPermission->find($id);
+      return redirect()->to(base_url('user/permission'))->with('success', 'Data akses berhasil disimpan.');
+    }
   }
-  
+
 
   public function getAkses($id)
   {
@@ -328,51 +339,55 @@ class User extends BaseController
 
   public function ubahAkses($id)
   {
-    
-      if ($this->role != "0000") {
-          return view('errors/html/error_404');
-      }
-        
-      if ($this->request->getMethod() === 'post') {
-          return $this->updateAkses($id);
-      }
-        
-      $data = [
-          'title' => $this->title,
-          'user' => $this->tUser->find($id),
-          'access' => $this->tAkses->find($id),
-          'akses' =>$this->tAkses->getUserAccess($id),
-          'department' => $this->tDepartment->getAllDepartment(),      
-          'level' => $this->tDepartment->getAllLevel(),
-      ];
-  
-      return view('pages/master/user/updateAkses', $data);
+
+    if ($this->role != "0000") {
+      return view('errors/html/error_404');
+    }
+
+    if ($this->request->getMethod() === 'post') {
+      return $this->updateAkses($id);
+    }
+
+    $data = [
+      'title' => $this->title,
+      'user' => $this->tUser->find($id),
+      'department' => $this->tDepartment->getAllDepartment(),
+      'level' => $this->tDepartment->getAllLevel(),
+      'menu' => $this->mMenu->getAllMenu(),
+      // 'submenu' => $this->msMenu->getSubMenuByMenuId($this->request->getPost('menu')),
+      'submenu' => $this->msMenu->getAllSubmenu(),
+      'permission' => $this->tPermission->find($id),
+      'subsmenus' => $this->msMenu->find($id),
+    ];
+
+    return view('pages/master/user/updateAkses', $data);
   }
 
   public function updateAkses($id)
   {
-    $ta_department_id = $this->request->getPost('department');
-    $ta_department = $this->tDepartment->find($ta_department_id)['pc_descrip'];
-
-    $ta_level = $this->request->getPost('level');
+    $tp_department_id = $this->request->getPost('department');
+    $tp_menu_id = $this->request->getPost('menu');
+    $tp_submenu_id = $this->request->getPost('submenu');
+    $tp_level_id = $this->request->getPost('level');
 
     $data = array(
-      'ta_department' => $ta_department,
-      'ta_department_id' => $ta_department_id,
-      'ta_level' => $ta_level,
+      'tp_department_id' => $tp_department_id,
+        'tp_menu_id' => $tp_menu_id,
+        'tp_submenu_id' => $tp_submenu_id,
+        'tp_level_id' => $tp_level_id,        
     );
-    $this->tAkses->update($id, $data);
-    $userData = $this->tAkses->find($id);
-    $userId = $userData['ta_user_id'];
+    $this->tPermission->update($id, $data);
+    $userData = $this->tPermission->find($id);
+    $userId = $userData['tp_user_id'];
     return redirect()->to(base_url('user/akses/' . $userId))->with('success', 'Data akses berhasil disimpan.');
   }
 
   public function deleteAkses($id)
   {
-    $userData = $this->tAkses->find($id);
-    $userId = $userData['ta_user_id'];
-    $this->tAkses->delete($id);    
-    $script = "<script>window.location.href = '" . base_url('user/akses/' . $userId) . "';</script>";        
+    $userData = $this->tPermission->find($id);
+    $userId = $userData['tp_user_id'];
+    $this->tPermission->delete($id);
+    $script = "<script>window.location.href = '" . base_url('user/akses/' . $userId) . "';</script>";
     return $script;
   }
 

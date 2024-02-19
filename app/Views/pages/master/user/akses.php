@@ -82,20 +82,24 @@
               <tr>
                 <th>No</th>                
                 <th>Department</th>
+                <th>Menu</th>
+                <th>Submenu</th>
                 <th>Level</th>
                 <th>Aksi</th>
               </tr>
             </thead>
             <tbody>
             <?php $no = 1;
-    foreach ($users as $items) { ?>
+    foreach ($permission as $items) { ?>
         <tr>
             <td><?= $no++ ?></td>                  
-            <td><?= $items['ta_department'] ?></td>
-            <td><?= $items['ta_level'] ?></td> 
+            <td><?= $items['department_name'] ?></td>
+        <td><?= $items['menu_name'] ?></td> 
+        <td><?= $items['submenu_name'] ?></td>
+        <td><?= $items['level_name'] ?></td>
             <td>
-                <a href="<?= base_url('user/ubahAkses/' . $items['ta_id']) ?>" class="btn btn-info btn-sm">Update</a>
-                <a href="<?= base_url('user/deleteAkses/' . $items['ta_id']) ?>" class="btn btn-danger btn-sm">Delete</a>
+                <a href="<?= base_url('user/ubahAkses/' . $items['tp_id']) ?>" class="btn btn-info btn-sm">Update</a>
+                <a href="<?= base_url('user/deleteAkses/' . $items['tp_id']) ?>" class="btn btn-danger btn-sm">Delete</a>
             </td>                   
         </tr>
     <?php } ?>

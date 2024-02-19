@@ -20,7 +20,7 @@
             <div class="col-lg-6 mt-4">
               <div class="mb-3 row">
                 <label class="col-sm-3 col-form-label text-end">Department</label>
-                <div class="col-sm-9">
+                <div class="col-sm-8">
                   <select class="form-select" name="department">
                     <option selected disabled>-PILIH-</option>
                     <?php foreach ($department as $item) { ?>
@@ -30,11 +30,10 @@
                     <?php } ?>
                   </select>
                 </div>
-              </div>
-              <div class="col-lg-6 mt-4">
+              </div>              
                 <div class="mb-3 row">
                   <label class="col-sm-3 col-form-label text-end">Level</label>
-                  <div class="col-sm-9">
+                  <div class="col-sm-8">
                     <select class="form-select" name="level">
                       <option selected disabled>-PILIH-</option>
                       <?php foreach ($level as $item) { ?>
@@ -44,16 +43,46 @@
                     <?php } ?>
                     </select>
                   </div>
-                </div>
-              </div>                          
+                </div>                                        
             </div>
+
+            <div class="col-lg-6 mt-4">
+    <div class="mb-3 row">
+        <label class="col-sm-3 col-form-label text-end">Menu</label>
+        <div class="col-sm-9">
+            <select class="form-select" name="menu" id="menu">
+                <option selected disabled>-PILIH-</option>
+                <?php foreach ($menu as $item) { ?>
+                    <option value="<?= $item['m_id'] ?>" <?= set_select('menu', $item['m_id']) ?>>
+                        <?= $item['m_name'] ?>
+                    </option>
+                <?php } ?>
+            </select>
+        </div>
+    </div>    
+        <div class="mb-3 row">
+            <label class="col-sm-3 col-form-label text-end">Submenu</label>
+            <div class="col-sm-9">
+                <select class="form-select" name="submenu" id="submenu">
+                    <option selected disabled>-PILIH-</option>
+                    <?php foreach ($submenu as $item) { ?>
+                        <option value="<?= $item['ms_id'] ?>" <?= set_select('submenu', $item['ms_id']) ?>>
+                            <?= $item['ms_name'] ?>
+                        </option>
+                    <?php } ?>
+                </select>
+            </div>
+        </div>    
+</div>
+
           </div>
         </div>
       </div>
       <div class="col-sm-12 text-end">
         <button class="btn btn-primary px-4">Simpan</button>
-      </div>
+      </div>      
   </form>
 </div>
 </div>
+
 <?= $this->endSection() ?>

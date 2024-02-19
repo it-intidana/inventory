@@ -109,7 +109,6 @@ $routes->get('getMenuId/(:segment)', 'Master\SubMenu::getMenuId/$1');
 $routes->get('deleteSubMenu/(:segment)', 'Master\SubMenu::deleteSubMenu/$1');
 $routes->post('deleteSubMenu/(:segment)', 'Master\SubMenu::deleteSubMenu/$1');
 
-
 /*
  * --------------------------------------------------------------------
  * Additional Routing

@@ -23,6 +23,7 @@
           $menus = $menuModel->getAllMenu();
 
           foreach ($menus as $menu) {
+
             if ($menu['m_name'] == 'Dashboard') {
                 echo '<li class="menu-label mt-0 text-primary font-12 fw-semibold">M<span>ain</span><br><span class="font-10 text-secondary fw-normal"></span></li>';
             }
@@ -32,7 +33,8 @@
             echo '<li class="nav-item">';
             if ($subMenus = $subMenuModel->getSubMenuByMenuId($menu['m_id'])) {
                 echo '<a class="nav-link" href="#' . $menu['m_name'] . '" data-bs-toggle="collapse" role="button" aria-expanded="false" aria-controls="' . $menu['m_name'] . '">';
-                echo '<i class="' . $menu['m_icon'] . '"></i>';
+                echo '<i class=" ' . $menu['m_icon'] . '"></i>';                               
+
                 echo '<span>' . $menu['m_name'] . '</span>';
                 echo '</a>';
                 echo '<div class="collapse " id="' . $menu['m_name'] . '">';
@@ -68,3 +70,4 @@
     </div>
   </div>
 </div>
+     

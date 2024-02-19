@@ -26,4 +26,17 @@ class TAksesModel extends Model
         ->get()->getResultArray();
 }
 
+public function getPermission($id)
+{
+    return $this->db->table('t_permission')
+        ->join('m_menu AS menu', 'menu.m_id = t_permission.tp_menu_id')
+        ->join('m_sub_menu AS submenu', 'submenu.ms_id = t_permission.tp_submenu_id')
+        ->join('p_common AS department', 'department.pc_fieldcd = t_permission.tp_department_id')
+        ->join('p_common AS level', 'level.pc_fieldcd = t_permission.tp_level')
+        ->join('t_users', 't_users.tu_id = t_permission.tp_user_id')
+        ->where('t_permission.tp_user_id', $id)            
+        ->select('t_permission.tp_id, t_permission.tp_level, t_permission.tp_menu_id, t_permission.tp_submenu_id, level.pc_descrip as level, t_users.tu_id as tp_user_id')
+        ->get()->getResultArray();
+}
+
 }
