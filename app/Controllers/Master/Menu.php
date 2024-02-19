@@ -130,4 +130,6 @@ class Menu extends BaseController
     $this->mMenu->delete($id);
     return redirect()->to('menu');
   }
+
+  
 }

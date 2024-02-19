@@ -40,8 +40,7 @@ class MMenuModel extends Model
 
     public function getAllMenu()
     {
-        return $this->db->table('m_menu')
-            // ->join('p_common', 'p_common.pc_fieldcd = m_menu.m_module_id')
+        return $this->db->table('m_menu')            
             ->select('m_id, m_name, m_url, m_icon')
             ->get()->getResultArray();
     }    

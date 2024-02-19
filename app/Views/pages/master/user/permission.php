@@ -19,29 +19,38 @@
               <tr>
                 <th>No</th>
                 <th>Nama</th>
-                <th>User ID</th>
-                <th>Employee ID</th>
-                <th>Cabang</th>
                 <th>Divisi</th>
+                <th>Level</th>                
                 <th>Aksi</th>
               </tr>
             </thead>
             <tbody>
-              <?php $no = 1;
-              foreach ($users as $item) { ?>
-                <tr>
-                  <td><?= $no++ ?></td>
-                  <td><?= $item['tu_nama'] ?></td>
-                  <td><?= $item['tu_email'] ?></td>
-                  <td><?= $item['tu_employee_id'] ?></td>
-                  <td><?= $item['pb_brnnm'] ?></td>
-                  <td><?= $item['pc_descrip'] ?></td>
-                  <td>
-                    <a href="<?= base_url('user/akses/' . $item['tu_id']) ?>" class="btn btn-sm btn-warning">Beri Akses Permission</a>
-                </td>
-                </tr>
-              <?php } ?>
-            </tbody>
+    <?php $no = 1;
+    foreach ($users as $item) { ?>
+        <tr>
+            <td><?= $no++ ?></td>
+            <td><?= $item['tu_nama'] ?></td>
+            <td><?= $item['pc_descrip'] ?></td>
+            <td>
+                <?php 
+                $level_description = 0;
+                foreach ($level as $l) {
+                    if ($l['tu_id'] == $item['tu_id']) {
+                        $level_description = $l['tu_level_description'];
+                        break;
+                    }
+                }
+                echo $level_description ? $level_description : '-';
+                ?>
+            </td>
+            <td>
+                <a href="<?= base_url('user/akses/' . $item['tu_id']) ?>" class="btn btn-sm btn-warning">Beri Akses Permission</a>
+            </td>
+        </tr>
+    <?php } ?>
+</tbody>
+
+
           </table>
         </div>
       </div>

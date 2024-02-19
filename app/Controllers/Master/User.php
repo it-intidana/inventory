@@ -248,10 +248,12 @@ class User extends BaseController
     }
     $data = [
       'title' => $this->title,
-      'users' => $this->tUser->getAllUser(),
+      'users' => $this->tUser->getAllUser(),      
+      'level' => $this->tUser->getUserLevel(),      
     ];
     return view('pages/master/user/permission', $data);
   }
+
   public function akses($id)
   {
     if (session('user_id') == $id || $this->role == '0000') {
@@ -261,7 +263,8 @@ class User extends BaseController
         'title' => $this->title,
         'cabang' => $this->pBranch->getAllBranchName(),
         'users' => $this->tAkses->getUserAccess($id),
-        'permission' => $this->tPermission->getPermission($id)
+        'permission' => $this->tPermission->getPermission($id),
+        'level' => $this->tUser->getUserLevel(),      
       );
       return view('pages/master/user/akses', $data);
     }
@@ -283,9 +286,10 @@ class User extends BaseController
       'user' => $this->tUser->find($id),
       'department' => $this->tDepartment->getAllDepartment(),
       'level' => $this->tDepartment->getAllLevel(),
-      'menu' => $this->mMenu->getAllMenu(),
-      // 'submenu' => $this->msMenu->getSubMenuByMenuId($this->request->getPost('menu')),
-      'submenu' => $this->msMenu->getAllSubmenu(),
+      'menu' => $this->mMenu->getAllMenu(),      
+      // 'submenu' => $this->msMenu->getAllSubmenu(),
+      // 'submenu' => $this->msMenu->getSubMenuByMenuId($id),
+      'submenu' => $this->msMenu->getSubmenu($id),
     ];
 
     return view('pages/master/user/addAkses', $data);

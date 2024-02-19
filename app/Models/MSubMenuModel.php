@@ -32,6 +32,20 @@ class MSubMenuModel extends Model
             ->get()->getResultArray();
     }
 
+    public function getMenus($menuId)
+{
+    $submenus = $this->msMenu->getSubMenuByMenuId($menuId);    
+}
+
+public function getSubmenu($menuId)
+{
+    return $this->db->table('m_sub_menu')
+        ->where('ms_menu_id', $menuId)
+        ->select('ms_id, ms_name, ms_url, ms_menu_id')
+        ->get()->getResultArray();
+}
+
+
     public function getAllSubmenu()
     {
         return $this->db->table('m_sub_menu')
