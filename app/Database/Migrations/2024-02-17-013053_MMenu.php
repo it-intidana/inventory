@@ -29,6 +29,7 @@ class MMenu extends Migration
             'm_parent' => [
                 'type' => 'int',
                 'constraint' => 1,
+                'default' => 0
             ],
             'created_at' => [
                 'type' => 'datetime',
