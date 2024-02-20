@@ -14,9 +14,13 @@ class Tpermission extends Migration
             'constraint' => 11,
             'auto_incremenet' => true,
         ],
-        'tp_karyawan' => [
+        'tp_department_id' => [
             'type' => 'varchar',
             'constraint' => 255,            
+        ],
+        'tp_level_id' => [
+            'type' => 'varchar',
+            'constraint' => 255,
         ],
         'tp_menu' => [
             'type' => 'varchar',
@@ -35,10 +39,6 @@ class Tpermission extends Migration
             'constraint' => 255,            
         ],
         'tp_submenu_id' => [
-            'type' => 'varchar',
-            'constraint' => 255,            
-        ],
-        'tp_user_id' => [
             'type' => 'varchar',
             'constraint' => 255,            
         ],

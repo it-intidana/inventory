@@ -108,6 +108,8 @@ $routes->get('getSubMenu/(:segment)', 'Master\SubMenu::getSubMenu/$1');
 $routes->get('getMenuId/(:segment)', 'Master\SubMenu::getMenuId/$1');
 $routes->get('deleteSubMenu/(:segment)', 'Master\SubMenu::deleteSubMenu/$1');
 $routes->post('deleteSubMenu/(:segment)', 'Master\SubMenu::deleteSubMenu/$1');
+$routes->get('getDepartMenu/(:segment)/(:segment)', 'Master\User::getDepartmentLevel/$1/$2');
+
 
 /*
  * --------------------------------------------------------------------

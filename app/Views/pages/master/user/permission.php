@@ -17,8 +17,7 @@
           <table class="table" id="datatable_1">
             <thead class="thead-light">
               <tr>
-                <th>No</th>
-                <th>Nama</th>
+                <th>No</th>                
                 <th>Divisi</th>
                 <th>Level</th>                
                 <th>Aksi</th>
@@ -26,25 +25,13 @@
             </thead>
             <tbody>
     <?php $no = 1;
-    foreach ($users as $item) { ?>
+    foreach ($permission as $item) { ?>
         <tr>
             <td><?= $no++ ?></td>
-            <td><?= $item['tu_nama'] ?></td>
-            <td><?= $item['pc_descrip'] ?></td>
+            <td><?= $item['department'] ?></td>
+            <td><?= $item['level'] ?></td>
             <td>
-                <?php 
-                $level_description = 0;
-                foreach ($level as $l) {
-                    if ($l['tu_id'] == $item['tu_id']) {
-                        $level_description = $l['tu_level_description'];
-                        break;
-                    }
-                }
-                echo $level_description ? $level_description : '-';
-                ?>
-            </td>
-            <td>
-                <a href="<?= base_url('user/akses/' . $item['tu_id']) ?>" class="btn btn-sm btn-warning">Beri Akses Permission</a>
+                <a href="<?= base_url('user/akses/' . $item['tp_id']) ?>" class="btn btn-sm btn-warning">Beri Akses Permission</a>
             </td>
         </tr>
     <?php } ?>

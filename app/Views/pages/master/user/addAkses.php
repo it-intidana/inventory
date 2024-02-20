@@ -12,7 +12,9 @@
 
 <?= $this->include('layout/listErrors') ?>
 <div class="row">
-  <form action="<?= base_url('user/addAkses/' . $user['tu_id']) ?>" class="mb-4" method="POST">
+<?php $no = 1;
+    foreach ($permission as $items) { ?>
+  <form action="<?= base_url('user/addAkses/' . $items['tp_id']) ?>" class="mb-4" method="POST">
     <div class="col-lg-12">
       <div class="card">
         <div class="card-body">
@@ -48,7 +50,7 @@
                 </div>
               </div>
             </div>
-
+            <?php } ?>
           </div>
         </div>
       </div>
@@ -58,27 +60,5 @@
   </form>
 </div>
 </div>
-
-<script>
-  document.getElementById('menu').addEventListener('change', function() {
-    var menuId = this.value; // Ambil nilai m_id dari form menu
-    var submenuSelect = document.getElementById('submenu'); // Ambil elemen form submenu
-    submenuSelect.innerHTML = ''; // Kosongkan form submenu
-
-    // Kirim AJAX request untuk mendapatkan submenu berdasarkan menuId
-    fetch('/get-submenu/' + menuId)
-        .then(response => response.json())
-        .then(data => {
-            // Tambahkan opsi submenu ke form submenu
-            data.forEach(submenu => {
-                var option = document.createElement('option');
-                option.value = submenu.ms_id;
-                option.text = submenu.ms_name;
-                submenuSelect.appendChild(option);
-            });
-        });
-});
-
-</script>
 
 <?= $this->endSection() ?>

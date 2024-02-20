@@ -26,7 +26,7 @@ class Rekonsiliasi extends BaseController
     $this->employeeID = session()->get('employee_id');
     $this->title = "Core Banking & Mobile Banking";
     $this->route = "rekonsiliasi";
-    $this->userLevel = session()->get('tu_level');    
+    $this->userLevel = session()->get('tu_level');
   }
 
   public function index()
@@ -41,7 +41,7 @@ class Rekonsiliasi extends BaseController
 
   public function find()
   {
-    $level = $this->userLevel;    
+
     $validation = $this->validate([
       'tanggal_transaksi' => [
         'rules' => 'required',
@@ -50,9 +50,8 @@ class Rekonsiliasi extends BaseController
         ],
       ]
     ]);
-    // kasih akses
-    if($level == 507 || $level == 0) {
-if (!$validation) {
+
+    if (!$validation) {
       $data = [
         'route' => $this->route,
         'title' => $this->title,
@@ -66,7 +65,7 @@ if (!$validation) {
       $check_cb = $this->tCoreBanking->getDate($conv);
       $check_mb = $this->tMobileBanking->getDate($conv);
 
-      if ($check_mb ) {
+      if ($check_mb) {
         $data = [
           'same' => $this->tCoreBanking->getDataSame($conv),
           'na_cb' => $this->tCoreBanking->getDataNotFoundInCB($conv),
@@ -74,7 +73,7 @@ if (!$validation) {
           'route' => $this->route,
           'title' => $this->title,
         ];
-      // dd($data);
+        // dd($data);
 
         return view('pages/main/rekonsiliasi/result', $data);
       } else {
@@ -82,25 +81,16 @@ if (!$validation) {
         return redirect()->to(base_url($this->route));
       }
     }
-    } else {
-      return view('errors/html/error_404');
-    }
-    
+
   }
 
   public function import()
   {
-    $level = $this->userLevel;
-    // kasih akses 
-    if ($level == 505 || $level == 0) {
-      $data = [
+    $data = [
       'route' => $this->route,
       'title' => $this->title,
     ];
-      return view('pages/main/rekonsiliasi/import', $data);
-  } else {
-      return view('errors/html/error_404');
-  }
+    return view('pages/main/rekonsiliasi/import', $data);
   }
 
   public function save()
@@ -126,10 +116,7 @@ if (!$validation) {
       ]
     ]);
 
-    $level = $this->userLevel;
-    // kasih akses 
-    if ($level == 506 || $level == 0) {
- if (!$validation) {
+    if (!$validation) {
       return view('pages/main/rekonsiliasi/import', [
         'title' => $this->title,
         'route' => $this->route,
@@ -139,8 +126,8 @@ if (!$validation) {
       $cb_file = $this->request->getFile('core_banking');
       $mb_file = $this->request->getFile('mobile_banking');
 
-      $tanggal_transaksi = str_replace('/', '-',  $this->request->getVar('tanggal_transaksi'));
-      $date =  date("Y-m-d", strtotime($tanggal_transaksi));
+      $tanggal_transaksi = str_replace('/', '-', $this->request->getVar('tanggal_transaksi'));
+      $date = date("Y-m-d", strtotime($tanggal_transaksi));
 
       $ext = $mb_file->getClientExtension();
 
@@ -163,7 +150,7 @@ if (!$validation) {
 
       $cb_worksheet = $cb_spreadsheet->getActiveSheet();
       $lastRow = $cb_worksheet->getHighestRow();
-      $cb_range = 'A1:Q'.$lastRow;
+      $cb_range = 'A1:Q' . $lastRow;
       $cb_data = $cb_worksheet->rangeToArray($cb_range);
 
 
@@ -273,10 +260,7 @@ if (!$validation) {
       session()->setFlashdata('message', 'Data berhasil diimport');
       return redirect()->to(base_url('rekonsiliasi/import'));
     }
-    } else {
-      return view('errors/html/error_404');
-    }
-   
+
   }
 
   private function readAndInsertData($file, $date, $table, $column, $column_date)

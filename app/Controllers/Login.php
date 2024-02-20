@@ -36,17 +36,14 @@ class Login extends BaseController
         $pass = $data['tu_password'];
         $verify_pass = password_verify($password, $pass);
         if ($verify_pass) {
-            $id = $data['tu_id'];
-            $taAksesData = $this->tAkses->getUserAccess($id);
-            $ta_department_id = !empty($taAksesData) ? $taAksesData['ta_department_id'] : 'default_department_id';
+            $id = $data['tu_id'];            
 
             $ses_data = [
                 'user_id'  => $id,
                 'employee_id' => $data['tu_employee_id'],
                 'user_name'     => $data['tu_nama'],
                 'user_email'    => $data['tu_email'],
-                'user_cabang'    => $data['tu_kode_cabang'],
-                'user_akses'    => $ta_department_id,
+                'user_cabang'    => $data['tu_kode_cabang'],                
                 'user_department'    => $data['tu_department_id'],
                 'tu_level'      => $data['tu_level'],
                 'logged_in'     => TRUE
