@@ -32,17 +32,17 @@ class SubmenuSeeder extends Seeder
             [
                 'ms_name' => 'List User',
                 'ms_url' => 'user',
-                'ms_menu_id' => 5,                       
+                'ms_menu_id' => 6,                       
             ],
             [
                 'ms_name' => 'Register User',
                 'ms_url' => 'user/register',
-                'ms_menu_id' => 5,                       
+                'ms_menu_id' => 6,                       
             ],
             [
-                'ms_name' => 'Permission User',
-                'ms_url' => 'user/permission',
-                'ms_menu_id' => 5,                       
+                'ms_name' => 'Tidak ada Submenu',
+                'ms_url' => '#',
+                'ms_menu_id' => 9,                       
             ],
         ];
         
