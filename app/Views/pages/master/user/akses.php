@@ -104,6 +104,12 @@
 
 </div>
 </div>
+<script>
+  function refreshPage() {
+    window.location.reload();
+  }
+</script>
+
 <?= $this->endSection() ?>
 <?= $this->section('script') ?>
 <script src="<?= base_url(''); ?>/assets/plugins/datatables/simple-datatables.js"></script>

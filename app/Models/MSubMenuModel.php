@@ -23,6 +23,7 @@ class MSubMenuModel extends Model
     protected $updatedField = 'updated_at';
     protected $deletedField = 'deleted_at';
 
+    
     public function getSubMenuByMenuId($id)
     {
         return $this->db->table('m_sub_menu')
@@ -31,6 +32,27 @@ class MSubMenuModel extends Model
             ->where('m_sub_menu.ms_menu_id', $id)
             ->get()->getResultArray();
     }
+    public function getSubmenu($id)
+    {
+        $subMenus = $this->db->table('m_sub_menu')
+            ->join('m_menu', 'm_menu.m_id = m_sub_menu.ms_menu_id')
+            ->select('ms_id, ms_name, ms_url, ms_menu_id')
+            ->where('m_sub_menu.ms_menu_id', $id)
+            ->get()->getResultArray();
+    
+        // Jika tidak ada submenu yang terkait dengan menu tersebut, tambahkan opsi "Tidak ada Submenu"
+        if (empty($subMenus)) {
+            $subMenus[] = [
+                'ms_id' => 8, // ms_id untuk "Tidak ada Submenu"
+                'ms_name' => 'Tidak ada Submenu',
+                'ms_url' => '',
+                'ms_menu_id' => $id
+            ];
+        }
+    
+        return $subMenus;
+    }
+    
 
     public function getAllSubmenu()
     {

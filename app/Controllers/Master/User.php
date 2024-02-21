@@ -9,7 +9,6 @@ use App\Models\MSubMenuModel;
 use App\Models\PBranchModel;
 use App\Models\PCommonModel;
 use App\Models\TUserModel;
-use App\Models\TAksesModel;
 use App\Models\TPermission;
 
 use CodeIgniter\API\ResponseTrait;
@@ -21,7 +20,7 @@ class User extends BaseController
   protected $tUser;
   protected $tDepartment;
   protected $pBranch;
-  protected $tAkses;
+  
   protected $mMenu;
   protected $msMenu;
   protected $role;
@@ -34,8 +33,7 @@ class User extends BaseController
   {
     $this->tUser = new TUserModel();
     $this->tDepartment = new PCommonModel();
-    $this->pBranch = new PBranchModel();
-    $this->tAkses = new TAksesModel();
+    $this->pBranch = new PBranchModel();    
     $this->tPermission = new TPermission();
     $this->mMenu = new MMenuModel();
     $this->msMenu = new MSubMenuModel();
@@ -312,7 +310,7 @@ class User extends BaseController
     if ($this->request->getMethod() === 'post') {
       $tp_department_id = $perm['tp_department_id'];
       $tp_level_id = $perm['tp_level_id'];
-      $tp_menu_id = $perm['tp_menu_id'];
+      $tp_menu_id = $this->request->getPost('menu');
       $tp_submenu_id = $this->request->getPost('submenu');
 
       $formData = [
@@ -321,8 +319,7 @@ class User extends BaseController
         'tp_submenu_id' => $tp_submenu_id,
         'tp_level_id' => $tp_level_id,
       ];
-      $this->tPermission->insert($formData);
-      $userData = $this->tPermission->find($id);
+      $this->tPermission->insert($formData);      
       return redirect()->to(base_url('user/akses/' . $id));
     }
   }
@@ -372,10 +369,20 @@ class User extends BaseController
   }
 
   public function deleteAkses($id)
-  {
+  {    
     $this->tPermission->delete($id);
     $script = "<script>window.location.href = '" . base_url('user/permission') . "';</script>";
     return $script;
   }
 
+  public function getSub($id)
+  {
+    $subMenus = $this->msMenu->getSubmenu($id);
+
+    if (empty($subMenus)) {
+        return $this->failNotFound('No submenus found for the given menu id.');
+    }
+
+    return $this->respond($subMenus);
+}
 }

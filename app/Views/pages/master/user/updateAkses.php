@@ -12,7 +12,7 @@
 
 <?= $this->include('layout/listErrors') ?>
 <div class="row">
-<form action="<?= base_url('user/updateAkses/' . $user['tu_id']) ?>" class="mb-4" method="POST">
+<form action="<?= base_url('user/updateAkses/' . $permission['tp_id']) ?>" class="mb-4" method="POST">
     <div class="col-lg-12">
       <div class="card">
         <div class="card-body">
@@ -36,14 +36,15 @@
         <div class="mb-3 row">
             <label class="col-sm-3 col-form-label text-end">Submenu</label>
             <div class="col-sm-9">
-                <select class="form-select" name="submenu" id="submenu">
-                    <option selected disabled>-PILIH-</option>
-                    <?php foreach ($submenu as $item) { ?>
-                        <option value="<?= $item['ms_id'] ?>" <?= ($permission['tp_menu_id'] == $item['ms_id']) ? 'selected' : '' ?>>
-                            <?= $item['ms_name'] ?>
-                        </option>
-                    <?php } ?>
-                </select>
+            <select class="form-select" name="submenu" id="submenu">
+    <option selected disabled>-PILIH-</option>
+    <?php foreach ($submenu as $item) { ?>
+        <option value="<?= $item['ms_id'] ?>" <?= ($permission['tp_submenu_id'] == $item['ms_id']) ? 'selected' : '' ?>>
+            <?= $item['ms_name'] ?>
+        </option>
+    <?php } ?>
+</select>
+
             </div>        
     </div>
 </div>

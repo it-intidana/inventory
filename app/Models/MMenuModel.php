@@ -13,9 +13,8 @@ class MMenuModel extends Model
     protected $insertID         = 0;
     protected $returnType       = 'array';
     protected $useSoftDeletes   = false;
-    protected $protectFields    = true;
-    // protected $allowedFields    = ['m_name', 'm_url', 'm_icon', 'm_parent', 'm_module_id'];
-    protected $allowedFields    = ['m_name', 'm_url', 'm_icon', 'm_parent', 'm_module_id'];
+    protected $protectFields    = true;    
+    protected $allowedFields    = ['m_name', 'm_url', 'm_icon'];
 
     // Dates
     protected $useTimestamps = false;
