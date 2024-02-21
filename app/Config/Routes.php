@@ -155,8 +155,16 @@ $routes->get('room/meeting', 'Booking\MeetingRoom::index', ['filter' => 'auth'])
 $routes->group('room', ['filter' => 'auth'], function ($routes) {
 	$routes->post('request/save/(:segment)', 'Booking\MeetingRoom::storeRequest/$1');
 	$routes->get('request/(:segment)', 'Booking\MeetingRoom::request/$1');
+	$routes->get('detail/(:segment)', 'Booking\MeetingRoom::detail/$1');
 	$routes->post('update/(:segment)', 'Booking\MeetingRoom::update/$1');
 	$routes->get('list', 'Booking\MeetingRoom::listPeminjaman');
+	$routes->get('approval', 'Booking\MeetingRoom::approvalPeminjaman');
+	$routes->get('approval-form/(:segment)', 'Booking\MeetingRoom::formApproval/$1');
+	$routes->post('approval-save/(:segment)', 'Booking\MeetingRoom::approvalBooking/$1');
+	$routes->get('pengembalian', 'Booking\MeetingRoom::pengembalianRoom');
+	$routes->get('pengembalian-form/(:segment)', 'Booking\MeetingRoom::formPengembalian/$1');
+	$routes->post('pengembalian-save/(:segment)', 'Booking\MeetingRoom::approvalPengembalian/$1');
+
 });
 
 

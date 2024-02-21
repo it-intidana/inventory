@@ -11,6 +11,6 @@ class TMeetingRoomModel extends Model
 
     protected $useAutoIncrement = true;
     protected $allowedFields = [
-        'tmr_nama', 'tmr_lantai', 'tmr_seat', 'tmr_fasilitas'
+        'tmr_nama', 'tmr_lantai', 'tmr_seat', 'tmr_fasilitas', 'tmr_is_booked'
     ];
 }

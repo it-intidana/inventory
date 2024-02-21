@@ -135,7 +135,7 @@ class MeetingRoom extends BaseController
         }
 
         $log = [
-          'tpm_id' => $tpr_id,
+          'tpr_id' => $tpr_id,
           'tlpr_useride' => session()->get('user_name'),
           'tlpr_keterangan' => 'Request Pemakaian Ruangan'
         ];
@@ -248,6 +248,207 @@ class MeetingRoom extends BaseController
     } catch (\Exception $e) {
       log_message('error', $e->getMessage()); // Log the error
       session()->setFlashdata('error', 'Gagal menambahkan ruangan');
+      return redirect()->back();
+    }
+  }
+
+  public function detail($id)
+  {
+    $peminjam =  $this->tPeminjamRoom->findPeminjamRoom($id);
+    $data = [
+      'title' => $this->title,
+      'peminjam' => $peminjam,
+      'room' => $this->tMeetingRoom->find($peminjam['tmr_id']),
+      'histories' => $this->tLogPeminjamRoom->getAllLog($id),
+    ];
+    return view('pages/booking/meeting_room/detail', $data);
+  }
+
+  public function approvalPeminjaman()
+  {
+    $data = [
+      'title' => $this->title,
+      'peminjams' => $this->tPeminjamRoom->list_process(0),
+    ];
+    return view('pages/booking/meeting_room/approval/index', $data);
+  }
+
+  public function formApproval($id)
+  {
+    $data = [
+      'title' => $this->title,
+      'peminjam' => $this->tPeminjamRoom->findPeminjamRoom($id),
+    ];
+    return view('pages/booking/meeting_room/approval/create', $data);
+  }
+
+  public function approvalBooking($id)
+  {
+    helper(['form', 'url']);
+    $action = $this->request->getVar('action');
+
+
+    $peminjam_room = $this->tPeminjamRoom->findPeminjamRoom($id);
+    if (!$peminjam_room) {
+      session()->setFlashdata('error', 'Peminjam ruangan meeting tidak ditemukan');
+      return redirect()->back();
+    }
+
+    if ($action == 'A') {
+      $validation = $this->validate([
+        'actual_start' => [
+          'rules'  => 'required',
+          'errors' => [
+            'required' => 'Dari Tanggal harus diisi.'
+          ]
+        ],
+      ]);
+
+
+      if (!$validation) {
+        $data = [
+          'title' => $this->title,
+          'validation' => $this->validator,
+          'peminjam' => $this->tPeminjamRoom->findPeminjamRoom($id),
+        ];
+        session()->setFlashdata('error', 'Gagal melakukan approval peminjaman ruangan meeting');
+        return view('pages/booking/meeting_room/approval/create', $data);
+      }
+    }
+
+    try {
+      $db = \Config\Database::connect();
+      $db->transBegin();
+      $actual_start = date("Y-m-d H:i:s", strtotime(str_replace('/', '-', $this->request->getVar('actual_start'))));
+      $message = ($action == 'A') ? 'Approve' : 'Reject';
+      if ($action == 'A') {
+        $data = [
+          "tpr_actual_start" => $actual_start,
+          "tpr_progress" => 1,
+          "tpr_status" => 'Dipakai',
+        ];
+
+        $data_room = [
+          'tmr_is_booked' => 1,
+        ];
+
+        $this->tMeetingRoom->update($peminjam_room['tmr_id'], $data_room);
+      } else {
+        $data = [
+          "tpr_progress" => 1,
+          "tpr_status" => 'Reject',
+          "tpr_is_active" => 0,
+        ];
+      }
+
+      $this->tPeminjamRoom->update($id, $data);
+
+      $log = [
+        'tpr_id' => $id,
+        'tlpr_useride' => session()->get('user_name'),
+        'tlpr_keterangan' => $message . ' Peminjaman Ruangan'
+      ];
+
+      $this->tLogPeminjamRoom->insert($log);
+
+      $db->transCommit(); // Commit transaction
+      session()->setFlashdata('message', 'Berhasil melakukan ' . $message . ' peminjaman ruangan meeting');
+      return redirect()->to(base_url('room/approval'));
+    } catch (\Exception $e) {
+      $db->transRollback(); // rollback data
+      log_message('error', $e->getMessage()); // Log the error
+      session()->setFlashdata('error', 'Gagal melakukan approve peminjaman ruangan meeting');
+      return redirect()->back();
+    }
+  }
+
+  public function pengembalianRoom()
+  {
+    $data = [
+      'title' => $this->title,
+      'peminjams' => $this->tPeminjamRoom->list_process(1),
+    ];
+
+    return view('pages/booking/meeting_room/pengembalian/index', $data);
+  }
+
+  public function formPengembalian($id)
+  {
+    $data = [
+      'title' => $this->title,
+      'peminjam' => $this->tPeminjamRoom->findPeminjamRoom($id),
+    ];
+    return view('pages/booking/meeting_room/pengembalian/create', $data);
+  }
+
+  public function approvalPengembalian($id)
+  {
+    helper(['form', 'url']);
+    $action = $this->request->getVar('action');
+
+
+    $peminjam_room = $this->tPeminjamRoom->findPeminjamRoom($id);
+    if (!$peminjam_room) {
+      session()->setFlashdata('error', 'Peminjam ruangan meeting tidak ditemukan');
+      return redirect()->back();
+    }
+
+    if ($action == 'A') {
+      $validation = $this->validate([
+        'actual_end' => [
+          'rules'  => 'required',
+          'errors' => [
+            'required' => 'Selesai Pemakaian harus diisi.'
+          ]
+        ],
+      ]);
+
+
+      if (!$validation) {
+        $data = [
+          'title' => $this->title,
+          'validation' => $this->validator,
+          'peminjam' => $this->tPeminjamRoom->findPeminjamRoom($id),
+        ];
+        session()->setFlashdata('error', 'Gagal melakukan approval selesai ruangan meeting');
+        return view('pages/booking/meeting_room/pengembalian/create', $data);
+      }
+    }
+
+    try {
+      $db = \Config\Database::connect();
+      $db->transBegin();
+      $actual_end = date("Y-m-d H:i:s", strtotime(str_replace('/', '-', $this->request->getVar('actual_end'))));
+  
+      $data = [
+        "tpr_actual_end" => $actual_end,
+        "tpr_progress" => 2,
+        "tpr_status" => 'Selesai',
+        "tpr_is_active" => 0,
+      ];
+
+      $data_room = [
+        'tmr_is_booked' => 0,
+      ];
+
+      $this->tPeminjamRoom->update($id, $data);
+      $this->tMeetingRoom->update($peminjam_room['tmr_id'], $data_room);
+
+      $log = [
+        'tpr_id' => $id,
+        'tlpr_useride' => session()->get('user_name'),
+        'tlpr_keterangan' => 'Approval Selesai Pemakaian Ruangan'
+      ];
+
+      $this->tLogPeminjamRoom->insert($log);
+
+      $db->transCommit(); // Commit transaction
+      session()->setFlashdata('message', 'Berhasil melakukan approval selesai pemakaian ruangan meeting');
+      return redirect()->to(base_url('room/pengembalian'));
+    } catch (\Exception $e) {
+      $db->transRollback(); // rollback data
+      log_message('error', $e->getMessage()); // Log the error
+      session()->setFlashdata('error', 'Gagal melakukan approval selesai pemakaian ruangan meeting');
       return redirect()->back();
     }
   }

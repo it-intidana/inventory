@@ -26,6 +26,14 @@ class BookingMobil extends BaseController
     $this->route = "booking-mobil";
   }
 
+  public function findRequest(){
+    $start_date = date("Y-m-d H:i:s", strtotime(str_replace('/', '-', $this->request->getVar('start_date'))));
+    $end_date = date("Y-m-d H:i:s", strtotime(str_replace('/', '-', $this->request->getVar('end_date'))));
+
+    $peminjam = $this->tPeminjamMobil->getAvailableCar($start_date, $end_date);
+    dd($peminjam);
+  }
+
   public function index()
   {
     $data = [
@@ -50,7 +58,6 @@ class BookingMobil extends BaseController
       'title' => $this->title,
       'peminjam' => $this->tPeminjamMobil->find_peminjam_mobil($id),
       'histories' => $this->tLogPeminjamMobil->get_all_log_peminjam($id),
-      'list_peminjams' => $this->tPeminjamMobil->getAllListPeminjamanMobil($id),
     ];
     return view('pages/main/booking_mobil/detail', $data);
   }
