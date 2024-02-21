@@ -33,6 +33,16 @@
                     </select>
                   </div>
                 </div>
+                <div class="mb-3 row">
+                <label for="cabang" class="col-sm-3 col-form-label text-end">Tambah Submenu?</label>
+                <div class="col-sm-8">
+                  <select class="form-select" name="cabang" id="cabang">
+                    <option disabled selected>-PILIH-</option>
+                      <option value="iya">IYA</option>                    
+                      <option value="tidak">TIDAK</option>
+                  </select> 
+                </div>
+              </div>   
               </div>
 
               <div class="col-lg-6 mt-4">
@@ -60,19 +70,16 @@
 document.getElementById('menu').addEventListener('change', function () {
   var menuId = this.value;
   var submenuSelect = document.getElementById('submenu');
-  submenuSelect.innerHTML = ''; // Kosongkan opsi submenu
-
-  // Ambil submenu berdasarkan menu yang dipilih
+  submenuSelect.innerHTML = ''; 
   fetch('http://localhost:8080/getSub/' + menuId)
     .then(response => response.json())
     .then(data => {
       if (data.length === 0) {        
         var optionNone = document.createElement('option');
-        optionNone.value = 8; // ms_id
+        optionNone.value = 8;
         optionNone.text = 'Tidak ada Submenu';
         submenuSelect.appendChild(optionNone);
-      } else {
-        // Jika ada submenu, tambahkan submenu ke dalam elemen `select`
+      } else {        
         data.forEach(submenu => {
           var option = document.createElement('option');
           option.value = submenu.ms_id;

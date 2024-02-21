@@ -2,7 +2,16 @@
 <?= $this->section('content') ?>
 <div class="row">
   <div class="page-title-box">
-    <h4 class="page-title"><?= $title ?></h4>
+    <h4 class="page-title"><?= $akses ?></h4>
+  </div>
+</div>
+<div class="row">
+  <div class="col-lg-12">
+    <div class="d-flex justify-content-between mb-3">
+      <div class="align-self-center">
+        <a class="btn btn-sm btn-primary" href="<?= base_url('addDepartment') ?>">Tambah Divisi Level</a>
+      </div>
+    </div>
   </div>
 </div>
 <div class="row">
@@ -10,7 +19,7 @@
   <div class="col-12">
     <div class="card">
       <div class="card-header">
-        <h4 class="card-title">List <?= $title ?></h4>
+        <h4 class="card-title">List <?= $akses ?></h4>
       </div>
       <div class="card-body">
         <div class="table-responsive">

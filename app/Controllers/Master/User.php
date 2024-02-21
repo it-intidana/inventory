@@ -20,7 +20,7 @@ class User extends BaseController
   protected $tUser;
   protected $tDepartment;
   protected $pBranch;
-  
+
   protected $mMenu;
   protected $msMenu;
   protected $role;
@@ -33,11 +33,12 @@ class User extends BaseController
   {
     $this->tUser = new TUserModel();
     $this->tDepartment = new PCommonModel();
-    $this->pBranch = new PBranchModel();    
+    $this->pBranch = new PBranchModel();
     $this->tPermission = new TPermission();
     $this->mMenu = new MMenuModel();
     $this->msMenu = new MSubMenuModel();
     $this->title = "User";
+    $this->akses = "Akses";
     $this->route = "user";
     $this->role = session()->get('user_department');
     $this->tu_level = session()->get('tu_level');
@@ -245,7 +246,7 @@ class User extends BaseController
       return view('errors/html/error_404');
     }
     $data = [
-      'title' => $this->title,
+      'akses' => $this->akses,
       'permission' => $this->tPermission->getPermission(),
     ];
     return view('pages/master/user/permission', $data);
@@ -312,6 +313,7 @@ class User extends BaseController
       $tp_level_id = $perm['tp_level_id'];
       $tp_menu_id = $this->request->getPost('menu');
       $tp_submenu_id = $this->request->getPost('submenu');
+      $cabang = $this->request->getPost('cabang');
 
       $formData = [
         'tp_department_id' => $tp_department_id,
@@ -319,7 +321,7 @@ class User extends BaseController
         'tp_submenu_id' => $tp_submenu_id,
         'tp_level_id' => $tp_level_id,
       ];
-      $this->tPermission->insert($formData);      
+      $this->tPermission->insert($formData);
       return redirect()->to(base_url('user/akses/' . $id));
     }
   }
@@ -369,7 +371,7 @@ class User extends BaseController
   }
 
   public function deleteAkses($id)
-  {    
+  {
     $this->tPermission->delete($id);
     $script = "<script>window.location.href = '" . base_url('user/permission') . "';</script>";
     return $script;
@@ -380,9 +382,9 @@ class User extends BaseController
     $subMenus = $this->msMenu->getSubmenu($id);
 
     if (empty($subMenus)) {
-        return $this->failNotFound('No submenus found for the given menu id.');
+      return $this->failNotFound('No submenus found for the given menu id.');
     }
 
     return $this->respond($subMenus);
-}
+  }
 }

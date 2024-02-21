@@ -5,6 +5,8 @@ namespace App\Controllers\Master;
 use App\Controllers\BaseController;
 use App\Models\MMenuModel;
 use App\Models\MSubMenuModel;
+use App\Models\PCommonModel;
+use App\Models\TPermission;
 use App\Models\TUserModel;
 
 use CodeIgniter\API\ResponseTrait;
@@ -15,6 +17,10 @@ class Menu extends BaseController
     protected $tUser;
 
     protected $mMenu;
+
+    protected $tPermission;
+
+    protected $pCommon;
 
     protected $msMenu;
 
@@ -29,6 +35,8 @@ class Menu extends BaseController
     $this->tUser = new TUserModel();
     $this->mMenu = new MMenuModel();
     $this->msMenu = new MSubMenuModel();
+    $this->tPermission = new TPermission();
+    $this->pCommon = new PCommonModel();
     $this->title = "Menu";
     $this->submenu = "Submenu";
     $this->route = "menu";
@@ -111,7 +119,6 @@ class Menu extends BaseController
   
       return redirect()->to('update/' . $id);
   }
-  
 
   public function getAllMenu()
   {
@@ -131,5 +138,31 @@ class Menu extends BaseController
     return redirect()->to('menu');
   }
 
+  public function addDepartmentMenu()
+  {
+    $data = [
+      'title' => $this->title,
+      'submenu' => $this->submenu,
+      'divisi' => $this->pCommon->getAllDepartment(),
+      'level' => $this->pCommon->getAllLevel(),
+    ];
+    return view('pages/master/menu/addDepartment', $data);
+  }
+
+  public function addDepartLevel()
+  {        
+      $department_id = $this->request->getPost('department');
+      $level_id = $this->request->getPost('level');
+        
+      $this->tPermission->insert([
+        'tp_department_id' => $department_id,
+        'tp_level_id' => $level_id,
+        'tp_menu_id' => 1,
+        'tp_submenu_id' => 8
+      ]);
+  
+      return redirect()->to(base_url('user/permission'));
+  }
+  
   
 }

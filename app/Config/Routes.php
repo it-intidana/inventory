@@ -98,6 +98,8 @@ $routes->post('updateMenu/(:segment)', 'Master\Menu::updateMenu/$1');
 $routes->get('allMenu', 'Master\Menu::getAllMenu');
 $routes->get('delete/(:segment)', 'Master\Menu::deleteMenu/$1');
 $routes->post('delete/(:segment)', 'Master\Menu::deleteMenu/$1');
+$routes->get('addDepartment', 'Master\Menu::addDepartmentMenu');
+$routes->post('addDepartLevel', 'Master\Menu::addDepartLevel');
 
 $routes->post('addSubMenu/(:segment)', 'Master\SubMenu::addSubMenu/$1');
 $routes->post('updateSubMenu/(:segment)', 'Master\SubMenu::updateSubMenu/$1');
