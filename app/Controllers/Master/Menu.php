@@ -153,6 +153,7 @@ class Menu extends BaseController
   {        
       $department_id = $this->request->getPost('department');
       $level_id = $this->request->getPost('level');
+      $cabang = $this->request->getPost('cabang');
         
       $this->tPermission->insert([
         'tp_department_id' => $department_id,
@@ -161,8 +162,48 @@ class Menu extends BaseController
         'tp_submenu_id' => 8
       ]);
   
-      return redirect()->to(base_url('user/permission'));
+      if ($cabang == 'iya') {
+        return redirect()->to(base_url('addDepartment'));
+    } else {
+        return redirect()->to(base_url('user/permission'));
+    }
+  }
+
+  public function updateDepartmentMenu($id)
+  {
+    $data = [
+      'title' => $this->title,      
+      'divisi' => $this->pCommon->getAllDepartment(),      
+      'level' => $this->pCommon->getAllLevel(),
+      'permission' => $this->tPermission->find($id),
+    ];
+    return view('pages/master/menu/updateDepartment', $data);
   }
   
+  public function updateDepartLevel($id)
+  {        
+    $department_id = $this->request->getPost('department');
+    $level_id = $this->request->getPost('level');
+    $cabang = $this->request->getPost('cabang');
+      
+    $this->tPermission->insert([
+      'tp_department_id' => $department_id,
+      'tp_level_id' => $level_id,
+      'tp_menu_id' => 1,
+      'tp_submenu_id' => 8
+    ]);
+
+    if ($cabang == 'iya') {
+      return redirect()->to(base_url('addDepartment'));
+  } else {
+      return redirect()->to(base_url('user/permission'));
+  }
+}
   
+public function deleteDepartLevel($id)
+{
+  $this->tPermission->delete($id);
+  return redirect()->to('user/permission');
+}
+
 }

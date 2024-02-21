@@ -303,27 +303,32 @@ class User extends BaseController
 
   public function addAkses($id)
   {
-    $perm = $this->tPermission->find($id);
-    if (!$perm) {
-      return redirect()->back()->with('error', 'Permission not found.');
-    }
-
-    if ($this->request->getMethod() === 'post') {
-      $tp_department_id = $perm['tp_department_id'];
-      $tp_level_id = $perm['tp_level_id'];
-      $tp_menu_id = $this->request->getPost('menu');
-      $tp_submenu_id = $this->request->getPost('submenu');
-      $cabang = $this->request->getPost('cabang');
-
-      $formData = [
-        'tp_department_id' => $tp_department_id,
-        'tp_menu_id' => $tp_menu_id,
-        'tp_submenu_id' => $tp_submenu_id,
-        'tp_level_id' => $tp_level_id,
-      ];
-      $this->tPermission->insert($formData);
-      return redirect()->to(base_url('user/akses/' . $id));
-    }
+      $perm = $this->tPermission->find($id);
+      if (!$perm) {
+          return redirect()->back()->with('error', 'Permission not found.');
+      }
+  
+      if ($this->request->getMethod() === 'post') {
+          $tp_department_id = $perm['tp_department_id'];
+          $tp_level_id = $perm['tp_level_id'];
+          $tp_menu_id = $this->request->getPost('menu');
+          $tp_submenu_id = $this->request->getPost('submenu');
+          $cabang = $this->request->getPost('cabang');
+  
+          $formData = [
+              'tp_department_id' => $tp_department_id,
+              'tp_menu_id' => $tp_menu_id,
+              'tp_submenu_id' => $tp_submenu_id,
+              'tp_level_id' => $tp_level_id,
+          ];
+          $this->tPermission->insert($formData);
+  
+          if ($cabang == 'iya') {
+              return redirect()->to(base_url('user/beriAkses/' . $id));
+          } else {
+              return redirect()->to(base_url('user/akses/' . $id));
+          }
+      }
   }
 
   public function ubahAkses($id)
@@ -361,13 +366,18 @@ class User extends BaseController
   {
     $tp_menu_id = $this->request->getPost('menu');
     $tp_submenu_id = $this->request->getPost('submenu');
+    $cabang = $this->request->getPost('cabang');
 
     $data = array(
       'tp_menu_id' => $tp_menu_id,
       'tp_submenu_id' => $tp_submenu_id,
     );
     $this->tPermission->update($id, $data);
-    return redirect()->to(base_url('user/akses/' . $id))->with('success', 'Data akses berhasil disimpan.');
+    if ($cabang == 'iya') {
+      return redirect()->to(base_url('user/beriAkses/' . $id));
+  } else {
+      return redirect()->to(base_url('user/akses/' . $id));
+  }
   }
 
   public function deleteAkses($id)

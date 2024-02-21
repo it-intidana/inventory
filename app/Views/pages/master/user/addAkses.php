@@ -34,7 +34,7 @@
                   </div>
                 </div>
                 <div class="mb-3 row">
-                <label for="cabang" class="col-sm-3 col-form-label text-end">Tambah Submenu?</label>
+                <label for="" class="col-sm-3 col-form-label text-end">Tambah Akses Lagi?</label>
                 <div class="col-sm-8">
                   <select class="form-select" name="cabang" id="cabang">
                     <option disabled selected>-PILIH-</option>

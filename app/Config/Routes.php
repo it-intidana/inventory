@@ -100,6 +100,10 @@ $routes->get('delete/(:segment)', 'Master\Menu::deleteMenu/$1');
 $routes->post('delete/(:segment)', 'Master\Menu::deleteMenu/$1');
 $routes->get('addDepartment', 'Master\Menu::addDepartmentMenu');
 $routes->post('addDepartLevel', 'Master\Menu::addDepartLevel');
+$routes->get('updateDepartment/(:segment)', 'Master\Menu::updateDepartmentMenu/$1');
+$routes->post('updateDepartLevel/(:segment)', 'Master\Menu::updateDepartLevel/$1');
+$routes->get('deleteDepart/(:segment)', 'Master\Menu::deleteDepartLevel/$1');
+$routes->post('deleteDepart/(:segment)', 'Master\Menu::deleteDepartLevel/$1');
 
 $routes->post('addSubMenu/(:segment)', 'Master\SubMenu::addSubMenu/$1');
 $routes->post('updateSubMenu/(:segment)', 'Master\SubMenu::updateSubMenu/$1');

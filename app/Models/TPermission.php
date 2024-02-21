@@ -43,7 +43,7 @@ class TPermission extends Model
             ->join('m_sub_menu AS submenu', 'submenu.ms_id = t_permission.tp_submenu_id')
             ->join('p_common AS department', 'department.pc_fieldcd = t_permission.tp_department_id')
             ->join('p_common AS level', 'level.pc_fieldcd = t_permission.tp_level_id')
-            ->select('t_permission.tp_id, menu.m_name as menu_name, submenu.ms_name as submenu_name, department.pc_descrip as department, level.pc_descrip as level, department.pc_descrip as department')
+            ->select('t_permission.tp_id, menu.m_name as menu_name, submenu.ms_name as submenu_name, department.pc_descrip as department, level.pc_descrip as level')
             ->where('t_permission.tp_id', $id)
             ->get()->getResultArray();
     }
