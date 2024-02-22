@@ -26,16 +26,6 @@ class MMenu extends Migration
                 'type' => 'varchar',
                 'constraint' => 255,
             ],
-            'm_parent' => [
-                'type' => 'int',
-                'constraint' => 1,
-                'default' => 0
-            ],
-            'm_module_id' => [
-                'type' => 'int',
-                'constraint' => 1,
-                'default' => 1
-            ],
             'created_at' => [
                 'type' => 'datetime',
                 'default' => date('Y-m-d H:i:s')
