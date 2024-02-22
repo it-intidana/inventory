@@ -45,10 +45,14 @@
           <div class="row">
             <div class="col-md-2 mb-3">
               <label class="form-label">Nomor Surat</label>
-              <?php if($surat['tse_status'] == 0){?>
-              <input class="form-control" type="text" oninput="validateNumericInput(this)" value="<?= str_pad($nomor_surat['tse_nomor'] + 1, 4, '0', STR_PAD_LEFT)?>" name="nomor" maxlength="4" required>
-              <?php }else{ ?>
-                <input class="form-control" type="text" oninput="validateNumericInput(this)" value="<?= $surat['tse_nomor']?>" name="nomor" maxlength="4" required>
+              <?php if ($nomor_surat != null) { ?>
+                <?php if ($surat['tse_status'] == 0) { ?>
+                  <input class="form-control" type="text" oninput="validateNumericInput(this)" value="<?= str_pad($nomor_surat['tse_nomor'] + 1, 4, '0', STR_PAD_LEFT) ?>" name="nomor" maxlength="4" required>
+                <?php } else { ?>
+                  <input class="form-control" type="text" oninput="validateNumericInput(this)" value="<?= $surat['tse_nomor'] ?>" name="nomor" maxlength="4" required>
+                <?php } ?>
+              <?php } else { ?>
+                <input class="form-control" type="text" oninput="validateNumericInput(this)" name="nomor" maxlength="4" required>
               <?php } ?>
             </div>
             <div class="col-md-2 mb-3">

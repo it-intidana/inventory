@@ -45,7 +45,7 @@
           <div class="row">
             <div class="col-md-2 mb-3">
               <label class="form-label">Nomor Surat</label>
-              <?php if ($surat['tsi_nomor'] != null) { ?>
+              <?php if ($nomor_surat != null) { ?>
                 <?php if ($surat['tsi_status'] == 0) { ?>
                   <input class="form-control" type="text" oninput="validateNumericInput(this)" value="<?= str_pad($nomor_surat['tsi_nomor'] + 1, 4, '0', STR_PAD_LEFT)  ?>" name="nomor" maxlength="4" required>
                 <?php } else { ?>
