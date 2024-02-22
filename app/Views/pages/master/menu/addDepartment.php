@@ -25,16 +25,6 @@
                   </select>
                 </div>
               </div>
-              <div class="mb-3 row">
-                <label for="" class="col-sm-3 col-form-label text-end">Tambah Akses Lagi?</label>
-                <div class="col-sm-8">
-                  <select class="form-select" name="cabang" id="cabang">
-                    <option disabled selected>-PILIH-</option>
-                      <option value="iya">IYA</option>                    
-                      <option value="tidak">TIDAK</option>
-                  </select> 
-                </div>
-              </div>   
             </div>
             <div class="col-lg-6 mt-4">
               <div class="mb-3 row">

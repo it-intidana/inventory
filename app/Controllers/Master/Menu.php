@@ -150,24 +150,33 @@ class Menu extends BaseController
   }
 
   public function addDepartLevel()
-  {        
-      $department_id = $this->request->getPost('department');
-      $level_id = $this->request->getPost('level');
-      $cabang = $this->request->getPost('cabang');
-        
-      $this->tPermission->insert([
+{        
+    $department_id = $this->request->getPost('department');
+    $level_id = $this->request->getPost('level');    
+    
+    $this->tPermission->insert([
         'tp_department_id' => $department_id,
         'tp_level_id' => $level_id,
         'tp_menu_id' => 1,
-        'tp_submenu_id' => 8
-      ]);
+        'tp_submenu_id' => 9
+    ]);
+    
+    $this->tPermission->insert([
+        'tp_department_id' => $department_id,
+        'tp_level_id' => $level_id,
+        'tp_menu_id' => 26,
+        'tp_submenu_id' => 9
+    ]);
+    
+    $this->tPermission->insert([
+        'tp_department_id' => $department_id,
+        'tp_level_id' => $level_id,
+        'tp_menu_id' => 27,
+        'tp_submenu_id' => 9
+    ]);
   
-      if ($cabang == 'iya') {
-        return redirect()->to(base_url('addDepartment'));
-    } else {
-        return redirect()->to(base_url('user/permission'));
-    }
-  }
+    return redirect()->to(base_url('user/permission'));
+}
 
   public function updateDepartmentMenu($id)
   {

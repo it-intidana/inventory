@@ -363,7 +363,7 @@ class User extends BaseController
   }
 
   public function updateAkses($id)
-  {
+  { 
     $tp_menu_id = $this->request->getPost('menu');
     $tp_submenu_id = $this->request->getPost('submenu');
     $cabang = $this->request->getPost('cabang');

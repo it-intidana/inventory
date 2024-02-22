@@ -32,7 +32,7 @@
                   </select>
                 </div>
               </div>
-              <div class="mb-3 row">
+              <!-- <div class="mb-3 row">
                 <label for="" class="col-sm-3 col-form-label text-end">Tambah Akses Lagi?</label>
                 <div class="col-sm-8">
                   <select class="form-select" name="cabang" id="cabang">
@@ -41,7 +41,7 @@
                       <option value="tidak">TIDAK</option>
                   </select> 
                 </div>
-              </div>   
+              </div>    -->
             </div>
             <div class="col-lg-6 mt-4">
               <div class="mb-3 row">
@@ -69,4 +69,30 @@
   </form>
 </div>
 </div>
+<script>
+document.getElementById('menu').addEventListener('change', function () {
+  var menuId = this.value;
+  var submenuSelect = document.getElementById('submenu');
+  submenuSelect.innerHTML = ''; 
+  fetch('http://localhost:8080/getSub/' + menuId)
+  // fetch('<?= base_url('user/getSub/') ?>' + menuId)
+    .then(response => response.json())
+    .then(data => {
+      if (data.length === 0) {        
+        var optionNone = document.createElement('option');
+        optionNone.value = 9;
+        optionNone.text = 'Tidak ada Submenu';
+        submenuSelect.appendChild(optionNone);
+      } else {        
+        data.forEach(submenu => {
+          var option = document.createElement('option');
+          option.value = submenu.ms_id;
+          option.text = submenu.ms_name;
+          submenuSelect.appendChild(option);
+        });
+      }
+    });
+});
+
+</script>
 <?= $this->endSection() ?>
