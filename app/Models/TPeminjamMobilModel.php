@@ -11,7 +11,7 @@ class TPeminjamMobilModel extends Model
 
     protected $useAutoIncrement = true;
     protected $allowedFields = [
-        'tpm_nama', 'tm_id', 'tpm_posisi', 'tpm_keperluan', 'tpm_start_date', 'tpm_end_date', 'tpm_start_km', 'tpm_end_km',
+        'tpm_nama', 'tm_id', 'tpm_divisi', 'tpm_posisi', 'tpm_start_bbm_path', 'tpm_end_bbm_path', 'tpm_keperluan', 'tpm_start_date', 'tpm_end_date', 'tpm_start_km', 'tpm_end_km',
         'tpm_actual_start', 'tpm_actual_end', 'tpm_start_bbm', 'tpm_end_bbm', 'tpm_status', 'tpm_user_id', 'tpm_progress',
         'tpm_is_active'
     ];
@@ -20,7 +20,7 @@ class TPeminjamMobilModel extends Model
     {
         return $this->db->table('t_peminjam_mobil')
             ->where('tm_id', $id)
-            ->orderBy('tpm_id', 'DESC')
+            ->orderBy('tpm_start_date', 'DESC')
             ->where('tpm_start_date >=', date('Y-m-d'))
             ->get()
             ->getResultArray();
@@ -30,7 +30,7 @@ class TPeminjamMobilModel extends Model
     {
         return $this->db->table('t_peminjam_mobil')
             ->where('tm_id', $id)
-            ->where('tpm_status','Selesai')
+            ->where('tpm_status', 'Selesai')
             ->orderBy('tpm_id', 'DESC')
             ->get()
             ->getResultArray();
@@ -50,6 +50,7 @@ class TPeminjamMobilModel extends Model
         return $this->db->table('t_peminjam_mobil')
             ->where('tpm_user_id', $id)
             ->orderBy('tpm_id', 'DESC')
+            ->whereNotIn('tpm_status',['Selesai'])
             ->join('t_mobil', 't_mobil.tm_id = t_peminjam_mobil.tm_id')
             ->get()
             ->getResultArray();
@@ -60,7 +61,7 @@ class TPeminjamMobilModel extends Model
     {
         return $this->db->table('t_peminjam_mobil')
             ->orderBy('tpm_id', 'DESC')
-            ->where('tpm_status','Selesai')
+            ->where('tpm_status', 'Selesai')
             ->join('t_mobil', 't_mobil.tm_id = t_peminjam_mobil.tm_id')
             ->get()
             ->getResultArray();
@@ -101,6 +102,16 @@ class TPeminjamMobilModel extends Model
     {
         return $this->db->table('t_peminjam_mobil')
             ->where('tm_id', $id)
+            ->where('tpm_is_active', 1)
+            ->get()
+            ->getResultArray();
+    }
+
+    public function getUpdateBookingsForCar($id, $tpm_id)
+    {
+        return $this->db->table('t_peminjam_mobil')
+            ->where('tm_id', $id)
+            ->where('tpm_id !=', $tpm_id)
             ->where('tpm_is_active', 1)
             ->get()
             ->getResultArray();

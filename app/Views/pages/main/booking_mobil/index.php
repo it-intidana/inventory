@@ -37,11 +37,13 @@
                   <td><?= $item['tm_km'] ?> km</td>
                   <td><?= $item['tm_is_booked'] == 0 ? '<span class="badge rounded-pill badge-soft-success">Tersedia</span>' : '<span class="badge rounded-pill badge-soft-danger">Dipakai</span>' ?></td>
                   <td>
-                    <?php if ($item['tm_is_booked'] == 0) { ?>
-                      <a href="<?= base_url('booking-mobil/request/' . $item['tm_id']) ?>" class="btn btn-sm btn-primary">Booking</a>
-                    <?php   } else { ?>
-                      <a href="<?= base_url('booking-mobil/request/' . $item['tm_id']) ?>" class="btn btn-sm btn-primary">Check</a>
-                    <?php  } ?>
+                    <form action="<?= base_url('booking-mobil/request/' . $item['tm_id']) ?>" method="POST">
+                      <?php if (isset($start_date) && isset($end_date)) { ?>
+                        <input name="start_date" value="<?= $start_date ?>" type="hidden">
+                        <input name="end_date" value="<?= $end_date ?>" type="hidden">
+                      <?php } ?>
+                      <button type="submit" class="btn btn-sm btn-primary">Booking</button>
+                    </form>
 
                   </td>
                 </tr>

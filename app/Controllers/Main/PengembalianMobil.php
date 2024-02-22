@@ -63,6 +63,12 @@ class PengembalianMobil extends BaseController
           'required' => 'Odometer saat ini harus diisi.'
         ]
       ],
+      'bensin_img' => [
+        'rules'  => 'mime_in[bensin_img,image/png,image/jpeg,image/jpg]',
+        'errors' => [
+          'mime_in' => 'File harus berupa image'
+        ]
+      ],
     ]);
 
     $peminjam_mobil = $this->tPeminjamMobil->find($id);
@@ -74,6 +80,7 @@ class PengembalianMobil extends BaseController
     if (!$validation) {
       $data = [
         'title' => $this->title,
+        'peminjam' => $this->tPeminjamMobil->find_peminjam_mobil($id),
         'validation' => $this->validator,
       ];
       session()->setFlashdata('error', 'Gagal melakukan approval peminjaman mobil');
@@ -83,11 +90,19 @@ class PengembalianMobil extends BaseController
         $this->tPeminjamMobil->db->transBegin(); // init 
 
         $actual_end = date("Y-m-d H:i:s", strtotime(str_replace('/', '-', $this->request->getVar('actual_end'))));
+        $file_indikator = $this->request->getFile('bensin_img');
 
+        if ($file_indikator->getError() == 4) {
+          $indikator = null;
+        } else {
+          $indikator = $file_indikator->getRandomName();
+          $file_indikator->move('bbm/', $indikator);
+        }
         $data = [
           "tpm_actual_end" => $actual_end,
           "tpm_end_km" => $this->request->getVar('odometer'),
           "tpm_end_bbm" => $this->request->getVar('bensin'),
+          "tpm_end_bbm_path" => $indikator,
           "tpm_progress" => 2,
           "tpm_status" => 'Selesai',
           "tpm_is_active" => 0,

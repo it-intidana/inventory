@@ -88,12 +88,25 @@ class Mobil extends BaseController
         } else {
             try {
                 $this->tMobil->db->transBegin(); // init 
+                $nomor_polisi = $this->request->getVar('nomor_polisi');
+                $numericPart = preg_replace('/[^0-9]/', '', $nomor_polisi);
+
+                $lastDigit = intval(substr($numericPart, -1));
+                $ganjil_genap = null;
+
+                if ($lastDigit % 2 == 0) {
+                    $ganjil_genap = 2; // genap
+                } else {
+                    $ganjil_genap = 1; // ganjil
+                }
+
                 $data = [
                     "tm_merk" => $this->request->getVar('merk'),
                     'tm_model' => $this->request->getVar('model'),
-                    "tm_nomor_polisi" => $this->request->getVar('nomor_polisi'),
+                    "tm_nomor_polisi" => $nomor_polisi,
                     "tm_km" => $this->request->getVar('odometer'),
                     "tm_bbm" => $this->request->getVar('bensin'),
+                    'tm_ganjil_genap' => $ganjil_genap,
                     "tm_is_booked" => 0,
                 ];
                 $this->tMobil->insert($data);

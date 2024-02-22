@@ -91,7 +91,9 @@ $routes->group('mobil', ['filter' => 'auth'], function ($routes) {
 $routes->get('booking-mobil', 'Main\BookingMobil::index', ['filter' => 'auth']);
 $routes->group('booking-mobil', ['filter' => 'auth'], function ($routes) {
 	$routes->post('save', 'Main\BookingMobil::save');
-	$routes->get('request/(:segment)', 'Main\BookingMobil::request/$1');
+	$routes->get('find-form', 'Main\BookingMobil::findForm');
+	$routes->post('find-available', 'Main\BookingMobil::findAvailable');
+	$routes->post('request/(:segment)', 'Main\BookingMobil::request/$1');
 	$routes->get('detail/(:segment)', 'Main\BookingMobil::detail/$1');
 	$routes->get('list', 'Main\BookingMobil::booked_list');
 	$routes->get('find/(:segment)', 'Main\BookingMobil::getBookedTimeRanges/$1');
