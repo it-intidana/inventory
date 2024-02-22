@@ -5,12 +5,11 @@
     <h4 class="page-title"><?= $title ?></h4>
   </div>
 </div>
-<?= $this->include('pages/booking/mobil/riwayat_peminjaman/filter') ?>
 <div class="row">
   <div class="col-12">
     <div class="card">
       <div class="card-header">
-        <h4 class="card-title">Riwayat Peminjaman</h4>
+        <h4 class="card-title">Laporan Peminjaman</h4>
       </div>
       <div class="card-body">
         <div class="table-responsive">
@@ -29,6 +28,8 @@
                 <th>Odometer Sesudah</th>
                 <th>BBM Sebelum</th>
                 <th>BBM Sesudah</th>
+                <th>Foto BBM Sebelum</th>
+                <th>Foto BBM Sesudah</th>
                 <th>Status</th>
                 <th>Aksi</th>
               </tr>
@@ -51,36 +52,50 @@
                   <td><?= $item['tpm_start_bbm'] ?> %</td>
                   <td><?= $item['tpm_end_bbm'] ?> %</td>
                   <td>
-                    <?php
-                    $status = $item['tpm_status'];
-                    $color = '';
+                    <?php if ($item['tpm_start_bbm_path'] != null) { ?>
+                      <a class="text-warning text-decoration-underline" target="_blank" href="<?= base_url('bbm/' . $item['tpm_start_bbm_path']) ?>">Lihat</a>
+                  </td>
+                <?php } else { ?>
+                  -
+                <?php } ?>
+                <td>
+                  <?php if ($item['tpm_end_bbm_path'] != null) { ?>
+                    <a class="text-warning text-decoration-underline" target="_blank" href="<?= base_url('bbm/' . $item['tpm_end_bbm_path']) ?>">Lihat</a>
+                </td>
+              <?php } else { ?>
+                -
+              <?php } ?>
+              <td>
+                <?php
+                $status = $item['tpm_status'];
+                $color = '';
 
-                    switch ($status) {
-                      case 'Menunggu':
-                        $color = 'warning';
-                        break;
-                      case 'Dipakai':
-                        $color = 'danger';
-                        break;
-                      case 'Reject':
-                        $color = 'danger';
-                        break;
-                      default:
-                        $color = 'success';
-                    }
-                    ?>
-                    <span class="badge rounded-pill badge-soft-<?= $color ?>"><?= $status ?></span>
-                  </td>
-                  <td>
-                    <div class="dropdown d-inline-block">
-                      <a class="dropdown-toggle arrow-none" id="dLabel11" data-bs-toggle="dropdown" href="#" role="button" aria-haspopup="false" aria-expanded="false">
-                        <i class="las la-ellipsis-v font-18 text-muted"></i>
-                      </a>
-                      <div class="dropdown-menu dropdown-menu-end" aria-labelledby="dLabel11">
-                        <a class="dropdown-item" href="<?= base_url('booking-mobil/detail/' . $item['tpm_id']) ?>">Detail</a>
-                      </div>
-                    </div>
-                  </td>
+                switch ($status) {
+                  case 'Menunggu':
+                    $color = 'warning';
+                    break;
+                  case 'Dipakai':
+                    $color = 'danger';
+                    break;
+                  case 'Reject':
+                    $color = 'danger';
+                    break;
+                  default:
+                    $color = 'success';
+                }
+                ?>
+                <span class="badge rounded-pill badge-soft-<?= $color ?>"><?= $status ?></span>
+              </td>
+              <td>
+                <div class="dropdown d-inline-block">
+                  <a class="dropdown-toggle arrow-none" id="dLabel11" data-bs-toggle="dropdown" href="#" role="button" aria-haspopup="false" aria-expanded="false">
+                    <i class="las la-ellipsis-v font-18 text-muted"></i>
+                  </a>
+                  <div class="dropdown-menu dropdown-menu-end" aria-labelledby="dLabel11">
+                    <a class="dropdown-item" href="<?= base_url('booking-mobil/detail/' . $item['tpm_id']) ?>">Detail</a>
+                  </div>
+                </div>
+              </td>
                 </tr>
               <?php } ?>
             </tbody>

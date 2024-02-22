@@ -22,7 +22,7 @@ class RiwayatPeminjamanMobil extends BaseController
     $this->tPeminjamMobil = new TPeminjamMobilModel();
     $this->tLogPeminjamMobil = new TLogPeminjamMobilModel();
     $this->userID = session()->get('user_id');
-    $this->title = "Riwayat Peminjaman Mobil";
+    $this->title = "Laporan Peminjaman Mobil";
     $this->route = "history";
   }
 
