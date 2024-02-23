@@ -85,7 +85,7 @@
   <div class="col-lg-5">
     <div class="card">
       <div class="card-header">
-        <h4 class="card-title">List Peminjaman Hari Ini</h4>
+        <h4 class="card-title">List Peminjaman</h4>
       </div>
       <div class="card-body">
         <div class="table-responsive">
@@ -108,7 +108,7 @@
                   <td><?= date('d/m/Y H:i', strtotime($item['tpr_start_date'])) ?></td>
                   <td><?= date('d/m/Y H:i', strtotime($item['tpr_end_date'])) ?></td>
                   <td><?= $item['tpr_nama']; ?></td>
-                  <td><?= $item['tpr_progress'] == 0 ? 'Menunggu' : ($item['tpr_progress'] == 1 ? 'Dipakai' : 'Selesai') ?></td>
+                  <td><?= $item['tpr_status']  ?></td>
                 </tr>
 
               <?php } ?>
