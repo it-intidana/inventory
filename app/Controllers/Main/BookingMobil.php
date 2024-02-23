@@ -161,7 +161,6 @@ class BookingMobil extends BaseController
             'tpm_nama' => $this->request->getVar('nama_peminjam'),
             "tpm_posisi" => $this->request->getVar('posisi'),
             "tpm_keperluan" => $this->request->getVar('keperluan'),
-            "tpm_user_id" =>  $this->userID,
             "tpm_divisi" =>  $this->request->getVar('divisi'),
           ];
 
