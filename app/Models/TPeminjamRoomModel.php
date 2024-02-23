@@ -34,6 +34,16 @@ class TPeminjamRoomModel extends Model
             ->getResultArray();
     }
 
+    public function getUpdateBookingForRoom($id, $tpr_id)
+    {
+        return $this->db->table('t_peminjam_room')
+            ->where('tmr_id', $id)
+            ->where('tpr_id !=', $tpr_id)
+            ->where('tpr_is_active', 1)
+            ->get()
+            ->getResultArray();
+    }
+
     public function getAllPeminjamRoom()
     {
         return $this->db->table('t_peminjam_room')
