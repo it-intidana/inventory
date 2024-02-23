@@ -3,7 +3,6 @@
 namespace App\Controllers\Main;
 
 use App\Controllers\BaseController;
-use App\Models\TAksesModel;
 use App\Models\TCoreBankingModel;
 use App\Models\TMobileBankingModel;
 
@@ -12,8 +11,6 @@ class Rekonsiliasi extends BaseController
   protected $tCoreBanking;
   protected $tMobileBanking;
   protected $employeeID;
-
-  protected $tAkses;
   protected $userLevel;
   protected $title;
   protected $route;
@@ -21,8 +18,7 @@ class Rekonsiliasi extends BaseController
   public function __construct()
   {
     $this->tCoreBanking = new TCoreBankingModel();
-    $this->tMobileBanking = new TMobileBankingModel();
-    $this->tAkses = new TAksesModel();
+    $this->tMobileBanking = new TMobileBankingModel();   
     $this->employeeID = session()->get('employee_id');
     $this->title = "Core Banking & Mobile Banking";
     $this->route = "rekonsiliasi";

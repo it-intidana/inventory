@@ -2,19 +2,15 @@
 
 namespace App\Controllers;
 
-use App\Models\TAksesModel;
 use App\Models\TUserModel;
 
 class Login extends BaseController
 {
-    protected $tUser;
-
-    protected $tAkses;
+    protected $tUser;    
 
     public function __construct()
     {
-        $this->tUser = new TUserModel();
-        $this->tAkses = new TAksesModel();
+        $this->tUser = new TUserModel();        
     }
 
 
