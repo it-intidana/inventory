@@ -290,7 +290,7 @@ class MeetingRoom extends BaseController
       'nama_peminjam' => [
         'rules'  => 'required',
         'errors' => [
-          'required' => 'Nama pmeinjam harus diisi.'
+          'required' => 'Nama peminjam harus diisi.'
         ]
       ],
       'posisi' => [
@@ -318,7 +318,7 @@ class MeetingRoom extends BaseController
         'histories' => $this->tLogPeminjamRoom->getAllLog($id),
       ];
       session()->setFlashdata('error', 'Gagal melakukan pembaruan request');
-      return view('pages/main/booking_mobil/detail', $data);
+      return view('pages/booking/meeting_room/detail', $data);
     }
 
     try {
@@ -344,9 +344,9 @@ class MeetingRoom extends BaseController
           $this->tPeminjamRoom->update($id, $data);
 
           $log = [
-            'tpm_id' => $id,
-            'tlpm_useride' => session()->get('user_name'),
-            'tlpm_message' => 'Update Pemakaian Ruangan'
+            'tpr_id' => $id,
+            'tlpr_useride' => session()->get('user_name'),
+            'tlpr_keterangan' => 'Update Pemakaian Ruangan'
           ];
 
           $this->tLogPeminjamRoom->insert($log);
@@ -362,16 +362,23 @@ class MeetingRoom extends BaseController
       } else if ($action == 'B') {
         $data = [
           "tpr_is_active" => 0,
+          "tpr_progress" => 0,
           'tpr_status' => 'Dibatalkan'
         ];
 
         $this->tPeminjamRoom->update($id, $data);
 
         $log = [
-          'tpm_id' => $id,
-          'tlpm_useride' => session()->get('user_name'),
-          'tlpm_message' => 'Batal Pemakaian Ruangan'
+          'tpr_id' => $id,
+          'tlpr_useride' => session()->get('user_name'),
+          'tlpr_keterangan' => 'Batal Pemakaian Ruangan'
         ];
+
+        $dataRoom = [
+          'tmr_is_booked' => 0,
+        ];
+
+        $this->tMeetingRoom->update($peminjam['tmr_id'], $dataRoom);
 
         $this->tLogPeminjamRoom->insert($log);
 
@@ -386,7 +393,7 @@ class MeetingRoom extends BaseController
     } catch (\Exception $e) {
       $db->transRollback(); // rollback data
       log_message('error', $e->getMessage()); // Log the error
-      session()->setFlashdata('error', '');
+      session()->setFlashdata('error', 'Gagal melakukan pembaruan request');
       return redirect()->back();
     }
   }
