@@ -49,6 +49,7 @@ class TPeminjamRoomModel extends Model
         return $this->db->table('t_peminjam_room')
             ->orderBy('tpr_id', 'DESC')
             ->join('t_meeting_room', 't_meeting_room.tmr_id = t_peminjam_room.tmr_id')
+            ->where('tpr_is_active', 1)
             ->get()
             ->getResultArray();
     }
