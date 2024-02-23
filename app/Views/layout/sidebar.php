@@ -105,7 +105,7 @@
                   <a class="nav-link" href="<?= base_url('room/pengembalian') ?>">Pengembalian Peminjaman</a>
                 </li>
                 <li class="nav-item">
-                  <a class="nav-link" href="<?= base_url('') ?>">Riwayat Peminjaman</a>
+                  <a class="nav-link" href="<?= base_url('') ?>">Laporan Peminjaman</a>
                 </li>
               </ul>
             </div>
