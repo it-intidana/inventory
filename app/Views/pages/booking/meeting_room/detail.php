@@ -41,7 +41,7 @@
         </div>
       </div>
       <div class="card-body">
-        <form action="<?= base_url('room/request/save/') ?>" id="form" class="mb-4" method="POST">
+        <form action="<?= base_url('room/update-request/'.$peminjam['tpr_id']) ?>" id="form" class="mb-4" method="POST">
           <?= csrf_field() ?>
           <div class="row">
             <div class="col-md-6 mb-3">
@@ -54,7 +54,7 @@
             </div>
             <div class="col-md-6 mb-3">
               <label class="form-label">Nama Peminjam</label>
-              <input class="form-control" type="text" name="nama" value="<?= $peminjam['tpr_nama'] ?>" required>
+              <input class="form-control" type="text" name="nama_peminjam" value="<?= $peminjam['tpr_nama'] ?>" required>
             </div>
             <div class="col-md-6 mb-3">
               <label class="form-label">Divisi</label>
@@ -78,7 +78,10 @@
                 <?php if ($peminjam['tpr_progress'] == 0 && $peminjam['tpr_is_active'] == 1) { ?>
                   <button type="submit" name="action" value="A" class="btn btn-primary px-4 me-2">Perbarui</button>
                 <?php } ?>
+                <?php if ($peminjam['tpr_status'] != 'Dibatalkan') { ?>
                 <button type="submit" name="action" value="B" class="btn btn-danger px-4 me-2" id="cancel-btn">Batalkan</button>
+                <?php } ?>
+                
                 <a href="<?= base_url('room/list') ?>" class="btn btn-secondary px-4">Kembali</a>
               </div>
             </div>

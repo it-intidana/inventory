@@ -159,6 +159,7 @@ $routes->group('room', ['filter' => 'auth'], function ($routes) {
 	$routes->get('request/(:segment)', 'Booking\MeetingRoom::request/$1');
 	$routes->get('detail/(:segment)', 'Booking\MeetingRoom::detail/$1');
 	$routes->post('update/(:segment)', 'Booking\MeetingRoom::update/$1');
+	$routes->post('update-request/(:segment)', 'Booking\MeetingRoom::updateRequest/$1');
 	$routes->get('list', 'Booking\MeetingRoom::listPeminjaman');
 	$routes->get('approval', 'Booking\MeetingRoom::approvalPeminjaman');
 	$routes->get('approval-form/(:segment)', 'Booking\MeetingRoom::formApproval/$1');
