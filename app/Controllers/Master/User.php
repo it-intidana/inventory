@@ -269,7 +269,7 @@ class User extends BaseController
     $level_id = $perm['tp_level_id'];
 
     $data = array(
-      'title' => $this->title,
+      'akses' => $this->akses,
       'permission' => $this->tPermission->getMenuSub($id),
       'item' => $this->tPermission->getsubsub($department_id, $level_id),
     );
@@ -296,8 +296,7 @@ class User extends BaseController
       'menu' => $this->mMenu->getAllMenu(),
       'submenu' => $this->msMenu->getAllSubmenu(),
       'permission' => $this->tPermission->getMenuSub($id)
-    ];
-
+    ];    
     return view('pages/master/user/addAkses', $data);
   }
 
@@ -321,6 +320,7 @@ class User extends BaseController
               'tp_submenu_id' => $tp_submenu_id,
               'tp_level_id' => $tp_level_id,
           ];
+          session()->setFlashdata('message', 'Berhasil menambahkan akses');
           $this->tPermission->insert($formData);
   
           if ($cabang == 'iya') {
@@ -349,7 +349,7 @@ class User extends BaseController
     }
 
     $data = [
-      'title' => $this->title,
+      'akses' => $this->akses,
       'user' => $this->tUser->find($id),
       'department' => $this->tDepartment->getAllDepartment(),
       'level' => $this->tDepartment->getAllLevel(),
@@ -373,6 +373,7 @@ class User extends BaseController
       'tp_submenu_id' => $tp_submenu_id,
     );
     $this->tPermission->update($id, $data);
+    session()->setFlashdata('message', 'Berhasil mengubah akses');
     if ($cabang == 'iya') {
       return redirect()->to(base_url('user/beriAkses/' . $id));
   } else {

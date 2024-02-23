@@ -9,7 +9,7 @@
   <div class="col-lg-12">
     <div class="d-flex justify-content-between mb-3">
       <div class="align-self-center">
-        <a class="btn btn-sm btn-primary" href="<?= base_url('addDepartment') ?>">Tambah Divisi Level</a>
+        <a class="btn btn-sm btn-primary" href="<?= base_url('addDepartment') ?>">Tambah Akses</a>
       </div>
     </div>
   </div>
@@ -40,9 +40,9 @@
             <td><?= $item['department'] ?></td>
             <td><?= $item['level'] ?></td>
             <td>
-                <a href="<?= base_url('user/akses/' . $item['tp_id']) ?>" class="btn btn-sm btn-warning">Beri Akses Permission</a>
-                <!-- <a href="<?= base_url('updateDepartment/' . $item['tp_id']) ?>" class="btn btn-sm btn-primary">Update Divisi Level</a> -->
-                <a href="<?= base_url('deleteDepart/' . $item['tp_id']) ?>" class="btn btn-sm btn-danger">Delete Divisi Level</a>
+                <a href="<?= base_url('user/akses/' . $item['tp_id']) ?>" class="btn btn-sm btn-warning">Beri Akses</a>
+                <!-- <a href="<?= base_url('updateDepartment/' . $item['tp_id']) ?>" class="btn btn-sm btn-primary">Update Akses</a> -->
+                <a href="<?= base_url('deleteDepart/' . $item['tp_id']) ?>" class="btn btn-sm btn-danger">Delete Akses</a>
             </td>
         </tr>
     <?php } ?>

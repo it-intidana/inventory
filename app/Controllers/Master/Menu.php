@@ -174,7 +174,7 @@ class Menu extends BaseController
         'tp_menu_id' => 27,
         'tp_submenu_id' => 9
     ]);
-  
+    session()->setFlashdata('message', 'Berhasil menambahkan divisi');
     return redirect()->to(base_url('user/permission'));
 }
 
@@ -211,7 +211,7 @@ class Menu extends BaseController
   
 public function deleteDepartLevel($id)
 {
-  $this->tPermission->delete($id);
+  $this->tPermission->delete($id);  
   return redirect()->to('user/permission');
 }
 

@@ -4,7 +4,7 @@
   <div class="col-sm-12">
     <div class="page-title-box">
       <h4 class="page-title">
-        <?= $title ?>
+        <?= $akses ?>
       </h4>
     </div>
   </div>

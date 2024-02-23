@@ -66,13 +66,19 @@
   </form>
 </div>
 </div>
+
+<?php
+$base_url = base_url();
+?>
 <script>
 document.getElementById('menu').addEventListener('change', function () {
   var menuId = this.value;
   var submenuSelect = document.getElementById('submenu');
-  submenuSelect.innerHTML = ''; 
-  fetch('http://localhost:8080/getSub/' + menuId)
-  // fetch('<?= base_url('user/getSub/') ?>' + menuId)
+  $option = menuId;
+  submenuSelect.innerHTML = '';  
+  var baseUrl = '<?php echo $base_url; ?>'; 
+  var fetchUrl = baseUrl + '/getSub/' + menuId;
+  fetch(fetchUrl)
     .then(response => response.json())
     .then(data => {
       if (data.length === 0) {        
@@ -90,8 +96,6 @@ document.getElementById('menu').addEventListener('change', function () {
       }
     });
 });
-
 </script>
-
 
 <?= $this->endSection() ?>
