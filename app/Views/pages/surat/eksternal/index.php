@@ -6,15 +6,6 @@
   </div>
 </div>
 <div class="row">
-  <div class="col-lg-12">
-    <div class="d-flex justify-content-between mb-3">
-      <div class="align-self-center">
-        <a class="btn btn-sm btn-primary" href="<?= base_url('surat/request') ?>">Request Nomor Surat</a>
-      </div>
-    </div>
-  </div>
-</div>
-<div class="row">
   <div class="col-12">
     <div class="card">
       <div class="card-header">
