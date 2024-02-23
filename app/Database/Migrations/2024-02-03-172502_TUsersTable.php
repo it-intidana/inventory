@@ -34,7 +34,7 @@ class TUsersTable extends Migration
             ],
             'tu_department_id' => [
                 'type' => 'varchar',
-                'constraint' => 5,
+                'constraint' => 50,
                 'null' => true,
             ],
             'tu_kode_cabang' => [
@@ -43,7 +43,7 @@ class TUsersTable extends Migration
                 'null' => true,
             ],
             'tu_level' => [
-                'type' => 'int',
+                'type' => 'varchar',
                 'constraint' => 11,
             ],
             'tu_status' => [

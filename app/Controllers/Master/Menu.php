@@ -38,6 +38,7 @@ class Menu extends BaseController
     $this->tPermission = new TPermission();
     $this->pCommon = new PCommonModel();
     $this->title = "Menu";
+    $this->department = "Department";
     $this->submenu = "Submenu";
     $this->route = "menu";
     $this->role = session()->get('user_department');    
@@ -143,6 +144,7 @@ class Menu extends BaseController
     $data = [
       'title' => $this->title,
       'submenu' => $this->submenu,
+      'department' => $this->department,
       'divisi' => $this->pCommon->getAllDepartment(),
       'level' => $this->pCommon->getAllLevel(),
     ];

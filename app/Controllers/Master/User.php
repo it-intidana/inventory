@@ -38,6 +38,7 @@ class User extends BaseController
     $this->mMenu = new MMenuModel();
     $this->msMenu = new MSubMenuModel();
     $this->title = "User";
+    $this->department = "Department";
     $this->akses = "Akses";
     $this->route = "user";
     $this->role = session()->get('user_department');
@@ -269,7 +270,7 @@ class User extends BaseController
     $level_id = $perm['tp_level_id'];
 
     $data = array(
-      'akses' => $this->akses,
+      'department' => $this->department,
       'permission' => $this->tPermission->getMenuSub($id),
       'item' => $this->tPermission->getsubsub($department_id, $level_id),
     );
@@ -289,7 +290,7 @@ class User extends BaseController
     }
 
     $data = [
-      'title' => $this->title,
+      'akses' => $this->akses,
       'item' => $this->tPermission->getMenuSub($id),
       'department' => $this->tDepartment->getAllDepartment(),
       'level' => $this->tDepartment->getAllLevel(),
