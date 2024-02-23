@@ -41,32 +41,46 @@
         </div>
       </div>
       <div class="card-body">
-        <form action="<?= base_url('room/request/save/') ?>" class="mb-4" method="POST">
+        <form action="<?= base_url('room/request/save/') ?>" id="form" class="mb-4" method="POST">
           <?= csrf_field() ?>
           <div class="row">
             <div class="col-md-6 mb-3">
               <label class="form-label">Dari</label>
-              <input class="form-control" value="<?= $peminjam['tpr_start_date'] ?>" name="start_date" type="datetime-local" id="start_date" min="<?= date('Y-m-d 00:00') ?>" required>
+              <input class="form-control" value="<?= $peminjam['tpr_start_date'] ?>" name="start_date" type="datetime-local" id="start_date" required>
             </div>
             <div class="col-md-6 mb-3">
               <label class="form-label">Sampai</label>
-              <input class="form-control" name="end_date" type="datetime-local" id="end_date" min="<?= date('Y-m-d 00:00') ?>" required>
+              <input class="form-control" name="end_date" type="datetime-local" value="<?= $peminjam['tpr_end_date'] ?>" id="end_date" required>
             </div>
             <div class="col-md-6 mb-3">
               <label class="form-label">Nama Peminjam</label>
-              <input class="form-control" type="text" name="nama" required>
+              <input class="form-control" type="text" name="nama" value="<?= $peminjam['tpr_nama'] ?>" required>
+            </div>
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Divisi</label>
+              <select class="form-select" name="divisi" required>
+                <option value="">-Pilih-</option>
+                <?php foreach ($divisi as $item) { ?>
+                  <option value="<?= $item['pc_fieldcd'] ?>" <?= $peminjam['tpr_divisi'] == $item['pc_fieldcd'] ? 'selected' : '' ?>><?= $item['pc_descrip'] ?></option>
+                <?php  } ?>
+              </select>
             </div>
             <div class="col-md-6 mb-3">
               <label class="form-label">Posisi</label>
-              <input class="form-control" type="text" name="posisi" required>
+              <input class="form-control" type="text" name="posisi" value="<?= $peminjam['tpr_posisi'] ?>" required>
             </div>
             <div class="col-md-6 mb-3">
               <label class="form-label">Keperluan</label>
-              <input class="form-control" type="text" name="keperluan" required>
+              <input class="form-control" type="text" name="keperluan" value="<?= $peminjam['tpr_keperluan'] ?>" required>
             </div>
             <div class="col-sm-12 mt-2 text-end">
-              <button type="submit" class="btn btn-primary px-4 me-2">Simpan</button>
-              <a href="<?= base_url('room/meeting') ?>" class="btn btn-secondary px-4">Kembali</a>
+              <div class="col-sm-12 text-end">
+                <?php if ($peminjam['tpr_progress'] == 0 && $peminjam['tpr_is_active'] == 1) { ?>
+                  <button type="submit" name="action" value="A" class="btn btn-primary px-4 me-2">Perbarui</button>
+                <?php } ?>
+                <button type="submit" name="action" value="B" class="btn btn-danger px-4 me-2" id="cancel-btn">Batalkan</button>
+                <a href="<?= base_url('booking-mobil/list') ?>" class="btn btn-secondary px-4">Kembali</a>
+              </div>
             </div>
           </div>
         </form>
@@ -122,5 +136,26 @@
     fixedWidth: true,
     sortable: false,
   })
+</script>
+<script>
+  var form = document.getElementById('form');
+  var progress_peminjam = <?= json_encode($peminjam['tpr_progress']) ?>;
+  var is_active = <?= json_encode($peminjam['tpr_is_active']) ?>;
+  if (progress_peminjam != 0 || is_active != 1) {
+    var inputs = form.getElementsByTagName('input');
+    for (var i = 0; i < inputs.length; i++) {
+      inputs[i].readOnly = true; // Use readOnly property directly
+    }
+
+    var textareas = form.getElementsByTagName('textarea');
+    for (var i = 0; i < textareas.length; i++) {
+      textareas[i].readOnly = true;
+    }
+
+    var seleted = form.getElementsByTagName('select');
+    for (var i = 0; i < seleted.length; i++) {
+      seleted[i].disabled = true;
+    }
+  }
 </script>
 <?= $this->endSection() ?>

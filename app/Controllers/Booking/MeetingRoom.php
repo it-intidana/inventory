@@ -263,6 +263,7 @@ class MeetingRoom extends BaseController
     $data = [
       'title' => $this->title,
       'peminjam' => $peminjam,
+      'divisi' => $this->pCommon->getAllDepartment(),
       'room' => $this->tMeetingRoom->find($peminjam['tmr_id']),
       'histories' => $this->tLogPeminjamRoom->getAllLog($id),
     ];
