@@ -130,6 +130,24 @@ class PermissionSeeder extends Seeder
             $data[] = [
                 'tp_department_id' => $tp_department_ids[$i],
                 'tp_level_id' => '505',
+                'tp_menu_id' => 12,
+                'tp_submenu_id' => 9,
+            ];
+            $data[] = [
+                'tp_department_id' => $tp_department_ids[$i],
+                'tp_level_id' => '505',
+                'tp_menu_id' => 13,
+                'tp_submenu_id' => 9,
+            ];
+            $data[] = [
+                'tp_department_id' => $tp_department_ids[$i],
+                'tp_level_id' => '505',
+                'tp_menu_id' => 14,
+                'tp_submenu_id' => 9,
+            ];
+            $data[] = [
+                'tp_department_id' => $tp_department_ids[$i],
+                'tp_level_id' => '505',
                 'tp_menu_id' => 26,
                 'tp_submenu_id' => 9,
             ];

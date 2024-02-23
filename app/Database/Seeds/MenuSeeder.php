@@ -140,7 +140,7 @@ class MenuSeeder extends Seeder
             ],
             // account officer
             [
-                'm_name' => 'Account Officer',
+                'm_name' => 'AccountOfficer',
                 'm_url' => '#',
                 'm_icon' => 'ti ti-settings menu-icon',                                           
             ],
