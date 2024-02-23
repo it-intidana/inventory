@@ -57,6 +57,15 @@
               <input class="form-control" type="text" name="nama" required>
             </div>
             <div class="col-md-6 mb-3">
+              <label class="form-label">Divisi</label>
+              <select class="form-select" name="divisi" required>
+                <option value="">-Pilih-</option>
+                <?php foreach ($divisi as $item) { ?>
+                  <option value="<?= $item['pc_fieldcd'] ?>" <?= set_select('department', $item['pc_fieldcd']) ?>><?= $item['pc_descrip'] ?></option>
+                <?php  } ?>
+              </select>
+            </div>
+            <div class="col-md-6 mb-3">
               <label class="form-label">Posisi</label>
               <input class="form-control" type="text" name="posisi" required>
             </div>

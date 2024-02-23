@@ -3,6 +3,7 @@
 namespace App\Controllers\Booking;
 
 use App\Controllers\BaseController;
+use App\Models\PCommonModel;
 use App\Models\TLogPeminjamRoomModel;
 use App\Models\TMeetingRoomModel;
 use App\Models\TPeminjamRoomModel;
@@ -12,6 +13,7 @@ class MeetingRoom extends BaseController
   protected $tMeetingRoom;
   protected $tPeminjamRoom;
   protected $tLogPeminjamRoom;
+  protected $pCommon;
   protected $userID;
   protected $title;
   protected $route;
@@ -21,6 +23,7 @@ class MeetingRoom extends BaseController
     $this->tMeetingRoom = new TMeetingRoomModel();
     $this->tPeminjamRoom = new TPeminjamRoomModel();
     $this->tLogPeminjamRoom = new TLogPeminjamRoomModel();
+    $this->pCommon = new PCommonModel();
     $this->userID = session()->get('user_id');
     $this->title = "Ruangan Meeting";
     $this->route = "room/meeting";
@@ -40,6 +43,7 @@ class MeetingRoom extends BaseController
     $data = [
       'title' => $this->title,
       'room' => $this->tMeetingRoom->find($id),
+      'divisi' => $this->pCommon->getAllDepartment(),
       'peminjams' => $this->tPeminjamRoom->peminjamByRoom($id),
     ];
     return view('pages/booking/meeting_room/request', $data);
@@ -120,6 +124,7 @@ class MeetingRoom extends BaseController
           "tpr_start_date" => $start_date,
           "tpr_end_date" => $end_date,
           'tpr_nama' => $this->request->getVar('nama'),
+          'tpr_divisi' => $this->request->getVar('divisi'),
           "tpr_posisi" => $this->request->getVar('posisi'),
           "tpr_keperluan" => $this->request->getVar('keperluan'),
           "tpr_progress" => 0,
