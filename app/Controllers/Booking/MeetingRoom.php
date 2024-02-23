@@ -270,6 +270,127 @@ class MeetingRoom extends BaseController
     return view('pages/booking/meeting_room/detail', $data);
   }
 
+  public function updateRequest($id)
+  {
+    helper(['form', 'url']);
+
+    $validation = $this->validate([
+      'start_date' => [
+        'rules'  => 'required',
+        'errors' => [
+          'required' => 'Dari Tanggal harus diisi.'
+        ]
+      ],
+      'end_date' => [
+        'rules'  => 'required',
+        'errors' => [
+          'required' => 'Sampai Tanggal harus diisi.'
+        ]
+      ],
+      'nama_peminjam' => [
+        'rules'  => 'required',
+        'errors' => [
+          'required' => 'Nama pmeinjam harus diisi.'
+        ]
+      ],
+      'posisi' => [
+        'rules'  => 'required',
+        'errors' => [
+          'required' => 'Posisi harus diisi.'
+        ]
+      ],
+    ]);
+
+    $peminjam = $this->tPeminjamRoom->findPeminjamRoom($id);
+
+    if (!$peminjam) {
+      session()->setFlashdata('error', 'Data tidak di temukan');
+      return redirect()->back();
+    }
+
+    if (!$validation) {
+      $data = [
+        'title' => $this->title,
+        'validation' => $this->validator,
+        'peminjam' => $peminjam,
+        'divisi' => $this->pCommon->getAllDepartment(),
+        'room' => $this->tMeetingRoom->find($peminjam['tmr_id']),
+        'histories' => $this->tLogPeminjamRoom->getAllLog($id),
+      ];
+      session()->setFlashdata('error', 'Gagal melakukan pembaruan request');
+      return view('pages/main/booking_mobil/detail', $data);
+    }
+
+    try {
+      $db = \Config\Database::connect();
+      $db->transBegin();
+      $action = $this->request->getVar('action');
+
+      if ($action == 'A') {
+        $start_date = date("Y-m-d H:i:s", strtotime(str_replace('/', '-', $this->request->getVar('start_date'))));
+        $end_date = date("Y-m-d H:i:s", strtotime(str_replace('/', '-', $this->request->getVar('end_date'))));
+
+        if ($this->updateIsRoomAvailable($peminjam['tmr_id'], $peminjam['tpr_id'], $start_date, $end_date)) {
+          // Car is available, proceed with the booking
+          $data = [
+            "tpr_start_date" => $start_date,
+            "tpr_end_date" => $end_date,
+            'tpr_nama' => $this->request->getVar('nama_peminjam'),
+            "tpr_posisi" => $this->request->getVar('posisi'),
+            "tpr_keperluan" => $this->request->getVar('keperluan'),
+            "tpr_divisi" =>  $this->request->getVar('divisi'),
+          ];
+
+          $this->tPeminjamRoom->update($id, $data);
+
+          $log = [
+            'tpm_id' => $id,
+            'tlpm_useride' => session()->get('user_name'),
+            'tlpm_message' => 'Update Pemakaian Ruangan'
+          ];
+
+          $this->tLogPeminjamRoom->insert($log);
+
+          $db->transCommit(); // Commit transaction
+          session()->setFlashdata('message', 'Berhasil melakukan perubahan booking ruangan');
+          return redirect()->to(base_url('room/list'));
+        } else {
+          $db->transRollback(); // rollback data
+          session()->setFlashdata('error', 'Ruangan tidak tersedia untuk rentang waktu yang dipilih.');
+          return redirect()->back();
+        }
+      } else if ($action == 'B') {
+        $data = [
+          "tpr_is_active" => 0,
+          'tpr_status' => 'Dibatalkan'
+        ];
+
+        $this->tPeminjamRoom->update($id, $data);
+
+        $log = [
+          'tpm_id' => $id,
+          'tlpm_useride' => session()->get('user_name'),
+          'tlpm_message' => 'Batal Pemakaian Ruangan'
+        ];
+
+        $this->tLogPeminjamRoom->insert($log);
+
+        $db->transCommit(); // Commit transaction
+        session()->setFlashdata('message', 'Berhasil melakukan perubahan booking ruangan');
+        return redirect()->to(base_url('room/list'));
+      } else {
+        $db->transRollback(); // rollback data
+        session()->setFlashdata('error', 'Aksi tidak di temukan');
+        return redirect()->back();
+      }
+    } catch (\Exception $e) {
+      $db->transRollback(); // rollback data
+      log_message('error', $e->getMessage()); // Log the error
+      session()->setFlashdata('error', '');
+      return redirect()->back();
+    }
+  }
+
   public function approvalPeminjaman()
   {
     $data = [
@@ -425,7 +546,7 @@ class MeetingRoom extends BaseController
       $db = \Config\Database::connect();
       $db->transBegin();
       $actual_end = date("Y-m-d H:i:s", strtotime(str_replace('/', '-', $this->request->getVar('actual_end'))));
-  
+
       $data = [
         "tpr_actual_end" => $actual_end,
         "tpr_progress" => 2,
@@ -463,6 +584,24 @@ class MeetingRoom extends BaseController
   {
     // Query your database to get existing bookings for the specified car
     $existingBookings = $this->tPeminjamRoom->getBookingsForRoom($roomID);
+
+    foreach ($existingBookings as $booking) {
+      $startDatetime = strtotime($booking['tpr_start_date']);
+      $endDatetime = strtotime($booking['tpr_end_date']);
+
+      // Check for overlap
+      if ((strtotime($newStartDate) < $endDatetime) && (strtotime($newEndDate) > $startDatetime)) {
+        return false; // Overlap found, car not available
+      }
+    }
+
+    return true; // No overlap found, car is available
+  }
+
+  private function updateIsRoomAvailable($roomID, $tprID, $newStartDate, $newEndDate)
+  {
+    // Query your database to get existing bookings for the specified car
+    $existingBookings = $this->tPeminjamRoom->getUpdateBookingForRoom($roomID, $tprID);
 
     foreach ($existingBookings as $booking) {
       $startDatetime = strtotime($booking['tpr_start_date']);
