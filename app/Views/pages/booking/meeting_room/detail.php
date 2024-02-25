@@ -78,10 +78,9 @@
                 <?php if ($peminjam['tpr_progress'] == 0 && $peminjam['tpr_is_active'] == 1) { ?>
                   <button type="submit" name="action" value="A" class="btn btn-primary px-4 me-2">Perbarui</button>
                 <?php } ?>
-                <?php if ($peminjam['tpr_status'] != 'Dibatalkan') { ?>
+                <?php if ($peminjam['tpr_is_active'] == 1) { ?>
                 <button type="submit" name="action" value="B" class="btn btn-danger px-4 me-2" id="cancel-btn">Batalkan</button>
                 <?php } ?>
-                
                 <a href="<?= base_url('room/list') ?>" class="btn btn-secondary px-4">Kembali</a>
               </div>
             </div>
