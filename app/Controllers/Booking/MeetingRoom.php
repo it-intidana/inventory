@@ -587,6 +587,15 @@ class MeetingRoom extends BaseController
     }
   }
 
+  public function laporanPeminjaman()
+  {
+    $data = [
+      'title' => $this->title,
+      'peminjams' => $this->tPeminjamRoom->getLaporanPeminjamRoom(),
+    ];
+    return view('pages/booking/meeting_room/laporan_peminjaman/index', $data);
+  }
+
   private function isRoomAvailable($roomID, $newStartDate, $newEndDate)
   {
     // Query your database to get existing bookings for the specified car

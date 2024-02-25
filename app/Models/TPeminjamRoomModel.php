@@ -54,6 +54,16 @@ class TPeminjamRoomModel extends Model
             ->getResultArray();
     }
 
+    public function getLaporanPeminjamRoom()
+    {
+        return $this->db->table('t_peminjam_room')
+            ->orderBy('tpr_id', 'DESC')
+            ->join('t_meeting_room', 't_meeting_room.tmr_id = t_peminjam_room.tmr_id')
+            ->where('tpr_is_active', 0)
+            ->get()
+            ->getResultArray();
+    }
+
     public function list_process($progress)
     {
         return $this->db->table('t_peminjam_room')

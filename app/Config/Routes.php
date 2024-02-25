@@ -167,7 +167,7 @@ $routes->group('room', ['filter' => 'auth'], function ($routes) {
 	$routes->get('pengembalian', 'Booking\MeetingRoom::pengembalianRoom');
 	$routes->get('pengembalian-form/(:segment)', 'Booking\MeetingRoom::formPengembalian/$1');
 	$routes->post('pengembalian-save/(:segment)', 'Booking\MeetingRoom::approvalPengembalian/$1');
-
+	$routes->get('laporan-peminjaman', 'Booking\MeetingRoom::laporanPeminjaman');
 });
 
 
