@@ -20,6 +20,8 @@ class Menu extends BaseController
 
     protected $tPermission;
 
+    protected $department;
+
     protected $pCommon;
 
     protected $msMenu;
@@ -194,21 +196,15 @@ class Menu extends BaseController
   public function updateDepartLevel($id)
   {        
     $department_id = $this->request->getPost('department');
-    $level_id = $this->request->getPost('level');
-    $cabang = $this->request->getPost('cabang');
+    $level_id = $this->request->getPost('level');    
       
-    $this->tPermission->insert([
+    $data = array(
       'tp_department_id' => $department_id,
-      'tp_level_id' => $level_id,
-      'tp_menu_id' => 1,
-      'tp_submenu_id' => 8
-    ]);
-
-    if ($cabang == 'iya') {
-      return redirect()->to(base_url('addDepartment'));
-  } else {
-      return redirect()->to(base_url('user/permission'));
-  }
+      'tp_level_id' => $level_id,      
+    );
+    $this->tPermission->update($id, $data);
+    session()->setFlashdata('message', 'Berhasil mengubah akses');
+    return redirect()->to(base_url('user/permission'));
 }
   
 public function deleteDepartLevel($id)

@@ -41,8 +41,8 @@
             <td><?= $item['level'] ?></td>
             <td>
                 <a href="<?= base_url('user/akses/' . $item['tp_id']) ?>" class="btn btn-sm btn-warning">Beri Akses</a>
-                <!-- <a href="<?= base_url('updateDepartment/' . $item['tp_id']) ?>" class="btn btn-sm btn-primary">Update Akses</a> -->
-                <a href="<?= base_url('deleteDepart/' . $item['tp_id']) ?>" class="btn btn-sm btn-danger">Delete Akses</a>
+                <!-- <a href="<?= base_url('updateDepartment/' . $item['tp_id']) ?>" class="btn btn-sm btn-primary">Update Department</a> -->
+                <a href="<?= base_url('deleteDepart/' . $item['tp_id']) ?>" class="btn btn-sm btn-danger">Delete Department</a>
             </td>
         </tr>
     <?php } ?>
