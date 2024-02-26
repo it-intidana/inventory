@@ -81,6 +81,9 @@
                   case 'Reject':
                     $color = 'danger';
                     break;
+                  case 'Dibatalkan':
+                    $color = 'danger';
+                    break;
                   default:
                     $color = 'success';
                 }

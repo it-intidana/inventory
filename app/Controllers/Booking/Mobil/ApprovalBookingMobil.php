@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Controllers\Main;
+namespace App\Controllers\Booking\Mobil;
 
 use App\Controllers\BaseController;
 use App\Models\TLogPeminjamMobilModel;
@@ -31,7 +31,7 @@ class ApprovalBookingMobil extends BaseController
       'title' => $this->title,
       'peminjams' => $this->tPeminjamMobil->list_process(0),
     ];
-    return view('pages/main/approval_booking_mobil/index', $data);
+    return view('pages/booking/mobil/approval_booking_mobil/index', $data);
   }
 
   public function create($id)
@@ -42,7 +42,7 @@ class ApprovalBookingMobil extends BaseController
       'peminjam' => $this->tPeminjamMobil->find_peminjam_mobil($id)
     ];
 
-    return view('pages/main/approval_booking_mobil/create', $data);
+    return view('pages/booking/mobil/approval_booking_mobil/create', $data);
   }
 
   public function approval_booking($id)
@@ -88,7 +88,7 @@ class ApprovalBookingMobil extends BaseController
           'peminjam' => $this->tPeminjamMobil->find_peminjam_mobil($id)
         ];
         session()->setFlashdata('error', 'Gagal melakukan approval peminjaman mobil');
-        return view('pages/main/approval_booking_mobil/create', $data);
+        return view('pages/booking/mobil/approval_booking_mobil/create', $data);
       }
     }
 

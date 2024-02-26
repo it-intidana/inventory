@@ -50,7 +50,7 @@ class TPeminjamMobilModel extends Model
         return $this->db->table('t_peminjam_mobil')
             ->where('tpm_user_id', $id)
             ->orderBy('tpm_id', 'DESC')
-            ->whereNotIn('tpm_status',['Selesai'])
+            ->whereNotIn('tpm_status',['Dibatalkan', 'Selesai', 'Reject'])
             ->join('t_mobil', 't_mobil.tm_id = t_peminjam_mobil.tm_id')
             ->get()
             ->getResultArray();
@@ -61,7 +61,8 @@ class TPeminjamMobilModel extends Model
     {
         return $this->db->table('t_peminjam_mobil')
             ->orderBy('tpm_id', 'DESC')
-            ->where('tpm_status', 'Selesai')
+            // ->where('tpm_status', 'Selesai')
+            ->whereNotIn('tpm_status',['Dipakai', 'Menunggu'])            
             ->join('t_mobil', 't_mobil.tm_id = t_peminjam_mobil.tm_id')
             ->get()
             ->getResultArray();

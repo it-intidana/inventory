@@ -88,35 +88,35 @@ $routes->group('mobil', ['filter' => 'auth'], function ($routes) {
 	$routes->post('update/(:segment)', 'Master\Mobil::update/$1');
 });
 
-$routes->get('booking-mobil', 'Main\BookingMobil::index', ['filter' => 'auth']);
+$routes->get('booking-mobil', 'Booking\Mobil\BookingMobil::index', ['filter' => 'auth']);
 $routes->group('booking-mobil', ['filter' => 'auth'], function ($routes) {
-	$routes->post('save', 'Main\BookingMobil::save');
-	$routes->get('find-form', 'Main\BookingMobil::findForm');
-	$routes->post('find-available', 'Main\BookingMobil::findAvailable');
-	$routes->post('request/(:segment)', 'Main\BookingMobil::request/$1');
-	$routes->get('detail/(:segment)', 'Main\BookingMobil::detail/$1');
-	$routes->get('list', 'Main\BookingMobil::booked_list');
-	$routes->get('find/(:segment)', 'Main\BookingMobil::getBookedTimeRanges/$1');
-	$routes->post('save/(:segment)', 'Main\BookingMobil::save/$1');
-	$routes->put('update/(:segment)', 'Main\BookingMobil::update/$1');
+	$routes->post('save', 'Booking\Mobil\BookingMobil::save');
+	$routes->get('find-form', 'Booking\Mobil\BookingMobil::findForm');
+	$routes->post('find-available', 'Booking\Mobil\BookingMobil::findAvailable');
+	$routes->post('request/(:segment)', 'Booking\Mobil\BookingMobil::request/$1');
+	$routes->get('detail/(:segment)', 'Booking\Mobil\BookingMobil::detail/$1');
+	$routes->get('list', 'Booking\Mobil\BookingMobil::booked_list');
+	$routes->get('find/(:segment)', 'Booking\Mobil\BookingMobil::getBookedTimeRanges/$1');
+	$routes->post('save/(:segment)', 'Booking\Mobil\BookingMobil::save/$1');
+	$routes->put('update/(:segment)', 'Booking\Mobil\BookingMobil::update/$1');
 });
 
-$routes->get('approval-mobil', 'Main\ApprovalBookingMobil::index', ['filter' => 'auth']);
+$routes->get('approval-mobil', 'Booking\Mobil\ApprovalBookingMobil::index', ['filter' => 'auth']);
 $routes->group('approval-mobil', ['filter' => 'auth'], function ($routes) {
-	$routes->get('form/(:segment)', 'Main\ApprovalBookingMobil::create/$1');
-	$routes->post('save/(:segment)', 'Main\ApprovalBookingMobil::approval_booking/$1');
+	$routes->get('form/(:segment)', 'Booking\Mobil\ApprovalBookingMobil::create/$1');
+	$routes->post('save/(:segment)', 'Booking\Mobil\ApprovalBookingMobil::approval_booking/$1');
 });
 
-$routes->get('pengembalian-mobil', 'Main\PengembalianMobil::index', ['filter' => 'auth']);
+$routes->get('pengembalian-mobil', 'Booking\Mobil\PengembalianMobil::index', ['filter' => 'auth']);
 $routes->group('pengembalian-mobil', ['filter' => 'auth'], function ($routes) {
-	$routes->get('form/(:segment)', 'Main\PengembalianMobil::create/$1');
-	$routes->post('save/(:segment)', 'Main\PengembalianMobil::approval_pengembalian/$1');
+	$routes->get('form/(:segment)', 'Booking\Mobil\PengembalianMobil::create/$1');
+	$routes->post('save/(:segment)', 'Booking\Mobil\PengembalianMobil::approval_pengembalian/$1');
 });
 
-$routes->get('mobil/history', 'Booking\RiwayatPeminjamanMobil::index', ['filter' => 'auth']);
+$routes->get('mobil/history', 'Booking\Mobil\RiwayatPeminjamanMobil::index', ['filter' => 'auth']);
 $routes->group('pengembalian-mobil', ['filter' => 'auth'], function ($routes) {
-	$routes->get('form/(:segment)', 'Main\PengembalianMobil::create/$1');
-	$routes->post('save/(:segment)', 'Main\PengembalianMobil::approval_pengembalian/$1');
+	$routes->get('form/(:segment)', 'Booking\Mobil\PengembalianMobil::create/$1');
+	$routes->post('save/(:segment)', 'Booking\Mobil\PengembalianMobil::approval_pengembalian/$1');
 });
 
 

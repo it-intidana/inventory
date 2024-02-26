@@ -34,7 +34,7 @@
   <div class="col-lg-12">
     <div class="card">
       <div class="card-header">
-        <h4 class="card-title">Riwayat Peminjaman Mobil</h4>
+        <h4 class="card-title">Laporan Peminjaman Mobil</h4>
       </div>
       <div class="card-body">
         <div class="table-responsive">
