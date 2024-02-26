@@ -3,9 +3,9 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Apr 05, 2023 at 03:31 PM
+-- Generation Time: Feb 26, 2024 at 08:00 AM
 -- Server version: 10.4.22-MariaDB
--- PHP Version: 7.4.27
+-- PHP Version: 8.1.17
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
@@ -18,42 +18,32 @@ SET time_zone = "+00:00";
 /*!40101 SET NAMES utf8mb4 */;
 
 --
--- Database: `ibi-2`
+-- Database: `abs`
 --
 
 -- --------------------------------------------------------
 
 --
--- Table structure for table `ao_cabang`
+-- Table structure for table `h_t_transaction`
 --
 
-CREATE TABLE `ao_cabang` (
-  `ac_id` bigint(20) UNSIGNED NOT NULL,
-  `ac_kode_cabang` varchar(5) NOT NULL,
-  `ac_cabang` varchar(255) NOT NULL,
-  `ac_nama_ao` varchar(125) NOT NULL,
-  `ac_businesscd` varchar(3) DEFAULT NULL,
-  `created_at` datetime DEFAULT current_timestamp(),
-  `updated_at` datetime DEFAULT current_timestamp() ON UPDATE current_timestamp(),
-  `ac_delete_at` datetime DEFAULT NULL
+CREATE TABLE `h_t_transaction` (
+  `htr_id` bigint(20) NOT NULL,
+  `htr_no_rekening` varchar(30) NOT NULL,
+  `htr_user_id` varchar(30) NOT NULL,
+  `htr_tujuan` varchar(30) NOT NULL,
+  `htr_nama_pelanggan` varchar(30) NOT NULL,
+  `htr_harga_pokok` bigint(20) NOT NULL,
+  `htr_biaya_admin` bigint(20) NOT NULL,
+  `htr_jumlah` bigint(20) NOT NULL,
+  `htr_no_reff` varchar(30) NOT NULL,
+  `htr_tgl_eksekusi` datetime NOT NULL,
+  `htr_status` varchar(20) NOT NULL,
+  `htr_tgl_transaksi` date DEFAULT NULL,
+  `ttr_useride` varchar(15) NOT NULL,
+  `ttr_update_dte` datetime NOT NULL,
+  `htr_update_dte` datetime NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
-
---
--- Dumping data for table `ao_cabang`
---
-
-INSERT INTO `ao_cabang` (`ac_id`, `ac_kode_cabang`, `ac_cabang`, `ac_nama_ao`, `ac_businesscd`, `created_at`, `updated_at`, `ac_delete_at`) VALUES
-(2, '001', 'KANTOR PUSAT', 'Dinda Handayani', 'S', '2023-02-23 09:56:00', '2023-03-21 16:17:04', NULL),
-(3, '001', 'KANTOR PUSAT', 'Salwa Pudjiastuti M.Ak', 'K', '2023-02-23 09:56:12', '2023-03-21 16:16:59', NULL),
-(4, '001', 'KANTOR PUSAT', 'Margana Prakasa', 'S', '2023-02-23 09:56:40', '2023-03-21 16:14:16', NULL),
-(5, '002', 'KC FATMAWATI', 'Cahyono Waskita M.Ak', 'K', '2023-02-23 09:56:57', '2023-03-21 16:17:40', NULL),
-(6, '002', 'KC FATMAWATI', 'Ivan Karsa Sinaga S.H.', 'K', '2023-02-23 09:57:17', '2023-03-21 16:13:44', NULL),
-(7, '002', 'KC FATMAWATI', 'Zulfa Titi Hasanah S.IP', 'K', '2023-02-23 09:57:29', '2023-03-21 16:13:49', NULL),
-(8, '003', 'KC CABANG MATRAMAN', 'Purwanto Prasetyo Siregar', 'S', '2023-02-23 09:57:46', '2023-03-21 16:13:38', NULL),
-(9, '003', 'KC CABANG MATRAMAN', 'Ami Aryani S.Farm', 'S', '2023-02-23 09:57:59', '2023-03-21 16:13:31', NULL),
-(10, '004', 'KC TANGERANG', 'Puput Amelia Hassanah S.Ked', 'S', '2023-02-28 18:06:36', '2023-03-21 16:18:40', NULL),
-(17, '001', 'KANTOR PUSAT', 'Edi Saptono S.Pt', 'S', '2023-03-21 16:18:04', '2023-03-21 16:18:04', NULL),
-(18, '008', 'KC BEKASI - AHMAD YANI', 'Utama Wahyudin', 'S', '2023-04-04 08:13:03', '2023-04-04 08:13:03', NULL);
 
 -- --------------------------------------------------------
 
@@ -76,73 +66,27 @@ CREATE TABLE `migrations` (
 --
 
 INSERT INTO `migrations` (`id`, `version`, `class`, `group`, `namespace`, `time`, `batch`) VALUES
-(11, '2023-02-15-044855', 'App\\Database\\Migrations\\TUSer', 'default', 'App', 1680662045, 1),
-(12, '2023-02-23-075142', 'App\\Database\\Migrations\\PBranch', 'default', 'App', 1680662045, 1),
-(13, '2023-03-17-074415', 'App\\Database\\Migrations\\RCabang', 'default', 'App', 1680662045, 1),
-(14, '2023-03-19-110408', 'App\\Database\\Migrations\\PCommon', 'default', 'App', 1680662046, 1),
-(15, '2023-03-20-094640', 'App\\Database\\Migrations\\Msla', 'default', 'App', 1680662046, 1),
-(16, '2023-03-20-094859', 'App\\Database\\Migrations\\TIbi', 'default', 'App', 1680662046, 1),
-(17, '2023-03-20-095459', 'App\\Database\\Migrations\\TProgress', 'default', 'App', 1680662046, 1),
-(18, '2023-03-20-095925', 'App\\Database\\Migrations\\AOCabang', 'default', 'App', 1680662046, 1),
-(19, '2023-03-30-071538', 'App\\Database\\Migrations\\MScore', 'default', 'App', 1680662046, 1),
-(20, '2023-03-30-073454', 'App\\Database\\Migrations\\TRScore', 'default', 'App', 1680662046, 1);
-
--- --------------------------------------------------------
-
---
--- Table structure for table `m_score`
---
-
-CREATE TABLE `m_score` (
-  `msc_id` bigint(20) UNSIGNED NOT NULL,
-  `msc_month` varchar(4) NOT NULL,
-  `msc_year` varchar(4) NOT NULL,
-  `msc_branch` varchar(4) NOT NULL,
-  `msc_booking` double(16,2) NOT NULL,
-  `msc_ia` varchar(25) NOT NULL,
-  `msc_ia_p` varchar(25) DEFAULT NULL,
-  `created_at` datetime DEFAULT current_timestamp(),
-  `updated_at` datetime DEFAULT current_timestamp() ON UPDATE current_timestamp()
-) ENGINE=InnoDB DEFAULT CHARSET=utf8;
-
---
--- Dumping data for table `m_score`
---
-
-INSERT INTO `m_score` (`msc_id`, `msc_month`, `msc_year`, `msc_branch`, `msc_booking`, `msc_ia`, `msc_ia_p`, `created_at`, `updated_at`) VALUES
-(1, '04', '2023', '001', 5500000000.00, '10A', NULL, '2023-04-05 10:56:18', '2023-04-05 10:56:18'),
-(2, '03', '2023', '002', 5500000000.00, '10A', '10A', '2023-04-05 10:57:45', '2023-04-05 10:57:45');
-
--- --------------------------------------------------------
-
---
--- Table structure for table `m_sla`
---
-
-CREATE TABLE `m_sla` (
-  `ms_id` bigint(20) UNSIGNED NOT NULL,
-  `ms_tl_id` int(1) NOT NULL,
-  `ms_tl_name` varchar(125) NOT NULL,
-  `ms_sla` int(2) DEFAULT NULL,
-  `colspan` int(1) DEFAULT NULL,
-  `created_at` datetime DEFAULT current_timestamp(),
-  `updated_at` datetime DEFAULT current_timestamp() ON UPDATE current_timestamp()
-) ENGINE=InnoDB DEFAULT CHARSET=utf8;
-
---
--- Dumping data for table `m_sla`
---
-
-INSERT INTO `m_sla` (`ms_id`, `ms_tl_id`, `ms_tl_name`, `ms_sla`, `colspan`, `created_at`, `updated_at`) VALUES
-(1, 1, 'Pengajuan Nasabah', 1, 2, '2023-02-24 08:39:06', '2023-03-14 09:24:46'),
-(2, 2, 'AO / TL', 34, 4, '2023-02-24 08:39:06', '2023-03-14 10:35:09'),
-(3, 3, 'Kepala Cabang / Kepala Marketing Area', 2, 5, '2023-02-24 08:39:06', '2023-03-14 09:26:12'),
-(4, 4, 'Credit Officer', NULL, 5, '2023-02-24 08:39:06', '2023-03-14 09:26:14'),
-(5, 5, 'Regional Business Manager (RBM)', NULL, 5, '2023-02-24 08:39:06', '2023-03-14 09:26:16'),
-(6, 6, 'Analisis Kredit', NULL, 5, '2023-02-24 08:39:06', '2023-03-14 09:26:18'),
-(7, 7, 'Risk Management Head', NULL, 5, '2023-02-24 08:39:06', '2023-03-14 09:26:19'),
-(8, 8, 'Komite Kredit', NULL, 5, '2023-02-24 08:39:06', '2023-03-14 09:26:21'),
-(9, 9, 'Admin Kredit', NULL, 5, '2023-02-24 08:39:06', '2023-03-14 09:26:23');
+(42, '2024-02-02-125252', 'App\\Database\\Migrations\\HTTransactionTable', 'default', 'App', 1707990825, 1),
+(43, '2024-02-02-131045', 'App\\Database\\Migrations\\PBranchTable', 'default', 'App', 1707990826, 1),
+(44, '2024-02-02-131635', 'App\\Database\\Migrations\\PCommonTable', 'default', 'App', 1707990826, 1),
+(45, '2024-02-02-132027', 'App\\Database\\Migrations\\PCommonFraudTable', 'default', 'App', 1707990826, 1),
+(46, '2024-02-02-132432', 'App\\Database\\Migrations\\PFraudMbTable', 'default', 'App', 1707990826, 1),
+(47, '2024-02-02-134149', 'App\\Database\\Migrations\\TAktivitasNasabahTable', 'default', 'App', 1707990826, 1),
+(48, '2024-02-02-144618', 'App\\Database\\Migrations\\TCoreBankingTable', 'default', 'App', 1707990826, 1),
+(49, '2024-02-02-145855', 'App\\Database\\Migrations\\TLogPeminjamMobil', 'default', 'App', 1707990826, 1),
+(50, '2024-02-02-152005', 'App\\Database\\Migrations\\TLogPeminjamRoomTable', 'default', 'App', 1707990826, 1),
+(51, '2024-02-02-153005', 'App\\Database\\Migrations\\TLogSuratEksternal', 'default', 'App', 1707990827, 1),
+(52, '2024-02-02-153343', 'App\\Database\\Migrations\\TLogSuratInternal', 'default', 'App', 1707990827, 1),
+(53, '2024-02-02-154247', 'App\\Database\\Migrations\\TMeetingRoomTable', 'default', 'App', 1707990827, 1),
+(54, '2024-02-02-154851', 'App\\Database\\Migrations\\TmobilTable', 'default', 'App', 1707990827, 1),
+(55, '2024-02-02-155328', 'App\\Database\\Migrations\\TMobileBankingTable', 'default', 'App', 1707990827, 1),
+(56, '2024-02-03-162602', 'App\\Database\\Migrations\\TPeminjamMobilTable', 'default', 'App', 1707990827, 1),
+(57, '2024-02-03-165517', 'App\\Database\\Migrations\\TPeminjamRoomTable', 'default', 'App', 1707990827, 1),
+(58, '2024-02-03-170736', 'App\\Database\\Migrations\\TSuratEksternalTable', 'default', 'App', 1707990827, 1),
+(59, '2024-02-03-171434', 'App\\Database\\Migrations\\TSuratInternal', 'default', 'App', 1707990827, 1),
+(60, '2024-02-03-172027', 'App\\Database\\Migrations\\TTransactionTable', 'default', 'App', 1707990827, 1),
+(61, '2024-02-03-172502', 'App\\Database\\Migrations\\TUsersTable', 'default', 'App', 1707990827, 1),
+(62, '2024-02-12-014901', 'App\\Database\\Migrations\\TAkses', 'default', 'App', 1707990827, 1);
 
 -- --------------------------------------------------------
 
@@ -151,28 +95,38 @@ INSERT INTO `m_sla` (`ms_id`, `ms_tl_id`, `ms_tl_name`, `ms_sla`, `colspan`, `cr
 --
 
 CREATE TABLE `p_branch` (
-  `pb_brncd` char(4) NOT NULL,
+  `pb_brncd` char(6) NOT NULL,
   `pb_brnnm` varchar(50) NOT NULL,
   `pb_address` varchar(110) NOT NULL,
   `pb_ctrlbrncd` varchar(100) NOT NULL,
   `pb_target` double(16,2) DEFAULT NULL,
+  `pb_target_ia` double(16,2) NOT NULL,
+  `pb_target_bia_p` double(16,2) DEFAULT NULL,
+  `pb_target_ia_p` double(16,2) DEFAULT NULL,
   `pb_useride` varchar(10) NOT NULL,
-  `pb_updatedte` datetime DEFAULT current_timestamp()
+  `pb_updatedte` datetime DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
 --
 -- Dumping data for table `p_branch`
 --
 
-INSERT INTO `p_branch` (`pb_brncd`, `pb_brnnm`, `pb_address`, `pb_ctrlbrncd`, `pb_target`, `pb_useride`, `pb_updatedte`) VALUES
-('001', 'KANTOR PUSAT', 'Jl. Tiang Bendera II No. 92,Jakarta Barat 11230', 'ALL', 8475178000.00, 'SYSTEM', '2017-06-06 13:21:36'),
-('002', 'KC FATMAWATI', 'Jl. Fatmawati No. 8A, Gandaria Selatan,Cilandak, Jakarta Selatan - 12420', '', 25100000.00, 'SYSTEM', '2017-06-06 13:21:36'),
-('003', 'KC CABANG MATRAMAN', 'Rukan Mitra Matraman, JI. Matraman Raya No. 148, Blok A2, No. 8, Jakarta Timur - 13150', '', 0.00, 'SYSTEM', '2017-06-06 13:21:36'),
-('004', 'KC TANGERANG', 'Jl. MH Thamrin No. 8C-D, Kel. Panunggangan, Kec. Pinang, Kota Tangerang - 15143', '', 0.00, 'SYSTEM', '2017-06-06 13:21:36'),
-('005', 'KC CIBINONG', 'Jl. Raya Tegar Beriman Ruko Cibinong City Center Blok A, No. 32, Bogor - 16916', '', 0.00, 'SYSTEM', '2017-06-06 13:21:36'),
-('006', 'KC BEKASI - KALIMALANG', 'JI. Inspeksi Kalimalang Ruko Hexa Green Blok A4, Jatimulya Bekasi - 17510', '', 0.00, 'SYSTEM', '2017-06-06 13:21:36'),
-('007', 'KC PANTAI INDAH KAPUK', 'Jl. Pantai Indah Utara 2 No. 8 - CR Metro Broadway - The Gallery, Jakarta Utara - 14460', '', 0.00, 'SYSTEM', '2017-06-06 13:21:36'),
-('008', 'KC BEKASI - AHMAD YANI', 'Ruko Bekasi Mas Blok D No. 1 Jl. Jendral Ahmad Yani, Bekasi - 17141', '', 0.00, 'SYSTEM', '2017-06-06 13:21:36');
+INSERT INTO `p_branch` (`pb_brncd`, `pb_brnnm`, `pb_address`, `pb_ctrlbrncd`, `pb_target`, `pb_target_ia`, `pb_target_bia_p`, `pb_target_ia_p`, `pb_useride`, `pb_updatedte`) VALUES
+('001', 'KANTOR PUSAT', 'Jl. Tiang Bendera II No. 92,Jakarta Barat 11230', 'ALL', 1000000.00, 20.00, 3000000.00, 10.00, 'SYSTEM', '2017-06-06 13:21:36'),
+('001_1', 'Komersil - 1 (Rudy)', 'Jl. Tiang Bendera II No. 92,Jakarta Barat 11230', 'SME', 2000000.00, 10.00, 4000000.00, 20.00, '', NULL),
+('001_2', 'Komersil - 2 (Jerry)', 'Jl. Tiang Bendera II No. 92,Jakarta Barat 11230', 'SME', NULL, 0.00, NULL, NULL, '', NULL),
+('001_3', 'Komersil - 3 (Armed)', 'Jl. Tiang Bendera II No. 92,Jakarta Barat 11230', 'SME', NULL, 0.00, NULL, NULL, '', NULL),
+('001_6', 'Komersil - 6 (Petrus)', '', 'SME', NULL, 0.00, NULL, NULL, '', NULL),
+('002', 'KC FATMAWATI', 'Jl. Fatmawati No. 8A, Gandaria Selatan,Cilandak, Jakarta Selatan - 12420', 'UMKM', 3000000.00, 0.00, NULL, NULL, 'SYSTEM', '2017-06-06 13:21:36'),
+('002_1', 'KK CIPULIR', '', 'UMKM', NULL, 0.00, NULL, NULL, '', NULL),
+('003', 'KC CABANG MATRAMAN', 'Rukan Mitra Matraman, JI. Matraman Raya No. 148, Blok A2, No. 8, Jakarta Timur - 13150', 'UMKM', 0.00, 0.00, NULL, NULL, 'SYSTEM', '2017-06-06 13:21:36'),
+('004', 'KC TANGERANG', 'Jl. MH Thamrin No. 8C-D, Kel. Panunggangan, Kec. Pinang, Kota Tangerang - 15143', 'UMKM', 0.00, 0.00, NULL, NULL, 'SYSTEM', '2017-06-06 13:21:36'),
+('004_1', 'KK CIMONE', '', 'UMKM', NULL, 0.00, NULL, NULL, '', NULL),
+('005', 'KC CIBINONG', 'Jl. Raya Tegar Beriman Ruko Cibinong City Center Blok A, No. 32, Bogor - 16916', 'UMKM', 0.00, 0.00, NULL, NULL, 'SYSTEM', '2017-06-06 13:21:36'),
+('006', 'KC BEKASI - KALIMALANG', 'JI. Inspeksi Kalimalang Ruko Hexa Green Blok A4, Jatimulya Bekasi - 17510', 'UMKM', 0.00, 0.00, NULL, NULL, 'SYSTEM', '2017-06-06 13:21:36'),
+('007', 'KC PANTAI INDAH KAPUK', 'Jl. Pantai Indah Utara 2 No. 8 - CR Metro Broadway - The Gallery, Jakarta Utara - 14460', 'UMKM', 0.00, 0.00, NULL, NULL, 'SYSTEM', '2017-06-06 13:21:36'),
+('007_1', 'Komersil - 4 (PIK)', 'Jl. Pantai Indah Utara 2 No. 8 - CR Metro Broadway - The Gallery, Jakarta Utara - 14460', 'SME', NULL, 0.00, NULL, NULL, '', NULL),
+('008', 'KC BEKASI - AHMAD YANI', 'Ruko Bekasi Mas Blok D No. 1 Jl. Jendral Ahmad Yani, Bekasi - 17141', 'UMKM', 0.00, 0.00, NULL, NULL, 'SYSTEM', '2017-06-06 13:21:36');
 
 -- --------------------------------------------------------
 
@@ -185,7 +139,7 @@ CREATE TABLE `p_common` (
   `pc_fieldcd` varchar(6) NOT NULL,
   `pc_descrip` varchar(100) NOT NULL,
   `pc_useride` varchar(20) NOT NULL,
-  `pc_updatedte` datetime DEFAULT current_timestamp()
+  `pc_updatedte` datetime NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
 --
@@ -222,8 +176,14 @@ INSERT INTO `p_common` (`pc_fieldnm`, `pc_fieldcd`, `pc_descrip`, `pc_useride`, 
 ('DEPARTMENT', '0021', 'Branch Head', 'SYSTEM', '2023-03-20 14:24:33'),
 ('DEPARTMENT', '0022', 'Regional Business Manager', 'SYSTEM', '2023-03-20 14:25:17'),
 ('DEPARTMENT', '0023', 'Credit Analyst', 'SYSTEM', '2023-03-20 14:25:34'),
+('DEPARTMENT', '0024', 'Kepala Bisnis Cabang 1', 'SYSTEM', '2023-04-17 13:23:02'),
+('DEPARTMENT', '0025', 'Kepala Wilayah', 'SYSTEM', '2023-04-17 13:23:02'),
+('DEPARTMENT', '0026', 'Admin Lending', 'SYSTEM', '2023-05-12 10:32:18'),
+('DEPARTMENT', '0027', 'Kepala Komersil', 'SYSTEM', '2023-05-12 11:02:48'),
 ('JENIS_USAHA', '01', 'Perdagangan Besar', 'SYSTEM', '2023-03-21 08:44:16'),
 ('JENIS_USAHA', '010', 'Distributor Minyak Goreng', 'SYSTEM', '2023-03-21 08:50:05'),
+('PURCHASE', '0100', 'GO-PAY', 'SYSTEM', '2023-09-29 15:07:23'),
+('PURCHASE', '0101', 'VOUCHER', 'SYSTEM', '2023-09-29 15:07:23'),
 ('JENIS_USAHA', '011', 'Jasa Penginapan', 'SYSTEM', '2023-03-21 08:50:05'),
 ('JENIS_USAHA', '012', 'Jasa Transportasi', 'SYSTEM', '2023-03-21 08:50:05'),
 ('JENIS_USAHA', '013', 'Developer Property', 'SYSTEM', '2023-03-21 08:50:05'),
@@ -238,6 +198,7 @@ INSERT INTO `p_common` (`pc_fieldnm`, `pc_fieldcd`, `pc_descrip`, `pc_useride`, 
 ('JENIS_USAHA', '07', 'Jasa Pengelolaan Properti', 'SYSTEM', '2023-03-21 08:50:05'),
 ('JENIS_USAHA', '08', 'Kuliner & karywan swasta', 'SYSTEM', '2023-03-21 08:50:05'),
 ('JENIS_USAHA', '09', 'Perdagangan Barang & Jasa', 'SYSTEM', '2023-03-21 08:50:05'),
+('LEVEL', '1', 'Director', 'SYSTEM', '2017-06-09 13:21:42'),
 ('KOTA', '1101', 'KABUPATEN SIMEULUE', 'SYSTEM', '0000-00-00 00:00:00'),
 ('KOTA', '1102', 'KABUPATEN ACEH SINGKIL', 'SYSTEM', '0000-00-00 00:00:00'),
 ('KOTA', '1103', 'KABUPATEN ACEH SELATAN', 'SYSTEM', '0000-00-00 00:00:00'),
@@ -385,6 +346,7 @@ INSERT INTO `p_common` (`pc_fieldnm`, `pc_fieldcd`, `pc_descrip`, `pc_useride`, 
 ('KOTA', '1905', 'KABUPATEN BANGKA SELATAN', 'SYSTEM', '0000-00-00 00:00:00'),
 ('KOTA', '1906', 'KABUPATEN BELITUNG TIMUR', 'SYSTEM', '0000-00-00 00:00:00'),
 ('KOTA', '1971', 'KOTA PANGKAL PINANG', 'SYSTEM', '0000-00-00 00:00:00'),
+('LEVEL', '2', 'General Manager', 'ADMIN', '2022-12-28 15:04:48'),
 ('KOTA', '2101', 'KABUPATEN KARIMUN', 'SYSTEM', '0000-00-00 00:00:00'),
 ('KOTA', '2102', 'KABUPATEN BINTAN', 'SYSTEM', '0000-00-00 00:00:00'),
 ('KOTA', '2103', 'KABUPATEN NATUNA', 'SYSTEM', '0000-00-00 00:00:00'),
@@ -392,6 +354,7 @@ INSERT INTO `p_common` (`pc_fieldnm`, `pc_fieldcd`, `pc_descrip`, `pc_useride`, 
 ('KOTA', '2105', 'KABUPATEN KEPULAUAN ANAMBAS', 'SYSTEM', '0000-00-00 00:00:00'),
 ('KOTA', '2171', 'KOTA B A T A M', 'SYSTEM', '0000-00-00 00:00:00'),
 ('KOTA', '2172', 'KOTA TANJUNG PINANG', 'SYSTEM', '0000-00-00 00:00:00'),
+('LEVEL', '3', 'Division Head', 'SYSTEM', '2017-06-09 13:21:42'),
 ('KOTA', '3101', 'KABUPATEN KEPULAUAN SERIBU', 'SYSTEM', '0000-00-00 00:00:00'),
 ('KOTA', '3171', 'KOTA JAKARTA SELATAN', 'SYSTEM', '0000-00-00 00:00:00'),
 ('KOTA', '3172', 'KOTA JAKARTA TIMUR', 'SYSTEM', '0000-00-00 00:00:00'),
@@ -511,6 +474,9 @@ INSERT INTO `p_common` (`pc_fieldnm`, `pc_fieldcd`, `pc_descrip`, `pc_useride`, 
 ('KOTA', '3672', 'KOTA CILEGON', 'SYSTEM', '0000-00-00 00:00:00'),
 ('KOTA', '3673', 'KOTA SERANG', 'SYSTEM', '0000-00-00 00:00:00'),
 ('KOTA', '3674', 'KOTA TANGERANG SELATAN', 'SYSTEM', '0000-00-00 00:00:00'),
+('LEVEL', '4', 'Department Head', 'SYSTEM', '2017-06-09 13:21:42'),
+('LEVEL', '5', 'Sub Department Head', 'SYSTEM', '2017-06-09 13:21:42'),
+('LEVEL', '505', 'Admin', 'SYSTEM', '2024-02-16 15:18:33'),
 ('KOTA', '5101', 'KABUPATEN JEMBRANA', 'SYSTEM', '0000-00-00 00:00:00'),
 ('KOTA', '5102', 'KABUPATEN TABANAN', 'SYSTEM', '0000-00-00 00:00:00'),
 ('KOTA', '5103', 'KABUPATEN BADUNG', 'SYSTEM', '0000-00-00 00:00:00'),
@@ -552,6 +518,7 @@ INSERT INTO `p_common` (`pc_fieldnm`, `pc_fieldcd`, `pc_descrip`, `pc_useride`, 
 ('KOTA', '5320', 'KABUPATEN SABU RAIJUA', 'SYSTEM', '0000-00-00 00:00:00'),
 ('KOTA', '5321', 'KABUPATEN MALAKA', 'SYSTEM', '0000-00-00 00:00:00'),
 ('KOTA', '5371', 'KOTA KUPANG', 'SYSTEM', '0000-00-00 00:00:00'),
+('LEVEL', '6', 'Section Head', 'SYSTEM', '2017-06-09 13:21:42'),
 ('KOTA', '6101', 'KABUPATEN SAMBAS', 'SYSTEM', '0000-00-00 00:00:00'),
 ('KOTA', '6102', 'KABUPATEN BENGKAYANG', 'SYSTEM', '0000-00-00 00:00:00'),
 ('KOTA', '6103', 'KABUPATEN LANDAK', 'SYSTEM', '0000-00-00 00:00:00'),
@@ -608,6 +575,7 @@ INSERT INTO `p_common` (`pc_fieldnm`, `pc_fieldcd`, `pc_descrip`, `pc_useride`, 
 ('KOTA', '6503', 'KABUPATEN TANA TIDUNG', 'SYSTEM', '0000-00-00 00:00:00'),
 ('KOTA', '6504', 'KABUPATEN NUNUKAN', 'SYSTEM', '0000-00-00 00:00:00'),
 ('KOTA', '6571', 'KOTA TARAKAN', 'SYSTEM', '0000-00-00 00:00:00'),
+('LEVEL', '7', 'Supervisor', 'SYSTEM', '2017-06-09 13:21:42'),
 ('KOTA', '7101', 'KABUPATEN BOLAANG MONGONDOW', 'SYSTEM', '0000-00-00 00:00:00'),
 ('KOTA', '7102', 'KABUPATEN MINAHASA', 'SYSTEM', '0000-00-00 00:00:00'),
 ('KOTA', '7103', 'KABUPATEN KEPULAUAN SANGIHE', 'SYSTEM', '0000-00-00 00:00:00'),
@@ -689,6 +657,7 @@ INSERT INTO `p_common` (`pc_fieldnm`, `pc_fieldcd`, `pc_descrip`, `pc_useride`, 
 ('KOTA', '7604', 'KABUPATEN MAMUJU', 'SYSTEM', '0000-00-00 00:00:00'),
 ('KOTA', '7605', 'KABUPATEN MAMUJU UTARA', 'SYSTEM', '0000-00-00 00:00:00'),
 ('KOTA', '7606', 'KABUPATEN MAMUJU TENGAH', 'SYSTEM', '0000-00-00 00:00:00'),
+('LEVEL', '8', 'Operator', 'SYSTEM', '2017-06-09 13:21:42'),
 ('KOTA', '8101', 'KABUPATEN MALUKU TENGGARA BARAT', 'SYSTEM', '0000-00-00 00:00:00'),
 ('KOTA', '8102', 'KABUPATEN MALUKU TENGGARA', 'SYSTEM', '0000-00-00 00:00:00'),
 ('KOTA', '8103', 'KABUPATEN MALUKU TENGAH', 'SYSTEM', '0000-00-00 00:00:00'),
@@ -710,6 +679,7 @@ INSERT INTO `p_common` (`pc_fieldnm`, `pc_fieldcd`, `pc_descrip`, `pc_useride`, 
 ('KOTA', '8208', 'KABUPATEN PULAU TALIABU', 'SYSTEM', '0000-00-00 00:00:00'),
 ('KOTA', '8271', 'KOTA TERNATE', 'SYSTEM', '0000-00-00 00:00:00'),
 ('KOTA', '8272', 'KOTA TIDORE KEPULAUAN', 'SYSTEM', '0000-00-00 00:00:00'),
+('LEVEL', '9', 'Commissioner', 'SYSTEM', '2017-06-09 13:21:42'),
 ('KOTA', '9101', 'KABUPATEN FAKFAK', 'SYSTEM', '0000-00-00 00:00:00'),
 ('KOTA', '9102', 'KABUPATEN KAIMANA', 'SYSTEM', '0000-00-00 00:00:00'),
 ('KOTA', '9103', 'KABUPATEN TELUK WONDAMA', 'SYSTEM', '0000-00-00 00:00:00'),
@@ -752,133 +722,459 @@ INSERT INTO `p_common` (`pc_fieldnm`, `pc_fieldcd`, `pc_descrip`, `pc_useride`, 
 ('KOTA', '9435', 'KABUPATEN INTAN JAYA', 'SYSTEM', '0000-00-00 00:00:00'),
 ('KOTA', '9436', 'KABUPATEN DEIYAI', 'SYSTEM', '0000-00-00 00:00:00'),
 ('KOTA', '9471', 'KOTA JAYAPURA', 'SYSTEM', '0000-00-00 00:00:00'),
+('HUBNASABAH', 'HN01', 'Suami', '', '2023-09-18 13:57:43'),
+('HUBNASABAH', 'HN02', 'Istri', '', '2023-09-18 13:57:43'),
+('HUBNASABAH', 'HN03', 'Anak', '', '2023-09-18 13:57:43'),
+('HUBNASABAH', 'HN04', 'Penjual', 'SYSTEM', '2023-10-02 16:53:26'),
+('HUBNASABAH', 'HN05', 'Waris', 'SYSTEM', '2023-10-02 16:53:26'),
+('PLAN', 'IA', 'IA', 'SYSTEM', '2023-04-06 14:52:05'),
+('PLAN', 'IA_P', 'IA+', 'SYSTEM', '2023-04-06 14:52:05'),
+('JABATAN', 'JBT01', 'Komisaris', 'SYSTEM', '2023-09-18 13:36:44'),
+('JABATAN', 'JBT02', 'Direktur', '', '2023-09-18 13:36:44'),
+('JABATAN', 'JBT03', 'Manajemen', 'SYSTEM', '2023-09-18 13:36:44'),
+('JABATAN', 'JBT04', 'Staff', '', '2023-09-18 13:36:44'),
 ('JENIS_KELAMIN', 'JK01', 'Pria', 'SYSTEM', '2023-04-04 11:28:50'),
 ('JENIS_KELAMIN', 'JK02', 'Wanita', 'SYSTEM', '2023-04-04 11:28:50'),
 ('JENIS_NASABAH', 'JN01', 'Individu', 'SYSTEM', '2023-04-04 11:34:37'),
 ('JENIS_NASABAH', 'JN02', 'Non Individu', 'SYSTEM', '2023-04-04 11:34:37'),
-('pc_fieldnm', 'pc_fie', 'pc_descrip', 'pc_useride', '0000-00-00 00:00:00');
+('PERNIKAHAN', 'PN01', 'Menikah', 'SYSTEM', '2023-09-19 14:23:37'),
+('PERNIKAHAN', 'PN02', 'Belum Menikah', 'SYSTEM', '2023-09-19 14:23:37');
 
 -- --------------------------------------------------------
 
 --
--- Table structure for table `r_cabang`
+-- Table structure for table `p_common_fraud`
 --
 
-CREATE TABLE `r_cabang` (
-  `rc_id` bigint(20) UNSIGNED NOT NULL,
-  `rc_kode_cabang` int(5) NOT NULL,
-  `rc_attachment` varchar(255) NOT NULL,
-  `rc_date` date DEFAULT NULL,
-  `rc_useride` varchar(50) NOT NULL,
-  `rc_update_dte` datetime DEFAULT current_timestamp(),
-  `rc_update_dtu` datetime DEFAULT current_timestamp() ON UPDATE current_timestamp()
+CREATE TABLE `p_common_fraud` (
+  `pcf_id` bigint(20) NOT NULL,
+  `pf_id` bigint(20) NOT NULL,
+  `pcf_descrip` varchar(50) NOT NULL,
+  `pcf_value` varchar(50) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
 -- --------------------------------------------------------
 
 --
--- Table structure for table `t_ibi`
+-- Table structure for table `p_fraud_mb`
 --
 
-CREATE TABLE `t_ibi` (
-  `ti_id` bigint(20) UNSIGNED NOT NULL,
-  `ti_kode_cabang` varchar(10) NOT NULL,
-  `ti_kode_nama_ao` varchar(10) NOT NULL,
-  `ti_nomor_id` varchar(20) NOT NULL,
-  `ti_nama_calon_debitur` varchar(255) NOT NULL,
-  `ti_kode_jenis_kredit` varchar(10) NOT NULL,
-  `ti_tanggal_submit_dokumen` date DEFAULT NULL,
-  `ti_date` date DEFAULT NULL,
-  `ti_jns_usaha` varchar(10) NOT NULL,
-  `ti_plafond` double(16,2) NOT NULL,
-  `ti_date_of_birth` date DEFAULT NULL,
-  `ti_gender` varchar(10) NOT NULL,
-  `ti_jenis_nasabah` varchar(10) NOT NULL,
-  `ti_domisili` varchar(10) NOT NULL,
-  `ti_userid` varchar(10) NOT NULL,
-  `ti_progress_id` varchar(1) NOT NULL,
-  `ti_status_credit` varchar(6) DEFAULT NULL,
-  `ti_businesscd` varchar(3) DEFAULT NULL,
-  `ti_keterangan` text DEFAULT NULL,
-  `ti_status` varchar(1) DEFAULT NULL,
-  `ti_useride` varchar(50) NOT NULL,
-  `ti_useridu` varchar(50) NOT NULL,
-  `ti_update_dte` datetime DEFAULT current_timestamp(),
-  `ti_update_dtu` datetime DEFAULT current_timestamp() ON UPDATE current_timestamp(),
-  `ti_delete_at` datetime DEFAULT NULL
+CREATE TABLE `p_fraud_mb` (
+  `pf_id` bigint(20) NOT NULL,
+  `pf_fieldcd` varchar(30) NOT NULL,
+  `pf_parameter` bigint(20) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
-
---
--- Dumping data for table `t_ibi`
---
-
-INSERT INTO `t_ibi` (`ti_id`, `ti_kode_cabang`, `ti_kode_nama_ao`, `ti_nomor_id`, `ti_nama_calon_debitur`, `ti_kode_jenis_kredit`, `ti_tanggal_submit_dokumen`, `ti_date`, `ti_jns_usaha`, `ti_plafond`, `ti_date_of_birth`, `ti_gender`, `ti_jenis_nasabah`, `ti_domisili`, `ti_userid`, `ti_progress_id`, `ti_status_credit`, `ti_businesscd`, `ti_keterangan`, `ti_status`, `ti_useride`, `ti_useridu`, `ti_update_dte`, `ti_update_dtu`, `ti_delete_at`) VALUES
-(1, '001', '3', '00001', 'Demo 1', '', NULL, '2023-04-05', '01', 1000000000.00, '1995-11-03', 'JK01', 'JN01', '3404', '1', '2', '00002', 'K', 'okee', 'A', 'Admin IT', 'Admin IT', '2023-04-05 09:44:24', '2023-04-05 15:29:19', NULL),
-(2, '001', '2', '01291029', 'demo 1', '', NULL, '2023-04-06', '01', 1000000000.00, '2001-12-01', 'JK01', 'JN01', '1101', '1', '2', '00001', 'S', 'okeee', 'A', 'Admin IT', 'Admin IT', '2023-04-05 15:03:03', '2023-04-05 15:08:35', NULL);
 
 -- --------------------------------------------------------
 
 --
--- Table structure for table `t_progress`
+-- Table structure for table `t_akses`
 --
 
-CREATE TABLE `t_progress` (
-  `tp_id` bigint(20) UNSIGNED NOT NULL,
-  `ti_id` bigint(20) NOT NULL,
-  `tp_status` varchar(1) NOT NULL,
-  `tp_progress_id` varchar(1) NOT NULL,
-  `tp_businesscd` varchar(3) DEFAULT NULL,
-  `tp_plafond` double(16,2) DEFAULT NULL,
-  `tp_date` date DEFAULT NULL,
-  `tp_document_in` date DEFAULT NULL,
-  `tp_document_out` date DEFAULT NULL,
-  `tp_keterangan` text DEFAULT NULL,
-  `tp_attachment_1` varchar(255) DEFAULT NULL,
-  `tp_attachment_2` varchar(255) DEFAULT NULL,
-  `tp_attachment_3` varchar(255) DEFAULT NULL,
-  `tp_useride` varchar(50) NOT NULL,
-  `tp_useridu` varchar(50) NOT NULL,
-  `tp_update_dte` datetime DEFAULT current_timestamp(),
-  `tp_update_dtu` datetime DEFAULT current_timestamp() ON UPDATE current_timestamp()
+CREATE TABLE `t_akses` (
+  `ta_id` int(11) NOT NULL,
+  `ta_karyawan` varchar(255) NOT NULL,
+  `ta_department` varchar(255) NOT NULL,
+  `ta_department_id` varchar(255) NOT NULL,
+  `ta_level` varchar(255) NOT NULL,
+  `ta_user_id` int(11) NOT NULL,
+  `created_at` datetime NOT NULL DEFAULT '2024-02-15 16:53:47',
+  `updated_at` datetime NOT NULL DEFAULT '2024-02-15 16:53:47'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
 --
--- Dumping data for table `t_progress`
+-- Dumping data for table `t_akses`
 --
 
-INSERT INTO `t_progress` (`tp_id`, `ti_id`, `tp_status`, `tp_progress_id`, `tp_businesscd`, `tp_plafond`, `tp_date`, `tp_document_in`, `tp_document_out`, `tp_keterangan`, `tp_attachment_1`, `tp_attachment_2`, `tp_attachment_3`, `tp_useride`, `tp_useridu`, `tp_update_dte`, `tp_update_dtu`) VALUES
-(1, 1, '', '1', 'K', 1000000000.00, NULL, NULL, NULL, 'ok', NULL, NULL, NULL, 'Admin IT', '', '2023-04-05 09:44:24', '2023-04-05 15:29:07'),
-(2, 1, 'A', '2', 'K', 1000000000.00, '2023-04-06', '2023-04-05', NULL, 'okee', NULL, NULL, NULL, 'Admin IT', '', '2023-04-05 14:28:35', '2023-04-05 14:28:35'),
-(3, 1, 'B', '3', 'K', 2222333.00, '2023-04-06', '2023-04-05', NULL, 'ok', NULL, NULL, NULL, 'Admin IT', '', '2023-04-05 14:28:49', '2023-04-05 14:28:49'),
-(4, 2, '', '1', 'S', 1000000000.00, NULL, NULL, NULL, '1119291', NULL, NULL, NULL, 'Admin IT', '', '2023-04-05 15:03:03', '2023-04-05 15:08:15'),
-(5, 2, 'A', '2', 'S', 1000000000.00, '2023-04-06', '2023-04-05', NULL, 'okeee', NULL, NULL, NULL, 'Admin IT', '', '2023-04-05 15:08:35', '2023-04-05 15:08:35'),
-(6, 1, 'A', '2', 'K', 1000000000.00, '2023-04-05', '2023-03-07', NULL, 'okee', NULL, NULL, NULL, 'Admin IT', '', '2023-04-05 15:29:19', '2023-04-05 15:29:19');
+INSERT INTO `t_akses` (`ta_id`, `ta_karyawan`, `ta_department`, `ta_department_id`, `ta_level`, `ta_user_id`, `created_at`, `updated_at`) VALUES
+(1, 'Admin', 'Dewan Komisaris', '0001', '505', 1, '2024-02-16 15:18:40', '2024-02-16 15:18:40');
 
 -- --------------------------------------------------------
 
 --
--- Table structure for table `t_rscore`
+-- Table structure for table `t_aktivitas_nasabah`
 --
 
-CREATE TABLE `t_rscore` (
-  `tr_id` bigint(20) UNSIGNED NOT NULL,
-  `tr_branch` varchar(4) NOT NULL,
-  `tr_ao` varchar(5) NOT NULL,
-  `tr_booking` double(16,2) NOT NULL,
-  `tr_date` date NOT NULL,
-  `tr_ia` varchar(25) NOT NULL,
-  `tr_ia_p` varchar(25) DEFAULT NULL,
-  `created_at` datetime DEFAULT current_timestamp(),
-  `updated_at` datetime DEFAULT current_timestamp() ON UPDATE current_timestamp()
+CREATE TABLE `t_aktivitas_nasabah` (
+  `tan_id` bigint(11) NOT NULL,
+  `tan_user_id` varchar(50) NOT NULL,
+  `tan_type` varchar(30) NOT NULL,
+  `tan_info` text NOT NULL,
+  `tan_useride` varchar(50) NOT NULL,
+  `tan_update_dte` timestamp NOT NULL DEFAULT current_timestamp(),
+  `tan_date` timestamp NULL DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `t_core_banking`
+--
+
+CREATE TABLE `t_core_banking` (
+  `tcb_id` bigint(20) NOT NULL,
+  `cb_no_reff` varchar(30) DEFAULT NULL,
+  `cb_tgl_transaksi` date NOT NULL,
+  `cb_ghstat` int(3) NOT NULL,
+  `cb_ghseqn` int(3) NOT NULL,
+  `cb_ghwico` int(3) NOT NULL,
+  `cb_ghbrco` int(3) NOT NULL,
+  `cb_ghglco` int(10) NOT NULL,
+  `cb_ghcyco` varchar(5) NOT NULL,
+  `cb_ghcost` varchar(10) NOT NULL,
+  `cb_ghdtpo` date NOT NULL,
+  `cb_ghdtvl` date NOT NULL,
+  `cb_ghrefn` varchar(35) NOT NULL,
+  `cb_ghdesc` varchar(200) NOT NULL,
+  `cb_ghdept` varchar(20) NOT NULL,
+  `cb_ghamnt` bigint(20) NOT NULL,
+  `cb_ghameq` int(11) NOT NULL,
+  `cb_ghprog` int(11) NOT NULL,
+  `cb_ghmodu` varchar(10) NOT NULL,
+  `cb_ghuser` varchar(25) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `t_log_peminjam_mobil`
+--
+
+CREATE TABLE `t_log_peminjam_mobil` (
+  `tlpm_id` int(11) NOT NULL,
+  `tpm_id` int(11) NOT NULL,
+  `tlpm_useride` varchar(50) NOT NULL,
+  `tlpm_message` varchar(255) NOT NULL,
+  `tlpm_created_at` datetime NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
 --
--- Dumping data for table `t_rscore`
+-- Dumping data for table `t_log_peminjam_mobil`
 --
 
-INSERT INTO `t_rscore` (`tr_id`, `tr_branch`, `tr_ao`, `tr_booking`, `tr_date`, `tr_ia`, `tr_ia_p`, `created_at`, `updated_at`) VALUES
-(1, '001', '2', 1000000.00, '2023-04-13', '2I', NULL, '2023-04-05 11:15:48', '2023-04-05 11:15:48'),
-(2, '001', '2', 1000000.00, '2023-04-06', '2IA', '10A', '2023-04-05 11:16:47', '2023-04-05 11:16:47');
+INSERT INTO `t_log_peminjam_mobil` (`tlpm_id`, `tpm_id`, `tlpm_useride`, `tlpm_message`, `tlpm_created_at`) VALUES
+(1, 1, 'Admin', 'Request Pemakaian Mobil', '2024-02-22 14:42:04'),
+(2, 1, 'Admin', 'Approve Peminjaman Mobil', '2024-02-22 14:45:51'),
+(3, 2, 'Admin', 'Request Pemakaian Mobil', '2024-02-22 14:54:39'),
+(4, 1, 'Admin', 'Approval Pengembalian Mobil', '2024-02-22 15:09:13'),
+(5, 2, 'Admin', 'Approve Peminjaman Mobil', '2024-02-22 15:19:33'),
+(6, 2, 'Admin', 'Batal Pemakaian Mobil', '2024-02-22 15:21:11'),
+(7, 3, 'Admin', 'Request Pemakaian Mobil', '2024-02-22 15:48:07'),
+(8, 3, 'Admin', 'Update Pemakaian Mobil', '2024-02-22 15:49:31');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `t_log_peminjam_room`
+--
+
+CREATE TABLE `t_log_peminjam_room` (
+  `tlpr_id` int(11) NOT NULL,
+  `tpr_id` int(11) NOT NULL,
+  `tlpr_useride` varchar(50) NOT NULL,
+  `tlpr_keterangan` varchar(255) NOT NULL,
+  `tlpr_created_at` datetime NOT NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+--
+-- Dumping data for table `t_log_peminjam_room`
+--
+
+INSERT INTO `t_log_peminjam_room` (`tlpr_id`, `tpr_id`, `tlpr_useride`, `tlpr_keterangan`, `tlpr_created_at`) VALUES
+(1, 1, 'Admin', 'Request Pemakaian Ruangan', '2024-02-23 08:26:54'),
+(2, 1, 'Admin', 'Approve Peminjaman Ruangan', '2024-02-23 08:36:34'),
+(3, 2, 'Admin', 'Request Pemakaian Ruangan', '2024-02-23 08:37:31'),
+(4, 1, 'Admin', 'Batal Pemakaian Ruangan ', '2024-02-23 14:07:13'),
+(5, 2, 'Admin', 'Update Pemakaian Ruangan', '2024-02-23 14:08:39'),
+(6, 2, 'Admin', 'Update Pemakaian Ruangan', '2024-02-23 14:09:05'),
+(7, 2, 'Admin', 'Batal Pemakaian Ruangan', '2024-02-23 14:09:13'),
+(8, 3, 'Admin', 'Request Pemakaian Ruangan', '2024-02-23 14:18:08'),
+(9, 3, 'Admin', 'Approve Peminjaman Ruangan', '2024-02-23 14:18:19'),
+(10, 3, 'Admin', 'Batal Pemakaian Ruangan', '2024-02-23 14:18:43'),
+(11, 4, 'Admin', 'Request Pemakaian Ruangan', '2024-02-23 14:19:49'),
+(12, 4, 'Admin', 'Approve Peminjaman Ruangan', '2024-02-23 14:20:00'),
+(13, 5, 'Admin', 'Request Pemakaian Ruangan', '2024-02-23 14:23:09'),
+(14, 4, 'Admin', 'Batal Pemakaian Ruangan', '2024-02-23 14:24:17'),
+(15, 5, 'Admin', 'Approve Peminjaman Ruangan', '2024-02-23 14:43:28'),
+(16, 5, 'Admin', 'Approval Selesai Pemakaian Ruangan', '2024-02-23 15:23:00');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `t_log_surat_eksternal`
+--
+
+CREATE TABLE `t_log_surat_eksternal` (
+  `tlse_id` int(11) NOT NULL,
+  `tse_id` int(11) NOT NULL,
+  `tlse_useride` varchar(50) NOT NULL,
+  `tlse_keterangan` varchar(255) NOT NULL,
+  `tlse_created_at` datetime NOT NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `t_log_surat_internal`
+--
+
+CREATE TABLE `t_log_surat_internal` (
+  `tlsi_id` int(11) NOT NULL,
+  `tsi_id` int(11) NOT NULL,
+  `tlsi_useride` varchar(50) NOT NULL,
+  `tlsi_keterangan` varchar(255) NOT NULL,
+  `tlsi_created_at` datetime NOT NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+--
+-- Dumping data for table `t_log_surat_internal`
+--
+
+INSERT INTO `t_log_surat_internal` (`tlsi_id`, `tsi_id`, `tlsi_useride`, `tlsi_keterangan`, `tlsi_created_at`) VALUES
+(1, 1, 'Admin', 'Request Penomoran Surat', '2024-02-23 15:41:58'),
+(2, 1, 'Admin', 'Pemberian Request Penomoran Surat', '2024-02-23 15:46:35'),
+(3, 1, 'Admin', 'Update Pemberian Request Penomoran Surat', '2024-02-23 15:48:47'),
+(4, 2, 'Admin', 'Request Penomoran Surat', '2024-02-23 15:49:37'),
+(5, 3, 'Admin', 'Request Penomoran Surat', '2024-02-23 15:50:22'),
+(6, 1, 'Admin', 'Pemberian Request Penomoran Surat', '2024-02-23 15:50:51'),
+(7, 1, 'Admin', 'Update Pemberian Request Penomoran Surat', '2024-02-23 15:57:24'),
+(8, 4, 'Admin', 'Request Penomoran Surat', '2024-02-23 15:58:39'),
+(9, 5, 'Admin', 'Request Penomoran Surat', '2024-02-23 15:58:52'),
+(10, 1, 'Admin', 'Pemberian Request Penomoran Surat', '2024-02-23 15:59:26'),
+(11, 1, 'Admin', 'Update Pemberian Request Penomoran Surat', '2024-02-23 15:59:49'),
+(12, 1, 'Admin', 'Update Pemberian Request Penomoran Surat', '2024-02-23 15:59:56'),
+(13, 1, 'Admin', 'Update Pemberian Request Penomoran Surat', '2024-02-23 16:03:53'),
+(14, 1, 'Admin', 'Update Pemberian Request Penomoran Surat', '2024-02-23 16:05:35'),
+(15, 1, 'Admin', 'Pemberian Request Penomoran Surat', '2024-02-23 16:05:45'),
+(16, 1, 'Admin', 'Update Pemberian Request Penomoran Surat', '2024-02-23 16:06:09'),
+(17, 1, 'Admin', 'Pemberian Request Penomoran Surat', '2024-02-23 16:07:44'),
+(18, 6, 'Admin', 'Request Penomoran Surat', '2024-02-25 19:15:37'),
+(22, 6, 'Admin', 'Request Batalkan Penomoran Surat', '2024-02-25 20:20:47');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `t_meeting_room`
+--
+
+CREATE TABLE `t_meeting_room` (
+  `tmr_id` int(11) NOT NULL,
+  `tmr_nama` varchar(50) NOT NULL,
+  `tmr_lantai` varchar(25) NOT NULL,
+  `tmr_seat` int(11) NOT NULL,
+  `tmr_fasilitas` text NOT NULL,
+  `tmr_is_booked` int(2) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+--
+-- Dumping data for table `t_meeting_room`
+--
+
+INSERT INTO `t_meeting_room` (`tmr_id`, `tmr_nama`, `tmr_lantai`, `tmr_seat`, `tmr_fasilitas`, `tmr_is_booked`) VALUES
+(1, 'Mudah', 'LT-7', 8, 'TV, Speaker, dan Infocus', 0);
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `t_mobil`
+--
+
+CREATE TABLE `t_mobil` (
+  `tm_id` int(11) NOT NULL,
+  `tm_merk` varchar(50) NOT NULL,
+  `tm_model` varchar(50) NOT NULL,
+  `tm_nomor_polisi` varchar(25) NOT NULL,
+  `tm_ganjil_genap` int(2) DEFAULT NULL,
+  `tm_bbm` double(16,2) DEFAULT NULL,
+  `tm_km` int(10) DEFAULT NULL,
+  `tm_status` int(1) DEFAULT NULL,
+  `tm_is_booked` int(1) DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+--
+-- Dumping data for table `t_mobil`
+--
+
+INSERT INTO `t_mobil` (`tm_id`, `tm_merk`, `tm_model`, `tm_nomor_polisi`, `tm_ganjil_genap`, `tm_bbm`, `tm_km`, `tm_status`, `tm_is_booked`) VALUES
+(1, 'Honda', 'Yaris', 'B 1920 DW', 2, 72.64, 12001, NULL, 1),
+(2, 'Honda', 'Jazz', 'B 9827 KYC', 1, 98.41, 7, NULL, 0),
+(3, 'Mitsubishi', 'Mitsubishi Xpander', 'B 2070 BIA', 2, 60.84, 200, NULL, 0),
+(4, 'SUPRA', 'FIT', 'B 3 GO', 1, 0.00, 69, NULL, 0);
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `t_mobile_banking`
+--
+
+CREATE TABLE `t_mobile_banking` (
+  `tmb_id` bigint(20) NOT NULL,
+  `mb_no_rekening` varchar(30) DEFAULT NULL,
+  `mb_user_id` varchar(30) DEFAULT NULL,
+  `mb_tujuan` varchar(30) NOT NULL,
+  `mb_nama_pelanggan` varchar(30) NOT NULL,
+  `mb_harga_pokok` bigint(20) NOT NULL,
+  `mb_biaya_admin` bigint(20) NOT NULL,
+  `mb_jumlah` bigint(20) NOT NULL,
+  `mb_no_reff` varchar(30) NOT NULL,
+  `mb_tgl_eksekusi` datetime NOT NULL,
+  `mb_status` varchar(20) DEFAULT NULL,
+  `mb_tgl_transaksi` date DEFAULT NULL,
+  `mb_useride` varchar(15) DEFAULT NULL,
+  `mb_update_dte` datetime DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `t_peminjam_mobil`
+--
+
+CREATE TABLE `t_peminjam_mobil` (
+  `tpm_id` int(11) NOT NULL,
+  `tm_id` int(11) NOT NULL,
+  `tpm_nama` varchar(50) NOT NULL,
+  `tpm_divisi` varchar(30) DEFAULT NULL,
+  `tpm_posisi` varchar(50) NOT NULL,
+  `tpm_keperluan` text NOT NULL,
+  `tpm_start_date` datetime NOT NULL,
+  `tpm_end_date` datetime NOT NULL,
+  `tpm_start_km` int(10) DEFAULT NULL,
+  `tpm_end_km` int(10) DEFAULT NULL,
+  `tpm_actual_start` datetime DEFAULT NULL,
+  `tpm_actual_end` datetime DEFAULT NULL,
+  `tpm_start_bbm` double(16,2) DEFAULT NULL,
+  `tpm_start_bbm_path` varchar(255) DEFAULT NULL,
+  `tpm_end_bbm_path` varchar(255) DEFAULT NULL,
+  `tpm_end_bbm` double(16,2) DEFAULT NULL,
+  `tpm_user_id` int(11) DEFAULT NULL,
+  `tpm_progress` varchar(5) DEFAULT NULL,
+  `tpm_is_active` int(1) NOT NULL,
+  `tpm_status` varchar(25) DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+--
+-- Dumping data for table `t_peminjam_mobil`
+--
+
+INSERT INTO `t_peminjam_mobil` (`tpm_id`, `tm_id`, `tpm_nama`, `tpm_divisi`, `tpm_posisi`, `tpm_keperluan`, `tpm_start_date`, `tpm_end_date`, `tpm_start_km`, `tpm_end_km`, `tpm_actual_start`, `tpm_actual_end`, `tpm_start_bbm`, `tpm_start_bbm_path`, `tpm_end_bbm_path`, `tpm_end_bbm`, `tpm_user_id`, `tpm_progress`, `tpm_is_active`, `tpm_status`) VALUES
+(1, 3, 'Lucas', '0005', 'It intern', ' makan', '2024-02-22 15:28:00', '2024-02-23 08:28:00', 7, 200, '2024-02-22 16:42:00', '2024-02-23 22:08:00', 60.84, NULL, NULL, 60.84, 1, '2', 0, 'Selesai'),
+(2, 1, 'Ridha', '0019', 'Staff', ' Makanan', '2024-02-25 14:54:00', '2024-02-26 14:54:00', 12001, NULL, '2024-02-22 15:19:00', NULL, 72.64, NULL, NULL, NULL, 1, '1', 0, 'Dibatalkan'),
+(3, 3, 'far', '0006', 'It intern', ' makan', '2024-02-22 16:47:00', '2024-02-22 17:47:00', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 1, '0', 1, 'Menunggu');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `t_peminjam_room`
+--
+
+CREATE TABLE `t_peminjam_room` (
+  `tpr_id` int(11) NOT NULL,
+  `tmr_id` int(11) NOT NULL,
+  `tpr_nama` varchar(50) NOT NULL,
+  `tpr_divisi` varchar(25) NOT NULL,
+  `tpr_posisi` varchar(50) NOT NULL,
+  `tpr_keperluan` text NOT NULL,
+  `tpr_start_date` datetime NOT NULL,
+  `tpr_end_date` datetime NOT NULL,
+  `tpr_actual_start` datetime DEFAULT NULL,
+  `tpr_actual_end` datetime DEFAULT NULL,
+  `tpr_user_id` int(11) NOT NULL,
+  `tpr_progress` varchar(5) NOT NULL,
+  `tpr_is_active` int(1) NOT NULL,
+  `tpr_status` varchar(25) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+--
+-- Dumping data for table `t_peminjam_room`
+--
+
+INSERT INTO `t_peminjam_room` (`tpr_id`, `tmr_id`, `tpr_nama`, `tpr_divisi`, `tpr_posisi`, `tpr_keperluan`, `tpr_start_date`, `tpr_end_date`, `tpr_actual_start`, `tpr_actual_end`, `tpr_user_id`, `tpr_progress`, `tpr_is_active`, `tpr_status`) VALUES
+(1, 1, 'Ridha', '0018', 'Staff', 'Meeting Harian', '2024-02-23 08:26:00', '2024-02-23 10:26:00', '2024-02-23 08:36:00', NULL, 1, '1', 0, 'Dibatalkan'),
+(2, 1, 'YATMI', '0018', 'Staff', 'Meeting Harian', '2024-02-23 11:02:00', '2024-02-23 11:37:00', NULL, NULL, 1, '0', 0, 'Dibatalkan'),
+(3, 1, 'tohang', '0019', 'Staff', 'Meeting Harian', '2024-02-23 14:17:00', '2024-02-23 16:17:00', '2024-02-23 14:18:00', NULL, 1, '1', 0, 'Dibatalkan'),
+(4, 1, 'YATMI', '0016', 'Staff', 'Meeting', '2024-02-23 14:19:00', '2024-02-23 16:19:00', '2024-02-23 14:19:00', NULL, 1, '0', 0, 'Dibatalkan'),
+(5, 1, 'YATMI', '0015', 'Staff', 'Meeting Harian', '2024-02-23 16:22:00', '2024-02-23 19:23:00', '2024-02-23 14:43:00', '2024-02-23 15:22:00', 1, '2', 0, 'Selesai');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `t_surat_eksternal`
+--
+
+CREATE TABLE `t_surat_eksternal` (
+  `tse_id` int(11) NOT NULL,
+  `tse_nomor` varchar(20) DEFAULT NULL,
+  `tse_perihal` varchar(255) NOT NULL,
+  `tse_bulan` varchar(5) DEFAULT NULL,
+  `tse_tahun` varchar(5) DEFAULT NULL,
+  `tse_diminta_oleh` varchar(255) NOT NULL,
+  `tse_req_initial` varchar(20) DEFAULT NULL,
+  `tse_divisi` varchar(5) NOT NULL,
+  `tse_divisi_initial` varchar(10) DEFAULT NULL,
+  `tse_disetujui_oleh` varchar(255) DEFAULT NULL,
+  `tse_status` int(1) NOT NULL,
+  `tse_created_at` datetime NOT NULL DEFAULT current_timestamp(),
+  `tse_updated_at` datetime NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
+  `tse_deleted_at` datetime DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `t_surat_internal`
+--
+
+CREATE TABLE `t_surat_internal` (
+  `tsi_id` int(11) NOT NULL,
+  `tsi_nomor` varchar(30) DEFAULT NULL,
+  `tsi_perihal` varchar(255) NOT NULL,
+  `tsi_bulan` varchar(5) DEFAULT NULL,
+  `tsi_tahun` varchar(5) DEFAULT NULL,
+  `tsi_diminta_oleh` varchar(255) NOT NULL,
+  `tsi_req_initial` varchar(10) DEFAULT NULL,
+  `tsi_divisi` varchar(5) NOT NULL,
+  `tsi_disetujui_oleh` varchar(255) DEFAULT NULL,
+  `tsi_status` int(1) NOT NULL,
+  `tsi_created_at` datetime NOT NULL DEFAULT current_timestamp(),
+  `tsi_updated_at` datetime NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
+  `tsi_deleted_at` datetime DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+--
+-- Dumping data for table `t_surat_internal`
+--
+
+INSERT INTO `t_surat_internal` (`tsi_id`, `tsi_nomor`, `tsi_perihal`, `tsi_bulan`, `tsi_tahun`, `tsi_diminta_oleh`, `tsi_req_initial`, `tsi_divisi`, `tsi_disetujui_oleh`, `tsi_status`, `tsi_created_at`, `tsi_updated_at`, `tsi_deleted_at`) VALUES
+(1, '0986', 'Memo pengeluaran untuk meeting', '02', '24', 'Ridha Aulia', 'RA', '0009', 'DYW', 1, '2024-02-23 15:41:58', '2024-02-23 15:59:56', NULL),
+(2, '0985', 'Beli mobil', '02', '24', 'Lucas Felix', 'LF', '0009', 'A', 1, '2024-02-23 15:49:37', '2024-02-23 16:06:09', NULL),
+(3, '0985', 'Beli somay', '02', '24', 'Faris Ahmad', 'FA', '0010', 'HW', 1, '2024-02-23 15:50:22', '2024-02-23 15:57:24', NULL),
+(4, '0987', 'Memo', '02', '24', 'Lucas', 'L', '0014', 'm', 1, '2024-02-23 15:58:39', '2024-02-23 16:07:44', NULL),
+(5, '0988', 'Memo', '02', '24', 'Faris', 'F', '0011', 'J', 1, '2024-02-23 15:58:52', '2024-02-23 16:05:45', NULL),
+(6, NULL, 'Makan', NULL, NULL, 'Ridha', NULL, '0000', NULL, 3, '2024-02-25 19:15:37', '2024-02-25 20:15:07', NULL);
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `t_transaction`
+--
+
+CREATE TABLE `t_transaction` (
+  `ttr_id` bigint(20) NOT NULL,
+  `ttr_no_rekening` varchar(30) NOT NULL,
+  `ttr_user_id` varchar(30) NOT NULL,
+  `ttr_tujuan` varchar(30) NOT NULL,
+  `ttr_nama_pelanggan` varchar(30) NOT NULL,
+  `ttr_harga_pokok` bigint(20) NOT NULL,
+  `ttr_biaya_admin` bigint(20) NOT NULL,
+  `ttr_jumlah` bigint(20) NOT NULL,
+  `ttr_no_reff` varchar(30) NOT NULL,
+  `ttr_tgl_eksekusi` datetime NOT NULL,
+  `ttr_status` varchar(20) DEFAULT NULL,
+  `ttr_tgl_transaksi` date DEFAULT NULL,
+  `ttr_useride` varchar(15) DEFAULT NULL,
+  `ttr_update_dte` datetime DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
 -- --------------------------------------------------------
 
@@ -888,51 +1184,42 @@ INSERT INTO `t_rscore` (`tr_id`, `tr_branch`, `tr_ao`, `tr_booking`, `tr_date`, 
 
 CREATE TABLE `t_users` (
   `tu_id` bigint(20) UNSIGNED NOT NULL,
-  `tu_nama` varchar(50) NOT NULL,
-  `tu_email` varchar(50) NOT NULL,
   `tu_password` varchar(255) NOT NULL,
+  `tu_nama` varchar(50) NOT NULL,
+  `tu_employee_id` varchar(30) NOT NULL,
+  `tu_email` varchar(50) NOT NULL,
   `tu_department_id` varchar(5) DEFAULT NULL,
   `tu_kode_cabang` varchar(5) DEFAULT NULL,
-  `tu_last_login` datetime DEFAULT NULL,
-  `created_at` datetime DEFAULT current_timestamp(),
-  `updated_at` datetime DEFAULT current_timestamp() ON UPDATE current_timestamp()
+  `tu_level` int(11) NOT NULL,
+  `tu_status` int(1) NOT NULL,
+  `created_at` datetime NOT NULL DEFAULT current_timestamp(),
+  `updated_at` datetime NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
+  `tu_last_login` datetime DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
 --
 -- Dumping data for table `t_users`
 --
 
-INSERT INTO `t_users` (`tu_id`, `tu_nama`, `tu_email`, `tu_password`, `tu_department_id`, `tu_kode_cabang`, `tu_last_login`, `created_at`, `updated_at`) VALUES
-(1, 'Admin IT', 'admin@mail.com', '$2y$10$XS8cjsEzdZqsajqEil5ikeyrXcf3ePI35pD3Vs8Ejmguofw78C2xu', '0000', '001', '2023-04-05 13:54:39', '2023-03-20 14:26:25', '2023-04-05 13:54:39'),
-(2, 'AO', 'ridha@mail.com', '$2y$10$CYJrOq8o7Rok3edqRV7PyO/4LgbGjbQzrX1K7/C82wIeq1cEeM6Km', '0013', '002', NULL, '2023-03-20 14:40:12', '2023-03-21 15:15:20');
+INSERT INTO `t_users` (`tu_id`, `tu_password`, `tu_nama`, `tu_employee_id`, `tu_email`, `tu_department_id`, `tu_kode_cabang`, `tu_level`, `tu_status`, `created_at`, `updated_at`, `tu_last_login`) VALUES
+(1, '$2y$10$YpVCjOMQNJriib5ahKJYDej2Y.zvw/l5Ndg.gKf3rqnGIFg7qaVAC', 'Admin', '0000', 'superadmin', '0000', '001', 0, 0, '2024-02-15 16:53:56', '2024-02-26 13:35:22', '2024-02-26 13:35:22'),
+(2, '$2y$10$gF332IUyliR1s13lRliEx..VLveHcSTn.lLod4vZc2wDvSkFaK2ra', 'Ridha', '10102', 'RIDHA', '0001', '001_1', 0, 0, '2024-02-15 16:55:33', '2024-02-15 16:55:33', NULL);
 
 --
 -- Indexes for dumped tables
 --
 
 --
--- Indexes for table `ao_cabang`
+-- Indexes for table `h_t_transaction`
 --
-ALTER TABLE `ao_cabang`
-  ADD PRIMARY KEY (`ac_id`);
+ALTER TABLE `h_t_transaction`
+  ADD PRIMARY KEY (`htr_id`);
 
 --
 -- Indexes for table `migrations`
 --
 ALTER TABLE `migrations`
   ADD PRIMARY KEY (`id`);
-
---
--- Indexes for table `m_score`
---
-ALTER TABLE `m_score`
-  ADD PRIMARY KEY (`msc_id`);
-
---
--- Indexes for table `m_sla`
---
-ALTER TABLE `m_sla`
-  ADD PRIMARY KEY (`ms_id`);
 
 --
 -- Indexes for table `p_branch`
@@ -947,28 +1234,106 @@ ALTER TABLE `p_common`
   ADD PRIMARY KEY (`pc_fieldcd`);
 
 --
--- Indexes for table `r_cabang`
+-- Indexes for table `p_common_fraud`
 --
-ALTER TABLE `r_cabang`
-  ADD PRIMARY KEY (`rc_id`);
+ALTER TABLE `p_common_fraud`
+  ADD PRIMARY KEY (`pcf_id`);
 
 --
--- Indexes for table `t_ibi`
+-- Indexes for table `p_fraud_mb`
 --
-ALTER TABLE `t_ibi`
-  ADD PRIMARY KEY (`ti_id`);
+ALTER TABLE `p_fraud_mb`
+  ADD PRIMARY KEY (`pf_id`);
 
 --
--- Indexes for table `t_progress`
+-- Indexes for table `t_akses`
 --
-ALTER TABLE `t_progress`
-  ADD PRIMARY KEY (`tp_id`);
+ALTER TABLE `t_akses`
+  ADD PRIMARY KEY (`ta_id`);
 
 --
--- Indexes for table `t_rscore`
+-- Indexes for table `t_aktivitas_nasabah`
 --
-ALTER TABLE `t_rscore`
-  ADD PRIMARY KEY (`tr_id`);
+ALTER TABLE `t_aktivitas_nasabah`
+  ADD PRIMARY KEY (`tan_id`);
+
+--
+-- Indexes for table `t_core_banking`
+--
+ALTER TABLE `t_core_banking`
+  ADD PRIMARY KEY (`tcb_id`);
+
+--
+-- Indexes for table `t_log_peminjam_mobil`
+--
+ALTER TABLE `t_log_peminjam_mobil`
+  ADD PRIMARY KEY (`tlpm_id`);
+
+--
+-- Indexes for table `t_log_peminjam_room`
+--
+ALTER TABLE `t_log_peminjam_room`
+  ADD PRIMARY KEY (`tlpr_id`);
+
+--
+-- Indexes for table `t_log_surat_eksternal`
+--
+ALTER TABLE `t_log_surat_eksternal`
+  ADD PRIMARY KEY (`tlse_id`);
+
+--
+-- Indexes for table `t_log_surat_internal`
+--
+ALTER TABLE `t_log_surat_internal`
+  ADD PRIMARY KEY (`tlsi_id`);
+
+--
+-- Indexes for table `t_meeting_room`
+--
+ALTER TABLE `t_meeting_room`
+  ADD PRIMARY KEY (`tmr_id`);
+
+--
+-- Indexes for table `t_mobil`
+--
+ALTER TABLE `t_mobil`
+  ADD PRIMARY KEY (`tm_id`);
+
+--
+-- Indexes for table `t_mobile_banking`
+--
+ALTER TABLE `t_mobile_banking`
+  ADD PRIMARY KEY (`tmb_id`);
+
+--
+-- Indexes for table `t_peminjam_mobil`
+--
+ALTER TABLE `t_peminjam_mobil`
+  ADD PRIMARY KEY (`tpm_id`);
+
+--
+-- Indexes for table `t_peminjam_room`
+--
+ALTER TABLE `t_peminjam_room`
+  ADD PRIMARY KEY (`tpr_id`);
+
+--
+-- Indexes for table `t_surat_eksternal`
+--
+ALTER TABLE `t_surat_eksternal`
+  ADD PRIMARY KEY (`tse_id`);
+
+--
+-- Indexes for table `t_surat_internal`
+--
+ALTER TABLE `t_surat_internal`
+  ADD PRIMARY KEY (`tsi_id`);
+
+--
+-- Indexes for table `t_transaction`
+--
+ALTER TABLE `t_transaction`
+  ADD PRIMARY KEY (`ttr_id`);
 
 --
 -- Indexes for table `t_users`
@@ -981,52 +1346,118 @@ ALTER TABLE `t_users`
 --
 
 --
--- AUTO_INCREMENT for table `ao_cabang`
+-- AUTO_INCREMENT for table `h_t_transaction`
 --
-ALTER TABLE `ao_cabang`
-  MODIFY `ac_id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=19;
+ALTER TABLE `h_t_transaction`
+  MODIFY `htr_id` bigint(20) NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `migrations`
 --
 ALTER TABLE `migrations`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=21;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=63;
 
 --
--- AUTO_INCREMENT for table `m_score`
+-- AUTO_INCREMENT for table `p_common_fraud`
 --
-ALTER TABLE `m_score`
-  MODIFY `msc_id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+ALTER TABLE `p_common_fraud`
+  MODIFY `pcf_id` bigint(20) NOT NULL AUTO_INCREMENT;
 
 --
--- AUTO_INCREMENT for table `m_sla`
+-- AUTO_INCREMENT for table `p_fraud_mb`
 --
-ALTER TABLE `m_sla`
-  MODIFY `ms_id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=10;
+ALTER TABLE `p_fraud_mb`
+  MODIFY `pf_id` bigint(20) NOT NULL AUTO_INCREMENT;
 
 --
--- AUTO_INCREMENT for table `r_cabang`
+-- AUTO_INCREMENT for table `t_akses`
 --
-ALTER TABLE `r_cabang`
-  MODIFY `rc_id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT;
+ALTER TABLE `t_akses`
+  MODIFY `ta_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
--- AUTO_INCREMENT for table `t_ibi`
+-- AUTO_INCREMENT for table `t_aktivitas_nasabah`
 --
-ALTER TABLE `t_ibi`
-  MODIFY `ti_id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+ALTER TABLE `t_aktivitas_nasabah`
+  MODIFY `tan_id` bigint(11) NOT NULL AUTO_INCREMENT;
 
 --
--- AUTO_INCREMENT for table `t_progress`
+-- AUTO_INCREMENT for table `t_core_banking`
 --
-ALTER TABLE `t_progress`
-  MODIFY `tp_id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
+ALTER TABLE `t_core_banking`
+  MODIFY `tcb_id` bigint(20) NOT NULL AUTO_INCREMENT;
 
 --
--- AUTO_INCREMENT for table `t_rscore`
+-- AUTO_INCREMENT for table `t_log_peminjam_mobil`
 --
-ALTER TABLE `t_rscore`
-  MODIFY `tr_id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+ALTER TABLE `t_log_peminjam_mobil`
+  MODIFY `tlpm_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
+
+--
+-- AUTO_INCREMENT for table `t_log_peminjam_room`
+--
+ALTER TABLE `t_log_peminjam_room`
+  MODIFY `tlpr_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=17;
+
+--
+-- AUTO_INCREMENT for table `t_log_surat_eksternal`
+--
+ALTER TABLE `t_log_surat_eksternal`
+  MODIFY `tlse_id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `t_log_surat_internal`
+--
+ALTER TABLE `t_log_surat_internal`
+  MODIFY `tlsi_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=23;
+
+--
+-- AUTO_INCREMENT for table `t_meeting_room`
+--
+ALTER TABLE `t_meeting_room`
+  MODIFY `tmr_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+
+--
+-- AUTO_INCREMENT for table `t_mobil`
+--
+ALTER TABLE `t_mobil`
+  MODIFY `tm_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
+
+--
+-- AUTO_INCREMENT for table `t_mobile_banking`
+--
+ALTER TABLE `t_mobile_banking`
+  MODIFY `tmb_id` bigint(20) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `t_peminjam_mobil`
+--
+ALTER TABLE `t_peminjam_mobil`
+  MODIFY `tpm_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+
+--
+-- AUTO_INCREMENT for table `t_peminjam_room`
+--
+ALTER TABLE `t_peminjam_room`
+  MODIFY `tpr_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
+
+--
+-- AUTO_INCREMENT for table `t_surat_eksternal`
+--
+ALTER TABLE `t_surat_eksternal`
+  MODIFY `tse_id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `t_surat_internal`
+--
+ALTER TABLE `t_surat_internal`
+  MODIFY `tsi_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
+
+--
+-- AUTO_INCREMENT for table `t_transaction`
+--
+ALTER TABLE `t_transaction`
+  MODIFY `ttr_id` bigint(20) NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `t_users`
