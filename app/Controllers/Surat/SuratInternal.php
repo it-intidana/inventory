@@ -34,7 +34,7 @@ class SuratInternal extends BaseController
       'title' => $this->title,
       'data' => $this->tSuratInternal->list(['0', '1']),
       'req_cancel' => $this->tSuratInternal->list(['3']),
-      'cancels' => $this->tSuratInternal->reqBatal(['2']),
+      'cancels' => $this->tSuratInternal->list(['2']),
     ];
     return view('pages/surat/internal/index', $data);
   }
