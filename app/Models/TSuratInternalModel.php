@@ -37,14 +37,14 @@ class TSuratInternalModel extends Model
         return $data;
     }
 
-    public function list()
+    public function list($status)
     {
         $data = $this->db->table('t_surat_internal')
             ->select('tsi_perihal,tsi_diminta_oleh, tsi_id,tsi_nomor, tsi_status, tsi_req_initial, tsi_bulan, tsi_tahun, tsi_disetujui_oleh ,tsi_diminta_oleh, pc_descrip')
             ->join('p_common', 'p_common.pc_fieldcd = t_surat_internal.tsi_divisi')
-            ->whereNotIn('tsi_status', [3])
+            ->whereIn('tsi_status', $status)
             ->where($this->defaultConditions)
-            ->orderBy('FIELD(tsi_status, "0", "1")', '', false) // custom order
+            ->orderBy('FIELD(tsi_status, "0","1")', '', false) // custom order
             ->orderBy('tsi_nomor', 'DESC')
             ->get()
             ->getResultArray();

@@ -40,8 +40,9 @@
             <div class="col-sm-12 mb-3 mt-3  text-end">
               <?php if ($surat['tsi_status'] == 0) { ?>
                 <button type="submit" name="action" value="A" class="btn btn-primary px-4 me-2">Simpan</button>
+              <?php } else if ($surat['tsi_status'] == 1) { ?>
+                <button type="submit" name="action" value="B" class="btn btn-danger px-4 me-2" id="cancel-btn">Batalkan</button>
               <?php } ?>
-              <button type="submit" name="action" value="B" class="btn btn-danger px-4 me-2" id="cancel-btn">Batalkan</button>
               <a href="<?= base_url('surat/internal') ?>" class="btn btn-secondary px-4">Kembali</a>
             </div>
           </div>
@@ -62,7 +63,7 @@
     var actionValue = $(this).val();
 
     Swal.fire({
-      title: 'Yakin membatalkan pemakaian?',
+      title: 'Yakin membatalkan nomor surat?',
       text: "Anda tidak akan dapat mengembalikan data yang di batalkan!",
       icon: 'warning',
       showCancelButton: true,

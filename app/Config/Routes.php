@@ -133,6 +133,7 @@ $routes->group('surat/internal', ['filter' => 'auth'], function ($routes) {
 	$routes->get('detail/(:segment)', 'Surat\SuratInternal::detail/$1');
 	$routes->post('approve/(:segment)', 'Surat\SuratInternal::approval/$1');
 	$routes->delete('delete/(:num)', 'Surat\SuratInternal::delete/$1');
+	$routes->post('approve-cancel/(:segment)', 'Surat\SuratInternal::approvalCancel/$1');
 });
 
 $routes->get('surat/eksternal', 'Surat\SuratEksternal::index', ['filter' => 'auth']);

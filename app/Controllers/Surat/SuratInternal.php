@@ -32,8 +32,9 @@ class SuratInternal extends BaseController
   {
     $data = [
       'title' => $this->title,
-      'data' => $this->tSuratInternal->list(),
-      'req_cancel' => $this->tSuratInternal->reqBatal(),
+      'data' => $this->tSuratInternal->list(['0', '1']),
+      'req_cancel' => $this->tSuratInternal->list(['3']),
+      'cancels' => $this->tSuratInternal->reqBatal(['2']),
     ];
     return view('pages/surat/internal/index', $data);
   }
@@ -129,7 +130,7 @@ class SuratInternal extends BaseController
         session()->setFlashdata('error', 'Terjadi kesalahan saat melakukan perubahan request penomoran surat');
         return redirect()->back();
       }
-      
+
       $db->transCommit(); // Commit transaction
       return redirect()->to(base_url($this->route));
     } catch (\Exception $e) {
@@ -211,7 +212,7 @@ class SuratInternal extends BaseController
       }
 
       $log = [
-        'tsi_id' => $tsiID,
+        'tsi_id' => $id,
         'tlsi_useride' => session()->get('user_name'),
         'tlsi_keterangan' => $keterangan,
       ];
@@ -225,6 +226,46 @@ class SuratInternal extends BaseController
       $db->transRollback(); // rollback data
       log_message('error', $e->getMessage()); // Log the error
       session()->setFlashdata('error', 'Terjadi kesalahan saat melakukan pemberian nomor surat');
+      return redirect()->back();
+    }
+  }
+
+  public function approvalCancel($id)
+  {
+    try {
+      $db = \Config\Database::connect();
+      $db->transBegin(); // init surat internal
+      $suratInternal = $this->tSuratInternal->find($id);
+
+      if (!$suratInternal) {
+        throw new \Exception('Data tidak ditemukan.');
+      }
+
+      $data = [
+        'tsi_status' => 2,
+      ];
+
+      $tsiID = $this->tSuratInternal->update($id, $data);
+
+      if (!$tsiID) {
+        throw new \Exception('Failed to update batalkan data tSuratInternal.');
+      }
+
+      $log = [
+        'tsi_id' => $id,
+        'tlsi_useride' => session()->get('user_name'),
+        'tlsi_keterangan' => 'Approval Batalkan Penomoran Surat'
+      ];
+
+      $this->tLogSuratInternal->insert($log);
+
+      $db->transCommit(); // Commit transaction
+      session()->setFlashdata('message', 'Berhasil membatalkan penomoran surat');
+      return redirect()->back();
+    } catch (\Exception $e) {
+      $db->transRollback(); // rollback data
+      log_message('error', $e->getMessage()); // Log the error
+      session()->setFlashdata('error', 'Terjadi kesalahan saat melakukan approval batalkan nomor surat');
       return redirect()->back();
     }
   }
