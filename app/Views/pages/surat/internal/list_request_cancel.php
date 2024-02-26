@@ -9,11 +9,10 @@
           <thead class="thead-light">
             <tr>
               <th>No</th>
+              <th>Tanggal</th>
+              <th>Nomor Surat</th>
               <th>Nama Pengaju</th>
               <th>Divisi</th>
-              <th>Perihal</th>
-              <th>Nomor Surat</th>
-              <th>Status</th>
               <th>Aksi</th>
             </tr>
           </thead>
@@ -23,13 +22,10 @@
             foreach ($req_cancel as $req) { ?>
               <tr>
                 <td><?= $no++ ?></td>
+                <td><?= date('d/m/Y', strtotime($req['tsi_created_at'])) ?></td>
+                <td><?= $req['tsi_nomor'] == null ? '-' : $req['tsi_nomor'] ?></td>
                 <td><?= $req['tsi_diminta_oleh'] ?></td>
                 <td><?= $req['pc_descrip'] ?></td>
-                <td><?= $req['tsi_perihal'] ?></td>
-                <td>No. <?= $req['tsi_nomor'] == null ? '-' : $req['tsi_nomor'] ?></td>
-                <td>
-                  <span class="badge rounded-pill badge-soft-warning">Need Approval</span>
-                </td>
                 <td>
                   <div class="dropdown d-inline-block">
                     <a class="dropdown-toggle arrow-none" id="dLabel11" data-bs-toggle="dropdown" href="#" role="button" aria-haspopup="false" aria-expanded="false">
