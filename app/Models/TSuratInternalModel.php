@@ -16,6 +16,7 @@ class TSuratInternalModel extends Model
         'tsi_nomor', 'tsi_perihal', 'tsi_status', 'tsi_divisi', 'tsi_diminta_oleh', 'tsi_created_at', 'tsi_updated_at'
     ];
     protected $deletedField  = 'tsi_deleted_at';
+    protected $createdField  = 'tsi_created_at';
 
     public function divisiRequest($id)
     {
@@ -40,7 +41,7 @@ class TSuratInternalModel extends Model
     public function list($status)
     {
         $data = $this->db->table('t_surat_internal')
-            ->select('tsi_perihal,tsi_diminta_oleh, tsi_id,tsi_nomor, tsi_status  ,tsi_diminta_oleh, pc_descrip')
+            ->select('tsi_perihal,tsi_diminta_oleh, tsi_id,tsi_nomor, tsi_status  ,tsi_diminta_oleh, pc_descrip, tsi_created_at')
             ->join('p_common', 'p_common.pc_fieldcd = t_surat_internal.tsi_divisi')
             ->whereIn('tsi_status', $status)
             ->where($this->defaultConditions)
