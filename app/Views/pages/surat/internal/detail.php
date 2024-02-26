@@ -40,7 +40,7 @@
           <div class="row">
             <div class="col-md-6 mb-3">
               <label class="form-label">Tujuan Surat</label>
-              <input class="form-control" type="text" value="Intern" disabled>
+              <input class="form-control" type="text" value="Internal" disabled>
             </div>
             <div class="col-md-6 mb-3">
               <label class="form-label">Nomor Surat</label>
@@ -56,7 +56,9 @@
 
             </div>
             <div class="col-sm-12 mt-3 text-end">
-              <button type="submit" class="btn btn-primary px-4 me-2"><?= $surat['tsi_status'] == 0 ? 'Simpan' : 'Perbarui' ?></button>
+              <?php if ($surat['tsi_status'] == 0 || $surat['tsi_status'] == 1) { ?>
+                <button type="submit" class="btn btn-primary px-4 me-2"><?= $surat['tsi_status'] == 0 ? 'Simpan' : 'Perbarui' ?></button>
+              <?php  } ?>
               <a href="<?= base_url('surat/internal') ?>" class="btn btn-secondary px-4">Kembali</a>
             </div>
           </div>
@@ -103,22 +105,12 @@
 <script src="<?= base_url(''); ?>/assets/plugins/datatables/simple-datatables.js"></script>
 <script>
   var form = document.getElementById('form');
-  var progress_peminjam = <?= json_encode($peminjam['tpm_progress']) ?>;
-  var is_active = <?= json_encode($peminjam['tpm_is_active']) ?>;
-  if (progress_peminjam != 0 || is_active != 1) {
+  var status = <?= json_encode($surat['tsi_status']) ?>;
+  
+  if (status == 2) {
     var inputs = form.getElementsByTagName('input');
     for (var i = 0; i < inputs.length; i++) {
       inputs[i].readOnly = true; // Use readOnly property directly
-    }
-
-    var textareas = form.getElementsByTagName('textarea');
-    for (var i = 0; i < textareas.length; i++) {
-      textareas[i].readOnly = true;
-    }
-
-    var seleted = form.getElementsByTagName('select');
-    for (var i = 0; i < seleted.length; i++) {
-      seleted[i].disabled = true;
     }
   }
 </script>
