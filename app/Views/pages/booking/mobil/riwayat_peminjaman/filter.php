@@ -12,13 +12,13 @@
               <div class="mb-3 row">
                 <label for="start_date" class="col-sm-3 col-form-label text-end">Tanggal Awal</label>
                 <div class="col-sm-9">
-                  <input class="form-control datepicker" type="text" placeholder="yy/mm/dd" id="start_date" name="start_date">
+                  <input class="form-control datepicker" type="text" value="<?= set_value('start_date', date('01/m/Y')) ?>" id="start_date" name="start_date">
                 </div>
               </div>
               <div class="mb-3 row">
                 <label for="end_date" class="col-sm-3 col-form-label text-end">Tanggal Akhir</label>
                 <div class="col-sm-9">
-                  <input class="form-control datepicker" type="text" placeholder="yy/mm/dd" id="end_date" name="end_date">
+                  <input class="form-control datepicker" type="text" value="<?= set_value('end_date', date('t/m/Y')) ?>" id="end_date" name="end_date">
                 </div>
               </div>
             </div>
@@ -28,25 +28,25 @@
                 <div class="col-sm-9">
                   <select class="form-select" name="status" id="status">
                     <option selected disabled>Pilih</option>
-                    <option value="Selesai">Selesai</option>
-                    <option value="Dibatalkan">Dibatalkan</option>
-                    <option value="Reject">Reject</option>
-                    <option value="0">Semua</option>
+                    <option value="0" <?= set_select('status', '0') ?>>Semua</option>
+                    <option value="Selesai" <?= set_select('status', 'Selesai') ?>>Selesai</option>
+                    <option value="Dibatalkan" <?= set_select('status', 'Dibatalkan') ?>>Dibatalkan</option>
+                    <option value="Reject" <?= set_select('status', 'Reject') ?>>Reject</option>
                   </select>
                 </div>
               </div>
               <div class="mb-3 row">
-    <label for="mobil" class="col-sm-3 col-form-label text-end">Mobil</label>
-    <div class="col-sm-9">
-        <select class="form-select" name="mobil" id="mobil">
-            <option value="">Pilih</option>
-            <option value="0">Semua</option>
-            <?php foreach ($mobils as $item) { ?>
-                <option value="<?= $item['tm_id'] ?>"><?= $item['tm_merk'] . ' ' . $item['tm_model'] ?></option>
-            <?php   } ?>
-        </select>
-    </div>
-</div>
+                <label for="mobil" class="col-sm-3 col-form-label text-end">Mobil</label>
+                <div class="col-sm-9">
+                  <select class="form-select" name="mobil" id="mobil">
+                    <option selected disabled>Pilih</option>
+                    <option value="0" <?= set_select('mobil', '0') ?>>Semua</option>
+                    <?php foreach ($mobils as $item) { ?>
+                      <option value="<?= $item['tm_id'] ?>" <?= set_select('mobil', $item['tm_id']) ?>><?= $item['tm_merk'] . ' ' . $item['tm_model'] ?></option>
+                    <?php   } ?>
+                  </select>
+                </div>
+              </div>
 
             </div>
           </div>
@@ -58,10 +58,3 @@
     </div>
   </div>
 </div>
-<script>
-  $(function() {
-    $(".datepicker").datepicker({
-      dateFormat: "yy/mm/dd"
-    });
-  });
-</script>
