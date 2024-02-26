@@ -37,20 +37,37 @@ class RiwayatPeminjamanMobil extends BaseController
   }
 
   public function riwayatFind()
-  {      
-      $startDate = $this->request->getPost('start_date');
-      $endDate = $this->request->getPost('end_date');
-      $status = $this->request->getPost('status');
-      $mobil = $this->request->getPost('mobil');        
+  {
+    try {
+      $startDate = $this->request->getVar('start_date');
+      $endDate = $this->request->getVar('end_date');
+      $status = $this->request->getVar('status');
+      $mobil = $this->request->getVar('mobil');
+
+      $convStart = date("Y-m-d", strtotime(str_replace('/', '-', $startDate)));
+      $convEnd = date("Y-m-d 23:59:59", strtotime(str_replace('/', '-', $endDate)));
+
+      if ($convStart >= $convEnd) {
+        throw new \Exception('Tanggal akhir harus lebih besar dari tanggal mulai');
+      }
+
+      $bookings = $this->tPeminjamMobil->riwayatMobil($convStart, $convEnd, $status, $mobil);
+
+      if (!$bookings) {
+        throw new \Exception('Laporan tidak ditemukan');
+      }
+
       $data = [
-          'title' => $this->title,
-          'mobils' => $this->tMobil->findAll(),
-          'bookings' => $this->tPeminjamMobil->riwayatMobil($startDate, $endDate, $status, $mobil),
+        'title' => $this->title,
+        'mobils' => $this->tMobil->findAll(),
+        'bookings' => $bookings,
       ];
-      // return $this->response->setJSON($data);      
-      session()->setFlashdata('message', 'Berhasil melakukan pencarian laporan mobil');
       return view('pages/booking/mobil/riwayat_peminjaman/index', $data);
-  }  
+    } catch (\Exception $e) {
+      session()->setFlashdata('error', $e->getMessage());
+      return redirect()->back();
+    }
+  }
 
   public function detail($id)
   {
