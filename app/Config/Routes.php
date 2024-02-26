@@ -119,6 +119,9 @@ $routes->group('pengembalian-mobil', ['filter' => 'auth'], function ($routes) {
 	$routes->post('save/(:segment)', 'Booking\Mobil\PengembalianMobil::approval_pengembalian/$1');
 });
 
+$routes->get('riwayatFind', 'Booking\Mobil\RiwayatPeminjamanMobil::riwayatFind');
+$routes->post('riwayatFind', 'Booking\Mobil\RiwayatPeminjamanMobil::riwayatFind');
+
 
 $routes->get('surat', 'Surat\Surat::index', ['filter' => 'auth']);
 $routes->group('surat', ['filter' => 'auth'], function ($routes) {

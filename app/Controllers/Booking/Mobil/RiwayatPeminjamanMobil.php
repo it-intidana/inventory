@@ -36,9 +36,21 @@ class RiwayatPeminjamanMobil extends BaseController
     return view('pages/booking/mobil/riwayat_peminjaman/index', $data);
   }
 
-  public function find(){
-    
-  }
+  public function riwayatFind()
+  {      
+      $startDate = $this->request->getPost('start_date');
+      $endDate = $this->request->getPost('end_date');
+      $status = $this->request->getPost('status');
+      $mobil = $this->request->getPost('mobil');        
+      $data = [
+          'title' => $this->title,
+          'mobils' => $this->tMobil->findAll(),
+          'bookings' => $this->tPeminjamMobil->riwayatMobil($startDate, $endDate, $status, $mobil),
+      ];
+      // return $this->response->setJSON($data);      
+      session()->setFlashdata('message', 'Berhasil melakukan pencarian laporan mobil');
+      return view('pages/booking/mobil/riwayat_peminjaman/index', $data);
+  }  
 
   public function detail($id)
   {
