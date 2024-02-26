@@ -33,6 +33,7 @@ class SuratInternal extends BaseController
     $data = [
       'title' => $this->title,
       'data' => $this->tSuratInternal->list(),
+      'req_cancel' => $this->tSuratInternal->reqBatal(),
     ];
     return view('pages/surat/internal/index', $data);
   }
@@ -79,30 +80,57 @@ class SuratInternal extends BaseController
 
     try {
       $db = \Config\Database::connect();
-
       $db->transBegin(); // init surat internal
-      $data = [
-        'tsi_diminta_oleh' => $this->request->getVar('nama'),
-        'tsi_divisi' => $this->request->getVar('divisi'),
-        'tsi_perihal' => $this->request->getVar('perihal'),
-      ];
 
-      $tsiID = $this->tSuratInternal->update($id, $data);
+      $action = $this->request->getVar('action');
 
-      if (!$tsiID) {
-        throw new \Exception('Failed to update data tSuratInternal.');
+      if ($action == 'A') {
+        $data = [
+          'tsi_diminta_oleh' => $this->request->getVar('nama'),
+          'tsi_divisi' => $this->request->getVar('divisi'),
+          'tsi_perihal' => $this->request->getVar('perihal'),
+        ];
+
+        $tsiID = $this->tSuratInternal->update($id, $data);
+
+        if (!$tsiID) {
+          throw new \Exception('Failed to update data tSuratInternal.');
+        }
+
+        $log = [
+          'tsi_id' => $id,
+          'tlsi_useride' => session()->get('user_name'),
+          'tlsi_keterangan' => 'Update Request Penomoran Surat'
+        ];
+
+        $this->tLogSuratInternal->insert($log);
+        session()->setFlashdata('message', 'Berhasil melakukan update request penomoran surat');
+      } else if ($action == 'B') {
+        $data = [
+          'tsi_status' => 3,
+        ];
+
+        $tsiID = $this->tSuratInternal->update($id, $data);
+
+        if (!$tsiID) {
+          throw new \Exception('Failed to update batalkan data tSuratInternal.');
+        }
+
+        $log = [
+          'tsi_id' => $id,
+          'tlsi_useride' => session()->get('user_name'),
+          'tlsi_keterangan' => 'Request Batalkan Penomoran Surat'
+        ];
+
+        $this->tLogSuratInternal->insert($log);
+        session()->setFlashdata('message', 'Berhasil membatalkan request penomoran surat');
+      } else {
+        $db->transRollback(); // rollback data
+        session()->setFlashdata('error', 'Terjadi kesalahan saat melakukan perubahan request penomoran surat');
+        return redirect()->back();
       }
-
-      $log = [
-        'tsi_id' => $tsiID,
-        'tlsi_useride' => session()->get('user_name'),
-        'tlsi_keterangan' => 'Update Request Penomoran Surat'
-      ];
-
-      $this->tLogSuratInternal->insert($log);
-
+      
       $db->transCommit(); // Commit transaction
-      session()->setFlashdata('message', 'Berhasil melakukan request penomoran surat');
       return redirect()->to(base_url($this->route));
     } catch (\Exception $e) {
       $db->transRollback(); // rollback data

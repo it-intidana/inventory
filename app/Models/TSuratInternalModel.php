@@ -42,6 +42,22 @@ class TSuratInternalModel extends Model
         $data = $this->db->table('t_surat_internal')
             ->select('tsi_perihal,tsi_diminta_oleh, tsi_id,tsi_nomor, tsi_status, tsi_req_initial, tsi_bulan, tsi_tahun, tsi_disetujui_oleh ,tsi_diminta_oleh, pc_descrip')
             ->join('p_common', 'p_common.pc_fieldcd = t_surat_internal.tsi_divisi')
+            ->whereNotIn('tsi_status', [3])
+            ->where($this->defaultConditions)
+            ->orderBy('FIELD(tsi_status, "0", "1")', '', false) // custom order
+            ->orderBy('tsi_nomor', 'DESC')
+            ->get()
+            ->getResultArray();
+
+        return $data;
+    }
+
+    public function reqBatal()
+    {
+        $data = $this->db->table('t_surat_internal')
+            ->select('tsi_perihal,tsi_diminta_oleh, tsi_id,tsi_nomor, tsi_status, tsi_req_initial, tsi_bulan, tsi_tahun, tsi_disetujui_oleh ,tsi_diminta_oleh, pc_descrip')
+            ->join('p_common', 'p_common.pc_fieldcd = t_surat_internal.tsi_divisi')
+            ->where('tsi_status', 3)
             ->where($this->defaultConditions)
             ->orderBy('FIELD(tsi_status, "0", "1")', '', false) // custom order
             ->orderBy('tsi_nomor', 'DESC')

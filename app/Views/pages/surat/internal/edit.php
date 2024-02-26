@@ -39,8 +39,9 @@
             </div>
             <div class="col-sm-12 mb-3 mt-3  text-end">
               <?php if ($surat['tsi_status'] == 0) { ?>
-                <button type="submit" class="btn btn-primary px-4 me-2">Simpan</button>
+                <button type="submit" name="action" value="A" class="btn btn-primary px-4 me-2">Simpan</button>
               <?php } ?>
+              <button type="submit" name="action" value="B" class="btn btn-danger px-4 me-2" id="cancel-btn">Batalkan</button>
               <a href="<?= base_url('surat/internal') ?>" class="btn btn-secondary px-4">Kembali</a>
             </div>
           </div>
@@ -52,6 +53,37 @@
 <?= $this->endSection() ?>
 <?= $this->section('script') ?>
 <script src="<?= base_url(''); ?>/assets/plugins/datepicker/datepicker-full.min.js"></script>
+<script>
+  $('#cancel-btn').click(function(event) {
+    event.preventDefault();
+
+    var form = $(this).closest('form');
+    var url = form.attr('action');
+    var actionValue = $(this).val();
+
+    Swal.fire({
+      title: 'Yakin membatalkan pemakaian?',
+      text: "Anda tidak akan dapat mengembalikan data yang di batalkan!",
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonColor: '#3085d6',
+      cancelButtonColor: '#d33',
+      confirmButtonText: 'Ya',
+      cancelButtonText: 'Tidak',
+    }).then((result) => {
+      if (result.isConfirmed) {
+        // Append the action value to the form data
+        $('<input>').attr({
+          type: 'hidden',
+          name: 'action',
+          value: actionValue
+        }).appendTo(form);
+
+        form.submit();
+      }
+    });
+  });
+</script>
 <script>
   var form = document.getElementById('form');
   var status = <?= json_encode($surat['tsi_status']) ?>;
