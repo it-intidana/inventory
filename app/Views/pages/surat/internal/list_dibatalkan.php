@@ -1,5 +1,5 @@
-<div class="row">
-    <div class="col-12">
+
+    <div class="col-6">
         <div class="card">
             <div class="card-header">
                 <h4 class="card-title">List Dibatalkan</h4>
@@ -27,7 +27,7 @@
                                     <td><?= $cancel['tsi_diminta_oleh'] ?></td>
                                     <td><?= $cancel['pc_descrip'] ?></td>
                                     <td><?= $cancel['tsi_perihal'] ?></td>
-                                    <td>No. <?= $cancel['tsi_nomor'] == null ? '-' : $cancel['tsi_nomor'] . '/Intern/' . $cancel['tsi_req_initial'] . '/' . $cancel['tsi_disetujui_oleh'] . '/' . $cancel['tsi_bulan'] . $cancel['tsi_tahun'] ?></td>
+                                    <td>No. <?= $cancel['tsi_nomor'] == null ? '-' : $cancel['tsi_nomor']?></td>
                                     <td>
                                         <span class="badge rounded-pill badge-soft-danger">Dibatalkan</span>
                                     </td>
@@ -49,4 +49,3 @@
             </div>
         </div>
     </div>
-</div>

@@ -24,33 +24,13 @@ class TSuratInternal extends Migration
                 'type' => 'varchar',
                 'constraint' => 255,
             ],
-            'tsi_bulan' => [
-                'type' => 'varchar',
-                'constraint' => 5,
-                'null' => true,
-            ],
-            'tsi_tahun' => [
-                'type' => 'varchar',
-                'constraint' => 5,
-                'null' => true,
-            ],
             'tsi_diminta_oleh' => [
                 'type' => 'varchar',
                 'constraint' => 255,
             ],
-            'tsi_req_initial' => [
-                'type' => 'varchar',
-                'constraint' => 10,
-                'null' => true,
-            ],
             'tsi_divisi' => [
                 'type' => 'varchar',
                 'constraint' => 5,
-            ],
-            'tsi_disetujui_oleh' => [
-                'type' => 'varchar',
-                'constraint' => 255,
-                'null' => true,
             ],
             'tsi_status' => [
                 'type' => 'int',

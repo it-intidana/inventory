@@ -34,7 +34,7 @@
                   <td><?= $item['tsi_diminta_oleh'] ?></td>
                   <td><?= $item['pc_descrip'] ?></td>
                   <td><?= $item['tsi_perihal'] ?></td>
-                  <td>No. <?= $item['tsi_nomor'] == null ? '-' : $item['tsi_nomor'] . '/Intern/' . $item['tsi_req_initial'] . '/' . $item['tsi_disetujui_oleh'] . '/' . $item['tsi_bulan'] . $item['tsi_tahun'] ?></td>
+                  <td>No. <?= $item['tsi_nomor'] == null ? '-' : $item['tsi_nomor'] ?></td>
                   <td><?php
                       if ($item['tsi_status'] == 0) { ?>
                       <span class="badge rounded-pill badge-soft-warning">Menunggu</span>
@@ -89,8 +89,10 @@
     </div>
   </div>
 </div>
-<?= $this->include('pages/surat/internal/list_dibatalkan') ?>
-<?= $this->include('pages/surat/internal/list_request_cancel') ?>
+<div class="row">
+  <?= $this->include('pages/surat/internal/list_dibatalkan') ?>
+  <?= $this->include('pages/surat/internal/list_request_cancel') ?>
+</div>
 <?= $this->endSection() ?>
 <?= $this->section('script') ?>
 <script src="<?= base_url(''); ?>/assets/plugins/datatables/simple-datatables.js"></script>
