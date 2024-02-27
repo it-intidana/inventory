@@ -160,13 +160,7 @@ class SuratInternal extends BaseController
       'nomor' => [
         'rules'  => 'required',
         'errors' => [
-          'required' => 'Diminta oleh harus diisi.'
-        ]
-      ],
-      'initial' => [
-        'rules'  => 'required',
-        'errors' => [
-          'required' => 'Perihal harus diisi.'
+          'required' => 'Nomor surat harus diisi.'
         ]
       ],
     ]);
@@ -192,10 +186,6 @@ class SuratInternal extends BaseController
       $db->transBegin(); // init surat internal
       $data = [
         'tsi_nomor' => $this->request->getVar('nomor'),
-        'tsi_req_initial' => $this->request->getVar('initial'),
-        'tsi_disetujui_oleh' => $this->request->getVar('disetujui'),
-        'tsi_bulan' => $this->request->getVar('bulan'),
-        'tsi_tahun' => $this->request->getVar('tahun'),
         'tsi_status' => 1,
       ];
 
