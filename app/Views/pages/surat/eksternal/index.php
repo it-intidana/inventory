@@ -33,8 +33,7 @@
                   <td><?= $no++ ?></td>
                   <td><?= $item['tse_diminta_oleh'] ?></td>
                   <td><?= $item['pc_descrip'] ?></td>
-                  <td><?= $item['tse_perihal'] ?></td>
-                  <td>No. <?= $item['tse_nomor'] == null ? '-' : $item['tse_nomor'] . '/' . $item['tse_divisi_initial'] . '/' . $item['tse_req_initial'] . '-' . $item['tse_disetujui_oleh'] . '/' . $item['tse_bulan'] . $item['tse_tahun'] ?></td>
+                  <td><?= $item['tse_perihal'] ?></td>                  
                   <td><?= $item['tse_status'] == 0 ?
                         '<span class="badge rounded-pill badge-soft-warning">Menunggu</span>'  :
                         '<span class="badge rounded-pill badge-soft-success">Selesai</span>' ?>

@@ -132,12 +132,6 @@ class SuratEksternal extends BaseController
           'required' => 'Diminta oleh harus diisi.'
         ]
       ],
-      'initial' => [
-        'rules'  => 'required',
-        'errors' => [
-          'required' => 'Perihal harus diisi.'
-        ]
-      ],
     ]);
 
     $surat = $this->tSuratEksternal->find($id);

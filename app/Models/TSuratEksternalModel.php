@@ -14,14 +14,14 @@ class TSuratEksternalModel extends Model
     protected $useSoftDeletes = true;
     protected $useAutoIncrement = true;
     protected $allowedFields = [
-        'tse_nomor', 'tse_perihal', 'tse_divisi_initial','tse_req_initial','tse_status','tse_divisi', 'tse_bulan', 'tse_tahun', 'tse_diminta_oleh', 'tse_disetujui_oleh', 'tse_created_at', 'tse_updated_at'
+        'tse_nomor', 'tse_perihal', 'tse_status','tse_divisi','tse_diminta_oleh', 'tse_created_at', 'tse_updated_at'
     ];
     protected $deletedField  = 'tse_deleted_at';
 
     public function divisiRequest($id)
     {
         $data = $this->db->table('t_surat_eksternal')
-            ->select('tse_perihal,tse_id,tse_nomor,tse_divisi_initial, tse_status, tse_req_initial, tse_bulan, tse_tahun, tse_disetujui_oleh ,tse_diminta_oleh, pc_descrip')
+            ->select('tse_perihal,tse_id,tse_nomor, tse_status, tse_diminta_oleh, pc_descrip')
             ->where('tse_id', $id)
             ->where($this->defaultConditions)
             ->join('p_common', 'p_common.pc_fieldcd = t_surat_eksternal.tse_divisi')
@@ -41,7 +41,7 @@ class TSuratEksternalModel extends Model
     public function list()
     {
         $data = $this->db->table('t_surat_eksternal')
-            ->select('tse_perihal,tse_diminta_oleh, tse_divisi_initial,tse_id,tse_nomor, tse_status, tse_req_initial, tse_bulan, tse_tahun, tse_disetujui_oleh ,tse_diminta_oleh, pc_descrip')
+            ->select('tse_perihal,tse_diminta_oleh, tse_id,tse_nomor, tse_status, tse_diminta_oleh, pc_descrip')
             ->join('p_common', 'p_common.pc_fieldcd = t_surat_eksternal.tse_divisi')
             ->orderBy('FIELD(tse_status, "0", "1")', '', false) // custom order
             ->orderBy('tse_nomor','DESC')

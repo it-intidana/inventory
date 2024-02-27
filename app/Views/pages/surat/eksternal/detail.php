@@ -1,6 +1,6 @@
 <?= $this->extend('layout/main') ?>
 <?= $this->section('content') ?>
-<div class="row">
+<div >
   <div class="col-sm-12">
     <div class="page-title-box">
       <h4 class="page-title">Detail Request <?= $title ?></h4>
@@ -9,7 +9,7 @@
 </div>
 <?= $this->include('layout/listErrors') ?>
 <div class="row">
-  <div class="col-lg-4">
+  <div class="col-lg-5">
     <div class="card">
       <div class="card-header">
         <h4 class="card-title">Informasi Request Nomor Surat</h4>
@@ -26,12 +26,9 @@
         </div>
       </div>
     </div>
-  </div>
 
-</div>
-<div class="row">
-  <div class="col-lg-8">
-    <div class="card">
+  
+  <div class="card">
       <div class="card-header">
         <div class="row align-items-center">
           <div class="col">
@@ -43,7 +40,11 @@
         <form action="<?= base_url('surat/eksternal/approve/' . $surat['tse_id']) ?>" class="mb-4" method="POST">
           <?= csrf_field() ?>
           <div class="row">
-            <div class="col-md-2 mb-3">
+          <div class="col-md-6 mb-3">
+              <label class="form-label">Tujuan Surat</label>
+              <input class="form-control" type="text" value="External" disabled>
+            </div>
+            <div class="col-md-6 mb-3">
               <label class="form-label">Nomor Surat</label>
               <?php if ($nomor_surat != null) { ?>
                 <?php if ($surat['tse_status'] == 0) { ?>
@@ -55,26 +56,6 @@
                 <input class="form-control" type="text" oninput="validateNumericInput(this)" name="nomor" maxlength="4" required>
               <?php } ?>
             </div>
-            <div class="col-md-2 mb-3">
-              <label class="form-label">Kode-Divisi</label>
-              <input class="form-control" type="text" value="ISM-" name="divisi_inisial">
-            </div>
-            <div class="col-md-2 mb-3">
-              <label class="form-label">Diajukan Oleh</label>
-              <input class="form-control" type="text" value="<?= $surat['tse_req_initial'] == null ? $surat['initial'] : $surat['tse_req_initial']  ?>" name="initial" required>
-            </div>
-            <div class="col-md-2 mb-3">
-              <label class="form-label">Disetujui Oleh</label>
-              <input class="form-control" type="text" value="<?= $surat['tse_disetujui_oleh'] ?>" name="disetujui" required>
-            </div>
-            <div class="col-md-2 mb-3">
-              <label class="form-label">Bulan</label>
-              <input class="form-control" value="<?= $surat['tse_bulan'] == null ? date('m') : $surat['tse_bulan'] ?>" maxlength="2" type="text" name="bulan" required>
-            </div>
-            <div class="col-md-2 mb-3">
-              <label class="form-label">Tahun</label>
-              <input class="form-control" value="<?= $surat['tse_tahun'] == null ? date('y') : $surat['tse_tahun'] ?>" type="text" name="tahun" maxlength="2" required>
-            </div>
             <div class="col-sm-12 mt-3 text-end">
 
               <button type="submit" class="btn btn-primary px-4 me-2"><?= $surat['tse_status'] == 0 ? 'Simpan' : 'Perbarui' ?></button>
@@ -85,7 +66,7 @@
       </div>
     </div>
   </div>
-  <div class="col-lg-4">
+  <div class="col-lg-7">
     <div class="card">
       <div class="card-header">
         <h4 class="card-title">Riwayat Permintaan Nomor Surat</h4>
