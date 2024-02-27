@@ -44,10 +44,10 @@
                   <td><?= $item['tpm_nama'] ?></td>
                   <td><?= $item['tm_merk'] ?> <?= $item['tm_model'] ?></td>
                   <td><?= $item['tm_nomor_polisi'] ?></td>
-                  <td><?= date('d/m/y H:i', strtotime($item['tpm_start_date'])) ?></td>
-                  <td><?= date('d/m/y H:i', strtotime($item['tpm_end_date'])) ?></td>
-                  <td><?= date('d/m/y H:i', strtotime($item['tpm_actual_start'])) ?></td>
-                  <td><?= date('d/m/y H:i', strtotime($item['tpm_actual_end'])) ?></td>
+                  <td><?= date('d/m/Y H:i', strtotime($item['tpm_start_date'])) ?></td>
+                  <td><?= date('d/m/Y H:i', strtotime($item['tpm_end_date'])) ?></td>
+                  <td><?= date('d/m/Y H:i', strtotime($item['tpm_actual_start'])) ?></td>
+                  <td><?= date('d/m/Y H:i', strtotime($item['tpm_actual_end'])) ?></td>
                   <td><?= $item['tpm_start_km'] ?> km</td>
                   <td><?= $item['tpm_end_km'] ?> km</td>
                   <td><?= $item['tpm_start_bbm'] ?> %</td>
@@ -79,6 +79,9 @@
                     $color = 'danger';
                     break;
                   case 'Reject':
+                    $color = 'danger';
+                    break;
+                  case 'Dibatalkan':
                     $color = 'danger';
                     break;
                   default:

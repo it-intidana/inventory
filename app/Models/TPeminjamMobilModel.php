@@ -50,7 +50,7 @@ class TPeminjamMobilModel extends Model
         return $this->db->table('t_peminjam_mobil')
             ->where('tpm_user_id', $id)
             ->orderBy('tpm_id', 'DESC')
-            ->whereNotIn('tpm_status',['Selesai'])
+            ->whereNotIn('tpm_status',['Dibatalkan', 'Selesai', 'Reject'])
             ->join('t_mobil', 't_mobil.tm_id = t_peminjam_mobil.tm_id')
             ->get()
             ->getResultArray();
@@ -61,10 +61,42 @@ class TPeminjamMobilModel extends Model
     {
         return $this->db->table('t_peminjam_mobil')
             ->orderBy('tpm_id', 'DESC')
-            ->where('tpm_status', 'Selesai')
+            ->whereNotIn('tpm_status',['Dipakai', 'Menunggu'])            
             ->join('t_mobil', 't_mobil.tm_id = t_peminjam_mobil.tm_id')
             ->get()
             ->getResultArray();
+    }
+
+    public function riwayatMobil($startDate, $endDate, $status, $mobil)
+    {
+        $query = $this->db->table('t_peminjam_mobil')
+            ->orderBy('tpm_id', 'DESC')
+            ->whereNotIn('tpm_status', ['Dipakai', 'Menunggu'])
+            ->join('t_mobil', 't_mobil.tm_id = t_peminjam_mobil.tm_id');
+    
+        // Filter berdasarkan start_date
+        if (!empty($startDate)) {
+            $query->where('tpm_start_date >=', $startDate);
+        }
+    
+        // Filter berdasarkan end_date
+        if (!empty($endDate)) {
+            $query->where('tpm_end_date <=', $endDate);
+        }
+    
+        if (!empty($status)) {
+            if ($status === '0') {
+                // Jika status adalah '0' adalah (Semua)
+            } else {
+                $query->where('tpm_status', $status);
+            }
+        }
+    
+        if (!empty($mobil)) {
+            $query->where('t_mobil.tm_id', $mobil);
+        }
+    
+        return $query->get()->getResultArray();
     }
 
     public function list_booking()
