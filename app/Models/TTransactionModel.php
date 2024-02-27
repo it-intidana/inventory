@@ -689,9 +689,12 @@ class TTransactionModel extends Model
             ->join('t_users', 't_users.tu_employee_id = t_transaction.ttr_useride', 'left')
             ->select('ttr_id, ttr_user_id, ttr_tgl_eksekusi, ttr_no_rekening, ttr_tujuan, ttr_nama_pelanggan, ttr_harga_pokok, 
         ttr_biaya_admin, ttr_jumlah,ttr_no_reff, ttr_status, ttr_tgl_transaksi, ttr_update_dte, tu_nama')
-            ->where('ttr_harga_pokok >=', $parameter)
+            ->where('ttr_status', 'Success')
             ->where("($condition)")
             ->where("ttr_tgl_eksekusi BETWEEN '$start_date' AND '$end_date'")
+            ->selectSum('ttr_harga_pokok', 'total_harga_pokok')
+            ->groupBy('ttr_no_rekening')
+            ->having('total_harga_pokok >=', $parameter) // Use having instead of where
             ->orderBy('ttr_tgl_eksekusi', 'DESC')
             ->orderBy('ttr_user_id', 'ASC')
             ->get()
