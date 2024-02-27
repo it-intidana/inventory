@@ -38,14 +38,29 @@ class TSuratEksternalModel extends Model
         return $data;
     }
 
-    public function list()
+    // public function list($status)
+    // {
+    //     $data = $this->db->table('t_surat_eksternal')
+    //         ->select('tse_perihal,tse_diminta_oleh, tse_id,tse_nomor, tse_status, tse_diminta_oleh, pc_descrip')
+    //         ->join('p_common', 'p_common.pc_fieldcd = t_surat_eksternal.tse_divisi')
+    //         ->orderBy('FIELD(tse_status, "0", "1")', '', false) // custom order
+    //         ->orderBy('tse_nomor',$status)
+    //         ->where($this->defaultConditions)
+    //         ->get()
+    //         ->getResultArray();
+
+    //     return $data;
+    // }
+
+    public function list($status)
     {
         $data = $this->db->table('t_surat_eksternal')
-            ->select('tse_perihal,tse_diminta_oleh, tse_id,tse_nomor, tse_status, tse_diminta_oleh, pc_descrip')
+            ->select('tse_perihal,tse_diminta_oleh, tse_id,tse_nomor, tse_status  ,tse_diminta_oleh, pc_descrip, tse_created_at')
             ->join('p_common', 'p_common.pc_fieldcd = t_surat_eksternal.tse_divisi')
-            ->orderBy('FIELD(tse_status, "0", "1")', '', false) // custom order
-            ->orderBy('tse_nomor','DESC')
+            ->whereIn('tse_status', $status)
             ->where($this->defaultConditions)
+            ->orderBy('FIELD(tse_status, "0","1")', '', false) // custom order
+            ->orderBy('tse_nomor', 'DESC')
             ->get()
             ->getResultArray();
 

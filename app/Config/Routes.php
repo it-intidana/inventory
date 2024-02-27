@@ -145,6 +145,7 @@ $routes->group('surat/eksternal', ['filter' => 'auth'], function ($routes) {
 	$routes->get('detail/(:segment)', 'Surat\SuratEksternal::detail/$1');
 	$routes->post('approve/(:segment)', 'Surat\SuratEksternal::approval/$1');
 	$routes->delete('delete/(:num)', 'Surat\SuratEksternal::delete/$1');
+	$routes->post('approve-cancel/(:segment)', 'Surat\SuratEksternal::approvalCancel/$1');
 });
 
 
