@@ -158,6 +158,7 @@ $routes->group('room', ['filter' => 'auth'], function ($routes) {
 	$routes->post('save', 'Master\MeetingRoom::save');
 	$routes->get('edit/(:segment)', 'Master\MeetingRoom::edit/$1');
 	$routes->post('update/(:segment)', 'Master\MeetingRoom::update/$1');
+	$routes->delete('delete/(:num)', 'Master\MeetingRoom::delete/$1');
 });
 
 $routes->get('room/meeting', 'Booking\MeetingRoom::index', ['filter' => 'auth']);

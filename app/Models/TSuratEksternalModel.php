@@ -8,8 +8,6 @@ class TSuratEksternalModel extends Model
 {
     protected $table = 't_surat_eksternal';
     protected $primaryKey = 'tse_id';
-
-    
     protected $defaultConditions = ['tse_deleted_at' => null];
     protected $useSoftDeletes = true;
     protected $useAutoIncrement = true;

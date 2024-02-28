@@ -51,6 +51,16 @@
                       <div class="dropdown-menu dropdown-menu-end" aria-labelledby="dLabel11">
                         <a class="dropdown-item" href="<?= base_url('room/edit/' . $item['tmr_id']) ?>">Edit</a>
                         <a class="dropdown-item" href="<?= base_url('room/detail/' . $item['tmr_id']) ?>">Detail</a>
+                        <div class="dropdown-divider"></div>
+                        <form action="<?= base_url('room/delete/' . $item['tmr_id']) ?>" method="POST" id="formDelete">
+                          <?= csrf_field() ?>
+                          <input type="hidden" name="_method" value="DELETE">
+                        </form>
+                        <li>
+                          <button type="button" id="delete-btn" class="dropdown-item text-danger">
+                            Hapus Data
+                          </button>
+                        </li>
                       </div>
                     </div>
                   </td>
@@ -67,4 +77,26 @@
 <?= $this->section('script') ?>
 <script src="<?= base_url(''); ?>/assets/plugins/datatables/simple-datatables.js"></script>
 <script src="<?= base_url(''); ?>/assets/pages/datatable.init.js"></script>
+<script>
+  $('#delete-btn').click(function(event) {
+    event.preventDefault();
+
+    var form = $('#formDelete');
+    var url = form.attr('action');
+
+    Swal.fire({
+      title: 'Are you sure?',
+      text: "You won't be able to revert this!",
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonColor: '#3085d6',
+      cancelButtonColor: '#d33',
+      confirmButtonText: 'Yes, delete it!'
+    }).then((result) => {
+      if (result.isConfirmed) {
+        form.submit();
+      }
+    });
+  });
+</script>
 <?= $this->endSection() ?>
