@@ -24,7 +24,7 @@
           <div class="row">
             <div class="col-md-4 mb-3">
               <label class="form-label">Pengambilan Kunci</label>
-              <input class="form-control" name="actual_start" type="datetime-local" min="<?= date('Y-m-d 00:00') ?>">
+              <input class="form-control" name="actual_start" type="datetime-local" value="<?= date('Y-m-d H:i') ?>" min="<?= date('Y-m-d 00:00') ?>">
             </div>
             <div class="col-md-4 mb-3">
               <label class="form-label">Odometer Saat Ini</label>
