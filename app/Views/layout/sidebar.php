@@ -163,7 +163,7 @@
             <a class="nav-link" href="<?= base_url('mobil') ?>"> <i class="ti ti-car menu-icon"></i><span>Mobil</span></a>
           </li>
           <li class="nav-item">
-            <a class="nav-link" href="<?= base_url('room') ?>"> <i class="ti ti-home menu-icon"></i><span>Meeting Room</span></a>
+            <a class="nav-link" href="<?= base_url('room') ?>"> <i class="ti ti-home menu-icon"></i><span>Ruangan Meeting</span></a>
           </li>
           <li class="nav-item">
             <a class="nav-link" href="<?= base_url('user/edit/' . session()->get('user_id')) ?>"> <i class="ti ti-lock-access menu-icon"></i><span>Ubah Password</span></a>
