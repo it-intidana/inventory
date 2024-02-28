@@ -33,8 +33,8 @@
                   <td><?= $no++ ?></td>
                   <td><?= $item['tse_diminta_oleh'] ?></td>
                   <td><?= $item['pc_descrip'] ?></td>
-                  <td><?= $item['tse_perihal'] ?></td>
-                  <td>No. <?= $item['tse_nomor'] == null ? '-' : $item['tse_nomor'] . '/' . $item['tse_divisi_initial'] . '/' . $item['tse_req_initial'] . '-' . $item['tse_disetujui_oleh'] . '/' . $item['tse_bulan'] . $item['tse_tahun'] ?></td>
+                  <td><?= $item['tse_perihal'] ?></td>                  
+                  <td><?= $item['tse_nomor'] ?></td>         
                   <td><?= $item['tse_status'] == 0 ?
                         '<span class="badge rounded-pill badge-soft-warning">Menunggu</span>'  :
                         '<span class="badge rounded-pill badge-soft-success">Selesai</span>' ?>
@@ -58,7 +58,16 @@
                               Hapus Data
                             </button>
                           </li>
-
+                          <?php   } else if ($item['tse_status'] == 1) { ?>
+                          <div class="dropdown-divider"></div>
+                          <li>
+                            <button type="button" onclick="konfirmasiBatal(<?= $item['tse_id'] ?>)" class="dropdown-item text-danger">
+                              Batalkan
+                            </button>
+                          </li>
+                          <form action="<?= base_url('surat/eksternal/approve-cancel/' . $item['tse_id']) ?>" method="POST" id="formCancel<?= $item['tse_id'] ?>">
+                            <?= csrf_field() ?>
+                          </form>                        
                         <?php   } ?>
 
                       </div>
@@ -73,10 +82,27 @@
     </div>
   </div>
 </div>
+<div class="row">
+  <?= $this->include('pages/surat/eksternal/list_dibatalkan') ?>
+  <?= $this->include('pages/surat/eksternal/list_request_cancel') ?>
+</div>
 <?= $this->endSection() ?>
 <?= $this->section('script') ?>
 <script src="<?= base_url(''); ?>/assets/plugins/datatables/simple-datatables.js"></script>
 <script src="<?= base_url(''); ?>/assets/pages/datatable.init.js"></script>
+<script>
+  const req_cancel = new simpleDatatables.DataTable("#req_cancel", {
+    searchable: true,
+    fixedWidth: true,
+    sortable: false
+  })
+
+  const cancel = new simpleDatatables.DataTable("#cancel", {
+    searchable: true,
+    fixedWidth: true,
+    sortable: false
+  })
+</script>
 <script>
   $('#delete-btn').click(function(event) {
     event.preventDefault();
@@ -98,5 +124,23 @@
       }
     });
   });
+</script>
+<script>
+  function konfirmasiBatal(id) {
+    console.log(`Data Yang akan di hapus: ` + id);
+    Swal.fire({
+      title: 'Apakah anda yakin?',
+      text: "Data ini akan dibatalkan",
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonColor: '#3085d6',
+      cancelButtonColor: '#d33',
+      confirmButtonText: 'Ya'
+    }).then((result) => {
+      if (result.isConfirmed) {
+        $('#formCancel' + id).submit();
+      }
+    });
+  }
 </script>
 <?= $this->endSection() ?>

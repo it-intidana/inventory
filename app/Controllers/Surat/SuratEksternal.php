@@ -30,7 +30,9 @@ class SuratEksternal extends BaseController
   {
     $data = [
       'title' => $this->title,
-      'data' => $this->tSuratEksternal->list(),
+      'data' => $this->tSuratEksternal->list(['0', '1']),
+      'req_cancel' => $this->tSuratEksternal->list(['3']),
+      'cancels' => $this->tSuratEksternal->list(['2']),
     ];
     return view('pages/surat/eksternal/index', $data);
   }
@@ -79,25 +81,52 @@ class SuratEksternal extends BaseController
       $db = \Config\Database::connect();
 
       $db->transBegin(); // init surat internal
-      $data = [
-        'tse_diminta_oleh' => $this->request->getVar('nama'),
-        'tse_divisi' => $this->request->getVar('divisi'),
-        'tse_perihal' => $this->request->getVar('perihal'),
-      ];
+      $action = $this->request->getVar('action');
+      if ($action == 'A') {
+        $data = [
+          'tse_diminta_oleh' => $this->request->getVar('nama'),
+          'tse_divisi' => $this->request->getVar('divisi'),
+          'tse_perihal' => $this->request->getVar('perihal'),
+        ];
 
-      $tseID = $this->tSuratEksternal->update($id, $data);
+        $tseID = $this->tSuratEksternal->update($id, $data);
 
-      if (!$tseID) {
-        throw new \Exception('Failed to update data tSuratEksternal.');
+        if (!$tseID) {
+          throw new \Exception('Failed to update data tSuratEksternal.');
+        }
+
+        $log = [
+          'tse_id' => $id,
+          'tlse_useride' => session()->get('user_name'),
+          'tlse_keterangan' => 'Update Request Penomoran Surat'
+        ];
+
+        $this->tLogSuratEksternal->insert($log);
+        session()->setFlashdata('message', 'Berhasil melakukan update request penomoran surat');
+      } else if ($action == 'B') {
+        $data = [
+          'tse_status' => 3,
+        ];
+
+        $tseID = $this->tSuratEksternal->update($id, $data);
+
+        if (!$tseID) {
+          throw new \Exception('Failed to update batalkan data tSuratEksternal.');
+        }
+
+        $log = [
+          'tse_id' => $id,
+          'tlse_useride' => session()->get('user_name'),
+          'tlse_keterangan' => 'Request Batalkan Penomoran Surat'
+        ];
+
+        $this->tLogSuratEksternal->insert($log);
+        session()->setFlashdata('message', 'Berhasil membatalkan request penomoran surat');
+      } else {
+        $db->transRollback(); // rollback data
+        session()->setFlashdata('error', 'Terjadi kesalahan saat melakukan perubahan request penomoran surat');
+        return redirect()->back();
       }
-
-      $log = [
-        'tse_id' => $tseID,
-        'tlse_useride' => session()->get('user_name'),
-        'tlse_keterangan' => 'Update Request Penomoran Surat'
-      ];
-
-      $this->tLogSuratEksternal->insert($log);
 
       $db->transCommit(); // Commit transaction
       session()->setFlashdata('message', 'Berhasil melakukan request penomoran surat');
@@ -130,12 +159,6 @@ class SuratEksternal extends BaseController
         'rules'  => 'required',
         'errors' => [
           'required' => 'Diminta oleh harus diisi.'
-        ]
-      ],
-      'initial' => [
-        'rules'  => 'required',
-        'errors' => [
-          'required' => 'Perihal harus diisi.'
         ]
       ],
     ]);
@@ -196,6 +219,46 @@ class SuratEksternal extends BaseController
       $db->transRollback(); // rollback data
       log_message('error', $e->getMessage()); // Log the error
       session()->setFlashdata('error', 'Terjadi kesalahan saat melakukan pemberian nomor surat');
+      return redirect()->back();
+    }
+  }
+
+  public function approvalCancel($id)
+  {
+    try {
+      $db = \Config\Database::connect();
+      $db->transBegin(); // init surat internal
+      $suratEksternal = $this->tSuratEksternal->find($id);
+
+      if (!$suratEksternal) {
+        throw new \Exception('Data tidak ditemukan.');
+      }
+
+      $data = [
+        'tse_status' => 2,
+      ];
+
+      $tseID = $this->tSuratEksternal->update($id, $data);
+
+      if (!$tseID) {
+        throw new \Exception('Failed to update batalkan data tSuratEksternal.');
+      }
+
+      $log = [
+        'tse_id' => $id,
+        'tlse_useride' => session()->get('user_name'),
+        'tlse_keterangan' => 'Approval Batalkan Penomoran Surat'
+      ];
+
+      $this->tLogSuratEksternal->insert($log);
+
+      $db->transCommit(); // Commit transaction
+      session()->setFlashdata('message', 'Berhasil membatalkan penomoran surat');
+      return redirect()->back();
+    } catch (\Exception $e) {
+      $db->transRollback(); // rollback data
+      log_message('error', $e->getMessage()); // Log the error
+      session()->setFlashdata('error', 'Terjadi kesalahan saat melakukan approval batalkan nomor surat');
       return redirect()->back();
     }
   }
