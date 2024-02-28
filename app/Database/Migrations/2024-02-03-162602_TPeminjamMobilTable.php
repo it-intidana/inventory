@@ -3,6 +3,7 @@
 namespace App\Database\Migrations;
 
 use CodeIgniter\Database\Migration;
+use CodeIgniter\Database\RawSql;
 
 class TPeminjamMobilTable extends Migration
 {
@@ -81,6 +82,10 @@ class TPeminjamMobilTable extends Migration
                 'type' => 'varchar',
                 'constraint' => 25,
                 'null' => true,
+            ],
+            'tpm_updated_at' => [
+                'type' => 'datetime',
+                'default' => new RawSql('CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP'),
             ],
         ]);
         $this->forge->addPrimaryKey('tpm_id');
