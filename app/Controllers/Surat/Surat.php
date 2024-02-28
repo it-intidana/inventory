@@ -19,6 +19,8 @@ class Surat extends BaseController
   protected $tLogSuratInternal;
   protected $tLogSuratEksternal;
   protected $tDepartment;
+  protected $laporaninternal;
+  protected $laporaneksternal;
   protected $userID;
   protected $title;
   protected $route;
@@ -65,6 +67,11 @@ class Surat extends BaseController
       'cancels' => $this->tSuratEksternal->list(['2']),
     ];
     return view('pages/surat/laporanEksternal', $data);
+  }
+
+  public function filterTanggal()
+  {
+    
   }
 
   public function request()

@@ -1,5 +1,6 @@
 <?= $this->extend('layout/main') ?>
 <?= $this->section('content') ?>
+<?= $this->include('pages/surat/filterInternal') ?>
 <div class="row">
   <div class="page-title-box">
     <h4 class="page-title"><?= $title ?></h4>

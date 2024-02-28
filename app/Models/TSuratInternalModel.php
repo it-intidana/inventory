@@ -13,10 +13,17 @@ class TSuratInternalModel extends Model
     protected $useAutoIncrement = true;
     protected $useSoftDeletes = true;
     protected $allowedFields = [
-        'tsi_nomor', 'tsi_perihal', 'tsi_status', 'tsi_divisi', 'tsi_diminta_oleh', 'tsi_created_at', 'tsi_updated_at', 'tsi_date'
+        'tsi_nomor',
+        'tsi_perihal',
+        'tsi_status',
+        'tsi_divisi',
+        'tsi_diminta_oleh',
+        'tsi_created_at',
+        'tsi_updated_at',
+        'tsi_date'
     ];
-    protected $deletedField  = 'tsi_deleted_at';
-    protected $createdField  = 'tsi_created_at';
+    protected $deletedField = 'tsi_deleted_at';
+    protected $createdField = 'tsi_created_at';
 
     public function divisiRequest($id)
     {
@@ -49,10 +56,10 @@ class TSuratInternalModel extends Model
             ->orderBy('tsi_nomor', 'DESC')
             ->get()
             ->getResultArray();
-    
+
         return $data;
     }
-    
+
     public function lapor($status)
     {
         $data = $this->db->table('t_surat_internal')
@@ -64,10 +71,15 @@ class TSuratInternalModel extends Model
             ->orderBy('tsi_nomor', 'DESC')
             ->get()
             ->getResultArray();
-    
+
         return $data;
     }
 
+    public function filterTanggal($start_date, $end_date)
+    {
+        $this->db->whereBetween('tsi_date', [$start_date, $end_date]);
+        return $this->db->get('t_surat_internal')->result();
+    }
 
     public function reqBatal()
     {
