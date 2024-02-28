@@ -86,6 +86,7 @@ $routes->group('mobil', ['filter' => 'auth'], function ($routes) {
 	$routes->get('edit/(:segment)', 'Master\Mobil::edit/$1');
 	$routes->get('detail/(:segment)', 'Master\Mobil::detail/$1');
 	$routes->post('update/(:segment)', 'Master\Mobil::update/$1');
+	$routes->delete('delete/(:num)', 'Master\Mobil::delete/$1');
 });
 
 $routes->get('booking-mobil', 'Booking\Mobil\BookingMobil::index', ['filter' => 'auth']);

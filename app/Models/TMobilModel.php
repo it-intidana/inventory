@@ -8,15 +8,18 @@ class TMobilModel extends Model
 {
     protected $table      = 't_mobil';
     protected $primaryKey = 'tm_id';
-
+    protected $defaultConditions = ['tm_deleted_at' => null];
     protected $useAutoIncrement = true;
+    protected $useSoftDeletes = true;
     protected $allowedFields = [
         'tm_merk', 'tm_model', 'tm_nomor_polisi', 'tm_ganjil_genap', 'tm_km', 'tm_status', 'tm_bbm', 'tm_is_booked'
     ];
+    protected $deletedField  = 'tm_deleted_at';
 
     public function getAvailableCar($start_date, $end_date)
     {
         return $this->db->table('t_mobil')
+            ->where($this->defaultConditions)
             ->whereNotIn('tpm_start_date', $start_date)
             ->whereNotIn('tpm_end_date', $end_date)
             ->get()
@@ -27,7 +30,8 @@ class TMobilModel extends Model
     {
         // Query to select available cars
         $query = $this->db->table('t_mobil')
-            ->select('*'); // Odd or even condition
+            ->select('*')
+            ->where($this->defaultConditions); // Odd or even condition
 
         if ($ganjil_genap != 0) { //Check for all condition
             $query->where('tm_ganjil_genap', $ganjil_genap); // Odd or even condition
