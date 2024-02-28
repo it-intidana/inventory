@@ -184,11 +184,6 @@ class SuratEksternal extends BaseController
       $db->transBegin(); // init surat internal
       $data = [
         'tse_nomor' => $this->request->getVar('nomor'),
-        'tse_req_initial' => $this->request->getVar('initial'),
-        'tse_divisi_initial' => $this->request->getVar('divisi_inisial'),
-        'tse_disetujui_oleh' => $this->request->getVar('disetujui'),
-        'tse_bulan' => $this->request->getVar('bulan'),
-        'tse_tahun' => $this->request->getVar('tahun'),
         'tse_status' => 1,
       ];
 
@@ -205,7 +200,7 @@ class SuratEksternal extends BaseController
       }
 
       $log = [
-        'tse_id' => $tseID,
+        'tse_id' => $id,
         'tlse_useride' => session()->get('user_name'),
         'tlse_keterangan' => $keterangan,
       ];
