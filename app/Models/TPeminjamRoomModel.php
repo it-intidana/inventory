@@ -25,6 +25,38 @@ class TPeminjamRoomModel extends Model
             ->getResultArray();
     }
 
+    public function riwayatRuangan($startDate, $endDate, $status, $ruangan)
+    {
+        $query = $this->db->table('t_peminjam_room')
+            ->orderBy('tpr_id', 'DESC')
+            ->whereNotIn('tpr_status', ['Dipakai', 'Menunggu'])
+            ->join('t_meeting_room', 't_meeting_room.tmr_id = t_peminjam_room.tmr_id');
+    
+        // Filter berdasarkan start_date
+        if (!empty($startDate)) {
+            $query->where('tpr_start_date >=', $startDate);
+        }
+    
+        // Filter berdasarkan end_date
+        if (!empty($endDate)) {
+            $query->where('tpr_end_date <=', $endDate);
+        }
+    
+        if (!empty($status)) {
+            if ($status === '0') {
+                // Jika status adalah '0' adalah (Semua)
+            } else {
+                $query->where('tpr_status', $status);
+            }
+        }
+    
+        if (!empty($ruangan)) {
+            $query->where('t_meeting_room.tmr_id', $ruangan);
+        }
+    
+        return $query->get()->getResultArray();
+    }
+
     public function getBookingsForRoom($id)
     {
         return $this->db->table('t_peminjam_room')
