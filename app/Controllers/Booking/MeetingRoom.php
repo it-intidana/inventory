@@ -592,8 +592,44 @@ class MeetingRoom extends BaseController
     $data = [
       'title' => $this->title,
       'peminjams' => $this->tPeminjamRoom->getLaporanPeminjamRoom(),
+      'rooms' => $this->tMeetingRoom->findAll(),
     ];
     return view('pages/booking/meeting_room/laporan_peminjaman/index', $data);
+  }
+
+  public function riwayatFind()
+  {
+    try {
+      $startDate = $this->request->getVar('start_date');
+      $endDate = $this->request->getVar('end_date');
+      $status = $this->request->getVar('status');
+      $ruangan = $this->request->getVar('ruangan');
+
+      $convStart = date("Y-m-d", strtotime(str_replace('/', '-', $startDate)));
+      $convEnd = date("Y-m-d 23:59:59", strtotime(str_replace('/', '-', $endDate)));
+
+      if ($convStart >= $convEnd) {
+        session()->setFlashdata('error', 'Tanggal akhir harus lebih besar dari tanggal mulai');
+        return redirect()->back();
+      }
+
+      $bookings = $this->tPeminjamRoom->riwayatRuangan($convStart, $convEnd, $status, $ruangan);
+
+      if (!$bookings) {
+        session()->setFlashdata('error', 'Laporan tidak ditemukan');
+        return redirect()->back();
+      }
+
+      $data = [
+        'title' => $this->title,
+        'rooms' => $this->tMeetingRoom->findAll(),
+        'peminjams' => $bookings,
+      ];
+      return view('pages/booking/meeting_room/laporan_peminjaman/index', $data);
+    } catch (\Exception $e) {
+      session()->setFlashdata('error', $e->getMessage());
+      return redirect()->back();
+    }
   }
 
   private function isRoomAvailable($roomID, $newStartDate, $newEndDate)

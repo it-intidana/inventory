@@ -26,13 +26,13 @@
               <label class="form-label">Selesai Pemakaian</label>
               <input class="form-control" name="actual_end" type="datetime-local" min="<?= date('Y-m-d 00:00') ?>">
             </div>
-            </div>
-            <div class="col-sm-12 mb-3 mt-5  text-end">
-              <button type="submit" name="action" onclick="setRequired()" value="A" class="btn btn-primary px-4 me-2">Approve</button>
-              <button type="submit" name="action" onclick="unsetRequired()" value="R" class="btn btn-secondary px-4">Reject</button>
-            </div>
+          </div>
+          <div class="col-sm-12 mb-3 mt-5  text-end">
+            <button type="submit" name="action" onclick="setRequired()" value="A" class="btn btn-primary px-4 me-2">Approve</button>
+            <a href="<?= base_url('room/pengembalian') ?>" class="btn btn-secondary px-4">Kembali</a>
           </div>
         </div>
+      </div>
   </form>
 </div>
 </div>

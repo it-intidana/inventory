@@ -4,7 +4,7 @@
       <div class="card-header">
         <h4 class="card-title">Cari Laporan <?= $title ?></h4>
       </div>
-      <form action="<?= base_url('riwayatFind') ?>" method="POST">
+      <form action="<?= base_url('mobil/find') ?>" method="POST">
         <?= csrf_field(); ?>
         <div class="card-body">
           <div class="row">

@@ -114,12 +114,12 @@ $routes->group('pengembalian-mobil', ['filter' => 'auth'], function ($routes) {
 });
 
 $routes->get('mobil/history', 'Booking\Mobil\RiwayatPeminjamanMobil::index', ['filter' => 'auth']);
+$routes->post('mobil/find', 'Booking\Mobil\RiwayatPeminjamanMobil::riwayatFind', ['filter' => 'auth']);
+
 $routes->group('pengembalian-mobil', ['filter' => 'auth'], function ($routes) {
 	$routes->get('form/(:segment)', 'Booking\Mobil\PengembalianMobil::create/$1');
 	$routes->post('save/(:segment)', 'Booking\Mobil\PengembalianMobil::approval_pengembalian/$1');
 });
-
-$routes->post('riwayatFind', 'Booking\Mobil\RiwayatPeminjamanMobil::riwayatFind');
 
 
 $routes->get('surat', 'Surat\Surat::index', ['filter' => 'auth']);
@@ -172,6 +172,7 @@ $routes->group('room', ['filter' => 'auth'], function ($routes) {
 	$routes->get('pengembalian-form/(:segment)', 'Booking\MeetingRoom::formPengembalian/$1');
 	$routes->post('pengembalian-save/(:segment)', 'Booking\MeetingRoom::approvalPengembalian/$1');
 	$routes->get('laporan-peminjaman', 'Booking\MeetingRoom::laporanPeminjaman');
+	$routes->post('find', 'Booking\MeetingRoom::riwayatFind');
 });
 
 
