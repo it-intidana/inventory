@@ -57,8 +57,9 @@
               <?php } ?>
             </div>
             <div class="col-sm-12 mt-3 text-end">
-
-              <button type="submit" class="btn btn-primary px-4 me-2"><?= $surat['tse_status'] == 0 ? 'Simpan' : 'Perbarui' ?></button>
+            <?php if ($surat['tse_status'] == 0 || $surat['tse_status'] == 1) { ?>
+                <button type="submit" class="btn btn-primary px-4 me-2"><?= $surat['tse_status'] == 0 ? 'Simpan' : 'Perbarui' ?></button>
+              <?php  } ?>
               <a href="<?= base_url('surat/eksternal') ?>" class="btn btn-secondary px-4">Kembali</a>
             </div>
           </div>
