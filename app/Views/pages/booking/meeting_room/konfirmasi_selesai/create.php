@@ -9,7 +9,7 @@
 </div>
 <?= $this->include('layout/listErrors') ?>
 <div class="row">
-  <form action="<?= base_url('room/pengembalian-save/' . $peminjam['tpr_id']) ?>" class="mb-4" id="approval" method="POST">
+  <form action="<?= base_url('room/selesai-save/' . $peminjam['tpr_id']) ?>" class="mb-4" id="approval" method="POST">
     <?= csrf_field() ?>
     <div class="col-md-12">
       <div class="card">
