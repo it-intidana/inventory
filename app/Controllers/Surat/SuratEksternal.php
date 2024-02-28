@@ -146,6 +146,7 @@ class SuratEksternal extends BaseController
       'divisi' => $this->tDepartment->getAllDepartment(),
       'nomor_surat' => $this->tSuratEksternal->lastNomorSurat(),
       'surat' => $this->tSuratEksternal->divisiRequest($id),
+      'request' => $this->tSuratEksternal->find($id),
       'logs' => $this->tLogSuratEksternal->findLogEksternal($id),
     ];
 

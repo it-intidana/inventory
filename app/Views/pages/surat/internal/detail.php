@@ -41,6 +41,10 @@
             <div class="col-md-6 mb-3">
               <label class="form-label">Tujuan Surat</label>
               <input class="form-control" type="text" value="Internal" disabled>
+            </div>                        
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Tanggal Surat</label>
+              <input class="form-control" type="date" value=<?= $request['tsi_date'] ?> name="tanggal" required >
             </div>
             <div class="col-md-6 mb-3">
               <label class="form-label">Nomor Surat</label>

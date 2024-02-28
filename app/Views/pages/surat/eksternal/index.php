@@ -17,10 +17,11 @@
             <thead class="thead-light">
               <tr>
                 <th>No</th>
+                <th>Tanggal</th>
+                <th>Nomor Surat</th>
                 <th>Nama Pengaju</th>
                 <th>Divisi</th>
-                <th>Perihal</th>
-                <th>Nomor Surat</th>
+                <th>Perihal</th>                
                 <th>Status</th>
                 <th>Aksi</th>
               </tr>
@@ -31,10 +32,11 @@
               foreach ($data as $item) { ?>
                 <tr>
                   <td><?= $no++ ?></td>
+                  <td><?= date('d/m/Y', strtotime($item['tse_date'])) ?></td>
+                  <td><?= $item['tse_nomor'] ?></td>         
                   <td><?= $item['tse_diminta_oleh'] ?></td>
                   <td><?= $item['pc_descrip'] ?></td>
-                  <td><?= $item['tse_perihal'] ?></td>                  
-                  <td><?= $item['tse_nomor'] ?></td>         
+                  <td><?= $item['tse_perihal'] ?></td>                                    
                   <td><?= $item['tse_status'] == 0 ?
                         '<span class="badge rounded-pill badge-soft-warning">Menunggu</span>'  :
                         '<span class="badge rounded-pill badge-soft-success">Selesai</span>' ?>

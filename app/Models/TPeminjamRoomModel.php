@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use CodeIgniter\Model;
+use PDO;
 
 class TPeminjamRoomModel extends Model
 {
@@ -12,8 +13,9 @@ class TPeminjamRoomModel extends Model
     protected $useAutoIncrement = true;
     protected $allowedFields = [
         'tmr_id', 'tpr_nama', 'tpr_divisi', 'tpr_posisi', 'tpr_keperluan', 'tpr_start_date', 'tpr_end_date', 'tpr_actual_start',
-        'tpr_actual_end', 'tpr_user_id', 'tpr_progress', 'tpr_is_active', 'tpr_status'
+        'tpr_actual_end', 'tpr_user_id', 'tpr_progress', 'tpr_is_active', 'tpr_status', 'tpr_updated_at'
     ];
+    protected $updatedField  = 'tpr_updated_at';
 
     public function peminjamByRoom($id)
     {
@@ -27,7 +29,6 @@ class TPeminjamRoomModel extends Model
     public function riwayatRuangan($startDate, $endDate, $status, $ruangan)
     {
         $query = $this->db->table('t_peminjam_room')
-            ->orderBy('tpr_id', 'DESC')
             ->whereNotIn('tpr_status', ['Dipakai', 'Menunggu'])
             ->join('t_meeting_room', 't_meeting_room.tmr_id = t_peminjam_room.tmr_id');
 
@@ -53,6 +54,7 @@ class TPeminjamRoomModel extends Model
             $query->where('t_meeting_room.tmr_id', $ruangan);
         }
 
+        $query->orderBy('t_peminjam_room.tpr_updated_at', 'DESC');
         return $query->get()->getResultArray();
     }
 
@@ -101,7 +103,7 @@ class TPeminjamRoomModel extends Model
     public function getLaporanPeminjamRoom()
     {
         return $this->db->table('t_peminjam_room')
-            ->orderBy('tpr_id', 'DESC')
+            ->orderBy('tpr_updated_at', 'DESC')
             ->join('t_meeting_room', 't_meeting_room.tmr_id = t_peminjam_room.tmr_id')
             ->where('tpr_is_active', 0)
             ->get()

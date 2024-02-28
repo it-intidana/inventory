@@ -86,7 +86,7 @@
   const list_booking = new simpleDatatables.DataTable("#list_booking", {
     searchable: true,
     fixedWidth: true,
-    sortable: false
+    sortable: true
   })
 </script>
 <?= $this->endSection() ?>

@@ -125,6 +125,8 @@ $routes->group('pengembalian-mobil', ['filter' => 'auth'], function ($routes) {
 $routes->get('surat', 'Surat\Surat::index', ['filter' => 'auth']);
 $routes->group('surat', ['filter' => 'auth'], function ($routes) {
 	$routes->get('request', 'Surat\Surat::request');
+	$routes->get('laporanInternal', 'Surat\Surat::laporanInternal');
+	$routes->get('laporanEksternal', 'Surat\Surat::laporanEksternal');
 	$routes->post('request/save/', 'Surat\Surat::save');
 });
 

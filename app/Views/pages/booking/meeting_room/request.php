@@ -31,7 +31,7 @@
 
 </div>
 <div class="row">
-  <div class="col-lg-7">
+  <div class="col-lg-6">
     <div class="card">
       <div class="card-header">
         <div class="row align-items-center">
@@ -82,7 +82,7 @@
       </div>
     </div>
   </div>
-  <div class="col-lg-5">
+  <div class="col-lg-6">
     <div class="card">
       <div class="card-header">
         <h4 class="card-title">List Peminjaman</h4>

@@ -32,7 +32,7 @@
               foreach ($data as $item) { ?>
                 <tr>
                   <td><?= $no++ ?></td>
-                  <td><?= date('d/m/Y', strtotime($item['tsi_created_at'])) ?></td>
+                  <td><?= date('d/m/Y', strtotime($item['tsi_date'])) ?></td>
                   <td><?= $item['tsi_nomor'] == null ? '-' : $item['tsi_nomor'] ?></td>
                   <td><?= $item['tsi_diminta_oleh'] ?></td>
                   <td><?= $item['pc_descrip'] ?></td>

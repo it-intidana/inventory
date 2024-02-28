@@ -36,8 +36,6 @@ class MeetingRoom extends BaseController
       'rooms' => $this->tMeetingRoom->findAll(),
       'used' => $this->tPeminjamRoom->getCurrentDipakai(),
     ];
-
-    // dd($data);
     return view('pages/booking/meeting_room/index', $data);
   }
 

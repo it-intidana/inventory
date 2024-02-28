@@ -14,7 +14,7 @@ class TSuratEksternalModel extends Model
     protected $useSoftDeletes = true;
     protected $useAutoIncrement = true;
     protected $allowedFields = [
-        'tse_nomor', 'tse_perihal', 'tse_status','tse_divisi','tse_diminta_oleh', 'tse_created_at', 'tse_updated_at'
+        'tse_nomor', 'tse_perihal', 'tse_status','tse_divisi','tse_diminta_oleh', 'tse_created_at', 'tse_updated_at', 'tse_date'
     ];
     protected $deletedField  = 'tse_deleted_at';
 
@@ -41,11 +41,26 @@ class TSuratEksternalModel extends Model
     public function list($status)
     {
         $data = $this->db->table('t_surat_eksternal')
-            ->select('tse_perihal,tse_diminta_oleh, tse_id,tse_nomor, tse_status  ,tse_diminta_oleh, pc_descrip, tse_created_at')
+            ->select('tse_perihal,tse_diminta_oleh, tse_id,tse_nomor, tse_status  ,tse_diminta_oleh, pc_descrip, tse_created_at, tse_date')
             ->join('p_common', 'p_common.pc_fieldcd = t_surat_eksternal.tse_divisi')
             ->whereIn('tse_status', $status)
             ->where($this->defaultConditions)
             ->orderBy('FIELD(tse_status, "0","1")', '', false) // custom order
+            ->orderBy('tse_nomor', 'DESC')
+            ->get()
+            ->getResultArray();
+
+        return $data;
+    }
+
+    public function lapor($status)
+    {
+        $data = $this->db->table('t_surat_eksternal')
+            ->select('tse_perihal,tse_diminta_oleh, tse_id,tse_nomor, tse_status  ,tse_diminta_oleh, pc_descrip, tse_created_at, tse_date')
+            ->join('p_common', 'p_common.pc_fieldcd = t_surat_eksternal.tse_divisi')
+            ->whereIn('tse_status', $status)
+            ->where($this->defaultConditions)
+            ->orderBy('FIELD(tse_status, "1","2")', '', false) // custom order
             ->orderBy('tse_nomor', 'DESC')
             ->get()
             ->getResultArray();

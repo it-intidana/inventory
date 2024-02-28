@@ -45,6 +45,10 @@
               <input class="form-control" type="text" value="Eksternal" disabled>
             </div>
             <div class="col-md-6 mb-3">
+              <label class="form-label">Tanggal Surat</label>
+              <input class="form-control" type="date" value=<?= $request['tse_date'] ?> name="tanggal" required>
+            </div>
+            <div class="col-md-6 mb-3">
               <label class="form-label">Nomor Surat</label>
               <?php if ($nomor_surat != null) { ?>
                 <?php if ($surat['tse_status'] == 0) { ?>
@@ -57,8 +61,9 @@
               <?php } ?>
             </div>
             <div class="col-sm-12 mt-3 text-end">
-
-              <button type="submit" class="btn btn-primary px-4 me-2"><?= $surat['tse_status'] == 0 ? 'Simpan' : 'Perbarui' ?></button>
+            <?php if ($surat['tse_status'] == 0 || $surat['tse_status'] == 1) { ?>
+                <button type="submit" class="btn btn-primary px-4 me-2"><?= $surat['tse_status'] == 0 ? 'Simpan' : 'Perbarui' ?></button>
+              <?php  } ?>
               <a href="<?= base_url('surat/eksternal') ?>" class="btn btn-secondary px-4">Kembali</a>
             </div>
           </div>

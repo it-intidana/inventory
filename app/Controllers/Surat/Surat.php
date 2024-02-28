@@ -32,6 +32,8 @@ class Surat extends BaseController
     $this->tDepartment = new PCommonModel();
     $this->userID = session()->get('user_id');
     $this->title = "Surat";
+    $this->laporaninternal = "Laporan Surat Internal";
+    $this->laporaneksternal = "Laporan Surat Eksternal";
     $this->route = "surat";
   }
 
@@ -43,6 +45,27 @@ class Surat extends BaseController
     return view('pages/surat/index', $data);
   }
 
+  public function laporanInternal()
+  {
+    $data = [
+      'title' => $this->laporaninternal,
+      'data' => $this->tSuratInternal->list(['1', '2']),
+      'req_cancel' => $this->tSuratInternal->list(['3']),
+      'cancels' => $this->tSuratInternal->list(['2']),  
+    ];
+    return view('pages/surat/laporanInternal', $data);
+  }
+
+  public function laporanEksternal()
+  {
+    $data = [
+      'title' => $this->laporaneksternal,
+      'data' => $this->tSuratEksternal->lapor(['1', '2']),
+      'req_cancel' => $this->tSuratEksternal->list(['3']),
+      'cancels' => $this->tSuratEksternal->list(['2']),
+    ];
+    return view('pages/surat/laporanEksternal', $data);
+  }
 
   public function request()
   {

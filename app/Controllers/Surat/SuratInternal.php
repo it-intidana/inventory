@@ -148,6 +148,7 @@ class SuratInternal extends BaseController
       'divisi' => $this->tDepartment->getAllDepartment(),
       'nomor_surat' => $this->tSuratInternal->lastNomorSurat(),
       'surat' => $this->tSuratInternal->divisiRequest($id),
+      'request' => $this->tSuratInternal->find($id),
       'logs' => $this->tLogSuratInternal->findLogInternal($id),
     ];
 
@@ -162,7 +163,7 @@ class SuratInternal extends BaseController
         'errors' => [
           'required' => 'Nomor surat harus diisi.'
         ]
-      ],
+      ],      
     ]);
 
     $surat = $this->tSuratInternal->find($id);
@@ -178,7 +179,7 @@ class SuratInternal extends BaseController
         'divisi' => $this->tDepartment->getAllDepartment(),
         'surat' => $surat,
       ];
-      session()->setFlashdata('error', 'Gagal melakukan pemmberian nomor surat');
+      session()->setFlashdata('error', 'Gagal melakukan pemberian nomor surat');
       return view('pages/surat/internal/edit', $data);
     }
     try {
@@ -186,6 +187,7 @@ class SuratInternal extends BaseController
       $db->transBegin(); // init surat internal
       $data = [
         'tsi_nomor' => $this->request->getVar('nomor'),
+        'tsi_date' => $this->request->getVar('tanggal'),
         'tsi_status' => 1,
       ];
 
