@@ -35,10 +35,22 @@
                   <td><?= $item['tmr_lantai']; ?></td>
                   <td><?= $item['tmr_seat']; ?></td>
                   <td><?= $item['tmr_fasilitas']; ?></td>
-                  <td><?= $item['tmr_is_booked'] == 0 ? '<span class="badge rounded-pill badge-soft-success">Tersedia</span>' : '<span class="badge rounded-pill badge-soft-danger">Dipakai</span>' ?></td>
-                  
+                  <?php foreach ($used as $dipakai) { ?>
+                    <td>
+                      <?php if ($dipakai['tmr_id'] == $item['tmr_id']) {
+                        $action = 'Check';
+                      ?>
+                        <span class="badge rounded-pill badge-soft-danger">Dipakai</span>
+                      <?php } else {
+                        $action = 'Booking';
+                      ?>
+                        <span class="badge rounded-pill badge-soft-success">Tersedia</span>
+                      <?php } ?>
+                    </td>
+                  <?php   } ?>
+
                   <td>
-                      <a href="<?= base_url('room/request/' . $item['tmr_id']) ?>" class="btn btn-sm btn-primary"><?=  $item['tmr_is_booked'] == 0 ? 'Booking' : 'Check' ?></a>
+                    <a href="<?= base_url('room/request/' . $item['tmr_id']) ?>" class="btn btn-sm btn-primary"><?= $action ?></a>
                   </td>
                 </tr>
               <?php } ?>
