@@ -51,7 +51,7 @@
                         $color = 'primary';
                         break;
                       case 'Reject':
-                        $color = 'info';
+                        $color = 'danger';
                         break;
                       case 'Dibatalkan':
                         $color = 'danger';
