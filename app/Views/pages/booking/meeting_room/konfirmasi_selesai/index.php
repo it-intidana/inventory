@@ -59,7 +59,7 @@
                     <span class="badge rounded-pill badge-soft-<?= $color ?>"><?= $status ?></span>
                   </td>
                   <td>
-                    <a href="<?= base_url('room/pengembalian-form/' . $item['tpr_id']) ?>" class="btn btn-sm btn-primary">Konfirmasi</a>
+                    <a href="<?= base_url('room/selesai-form/' . $item['tpr_id']) ?>" class="btn btn-sm btn-primary">Konfirmasi</a>
                   </td>
                 <?php } ?>
             </tbody>

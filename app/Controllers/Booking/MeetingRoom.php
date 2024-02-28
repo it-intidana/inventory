@@ -496,26 +496,26 @@ class MeetingRoom extends BaseController
     }
   }
 
-  public function pengembalianRoom()
+  public function konfirmasiSelesaiRoom()
   {
     $data = [
       'title' => $this->title,
       'peminjams' => $this->tPeminjamRoom->list_process(1),
     ];
 
-    return view('pages/booking/meeting_room/pengembalian/index', $data);
+    return view('pages/booking/meeting_room/konfirmasi_selesai/index', $data);
   }
 
-  public function formPengembalian($id)
+  public function formKonfirmasiSelesai($id)
   {
     $data = [
       'title' => $this->title,
       'peminjam' => $this->tPeminjamRoom->findPeminjamRoom($id),
     ];
-    return view('pages/booking/meeting_room/pengembalian/create', $data);
+    return view('pages/booking/meeting_room/konfirmasi_selesai/create', $data);
   }
 
-  public function approvalPengembalian($id)
+  public function approvalSelesai($id)
   {
     helper(['form', 'url']);
     $action = $this->request->getVar('action');
@@ -545,7 +545,7 @@ class MeetingRoom extends BaseController
           'peminjam' => $this->tPeminjamRoom->findPeminjamRoom($id),
         ];
         session()->setFlashdata('error', 'Gagal melakukan approval selesai ruangan meeting');
-        return view('pages/booking/meeting_room/pengembalian/create', $data);
+        return view('pages/booking/meeting_room/konfirmasi_selesai/create', $data);
       }
     }
 

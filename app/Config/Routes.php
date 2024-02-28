@@ -168,9 +168,9 @@ $routes->group('room', ['filter' => 'auth'], function ($routes) {
 	$routes->get('approval', 'Booking\MeetingRoom::approvalPeminjaman');
 	$routes->get('approval-form/(:segment)', 'Booking\MeetingRoom::formApproval/$1');
 	$routes->post('approval-save/(:segment)', 'Booking\MeetingRoom::approvalBooking/$1');
-	$routes->get('pengembalian', 'Booking\MeetingRoom::pengembalianRoom');
-	$routes->get('pengembalian-form/(:segment)', 'Booking\MeetingRoom::formPengembalian/$1');
-	$routes->post('pengembalian-save/(:segment)', 'Booking\MeetingRoom::approvalPengembalian/$1');
+	$routes->get('konfirmasi-selesai', 'Booking\MeetingRoom::konfirmasiSelesaiRoom');
+	$routes->get('selesai-form/(:segment)', 'Booking\MeetingRoom::formKonfirmasiSelesai/$1');
+	$routes->post('selesai-save/(:segment)', 'Booking\MeetingRoom::approvalSelesai/$1');
 	$routes->get('laporan-peminjaman', 'Booking\MeetingRoom::laporanPeminjaman');
 	$routes->post('find', 'Booking\MeetingRoom::riwayatFind');
 });

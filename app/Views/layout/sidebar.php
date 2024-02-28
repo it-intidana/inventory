@@ -102,7 +102,7 @@
                   <a class="nav-link" href="<?= base_url('room/approval') ?>">Approval Peminjaman</a>
                 </li>
                 <li class="nav-item">
-                  <a class="nav-link" href="<?= base_url('room/pengembalian') ?>">Pengembalian Peminjaman</a>
+                  <a class="nav-link" href="<?= base_url('room/konfirmasi-selesai') ?>">Konfirmasi Selesai</a>
                 </li>
                 <li class="nav-item">
                   <a class="nav-link" href="<?= base_url('room/laporan-peminjaman') ?>">Laporan Peminjaman</a>

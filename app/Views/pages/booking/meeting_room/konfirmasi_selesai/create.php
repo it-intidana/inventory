@@ -29,7 +29,7 @@
           </div>
           <div class="col-sm-12 mb-3 mt-5  text-end">
             <button type="submit" name="action" onclick="setRequired()" value="A" class="btn btn-primary px-4 me-2">Approve</button>
-            <a href="<?= base_url('room/pengembalian') ?>" class="btn btn-secondary px-4">Kembali</a>
+            <a href="<?= base_url('room/konfirmasi-selesai') ?>" class="btn btn-secondary px-4">Kembali</a>
           </div>
         </div>
       </div>
