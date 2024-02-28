@@ -32,7 +32,11 @@ class TMeetingRoomTable extends Migration
             'tmr_is_booked' => [
                 'type' => 'INT',
                 'constraint' => 2,
-            ]
+            ],
+            'tmr_deleted_at' => [
+                'type' => 'datetime',
+                'null' =>true,
+            ],
         ]);
         $this->forge->addPrimaryKey('tmr_id');
         $this->forge->createTable('t_meeting_room');
