@@ -13,7 +13,7 @@ class TSuratInternalModel extends Model
     protected $useAutoIncrement = true;
     protected $useSoftDeletes = true;
     protected $allowedFields = [
-        'tsi_nomor', 'tsi_perihal', 'tsi_status', 'tsi_divisi', 'tsi_diminta_oleh', 'tsi_created_at', 'tsi_updated_at'
+        'tsi_nomor', 'tsi_perihal', 'tsi_status', 'tsi_divisi', 'tsi_diminta_oleh', 'tsi_created_at', 'tsi_updated_at', 'tsi_date'
     ];
     protected $deletedField  = 'tsi_deleted_at';
     protected $createdField  = 'tsi_created_at';
@@ -41,7 +41,7 @@ class TSuratInternalModel extends Model
     public function list($status)
     {
         $data = $this->db->table('t_surat_internal')
-            ->select('tsi_perihal,tsi_diminta_oleh, tsi_id,tsi_nomor, tsi_status  ,tsi_diminta_oleh, pc_descrip, tsi_created_at')
+            ->select('tsi_perihal,tsi_diminta_oleh, tsi_id,tsi_nomor, tsi_status, tsi_diminta_oleh, pc_descrip, tsi_created_at, tsi_date')
             ->join('p_common', 'p_common.pc_fieldcd = t_surat_internal.tsi_divisi')
             ->whereIn('tsi_status', $status)
             ->where($this->defaultConditions)
@@ -49,9 +49,25 @@ class TSuratInternalModel extends Model
             ->orderBy('tsi_nomor', 'DESC')
             ->get()
             ->getResultArray();
-
+    
         return $data;
     }
+    
+    public function lapor($status)
+    {
+        $data = $this->db->table('t_surat_internal')
+            ->select('tsi_perihal,tsi_diminta_oleh, tsi_id,tsi_nomor, tsi_status, tsi_diminta_oleh, pc_descrip, tsi_created_at, tsi_date')
+            ->join('p_common', 'p_common.pc_fieldcd = t_surat_internal.tsi_divisi')
+            ->whereIn('tsi_status', $status)
+            ->where($this->defaultConditions)
+            ->orderBy('FIELD(tsi_status, "1","2")', '', false) // custom order
+            ->orderBy('tsi_nomor', 'DESC')
+            ->get()
+            ->getResultArray();
+    
+        return $data;
+    }
+
 
     public function reqBatal()
     {

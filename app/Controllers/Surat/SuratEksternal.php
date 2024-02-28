@@ -146,6 +146,7 @@ class SuratEksternal extends BaseController
       'divisi' => $this->tDepartment->getAllDepartment(),
       'nomor_surat' => $this->tSuratEksternal->lastNomorSurat(),
       'surat' => $this->tSuratEksternal->divisiRequest($id),
+      'request' => $this->tSuratEksternal->find($id),
       'logs' => $this->tLogSuratEksternal->findLogEksternal($id),
     ];
 
@@ -189,6 +190,7 @@ class SuratEksternal extends BaseController
         'tse_disetujui_oleh' => $this->request->getVar('disetujui'),
         'tse_bulan' => $this->request->getVar('bulan'),
         'tse_tahun' => $this->request->getVar('tahun'),
+        'tse_date' => $this->request->getVar('tanggal'),
         'tse_status' => 1,
       ];
 

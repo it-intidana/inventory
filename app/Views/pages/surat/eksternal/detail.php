@@ -45,6 +45,10 @@
               <input class="form-control" type="text" value="External" disabled>
             </div>
             <div class="col-md-6 mb-3">
+              <label class="form-label">Tanggal Surat</label>
+              <input class="form-control" type="date" value=<?= $request['tse_date'] ?> name="tanggal" required>
+            </div>
+            <div class="col-md-6 mb-3">
               <label class="form-label">Nomor Surat</label>
               <?php if ($nomor_surat != null) { ?>
                 <?php if ($surat['tse_status'] == 0) { ?>

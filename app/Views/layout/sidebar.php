@@ -130,6 +130,12 @@
                 <li class="nav-item">
                   <a class="nav-link" href="<?= base_url('surat/eksternal') ?>">List Request Eksternal</a>
                 </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="<?= base_url('surat/laporanInternal') ?>">Laporan Surat Internal</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="<?= base_url('surat/laporanEksternal') ?>">Laporan Surat Eksternal</a>
+                </li>
               </ul>
             </div>
           </li>
