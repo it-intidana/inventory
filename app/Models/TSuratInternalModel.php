@@ -75,10 +75,22 @@ class TSuratInternalModel extends Model
         return $data;
     }
 
-    public function filterTanggal($start_date, $end_date)
-    {
-        $this->db->whereBetween('tsi_date', [$start_date, $end_date]);
-        return $this->db->get('t_surat_internal')->result();
+    public function getSuratInternalByDateRange($startDate, $endDate, $status)
+    {    
+        $suratInternals = $this->where('tsi_date >=', $startDate)
+            ->where('tsi_date <=', $endDate);
+    
+        if ($status == 'Semua') {
+            $suratInternals = $suratInternals->whereIn('tsi_status', [1, 2]);
+        } else {
+            $suratInternals = $suratInternals->where('tsi_status', $status);
+        }
+    
+        $suratInternals = $suratInternals->join('p_common', 'p_common.pc_fieldcd = t_surat_internal.tsi_divisi')
+            ->select('tsi_perihal,tsi_diminta_oleh, tsi_id,tsi_nomor, tsi_status, tsi_diminta_oleh, pc_descrip, tsi_created_at, tsi_date')
+            ->findAll();
+    
+        return $suratInternals;
     }
 
     public function reqBatal()

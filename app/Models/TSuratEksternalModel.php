@@ -68,6 +68,24 @@ class TSuratEksternalModel extends Model
         return $data;
     }
 
+    public function getSuratEksternalByDateRange($startDate, $endDate, $status)
+    {    
+        $suratEksternals = $this->where('tse_date >=', $startDate)
+            ->where('tse_date <=', $endDate);
+    
+        if ($status == 'Semua') {
+            $suratEksternals = $suratEksternals->whereIn('tse_status', [1, 2]);
+        } else {
+            $suratEksternals = $suratEksternals->where('tse_status', $status);
+        }
+    
+        $suratEksternals = $suratEksternals->join('p_common', 'p_common.pc_fieldcd = t_surat_eksternal.tse_divisi')
+            ->select('tse_perihal,tse_diminta_oleh, tse_id,tse_nomor, tse_status, tse_diminta_oleh, pc_descrip, tse_created_at, tse_date')
+            ->findAll();
+    
+        return $suratEksternals;
+    }
+
     public function lastNomorSurat()
     {
         $data = $this->db->table('t_surat_eksternal')
