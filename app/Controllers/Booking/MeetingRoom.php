@@ -33,8 +33,11 @@ class MeetingRoom extends BaseController
   {
     $data = [
       'title' => $this->title,
-      'rooms' => $this->tMeetingRoom->findAll()
+      'rooms' => $this->tMeetingRoom->findAll(),
+      'used' => $this->tPeminjamRoom->getCurrentDipakai(),
     ];
+
+    // dd($data);
     return view('pages/booking/meeting_room/index', $data);
   }
 
@@ -173,6 +176,8 @@ class MeetingRoom extends BaseController
       'title' => $this->title,
       'peminjams' => $this->tPeminjamRoom->getAllPeminjamRoom(),
     ];
+
+    // dd($data);
     return view('pages/booking/meeting_room/list_peminjam', $data);
   }
 
@@ -578,7 +583,7 @@ class MeetingRoom extends BaseController
 
       $db->transCommit(); // Commit transaction
       session()->setFlashdata('message', 'Berhasil melakukan approval selesai pemakaian ruangan meeting');
-      return redirect()->to(base_url('room/pengembalian'));
+      return redirect()->to(base_url('room/konfirmasi-selesai'));
     } catch (\Exception $e) {
       $db->transRollback(); // rollback data
       log_message('error', $e->getMessage()); // Log the error
