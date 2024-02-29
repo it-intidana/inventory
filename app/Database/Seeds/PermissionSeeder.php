@@ -8,13 +8,14 @@ class PermissionSeeder extends Seeder
 {
     public function run()
     {
-        $tp_department_ids = ['0017_1', '0013', '0017', '0023', '0023_1', '0018', '0001', '0024', '0026'];
+        $tp_department_ids = ['0017_1', '0013', '0017', '0023', '0023_1', '0018', '0024', '0026'];
         $nasabah = ['0017_1', '0013',];
         $silk = ['0017_1', '0017'];
         $dokumen =  ['0028'];
         $mak = ['0023', '0023_1'];
         $sme = ['0018'];
         $laporan = ['0001', '0024', '0026',];
+        $dewako = ['0001'];
         $ditur = ['0002'];
         $direk = ['0003'];
         $market = ['0013'];
@@ -567,6 +568,69 @@ class PermissionSeeder extends Seeder
                 'tp_department_id' => $laporan[$i],
                 'tp_level_id' => '8',
                 'tp_menu_id' => 18,
+                'tp_submenu_id' => 9,
+            ];
+        }
+
+        for ($i = 0; $i < count($dewako); $i++) {
+            $data[] = [
+                'tp_department_id' => $dewako[$i],
+                'tp_level_id' => '1',
+                'tp_menu_id' => 15,
+                'tp_submenu_id' => 9,
+            ];
+            $data[] = [
+                'tp_department_id' => $dewako[$i],
+                'tp_level_id' => '1',
+                'tp_menu_id' => 16,
+                'tp_submenu_id' => 9,
+            ];
+            $data[] = [
+                'tp_department_id' => $dewako[$i],
+                'tp_level_id' => '1',
+                'tp_menu_id' => 17,
+                'tp_submenu_id' => 9,
+            ];
+            $data[] = [
+                'tp_department_id' => $dewako[$i],
+                'tp_level_id' => '1',
+                'tp_menu_id' => 18,
+                'tp_submenu_id' => 9,
+            ];
+            $data[] = [
+                'tp_department_id' => $dewako[$i],
+                'tp_level_id' => '1',
+                'tp_menu_id' => 1,
+                'tp_submenu_id' => 9,
+            ];
+            $data[] = [
+                'tp_department_id' => $dewako[$i],
+                'tp_level_id' => '1',
+                'tp_menu_id' => 12,
+                'tp_submenu_id' => 9,
+            ];
+            $data[] = [
+                'tp_department_id' => $dewako[$i],
+                'tp_level_id' => '1',
+                'tp_menu_id' => 13,
+                'tp_submenu_id' => 9,
+            ];
+            $data[] = [
+                'tp_department_id' => $dewako[$i],
+                'tp_level_id' => '1',
+                'tp_menu_id' => 14,
+                'tp_submenu_id' => 9,
+            ];
+            $data[] = [
+                'tp_department_id' => $dewako[$i],
+                'tp_level_id' => '1',
+                'tp_menu_id' => 26,
+                'tp_submenu_id' => 9,
+            ];
+            $data[] = [
+                'tp_department_id' => $dewako[$i],
+                'tp_level_id' => '1',
+                'tp_menu_id' => 27,
                 'tp_submenu_id' => 9,
             ];
         }
