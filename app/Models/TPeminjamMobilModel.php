@@ -85,16 +85,6 @@ public function riwayatPeminjamanMobil($id, $department)
     }
 }
 
-    public function asd()
-    {
-        return $this->db->table('t_peminjam_mobil')
-            ->orderBy('tpm_updated_at', 'DESC')
-            ->whereNotIn('tpm_status',['Dipakai', 'Menunggu'])            
-            ->join('t_mobil', 't_mobil.tm_id = t_peminjam_mobil.tm_id')
-            ->get()
-            ->getResultArray();
-    }
-
     public function riwayatMobil($startDate, $endDate, $status, $mobil)
     {
         $query = $this->db->table('t_peminjam_mobil')
