@@ -149,7 +149,6 @@
           <!-- Penomoran Surat End -->
 
           <!-- Master Start -->
-          <?php if (session()->get('user_department') == "0000" || session()->get('user_department') == "0029") : ?>
           <li class="menu-label mt-0 text-primary font-12 fw-semibold">M<span>aster</span><br><span class="font-10 text-secondary fw-normal"></span></li>
           <?php if (session()->get('user_department') == "0000") : ?>
             <li class="nav-item">
@@ -176,7 +175,6 @@
           <li class="nav-item">
             <a class="nav-link" href="<?= base_url('room') ?>"> <i class="ti ti-home menu-icon"></i><span>Ruangan Meeting</span></a>
           </li>
-          <?php endif; ?>
           <?php endif; ?>
           <!-- Master End -->
 
