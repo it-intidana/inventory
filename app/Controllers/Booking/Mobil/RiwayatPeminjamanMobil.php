@@ -28,10 +28,11 @@ class RiwayatPeminjamanMobil extends BaseController
 
   public function index()
   {
+    $department = session()->get('user_department');
     $data = [
       'title' => $this->title,
       'mobils' => $this->tMobil->findAll(),
-      'bookings' => $this->tPeminjamMobil->riwayatPeminjamanMobil(),
+      'bookings' => $this->tPeminjamMobil->riwayatPeminjamanMobil($this->userID, $department),
     ];
     return view('pages/booking/mobil/riwayat_peminjaman/index', $data);
   }

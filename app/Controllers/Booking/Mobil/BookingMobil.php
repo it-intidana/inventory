@@ -75,13 +75,14 @@ class BookingMobil extends BaseController
   }
 
   public function booked_list()
-  {
+{
+    $department = session()->get('user_department');
     $data = [
-      'title' => $this->title,
-      'bookings' => $this->tPeminjamMobil->my_booking($this->userID),
+        'title' => $this->title,
+        'bookings' => $this->tPeminjamMobil->my_booking($this->userID, $department),
     ];
     return view('pages/booking/mobil/booking_mobil/booking_list', $data);
-  }
+}
 
   public function detail($id)
   {
