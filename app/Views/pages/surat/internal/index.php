@@ -135,8 +135,7 @@
   });
 </script>
 <script>
-  function konfirmasiBatal(id) {
-    console.log(`Data Yang akan di hapus: ` + id);
+  function konfirmasiBatal(id) {    
     Swal.fire({
       title: 'Apakah anda yakin?',
       text: "Data ini akan dibatalkan",

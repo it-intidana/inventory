@@ -54,12 +54,12 @@
                         <a class="dropdown-item" href="<?= base_url('mobil/edit/' . $item['tm_id']) ?>">Edit</a>
                         <a class="dropdown-item" href="<?= base_url('mobil/detail/' . $item['tm_id']) ?>">Detail</a>
                         <div class="dropdown-divider"></div>
-                        <form action="<?= base_url('mobil/delete/' . $item['tm_id']) ?>" method="POST" id="formDelete">
+                        <form action="<?= base_url('mobil/delete/' . $item['tm_id']) ?>" method="POST" id="formDelete<?=$item['tm_id']?>">
                           <?= csrf_field() ?>
                           <input type="hidden" name="_method" value="DELETE">
                         </form>
                         <li>
-                          <button type="button" id="delete-btn" class="dropdown-item text-danger">
+                          <button type="button" onclick="konfirmasiHapus(<?= $item['tm_id'] ?>)" id="delete-btn" class="dropdown-item text-danger">
                             Hapus Data
                           </button>
                         </li>
@@ -100,5 +100,23 @@
       }
     });
   });
+</script>
+
+<script>
+  function konfirmasiHapus(id) {    
+    Swal.fire({
+      title: 'Apakah anda yakin?',
+      text: "Data ini akan dihapus",
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonColor: '#3085d6',
+      cancelButtonColor: '#d33',
+      confirmButtonText: 'Ya'
+    }).then((result) => {
+      if (result.isConfirmed) {
+        $('#formDelete' + id).submit();
+      }
+    });
+  }
 </script>
 <?= $this->endSection() ?>
