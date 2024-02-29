@@ -35,9 +35,7 @@
             </div>
             <div class="col-md-4 mb-3">
               <label class="form-label">Indikator Bensin</label>
-              <div class="input-group">
               <input class="form-control" required type="file" name="bensin_img" id="indikator" accept="image/png,image/jpeg,image/jpg">
-              </div>
             </div>
             <div class="col-md-6 mb-3">
               <label class="form-label">Bensin Saat Ini</label>
@@ -55,7 +53,7 @@
               <button type="submit" name="action" onclick="setRequired()" value="A" class="btn btn-primary px-4 me-2">Approve</button>
               <button type="submit" name="action" onclick="unsetRequired()" value="R" class="btn btn-danger px-4 me-2">Reject</button>
               <a href="<?= base_url('approval-mobil') ?>" class="btn btn-secondary px-4">Kembali</a>
-          
+
             </div>
           </div>
         </div>
@@ -72,13 +70,10 @@
     var form = document.getElementById('approval');
     var inputs = form.getElementsByTagName('input');
 
-    var indikator = document.getElementById('indikator');
 
     for (var i = 0; i < inputs.length; i++) {
       inputs[i].setAttribute('required', 'true');
     }
-    
-    indikator.removeAttribute('required');
 
     var textareas = form.getElementsByTagName('textarea');
     for (var i = 0; i < textareas.length; i++) {
@@ -118,7 +113,7 @@
     },
     start: [bbm],
     connect: [true, false],
-    step: 25, 
+    step: 25,
     pips: {
       mode: 'count',
       values: 5
