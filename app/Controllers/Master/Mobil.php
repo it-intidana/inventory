@@ -6,6 +6,7 @@ use App\Controllers\BaseController;
 use App\Models\PBranchModel;
 use App\Models\TMobilModel;
 use App\Models\TPeminjamMobilModel;
+use App\Models\TUserModel;
 
 class Mobil extends BaseController
 {
@@ -14,13 +15,23 @@ class Mobil extends BaseController
   protected $tPeminjamMobil;
   protected $title;
   protected $route;
+  protected $userID;
+  protected $tUser;
 
   public function __construct()
   {
     $this->tMobil = new TMobilModel();
     $this->tPeminjamMobil = new TPeminjamMobilModel();
+    $this->tUser = new TUserModel();
     $this->title = "Mobil";
     $this->route = "mobil";
+    $this->userID = session('user_id');
+
+    $user = $this->tUser->find($this->userID);
+
+    if (!in_array($user['tu_department_id'], ['0000', '0029'])) {
+      throw \CodeIgniter\Exceptions\PageNotFoundException::forPageNotFound();
+    }
   }
 
   public function index()
