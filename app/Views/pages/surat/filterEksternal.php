@@ -16,15 +16,15 @@
                 <div class="col-sm-9">
                   <input class="form-control datepicker" type="text" value="<?= set_value('start_date', date('01/m/Y')) ?>" id="start_date" name="start_date">
                 </div>
-              </div>              
-            </div>
-            <div class="col-lg-6 mt-4">
-            <div class="mb-3 row">
+              </div>
+              <div class="mb-3 row">
                 <label for="end_date" class="col-sm-3 col-form-label text-end">Tanggal Akhir</label>
                 <div class="col-sm-9">
                   <input class="form-control datepicker" type="text" value="<?= set_value('end_date', date('t/m/Y')) ?>" id="end_date" name="end_date">
                 </div>
               </div>
+            </div>
+            <div class="col-lg-6 mt-4">
               <div class="mb-3 row">
                 <label for="status" class="col-sm-3 col-form-label text-end">Status</label>
                 <div class="col-sm-9">
@@ -32,7 +32,7 @@
                     <option selected disabled>Pilih</option>
                     <option value="Semua" <?= set_select('status', 'Semua') ?>>Semua</option>
                     <option value="1" <?= set_select('status', '1') ?>>Selesai</option>
-                    <option value="2" <?= set_select('status', '2') ?>>Dibatalkan</option>                    
+                    <option value="2" <?= set_select('status', '2') ?>>Dibatalkan</option>
                   </select>
                 </div>
               </div>
