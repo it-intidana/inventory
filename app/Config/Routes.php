@@ -140,8 +140,8 @@ $routes->group('surat/internal', ['filter' => 'auth'], function ($routes) {
 	$routes->post('approve-cancel/(:segment)', 'Surat\SuratInternal::approvalCancel/$1');
 });
 
-$routes->post('filterTanggal', 'Surat\Surat::filterTanggal');
-$routes->post('filterEksternal', 'Surat\Surat::filterEksternal');
+$routes->post('internal/find', 'Surat\Surat::filterTanggal',  ['filter' => 'auth']);
+$routes->post('eksternal/find', 'Surat\Surat::filterEksternal', ['filter' => 'auth']);
 
 $routes->get('surat/eksternal', 'Surat\SuratEksternal::index', ['filter' => 'auth']);
 $routes->group('surat/eksternal', ['filter' => 'auth'], function ($routes) {

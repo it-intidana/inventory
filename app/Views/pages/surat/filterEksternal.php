@@ -6,7 +6,7 @@
       <div class="card-header">
         <h4 class="card-title">Cari Laporan <?= $title ?></h4>
       </div>
-      <form action="<?= base_url('filterEksternal') ?>" method="POST">
+      <form action="<?= base_url('eksternal/find') ?>" method="POST">
         <?= csrf_field(); ?>
         <div class="card-body">
           <div class="row">
