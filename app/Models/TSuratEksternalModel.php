@@ -9,12 +9,12 @@ class TSuratEksternalModel extends Model
     protected $table = 't_surat_eksternal';
     protected $primaryKey = 'tse_id';
 
-    
+
     protected $defaultConditions = ['tse_deleted_at' => null];
     protected $useSoftDeletes = true;
     protected $useAutoIncrement = true;
     protected $allowedFields = [
-        'tse_nomor', 'tse_perihal', 'tse_status','tse_divisi','tse_diminta_oleh', 'tse_created_at', 'tse_updated_at', 'tse_date'
+        'tse_nomor', 'tse_perihal', 'tse_status', 'tse_divisi', 'tse_diminta_oleh', 'tse_created_at', 'tse_updated_at', 'tse_date'
     ];
     protected $deletedField  = 'tse_deleted_at';
 
@@ -60,7 +60,7 @@ class TSuratEksternalModel extends Model
             ->join('p_common', 'p_common.pc_fieldcd = t_surat_eksternal.tse_divisi')
             ->whereIn('tse_status', $status)
             ->where($this->defaultConditions)
-            ->orderBy('FIELD(tse_status, "1","2")', '', false) // custom order
+            ->orderBy('tse_updated_at', 'DESC')
             ->orderBy('tse_nomor', 'DESC')
             ->get()
             ->getResultArray();
@@ -69,20 +69,24 @@ class TSuratEksternalModel extends Model
     }
 
     public function getSuratEksternalByDateRange($startDate, $endDate, $status)
-    {    
+    {
         $suratEksternals = $this->where('tse_date >=', $startDate)
+            ->where('tse_status !=', 3)
             ->where('tse_date <=', $endDate);
-    
-        if ($status == 'Semua') {
-            $suratEksternals = $suratEksternals->whereIn('tse_status', [1, 2]);
-        } else {
-            $suratEksternals = $suratEksternals->where('tse_status', $status);
+
+        if (!empty($status)) {
+            if ($status == 'Semua') {
+                $suratEksternals = $suratEksternals->whereIn('tse_status', [1, 2]);
+            } else {
+                $suratEksternals = $suratEksternals->where('tse_status', $status);
+            }
         }
-    
+
         $suratEksternals = $suratEksternals->join('p_common', 'p_common.pc_fieldcd = t_surat_eksternal.tse_divisi')
+            ->orderBy('tse_updated_at', 'DESC')
             ->select('tse_perihal,tse_diminta_oleh, tse_id,tse_nomor, tse_status, tse_diminta_oleh, pc_descrip, tse_created_at, tse_date')
             ->findAll();
-    
+
         return $suratEksternals;
     }
 

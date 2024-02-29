@@ -51,9 +51,7 @@ class Surat extends BaseController
   {
     $data = [
       'title' => $this->laporaninternal,
-      'data' => $this->tSuratInternal->list(['1', '2']),
-      'req_cancel' => $this->tSuratInternal->list(['3']),
-      'cancels' => $this->tSuratInternal->list(['2']),  
+      'data' => $this->tSuratInternal->lapor(['1', '2']),
     ];
     return view('pages/surat/laporanInternal', $data);
   }
@@ -63,8 +61,6 @@ class Surat extends BaseController
     $data = [
       'title' => $this->laporaneksternal,
       'data' => $this->tSuratEksternal->lapor(['1', '2']),
-      'req_cancel' => $this->tSuratEksternal->list(['3']),
-      'cancels' => $this->tSuratEksternal->list(['2']),
     ];
     return view('pages/surat/laporanEksternal', $data);
   }
