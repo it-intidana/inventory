@@ -14,7 +14,7 @@ class TPermission extends Model
     protected $returnType = 'array';
     protected $useSoftDeletes = false;
     protected $protectFields = true;
-    protected $allowedFields = ['tp_menu_id', 'tp_submenu_id', 'tp_department_id', 'tp_level_id'];
+    protected $allowedFields = ['tp_menu_id', 'tp_submenu_id', 'tp_department_id'];
 
     // Dates
     protected $useTimestamps = false;
@@ -28,10 +28,9 @@ class TPermission extends Model
         return $this->db->table('t_permission')
             ->join('m_menu AS menu', 'menu.m_id = t_permission.tp_menu_id')
             ->join('m_sub_menu AS submenu', 'submenu.ms_id = t_permission.tp_submenu_id')
-            ->join('p_common AS department', 'department.pc_fieldcd = t_permission.tp_department_id')
-            ->join('p_common AS level', 'level.pc_fieldcd = t_permission.tp_level_id')
-            ->select('t_permission.tp_id, menu.m_name as menu_name, submenu.ms_name as submenu_name, department.pc_descrip as department, level.pc_descrip as level')
-            ->groupBy('tp_department_id, tp_level_id')
+            ->join('p_common AS department', 'department.pc_fieldcd = t_permission.tp_department_id')            
+            ->select('t_permission.tp_id, menu.m_name as menu_name, submenu.ms_name as submenu_name, department.pc_descrip as department,')
+            ->groupBy('tp_department_id, ')
             ->get()->getResultArray();
     }
 
@@ -41,9 +40,8 @@ class TPermission extends Model
         return $this->db->table('t_permission')
             ->join('m_menu AS menu', 'menu.m_id = t_permission.tp_menu_id')
             ->join('m_sub_menu AS submenu', 'submenu.ms_id = t_permission.tp_submenu_id')
-            ->join('p_common AS department', 'department.pc_fieldcd = t_permission.tp_department_id')
-            ->join('p_common AS level', 'level.pc_fieldcd = t_permission.tp_level_id')
-            ->select('t_permission.tp_id, menu.m_name as menu_name, submenu.ms_name as submenu_name, department.pc_descrip as department, level.pc_descrip as level')
+            ->join('p_common AS department', 'department.pc_fieldcd = t_permission.tp_department_id')            
+            ->select('t_permission.tp_id, menu.m_name as menu_name, submenu.ms_name as submenu_name, department.pc_descrip as department,')
             ->where('t_permission.tp_id', $id)
             ->get()->getResultArray();
     }
@@ -53,24 +51,24 @@ class TPermission extends Model
         return $this->db->table('t_permission')
             ->join('m_menu AS menu', 'menu.m_id = t_permission.tp_menu_id')
             ->join('m_sub_menu AS submenu', 'submenu.ms_id = t_permission.tp_submenu_id')
-            ->join('p_common AS department', 'department.pc_fieldcd = t_permission.tp_department_id')
-            ->join('p_common AS level', 'level.pc_fieldcd = t_permission.tp_level_id')
-            ->select('t_permission.tp_id, menu.m_name as menu_name, submenu.ms_name as submenu_name, department.pc_descrip as department, level.pc_descrip as level, department.pc_descrip as department')
+            ->join('p_common AS department', 'department.pc_fieldcd = t_permission.tp_department_id')            
+            ->select('t_permission.tp_id, menu.m_name as menu_name, submenu.ms_name as submenu_name, department.pc_descrip as department,, department.pc_descrip as department')
             ->where('t_permission.tp_id', $id)
             ->get()->getResultArray();
     }
 
-    public function getsubsub($department_id, $level_id)
+    public function getsubsub($department_id
+    // $level_id
+    )
     {
         return $this->db->table('t_permission')
             ->join('m_menu AS menu', 'menu.m_id = t_permission.tp_menu_id')
             ->join('m_sub_menu AS submenu', 'submenu.ms_id = t_permission.tp_submenu_id')
-            ->join('p_common AS department', 'department.pc_fieldcd = t_permission.tp_department_id')
-            ->join('p_common AS level', 'level.pc_fieldcd = t_permission.tp_level_id')
-            ->select('t_permission.tp_id, menu.m_name as menu_name, submenu.ms_name as submenu_name, department.pc_descrip as department, level.pc_descrip as level')
+            ->join('p_common AS department', 'department.pc_fieldcd = t_permission.tp_department_id')            
+            ->select('t_permission.tp_id, menu.m_name as menu_name, submenu.ms_name as submenu_name, department.pc_descrip as department,')
             ->where([
                 't_permission.tp_department_id' => $department_id,
-                't_permission.tp_level_id' => $level_id
+                // 't_permission.' => $level_id
             ])
             ->get()->getResultArray();
     }

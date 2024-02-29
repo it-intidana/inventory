@@ -253,9 +253,13 @@ class User extends BaseController
     return view('pages/master/user/permission', $data);
   }
 
-  public function getDepartmentLevel($department_id, $level_id)
+  public function getDepartmentLevel($department_id
+  // $level_id
+  )
   {
-    $data = $this->tPermission->getsubsub($department_id, $level_id);
+    $data = $this->tPermission->getsubsub($department_id
+    // $level_id
+  );
     return $this->response->setJSON($data);
   }
 
@@ -267,12 +271,14 @@ class User extends BaseController
     }
 
     $department_id = $perm['tp_department_id'];
-    $level_id = $perm['tp_level_id'];
+    // $level_id = $perm['tp_level_id'];
 
     $data = array(
       'department' => $this->department,
       'permission' => $this->tPermission->getMenuSub($id),
-      'item' => $this->tPermission->getsubsub($department_id, $level_id),
+      'item' => $this->tPermission->getsubsub($department_id 
+      // $level_id
+    ),
     );
     return view('pages/master/user/akses', $data);
   }
@@ -285,8 +291,10 @@ class User extends BaseController
 
     if ($this->request->getMethod() === 'post') {
       $tp_department_id = $this->request->getPost('department');
-      $tp_level_id = $this->request->getPost('level');
-      return $this->addAkses($id, $tp_department_id, $tp_level_id);
+      // $tp_level_id = $this->request->getPost('level');
+      return $this->addAkses($id, $tp_department_id 
+      // $tp_level_id
+    );
     }
 
     $data = [
@@ -310,7 +318,7 @@ class User extends BaseController
   
       if ($this->request->getMethod() === 'post') {
           $tp_department_id = $perm['tp_department_id'];
-          $tp_level_id = $perm['tp_level_id'];
+          // $tp_level_id = $perm['tp_level_id'];
           $tp_menu_id = $this->request->getPost('menu');
           $tp_submenu_id = $this->request->getPost('submenu');
           $cabang = $this->request->getPost('cabang');
@@ -319,7 +327,7 @@ class User extends BaseController
               'tp_department_id' => $tp_department_id,
               'tp_menu_id' => $tp_menu_id,
               'tp_submenu_id' => $tp_submenu_id,
-              'tp_level_id' => $tp_level_id,
+              // 'tp_level_id' => $tp_level_id,
           ];
           session()->setFlashdata('message', 'Berhasil menambahkan akses');
           $this->tPermission->insert($formData);
@@ -345,8 +353,10 @@ class User extends BaseController
 
     if ($this->request->getMethod() === 'post') {
       $tp_department_id = $this->request->getPost('department');
-      $tp_level_id = $this->request->getPost('level');
-      return $this->addAkses($id, $tp_department_id, $tp_level_id);
+      // $tp_level_id = $this->request->getPost('level');
+      return $this->addAkses($id, $tp_department_id
+      //  $tp_level_id
+      );
     }
 
     $data = [

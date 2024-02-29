@@ -28,6 +28,12 @@
             if ($menu['m_name'] == 'Dashboard') {
                 echo '<li class="menu-label mt-0 text-primary menu-icon font-12 fw-semibold">M<span>ain</span><br><span class="font-10 text-secondary fw-normal"></span></li>';
             }
+            if ($menu['m_name'] == 'Mobil') {
+                echo '<li class="menu-label mt-0 text-primary menu-icon font-12 fw-semibold">B<span>ooking</span><br><span class="font-10 text-secondary fw-normal"></span></li>';
+            }
+            if ($menu['m_name'] == 'Penomoran Surat') {
+                echo '<li class="menu-label mt-0 text-primary menu-icon font-12 fw-semibold">S<span>urat</span><br><span class="font-10 text-secondary fw-normal"></span></li>';
+            }
             if ($menu['m_name'] == 'Menu') {
                 echo '<li class="menu-label mt-0 text-primary menu-icon font-12 fw-semibold">M<span>aster</span><br><span class="font-10 text-secondary fw-normal"></span></li>';
             }
@@ -62,10 +68,11 @@
             echo '</li>';
         } else {
             // Jika tu_level bukan "0000", periksa izin pengguna
-            $permission = $tPermission->getsubsub(session()->get('user_department'), session()->get('tu_level'));
+            $permission = $tPermission->getsubsub(session()->get('user_department'), 
+            // session()->get('tu_level')
+        );
             $allowedMenus = array_column($permission, 'menu_name');
-            if (in_array($menu['m_name'], $allowedMenus)) {
-                // Bangun sidebar sesuai dengan izin yang ditemukan
+            if (in_array($menu['m_name'], $allowedMenus)) {                
                 if ($menu['m_name'] == 'Dashboard') {
                     echo '<li class="menu-label mt-0 text-primary menu-icon font-12 fw-semibold">M<span>ain</span><br><span class="font-10 text-secondary fw-normal"></span></li>';
                 }

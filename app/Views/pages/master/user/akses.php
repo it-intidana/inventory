@@ -28,15 +28,6 @@
                   </div>
                 </div>
               </div>
-              <div class="col-lg-6 mt-4">
-                <div class="mb-4 row">
-                  <label for="level" class="col-sm-3 col-form-label text-end">Level</label>
-                  <div class="col-sm-8">
-                    <input class="form-control" type="text" value="<?= $items['level'] ?>" disabled id="level"
-                      name="level">
-                  </div>
-                </div>
-              </div>
 
             </div>
           </div>

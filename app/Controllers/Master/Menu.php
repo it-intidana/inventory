@@ -156,27 +156,27 @@ class Menu extends BaseController
   public function addDepartLevel()
 {        
     $department_id = $this->request->getPost('department');
-    $level_id = $this->request->getPost('level');    
+    // $level_id = $this->request->getPost('level');    
     
     $this->tPermission->insert([
         'tp_department_id' => $department_id,
-        'tp_level_id' => $level_id,
+        // 'tp_level_id' => $level_id,
         'tp_menu_id' => 1,
-        'tp_submenu_id' => 9
+        'tp_submenu_id' => 24
     ]);
     
     $this->tPermission->insert([
         'tp_department_id' => $department_id,
-        'tp_level_id' => $level_id,
-        'tp_menu_id' => 26,
-        'tp_submenu_id' => 9
+        // 'tp_level_id' => $level_id,
+        'tp_menu_id' => 12,
+        'tp_submenu_id' => 24
     ]);
     
     $this->tPermission->insert([
         'tp_department_id' => $department_id,
-        'tp_level_id' => $level_id,
-        'tp_menu_id' => 27,
-        'tp_submenu_id' => 9
+        // 'tp_level_id' => $level_id,
+        'tp_menu_id' => 13,
+        'tp_submenu_id' => 24
     ]);
     session()->setFlashdata('message', 'Berhasil menambahkan divisi');
     return redirect()->to(base_url('user/permission'));
@@ -196,11 +196,11 @@ class Menu extends BaseController
   public function updateDepartLevel($id)
   {        
     $department_id = $this->request->getPost('department');
-    $level_id = $this->request->getPost('level');    
+    // $level_id = $this->request->getPost('level');    
       
     $data = array(
       'tp_department_id' => $department_id,
-      'tp_level_id' => $level_id,      
+      // 'tp_level_id' => $level_id,      
     );
     $this->tPermission->update($id, $data);
     session()->setFlashdata('message', 'Berhasil mengubah akses');

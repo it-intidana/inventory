@@ -28,7 +28,7 @@
               <tr>
                 <th>No</th>                
                 <th>Divisi</th>
-                <th>Level</th>                
+                <!-- <th>Level</th>                 -->
                 <th>Aksi</th>
               </tr>
             </thead>
@@ -37,8 +37,7 @@
     foreach ($permission as $item) { ?>
         <tr>
             <td><?= $no++ ?></td>
-            <td><?= $item['department'] ?></td>
-            <td><?= $item['level'] ?></td>
+            <td><?= $item['department'] ?></td>            
             <td>
                 <a href="<?= base_url('user/akses/' . $item['tp_id']) ?>" class="btn btn-sm btn-warning">Beri Akses</a>
                 <!-- <a href="<?= base_url('updateDepartment/' . $item['tp_id']) ?>" class="btn btn-sm btn-primary">Update Department</a> -->

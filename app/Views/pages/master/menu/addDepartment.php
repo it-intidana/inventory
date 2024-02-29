@@ -26,18 +26,6 @@
                 </div>
               </div>
             </div>
-            <div class="col-lg-6 mt-4">
-              <div class="mb-3 row">
-                <label for="m_url" class="col-sm-3 col-form-label text-end">Level</label>
-                <div class="col-sm-8">
-                  <select class="form-control" id="level" name="level">
-                    <?php foreach ($level as $item) : ?>
-                      <option value="<?= $item['pc_fieldcd'] ?>"><?= $item['pc_descrip'] ?></option>
-                    <?php endforeach; ?>
-                  </select>
-                </div>
-              </div>
-            </div>
           </div>
         </div>
       </div>
