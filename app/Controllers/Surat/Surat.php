@@ -19,6 +19,8 @@ class Surat extends BaseController
   protected $tLogSuratInternal;
   protected $tLogSuratEksternal;
   protected $tDepartment;
+  protected $laporaninternal;
+  protected $laporaneksternal;
   protected $userID;
   protected $title;
   protected $route;
@@ -49,9 +51,7 @@ class Surat extends BaseController
   {
     $data = [
       'title' => $this->laporaninternal,
-      'data' => $this->tSuratInternal->list(['1', '2']),
-      'req_cancel' => $this->tSuratInternal->list(['3']),
-      'cancels' => $this->tSuratInternal->list(['2']),  
+      'data' => $this->tSuratInternal->lapor(['1', '2']),
     ];
     return view('pages/surat/laporanInternal', $data);
   }
@@ -61,12 +61,75 @@ class Surat extends BaseController
     $data = [
       'title' => $this->laporaneksternal,
       'data' => $this->tSuratEksternal->lapor(['1', '2']),
-      'req_cancel' => $this->tSuratEksternal->list(['3']),
-      'cancels' => $this->tSuratEksternal->list(['2']),
     ];
     return view('pages/surat/laporanEksternal', $data);
   }
 
+  public function filterTanggal()
+  {
+      try {
+          $startDate = $this->request->getVar('start_date');
+          $endDate = $this->request->getVar('end_date');
+          $status = $this->request->getVar('status');
+  
+          $convStart = date("Y-m-d", strtotime(str_replace('/', '-', $startDate)));
+          $convEnd = date("Y-m-d 23:59:59", strtotime(str_replace('/', '-', $endDate)));
+  
+          if ($convStart >= $convEnd) {
+              session()->setFlashdata('error', 'Tanggal akhir harus lebih besar dari tanggal mulai');
+              return redirect()->back();
+          }
+  
+          $suratInternals = $this->tSuratInternal->getSuratInternalByDateRange($convStart, $convEnd, $status);
+  
+          if (!$suratInternals) {
+              session()->setFlashdata('error', 'Laporan tidak ditemukan');
+              return redirect()->back();
+          }
+  
+          $data = [
+              'title' => $this->title,
+              'data' => $suratInternals,
+          ];
+          return view('pages/surat/laporanInternal', $data);
+      } catch (\Exception $e) {
+          session()->setFlashdata('error', $e->getMessage());
+          return redirect()->back();
+      }
+  }
+  
+  public function filterEksternal()
+  {
+    try {
+        $startDate = $this->request->getVar('start_date');
+        $endDate = $this->request->getVar('end_date');
+        $status = $this->request->getVar('status');
+
+        $convStart = date("Y-m-d", strtotime(str_replace('/', '-', $startDate)));
+        $convEnd = date("Y-m-d 23:59:59", strtotime(str_replace('/', '-', $endDate)));
+
+        if ($convStart >= $convEnd) {
+            session()->setFlashdata('error', 'Tanggal akhir harus lebih besar dari tanggal mulai');
+            return redirect()->back();
+        }
+
+        $suratEksternals = $this->tSuratEksternal->getSuratEksternalByDateRange($convStart, $convEnd, $status);
+
+        if (!$suratEksternals) {
+            session()->setFlashdata('error', 'Laporan tidak ditemukan');
+            return redirect()->back();
+        }
+
+        $data = [
+            'title' => $this->title,
+            'data' => $suratEksternals,
+        ];
+        return view('pages/surat/laporanEksternal', $data);
+    } catch (\Exception $e) {
+        session()->setFlashdata('error', $e->getMessage());
+        return redirect()->back();
+    }
+}
   public function request()
   {
     $data = [

@@ -1,5 +1,6 @@
 <?= $this->extend('layout/main') ?>
 <?= $this->section('content') ?>
+<?= $this->include('pages/surat/filterInternal') ?>
 <div class="row">
   <div class="page-title-box">
     <h4 class="page-title"><?= $title ?></h4>
@@ -23,6 +24,7 @@
                 <th>Divisi</th>
                 <th>Perihal</th>
                 <th>Status</th>                
+                <th>Aksi</th>
               </tr>
             </thead>
             <tbody>
@@ -46,7 +48,40 @@
                     <?php } else { ?>
                       <span class="badge rounded-pill badge-soft-secondary">Unknown</span>
                     <?php } ?>
-                  </td>                 
+                  </td>             
+                  <td>
+                    <div class="dropdown d-inline-block">
+                      <a class="dropdown-toggle arrow-none" id="dLabel11" data-bs-toggle="dropdown" href="#" role="button" aria-haspopup="false" aria-expanded="false">
+                        <i class="las la-ellipsis-v font-16 text-muted"></i>
+                      </a>
+                      <div class="dropdown-menu dropdown-menu-end" aria-labelledby="dLabel11">                       
+                        <a class="dropdown-item" href="<?= base_url('surat/internal/detail/' . $item['tsi_id']) ?>">Detail</a>
+                        <?php if ($item['tsi_status'] == 0) { ?>
+                          <div class="dropdown-divider"></div>
+                          <form action="<?= base_url('surat/internal/delete/' . $item['tsi_id']) ?>" method="POST" id="formDelete">
+                            <?= csrf_field() ?>
+                            <input type="hidden" name="_method" value="DELETE">
+                          </form>
+                          <li>
+                            <button type="button" id="delete-btn" class="dropdown-item text-danger">
+                              Hapus Data
+                            </button>
+                          </li>
+                        <?php   } else if ($item['tsi_status'] == 1) { ?>
+                          <div class="dropdown-divider"></div>
+                          <li>
+                            <button type="button" onclick="konfirmasiBatal(<?= $item['tsi_id'] ?>)" class="dropdown-item text-danger">
+                              Batalkan
+                            </button>
+                          </li>
+                          <form action="<?= base_url('surat/internal/approve-cancel/' . $item['tsi_id']) ?>" method="POST" id="formCancel<?= $item['tsi_id'] ?>">
+                            <?= csrf_field() ?>
+                          </form>
+                        <?php } ?>
+
+                      </div>
+                    </div>
+                  </td>
                 </tr>
               <?php } ?>
             </tbody>

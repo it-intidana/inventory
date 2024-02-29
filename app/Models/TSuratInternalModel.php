@@ -13,10 +13,17 @@ class TSuratInternalModel extends Model
     protected $useAutoIncrement = true;
     protected $useSoftDeletes = true;
     protected $allowedFields = [
-        'tsi_nomor', 'tsi_perihal', 'tsi_status', 'tsi_divisi', 'tsi_diminta_oleh', 'tsi_created_at', 'tsi_updated_at', 'tsi_date'
+        'tsi_nomor',
+        'tsi_perihal',
+        'tsi_status',
+        'tsi_divisi',
+        'tsi_diminta_oleh',
+        'tsi_created_at',
+        'tsi_updated_at',
+        'tsi_date'
     ];
-    protected $deletedField  = 'tsi_deleted_at';
-    protected $createdField  = 'tsi_created_at';
+    protected $deletedField = 'tsi_deleted_at';
+    protected $createdField = 'tsi_created_at';
 
     public function divisiRequest($id)
     {
@@ -49,10 +56,10 @@ class TSuratInternalModel extends Model
             ->orderBy('tsi_nomor', 'DESC')
             ->get()
             ->getResultArray();
-    
+
         return $data;
     }
-    
+
     public function lapor($status)
     {
         $data = $this->db->table('t_surat_internal')
@@ -60,14 +67,34 @@ class TSuratInternalModel extends Model
             ->join('p_common', 'p_common.pc_fieldcd = t_surat_internal.tsi_divisi')
             ->whereIn('tsi_status', $status)
             ->where($this->defaultConditions)
-            ->orderBy('FIELD(tsi_status, "1","2")', '', false) // custom order
+            ->orderBy('tsi_updated_at', 'DESC')
             ->orderBy('tsi_nomor', 'DESC')
             ->get()
             ->getResultArray();
-    
+
         return $data;
     }
 
+    public function getSuratInternalByDateRange($startDate, $endDate, $status)
+    {    
+        $suratInternals = $this->where('tsi_date >=', $startDate)
+            ->where('tsi_date <=', $endDate);
+    
+        if(!empty($status)){
+            if ($status == 'Semua') {
+                $suratInternals = $suratInternals->whereIn('tsi_status', [1, 2]);
+            } else {
+                $suratInternals = $suratInternals->where('tsi_status', $status);
+            }
+        }
+    
+        $suratInternals = $suratInternals->join('p_common', 'p_common.pc_fieldcd = t_surat_internal.tsi_divisi')
+            ->select('tsi_perihal,tsi_diminta_oleh, tsi_id,tsi_nomor, tsi_status, tsi_diminta_oleh, pc_descrip, tsi_created_at, tsi_date')
+            ->orderBy('tsi_updated_at', 'DESC')
+            ->findAll();
+    
+        return $suratInternals;
+    }
 
     public function reqBatal()
     {

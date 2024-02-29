@@ -28,9 +28,7 @@
             </div>
             <div class="col-md-4 mb-3">
               <label class="form-label">Indikator Bensin</label>
-              <div class="input-group">
-                <input class="form-control" required type="file" name="bensin_img" accept="image/png,image/jpeg,image/jpg">
-              </div>
+              <input class="form-control" required type="file" name="bensin_img" accept="image/png,image/jpeg,image/jpg">
             </div>
             <div class="col-md-6 mb-3">
               <label class="form-label">Bensin Saat Ini</label>
@@ -76,7 +74,7 @@
     },
     start: [bbm],
     connect: [true, false],
-    step: 25, 
+    step: 25,
     pips: {
       mode: 'count',
       values: 5

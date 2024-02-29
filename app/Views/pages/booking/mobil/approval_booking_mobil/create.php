@@ -35,9 +35,7 @@
             </div>
             <div class="col-md-4 mb-3">
               <label class="form-label">Indikator Bensin</label>
-              <div class="input-group">
-                <input class="form-control" required type="file" name="bensin_img" id="indikator" accept="image/png,image/jpeg,image/jpg">
-              </div>
+              <input class="form-control" required type="file" name="bensin_img" id="indikator" accept="image/png,image/jpeg,image/jpg">
             </div>
             <div class="col-md-6 mb-3">
               <label class="form-label">Bensin Saat Ini</label>
@@ -72,13 +70,10 @@
     var form = document.getElementById('approval');
     var inputs = form.getElementsByTagName('input');
 
-    var indikator = document.getElementById('indikator');
 
     for (var i = 0; i < inputs.length; i++) {
       inputs[i].setAttribute('required', 'true');
     }
-
-    indikator.removeAttribute('required');
 
     var textareas = form.getElementsByTagName('textarea');
     for (var i = 0; i < textareas.length; i++) {
