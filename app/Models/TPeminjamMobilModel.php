@@ -47,7 +47,7 @@ class TPeminjamMobilModel extends Model
 
   public function my_booking($id, $department)
   {
-    if ($department === '0000' || $department === '0029' || $department === '0030') {
+    if (in_array($department, ['0000', '0029', '0030'])) {
       return $this->db->table('t_peminjam_mobil')
         ->orderBy('tpm_id', 'DESC')
         ->whereNotIn('tpm_status', ['Dibatalkan', 'Selesai', 'Reject'])
@@ -67,7 +67,7 @@ class TPeminjamMobilModel extends Model
 
   public function riwayatPeminjamanMobil($id, $department)
   {
-    if ($department === '0000' || $department === '0029' || $department === '0030') {
+    if (in_array($department, ['0000', '0029', '0030'])) {
       return $this->db->table('t_peminjam_mobil')
         ->orderBy('tpm_updated_at', 'DESC')
         ->whereNotIn('tpm_status', ['Dipakai', 'Menunggu'])
@@ -85,12 +85,16 @@ class TPeminjamMobilModel extends Model
     }
   }
 
-  public function riwayatMobil($startDate, $endDate, $status, $mobil)
+  public function riwayatMobil($startDate, $endDate, $status, $mobil, $id, $department)
   {
     $query = $this->db->table('t_peminjam_mobil')
       ->orderBy('tpm_id', 'DESC')
       ->whereNotIn('tpm_status', ['Dipakai', 'Menunggu'])
       ->join('t_mobil', 't_mobil.tm_id = t_peminjam_mobil.tm_id');
+
+    if (!in_array($department, ['0000', '0029', '0030'])) {
+      $query->where('tpm_user_id', $id);
+    }
 
     // Filter berdasarkan start_date
     if (!empty($startDate)) {

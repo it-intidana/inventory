@@ -37,9 +37,9 @@
                   <div class="ex-page-content text-center">
                     <img src="<?= base_url('') ?>/assets/images/error.svg" alt="0" class="" height="170">
                     <h1 class="mt-5 mb-4">404!</h1>
-                    <h5 class="font-16 text-muted mb-5">Somthing went wrong</h5>
+                    <h5 class="font-16 text-muted mb-5">Something went wrong</h5>
                   </div>
-                  <a class="btn btn-primary w-100" href="<?= base_url('') ?>">Back to IBI <i class="fas fa-redo ml-1"></i></a>
+                  <a class="btn btn-primary w-100" href="<?= base_url('') ?>">Back to ABS <i class="fas fa-redo ml-1"></i></a>
                 </div><!--end card-body-->
                 <div class="card-body bg-light-alt text-center">
                   &copy; <script>
