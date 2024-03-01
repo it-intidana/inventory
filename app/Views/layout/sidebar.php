@@ -47,16 +47,16 @@
             });
             foreach ($menus as $menu) { ?>
 
-              <?php if ($uMenu['m_module_id'] == 'MD1' && !$mainLabelDisplayed) { ?>
+              <?php if ($menu['m_module_id'] == 'MD1' && !$mainLabelDisplayed) { ?>
                 <li class="menu-label mt-0 text-primary font-12 fw-semibold">M<span>ain</span><br><span class="font-10 text-secondary fw-normal"></span></li>
                 <?php $mainLabelDisplayed = true; ?>
-              <?php } elseif ($uMenu['m_module_id'] == 'MD3' && !$bookingLabelDisplayed) { ?>
+              <?php } elseif ($menu['m_module_id'] == 'MD3' && !$bookingLabelDisplayed) { ?>
                 <li class="menu-label mt-0 text-primary font-12 fw-semibold">B<span>ooking</span><br><span class="font-10 text-secondary fw-normal"></span></li>
                 <?php $bookingLabelDisplayed = true; ?>
-              <?php } elseif ($uMenu['m_module_id'] == 'MD4' && !$suratLabelDisplayed) { ?>
+              <?php } elseif ($menu['m_module_id'] == 'MD4' && !$suratLabelDisplayed) { ?>
                 <li class="menu-label mt-0 text-primary font-12 fw-semibold">S<span>urat</span><br><span class="font-10 text-secondary fw-normal"></span></li>
                 <?php $suratLabelDisplayed = true; ?>
-              <?php } elseif ($uMenu['m_module_id'] == 'MD2' && !$masterLabelDisplayed) { ?>
+              <?php } elseif ($menu['m_module_id'] == 'MD2' && !$masterLabelDisplayed) { ?>
                 <li class="menu-label mt-0 text-primary font-12 fw-semibold">M<span>aster</span><br><span class="font-10 text-secondary fw-normal"></span></li>
                 <?php $masterLabelDisplayed = true; ?>
               <?php } ?>
