@@ -10,183 +10,145 @@
     <div class="menu-body navbar-vertical">
       <div class="navbar-collapse tab-content" id="sidebarCollapse">
         <ul class="navbar-nav tab-pane active" role="tablist">
+          <?php
 
-          <!-- Main Start -->
-          <li class="menu-label mt-0 text-primary font-12 fw-semibold">M<span>ain</span><br><span class="font-10 text-secondary fw-normal"></span></li>
-          <li class="nav-item"><a class="nav-link" href="<?= base_url('dashboard') ?>"><i class="ti ti-device-desktop-analytics menu-icon"></i><span>Dashboard</span></a></li>
-          <?php if (session()->get('user_department') == "0000") : ?>
-            <li class="nav-item">
-              <a class="nav-link" href="#rekonsiliasi" data-bs-toggle="collapse" role="button" aria-expanded="false" aria-controls="rekonsiliasi">
-                <i class="ti ti-scale menu-icon"></i>
-                <span>Rekonsiliasi</span>
-              </a>
-              <div class="collapse " id="rekonsiliasi">
-                <ul class="nav flex-column">
-                  <li class="nav-item">
-                    <a class="nav-link" href="<?= base_url('rekonsiliasi/import') ?>">Import Rekonsiliasi</a>
-                  </li>
-                  <li class="nav-item">
-                    <a class="nav-link" href="<?= base_url('rekonsiliasi') ?>">Laporan Rekonsiliasi</a>
-                  </li>
-                </ul>
-              </div>
-            </li>
-          <?php endif; ?>
-          <?php if (session()->get('user_department') == "0000" || session()->get('user_department') == "0007" || session()->get('user_department') == "0008" || session()->get('user_department') == "0010") : ?>
-            <li class="nav-item">
-              <a class="nav-link" href="#fds" data-bs-toggle="collapse" role="button" aria-expanded="false" aria-controls="fds">
-                <i class="ti ti-shield-check menu-icon"></i>
-                <span>FDS</span>
-              </a>
-              <div class="collapse " id="fds">
-                <ul class="nav flex-column">
-                  <li class="nav-item">
-                    <a class="nav-link" href="<?= base_url('fds/import') ?>">Import Dokumen</a>
-                  </li>
-                  <li class="nav-item">
-                    <a class="nav-link" href="<?= base_url('fds') ?>">Laporan Fraud</a>
-                  </li>
-                  <li class="nav-item">
-                    <a class="nav-link" href="<?= base_url('aktivitas-nasabah/import') ?>">Import Aktivitas Nasabah</a>
-                  </li>
-                  <li class="nav-item">
-                    <a class="nav-link" href="<?= base_url('aktivitas-nasabah/result') ?>">Laporan Aktivitas Nasabah</a>
-                  </li>
-                </ul>
-              </div>
-            </li>
-          <?php endif; ?>
-          <!-- Main End -->
+          use App\Models\MMenuModel;
+          use App\Models\MSubMenuModel;
+          use App\Models\TPermission;
 
-          <!-- Booking System Start -->
-          <li class="menu-label mt-0 text-primary font-12 fw-semibold">B<span>ooking</span><br><span class="font-10 text-secondary fw-normal"></span></li>
-          <!-- Mobil Start -->
-          <li class="nav-item">
-            <a class="nav-link" href="#booking-mobil" data-bs-toggle="collapse" role="button" aria-expanded="false" aria-controls="booking-mobil">
-              <i class="ti ti-calendar-time menu-icon"></i>
-              <span>Mobil</span>
-            </a>
-            <div class="collapse " id="booking-mobil">
-              <ul class="nav flex-column">
-                <li class="nav-item">
-                  <a class="nav-link" href="<?= base_url('booking-mobil/find-form') ?>">Request Mobil</a>
-                </li>
-                <li class="nav-item">
-                  <a class="nav-link" href="<?= base_url('booking-mobil/list') ?>">List Peminjaman</a>
-                </li>
-                <?php if (session()->get('user_department') == "0000" || session()->get('user_department') == "0029" || session()->get('user_department') == "0030") : ?>
-                  <li class="nav-item">
-                    <a class="nav-link" href="<?= base_url('approval-mobil') ?>">Approval Peminjaman</a>
-                  </li>
-                  <li class="nav-item">
-                    <a class="nav-link" href="<?= base_url('pengembalian-mobil') ?>">Pengembalian Peminjaman</a>
-                  </li>
-                <?php endif; ?>
-                <li class="nav-item">
-                  <a class="nav-link" href="<?= base_url('mobil/history') ?>">Laporan Peminjaman</a>
-                </li>
-              </ul>
-            </div>
-          </li>
-          <!-- Mobil End -->
+          $user_department = session()->get('user_department');
+          $user_akses = session()->get('user_akses');
+          $userId = session()->get('user_id');
 
-          <!-- Ruangan Meeting Start -->
-          <li class="nav-item">
-            <a class="nav-link" href="#ruangan-meeting" data-bs-toggle="collapse" role="button" aria-expanded="false" aria-controls="ruangan-meeting">
-              <i class="ti ti-calendar-time menu-icon"></i>
-              <span>Ruangan Meeting</span>
-            </a>
-            <div class="collapse " id="ruangan-meeting">
-              <ul class="nav flex-column">
-                <li class="nav-item">
-                  <a class="nav-link" href="<?= base_url('room/meeting') ?>">List Ruangan</a>
-                </li>
-                <li class="nav-item">
-                  <a class="nav-link" href="<?= base_url('room/list') ?>">List Peminjaman</a>
-                </li>
-                <?php if (session()->get('user_department') == "0000" || session()->get('user_department') == "0029" || session()->get('user_department') == "0030") : ?>
-                  <li class="nav-item">
-                    <a class="nav-link" href="<?= base_url('room/approval') ?>">Approval Peminjaman</a>
-                  </li>
-                  <li class="nav-item">
-                    <a class="nav-link" href="<?= base_url('room/konfirmasi-selesai') ?>">Konfirmasi Selesai</a>
-                  </li>
-                <?php endif; ?>
-                <li class="nav-item">
-                  <a class="nav-link" href="<?= base_url('room/laporan-peminjaman') ?>">Laporan Peminjaman</a>
-                </li>
-              </ul>
-            </div>
-          </li>
-          <!-- Ruangan Meeting End -->
-          <!-- Booking System End -->
-          <!-- Penomoran Surat Start -->
-          <li class="menu-label mt-0 text-primary font-12 fw-semibold">S<span>urat</span><br><span class="font-10 text-secondary fw-normal"></span></li>
-          <li class="nav-item">
-            <a class="nav-link" href="#surat" data-bs-toggle="collapse" role="button" aria-expanded="false" aria-controls="surat">
-              <i class="ti ti-clipboard-list menu-icon"></i>
-              <span>Penomoran Surat</span>
-            </a>
-            <div class="collapse " id="surat">
-              <ul class="nav flex-column">
-                <li class="nav-item">
-                  <a class="nav-link" href="<?= base_url('surat/request') ?>">Request Nomor Surat</a>
-                </li>
-                <li class="nav-item">
-                  <a class="nav-link" href="<?= base_url('surat/internal') ?>">List Request Internal</a>
-                </li>
-                <li class="nav-item">
-                  <a class="nav-link" href="<?= base_url('surat/eksternal') ?>">List Request Eksternal</a>
-                </li>
-                <li class="nav-item">
-                  <a class="nav-link" href="<?= base_url('surat/laporanInternal') ?>">Laporan Surat Internal</a>
-                </li>
-                <li class="nav-item">
-                  <a class="nav-link" href="<?= base_url('surat/laporanEksternal') ?>">Laporan Surat Eksternal</a>
-                </li>
-              </ul>
-            </div>
-          </li>
-          <!-- Penomoran Surat End -->
+          $menuModel = new MMenuModel();
+          $subMenuModel = new MSubMenuModel();
+          $tPermission = new TPermission();
 
-          <!-- Master Start -->
-          <li class="menu-label mt-0 text-primary font-12 fw-semibold">M<span>aster</span><br><span class="font-10 text-secondary fw-normal"></span></li>
-          <?php if (session()->get('user_department') == "0000") : ?>
-            <li class="nav-item">
-              <a class="nav-link" href="#user" data-bs-toggle="collapse" role="button" aria-expanded="false" aria-controls="user">
-                <i class="ti ti-user menu-icon"></i>
-                <span>User</span>
-              </a>
-              <div class="collapse " id="user">
-                <ul class="nav flex-column">
-                  <li class="nav-item">
-                    <a class="nav-link" href="<?= base_url('user') ?>">List User</a>
-                  </li>
-                  <li class="nav-item">
-                    <a class="nav-link" href="<?= base_url('user/register') ?>">Register User</a>
-                  </li>
-                </ul>
-              </div>
-            </li>
-          <?php endif; ?>
-          <?php if (session()->get('user_department') == "0000" || session()->get('user_department') == "0029") : ?>
-            <li class="nav-item">
-              <a class="nav-link" href="<?= base_url('mobil') ?>"> <i class="ti ti-car menu-icon"></i><span>Mobil</span></a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="<?= base_url('room') ?>"> <i class="ti ti-home menu-icon"></i><span>Ruangan Meeting</span></a>
-            </li>
-          <?php endif; ?>
-          <!-- Master End -->
 
-          <li class="nav-item">
-            <a class="nav-link" href="<?= base_url('user/edit/' . session()->get('user_id')) ?>"> <i class="ti ti-lock-access menu-icon"></i><span>Ubah Password</span></a>
-          </li>
+          $mainLabelDisplayed = false;
+          $masterLabelDisplayed = false;
+          $bookingLabelDisplayed = false;
+          $suratLabelDisplayed = false;
 
-          <li class="nav-item">
-            <a class="nav-link" href="<?= base_url('logout') ?>"> <i class="ti ti-logout menu-icon"></i><span>Logout</span></a>
-          </li>
+
+          if (session()->get('user_department') == "0000") {
+            $menus = $menuModel->getAllMenu();
+            $subMenus = $subMenuModel->findAll();
+          ?>
+            <?php
+            // Define the desired order of module IDs
+            $moduleOrder = ['MD1', 'MD3', 'MD4', 'MD2'];
+
+            // Sort $menus array based on the defined order
+            usort($menus, function ($a, $b) use ($moduleOrder) {
+              $aIndex = array_search($a['m_module_id'], $moduleOrder);
+              $bIndex = array_search($b['m_module_id'], $moduleOrder);
+              return $aIndex - $bIndex;
+            });
+            foreach ($menus as $menu) { ?>
+
+              <?php if ($menu['m_module_id'] == 'MD1' && !$mainLabelDisplayed) { ?>
+                <li class="menu-label mt-0 text-primary font-12 fw-semibold">M<span>ain</span><br><span class="font-10 text-secondary fw-normal"></span></li>
+                <?php $mainLabelDisplayed = true; ?>
+              <?php } elseif ($menu['m_module_id'] == 'MD3' && !$bookingLabelDisplayed) { ?>
+                <li class="menu-label mt-0 text-primary font-12 fw-semibold">B<span>ooking</span><br><span class="font-10 text-secondary fw-normal"></span></li>
+                <?php $bookingLabelDisplayed = true; ?>
+              <?php } elseif ($menu['m_module_id'] == 'MD4' && !$suratLabelDisplayed) { ?>
+                <li class="menu-label mt-0 text-primary font-12 fw-semibold">S<span>urat</span><br><span class="font-10 text-secondary fw-normal"></span></li>
+                <?php $suratLabelDisplayed = true; ?>
+              <?php } elseif ($menu['m_module_id'] == 'MD2' && !$masterLabelDisplayed) { ?>
+                <li class="menu-label mt-0 text-primary font-12 fw-semibold">M<span>aster</span><br><span class="font-10 text-secondary fw-normal"></span></li>
+                <?php $masterLabelDisplayed = true; ?>
+              <?php } ?>
+
+              <?php if (in_array($menu['m_id'], array_column($subMenus, 'ms_menu_id'))) {  ?>
+                <li class="nav-item">
+                  <a class="nav-link" href="#<?= $menu['m_url'] ?>" data-bs-toggle="collapse" role="button" aria-expanded="false" aria-controls="<?= trim($menu['m_url']) ?>">
+                    <i class="<?= $menu['m_icon'] ?>"></i>
+                    <span><?= $menu['m_name']; ?></span>
+                  </a>
+                  <div class="collapse" id="<?= $menu['m_url'] ?>">
+                    <ul class="nav flex-column">
+                      <?php foreach ($subMenus as $subMenu) { ?>
+                        <?php if ($menu['m_id'] == $subMenu['ms_menu_id']) { ?>
+                          <li class="nav-item">
+                            <a class="nav-link" href="<?= base_url($subMenu['ms_url']) ?>"><?= $subMenu['ms_name']; ?></a>
+                          </li>
+                        <?php } ?>
+                      <?php } ?>
+                    </ul>
+                  </div>
+                </li>
+              <?php } else { ?>
+                <li class="nav-item">
+                  <a class="nav-link" href="<?= base_url($menu['m_url']) ?>"> <i class="<?= $menu['m_icon'] ?> menu-icon"></i><span><?= $menu['m_name'] ?></span></a>
+                </li>
+              <?php } ?>
+            <?php } ?>
+          <?php } else {
+            $menus = $tPermission->getUserMenu($user_department);
+            $subMenus = $tPermission->getsubsub($user_department);
+          ?>
+            <?php
+            // Define the desired order of module IDs
+            $moduleOrder = ['MD1', 'MD3', 'MD4', 'MD2'];
+
+            // Sort $menus array based on the defined order
+            usort($menus, function ($a, $b) use ($moduleOrder) {
+              $aIndex = array_search($a['m_module_id'], $moduleOrder);
+              $bIndex = array_search($b['m_module_id'], $moduleOrder);
+              return $aIndex - $bIndex;
+            });
+            foreach ($menus as $uMenu) { ?>
+              <?php if ($uMenu['m_module_id'] == 'MD1' && !$mainLabelDisplayed) { ?>
+                <li class="menu-label mt-0 text-primary font-12 fw-semibold">M<span>ain</span><br><span class="font-10 text-secondary fw-normal"></span></li>
+                <?php $mainLabelDisplayed = true; ?>
+              <?php } elseif ($uMenu['m_module_id'] == 'MD3' && !$bookingLabelDisplayed) { ?>
+                <li class="menu-label mt-0 text-primary font-12 fw-semibold">B<span>ooking</span><br><span class="font-10 text-secondary fw-normal"></span></li>
+                <?php $bookingLabelDisplayed = true; ?>
+              <?php } elseif ($uMenu['m_module_id'] == 'MD4' && !$suratLabelDisplayed) { ?>
+                <li class="menu-label mt-0 text-primary font-12 fw-semibold">S<span>urat</span><br><span class="font-10 text-secondary fw-normal"></span></li>
+                <?php $suratLabelDisplayed = true; ?>
+              <?php } elseif ($uMenu['m_module_id'] == 'MD2' && !$masterLabelDisplayed) { ?>
+                <li class="menu-label mt-0 text-primary font-12 fw-semibold">M<span>aster</span><br><span class="font-10 text-secondary fw-normal"></span></li>
+                <?php $masterLabelDisplayed = true; ?>
+              <?php } ?>
+
+              <?php if (in_array($uMenu['m_id'], array_column($subMenus, 'ms_menu_id'))) {  ?>
+                <li class="nav-item">
+                  <a class="nav-link" href="#<?= $uMenu['m_url'] ?>" data-bs-toggle="collapse" role="button" aria-expanded="false" aria-controls="<?= $uMenu['m_url'] ?>">
+                    <i class="<?= $uMenu['m_icon'] ?>"></i>
+                    <span><?= $uMenu['m_name']; ?></span>
+                  </a>
+                  <div class="collapse" id="<?= $uMenu['m_url'] ?>">
+                    <ul class="nav flex-column">
+                      <?php foreach ($subMenus as $uSubMenu) { ?>
+                        <?php if ($uMenu['m_id'] == $uSubMenu['ms_menu_id']) { ?>
+                          <li class="nav-item">
+                            <a class="nav-link" href="<?= base_url($uSubMenu['ms_url']) ?>"><?= $uSubMenu['ms_name']; ?></a>
+                          </li>
+                        <?php } ?>
+                      <?php } ?>
+                    </ul>
+                  </div>
+                </li>
+              <?php } else { ?>
+                <?php if ($uMenu['m_name'] == 'Ubah Password') { ?>
+                  <li class="nav-item">
+                    <a class="nav-link" href="<?= base_url('user/edit/' . $userId) ?>"> <i class="<?= $uMenu['m_icon'] ?> menu-icon"></i><span><?= $uMenu['m_name'] ?></span></a>
+                  </li>
+                <?php  } else { ?>
+                  <li class="nav-item">
+                    <a class="nav-link" href="<?= base_url($uMenu['m_url']) ?>"> <i class="<?= $uMenu['m_icon'] ?> menu-icon"></i><span><?= $uMenu['m_name'] ?></span></a>
+                  </li>
+                <?php } ?>
+
+              <?php } ?>
+
+            <?php } ?>
+          <?php } ?>
         </ul>
+
       </div>
     </div>
   </div>
