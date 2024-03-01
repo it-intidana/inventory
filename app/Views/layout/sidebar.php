@@ -9,110 +9,120 @@
   <div class="menu-content h-100" data-simplebar>
     <div class="menu-body navbar-vertical">
       <div class="navbar-collapse tab-content" id="sidebarCollapse">
-      <ul class="navbar-nav tab-pane active" role="tablist">
-    <?php
-    use App\Models\MMenuModel;
-    use App\Models\MSubMenuModel;
-    use App\Models\TPermission;
+        <ul class="navbar-nav tab-pane active" role="tablist">
+          <?php
 
-    $user_department = session()->get('user_department');
-    $user_akses = session()->get('user_akses');
+          use App\Models\MMenuModel;
+          use App\Models\MSubMenuModel;
+          use App\Models\TPermission;
 
-    $menuModel = new MMenuModel();
-    $tPermission = new TPermission();
-    $subMenuModel = new MSubMenuModel();
+          $user_department = session()->get('user_department');
+          $user_akses = session()->get('user_akses');
 
-    $menus = $menuModel->getAllMenu();
-    foreach ($menus as $menu) {
-        if (session()->get('tu_level') == "0000") {
-            if ($menu['m_name'] == 'Dashboard') {
-                echo '<li class="menu-label mt-0 text-primary menu-icon font-12 fw-semibold">M<span>ain</span><br><span class="font-10 text-secondary fw-normal"></span></li>';
-            }
-            if ($menu['m_name'] == 'Mobil') {
-                echo '<li class="menu-label mt-0 text-primary menu-icon font-12 fw-semibold">B<span>ooking</span><br><span class="font-10 text-secondary fw-normal"></span></li>';
-            }
-            if ($menu['m_name'] == 'Penomoran Surat') {
-                echo '<li class="menu-label mt-0 text-primary menu-icon font-12 fw-semibold">S<span>urat</span><br><span class="font-10 text-secondary fw-normal"></span></li>';
-            }
-            if ($menu['m_name'] == 'Menu') {
-                echo '<li class="menu-label mt-0 text-primary menu-icon font-12 fw-semibold">M<span>aster</span><br><span class="font-10 text-secondary fw-normal"></span></li>';
-            }
-            echo '<li class="nav-item">';
-            if ($subMenus = $subMenuModel->getSubMenuByMenuId($menu['m_id'])) {
-                echo '<a class="nav-link" href="#' . $menu['m_name'] . '" data-bs-toggle="collapse" role="button" aria-expanded="false" aria-controls="' . $menu['m_name'] . '">';
-                echo '<i class="menu-icon ' . $menu['m_icon'] . '"></i>';
-                echo '<span>' . $menu['m_name'] . '</span>';
-                echo '</a>';
-                echo '<div class="collapse " id="' . $menu['m_name'] . '">';
-                echo '<ul class="nav flex-column">';
-                foreach ($subMenus as $subMenu) {
-                    echo '<li class="nav-item">';
-                    echo '<a class="nav-link" href="' . base_url($subMenu['ms_url']) . '">';
-                    echo '<span>' . $subMenu['ms_name'] . '</span>';
-                    echo '</a>';
-                    echo '</li>';
-                }
-                echo '</ul>';
-                echo '</div>';
-            } else {
-                $userId = session()->get('user_id');
-                if ($menu['m_name'] == 'Ubah Password') {
-                    echo '<a class="nav-link" href="' . base_url('user/edit/' . $userId) . '">';
-                } else {
-                    echo '<a class="nav-link" href="' . base_url($menu['m_url']) . '">';
-                }
-                echo '<i class="' . $menu['m_icon'] . '"></i>';
-                echo '<span>' . $menu['m_name'] . '</span>';
-                echo '</a>';
-            }
-            echo '</li>';
-        } else {
-            // Jika tu_level bukan "0000", periksa izin pengguna
-            $permission = $tPermission->getsubsub(session()->get('user_department'), 
-            // session()->get('tu_level')
-        );
-            $allowedMenus = array_column($permission, 'menu_name');
-            if (in_array($menu['m_name'], $allowedMenus)) {                
-                if ($menu['m_name'] == 'Dashboard') {
-                    echo '<li class="menu-label mt-0 text-primary menu-icon font-12 fw-semibold">M<span>ain</span><br><span class="font-10 text-secondary fw-normal"></span></li>';
-                }
-                if ($menu['m_name'] == 'Menu') {
-                    echo '<li class="menu-label mt-0 text-primary menu-icon font-12 fw-semibold">M<span>aster</span><br><span class="font-10 text-secondary fw-normal"></span></li>';
-                }
-                echo '<li class="nav-item">';
-                if ($subMenus = $subMenuModel->getSubMenuByMenuId($menu['m_id'])) {
-                    echo '<a class="nav-link" href="#' . $menu['m_name'] . '" data-bs-toggle="collapse" role="button" aria-expanded="false" aria-controls="' . $menu['m_name'] . '">';
-                    echo '<i class="menu-icon ' . $menu['m_icon'] . '"></i>';
-                    echo '<span>' . $menu['m_name'] . '</span>';
-                    echo '</a>';
-                    echo '<div class="collapse " id="' . $menu['m_name'] . '">';
-                    echo '<ul class="nav flex-column">';
-                    foreach ($subMenus as $subMenu) {
-                        echo '<li class="nav-item">';
-                        echo '<a class="nav-link" href="' . base_url($subMenu['ms_url']) . '">';
-                        echo '<span>' . $subMenu['ms_name'] . '</span>';
-                        echo '</a>';
-                        echo '</li>';
-                    }
-                    echo '</ul>';
-                    echo '</div>';
-                } else {
-                    $userId = session()->get('user_id');
-                    if ($menu['m_name'] == 'Ubah Password') {
-                        echo '<a class="nav-link" href="' . base_url('user/edit/' . $userId) . '">';
-                    } else {
-                        echo '<a class="nav-link" href="' . base_url($menu['m_url']) . '">';
-                    }
-                    echo '<i class="' . $menu['m_icon'] . '"></i>';
-                    echo '<span>' . $menu['m_name'] . '</span>';
-                    echo '</a>';
-                }
-                echo '</li>';
-            }
-        }
-    }
-    ?>
-</ul>
+          $menuModel = new MMenuModel();
+          $subMenuModel = new MSubMenuModel();
+          $tPermission = new TPermission();
+
+          $menus = $menuModel->getAllMenu();
+          $subMenus = $tPermission->getsubsub($user_department);
+
+          $mainLabelDisplayed = false;
+          $masterLabelDisplayed = false;
+
+
+          if (session()->get('user_department') == "0000") { ?>
+            <?php foreach ($menus as $menu) { ?>
+
+              <?php if ($menu['m_module_id'] == 'MD1' && !$mainLabelDisplayed) { ?>
+                <li class="menu-label mt-0 text-primary font-12 fw-semibold">M<span>ain</span><br><span
+                    class="font-10 text-secondary fw-normal"></span></li>
+                <?php $mainLabelDisplayed = true; ?>
+              <?php } elseif ($menu['m_module_id'] == 'MD2' && !$masterLabelDisplayed) { ?>
+                <li class="menu-label mt-0 text-primary font-12 fw-semibold">M<span>aster</span><br><span
+                    class="font-10 text-secondary fw-normal"></span></li>
+                <?php $masterLabelDisplayed = true; ?>
+              <?php } ?>
+              <?php foreach ($subMenus as $subMenu) { ?>
+                <?php if ($menu['m_id'] == $subMenu['ms_menu_id']) { ?>
+                  <li class="nav-item">
+                    <a class="nav-link" href="#<?= $menu['m_name'] ?>" data-bs-toggle="collapse" role="button"
+                      aria-expanded="false" aria-controls="<?= $menu['m_name'] ?>">
+                      <i class="<?= $menu['m_icon'] ?>"></i>
+                      <span>
+                        <?= $menu['m_name']; ?>
+                      </span>
+                    </a>
+                    <div class="collapse" id="<?= $menu['m_name'] ?>">
+                      <ul class="nav flex-column">
+                        <?php if ($menu['m_id'] == $subMenu['ms_menu_id']) { ?>
+                          <li class="nav-item">
+                            <a class="nav-link" href="<?= base_url($subMenu['ms_url']) ?>">
+                              <?= $subMenu['ms_name']; ?>
+                            </a>
+                          </li>
+                        <?php } ?>
+                      </ul>
+                    </div>
+                  </li>
+
+                <?php } else { ?>
+                  <li class="nav-item">
+                    <a class="nav-link" href="<?= base_url($menu['m_url']) ?>"> <i
+                        class="<?= $menu['m_icon'] ?> menu-icon"></i><span>
+                        <?= $menu['m_name'] ?>
+                      </span></a>
+                  </li>
+                <?php } ?>
+              <?php } ?>
+            <?php } ?>
+          <?php } else { ?>
+            <?php foreach($subMenus as $menu){
+              
+            } ?>
+            <?php if ($menu['m_module_id'] == 'MD1' && !$mainLabelDisplayed) { ?>
+              <li class="menu-label mt-0 text-primary font-12 fw-semibold">M<span>ain</span><br><span
+                  class="font-10 text-secondary fw-normal"></span></li>
+              <?php $mainLabelDisplayed = true; ?>
+            <?php } elseif ($menu['m_module_id'] == 'MD2' && !$masterLabelDisplayed) { ?>
+              <li class="menu-label mt-0 text-primary font-12 fw-semibold">M<span>aster</span><br><span
+                  class="font-10 text-secondary fw-normal"></span></li>
+              <?php $masterLabelDisplayed = true; ?>
+            <?php } ?>
+
+            <?php if ($getSubs = $subMenuModel) { ?>
+              <li class="nav-item">
+                <a class="nav-link" href="#<?= $menu['m_name'] ?>" data-bs-toggle="collapse" role="button"
+                  aria-expanded="false" aria-controls="<?= $menu['m_name'] ?>">
+                  <i class="<?= $menu['m_icon'] ?>"></i>
+                  <span>
+                    <?= $menu['m_name']; ?>
+                  </span>
+                </a>
+                <div class="collapse" id="<?= $menu['m_name'] ?>">
+                  <ul class="nav flex-column">
+                    <?php foreach ($getSubs as $subMenu) { ?>
+                      <?php if ($menu['m_id'] == $subMenu['ms_menu_id']) { ?>
+                        <li class="nav-item">
+                          <a class="nav-link" href="<?= base_url($subMenu['ms_url']) ?>">
+                            <?= $subMenu['ms_name']; ?>
+                          </a>
+                        </li>
+                      <?php } ?>
+                    <?php } ?>
+                  </ul>
+                </div>
+              </li>
+            <?php } else { ?>
+              <li class="nav-item">
+                <a class="nav-link" href="<?= base_url($menu['m_url']) ?>"> <i
+                    class="<?= $menu['m_icon'] ?> menu-icon"></i><span>
+                    <?= $menu['m_name'] ?>
+                  </span></a>
+              </li>
+            <?php } ?>
+
+          <?php } ?>
+        </ul>
 
       </div>
     </div>
