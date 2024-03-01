@@ -3,6 +3,7 @@
 namespace App\Database\Migrations;
 
 use CodeIgniter\Database\Migration;
+use CodeIgniter\Database\RawSql;
 
 class TPeminjamRoomTable extends Migration
 {
@@ -58,6 +59,10 @@ class TPeminjamRoomTable extends Migration
             'tpr_status' => [
                 'type' => 'varchar',
                 'constraint' => 25,
+            ],
+            'tpr_updated_at' => [
+                'type' => 'datetime',
+                'default' => new RawSql('CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP'),
             ],
         ]);
         $this->forge->addPrimaryKey('tpr_id');

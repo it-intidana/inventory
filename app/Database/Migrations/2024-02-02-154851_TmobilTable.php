@@ -45,7 +45,11 @@ class TmobilTable extends Migration
                 'type' => 'INT',
                 'constraint' => 1,
                 'null' => true,
-            ]
+            ],
+            'tm_deleted_at' => [
+                'type' => 'datetime',
+                'null' =>true,
+            ],
         ]);
         $this->forge->addPrimaryKey('tm_id');
         $this->forge->createTable('t_mobil');

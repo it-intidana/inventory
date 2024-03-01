@@ -21,4 +21,8 @@
     <link href="<?= base_url(''); ?>/assets/plugins/animate/animate.min.css" rel="stylesheet" type="text/css">
     <!-- Calender -->
     <link href="<?= base_url('') ?>/assets/plugins/fullcalendar/main.css" rel="stylesheet" type="text/css" />
+
+    <!-- Range Slider -->
+    <link href="<?= base_url('') ?>/assets/plugins/ui-slider/nouislider.css" rel="stylesheet">
+
 </head>

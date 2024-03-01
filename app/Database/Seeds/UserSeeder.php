@@ -16,8 +16,8 @@ class UserSeeder extends Seeder
             'tu_email' => 'superadmin',
             'tu_department_id' => '0000',
             'tu_kode_cabang' => '001',
-            'tu_created_at' => date('Y-m-d H:i:s'),
-            'tu_updated_at' => date('Y-m-d H:i:s'),
+            // 'tu_created_at' => date('Y-m-d H:i:s'),
+            // 'tu_updated_at' => date('Y-m-d H:i:s'),
             'tu_last_login' => null,
         ];
 

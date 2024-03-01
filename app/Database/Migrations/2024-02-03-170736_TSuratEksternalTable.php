@@ -23,43 +23,26 @@ class TSuratEksternalTable extends Migration
             'tse_perihal' => [
                 'type' => 'varchar',
                 'constraint' => 255,
-            ],
-            'tse_bulan' => [
-                'type' => 'varchar',
-                'constraint' => 5,
-                'null' => true,
-            ],
-            'tse_tahun' => [
-                'type' => 'varchar',
-                'constraint' => 5,
-                'null' => true,
-            ],
+            ],            
             'tse_diminta_oleh' => [
                 'type' => 'varchar',
                 'constraint' => 255,
-            ],
-            'tse_req_initial' => [
-                'type' => 'varchar',
-                'constraint' => 20,
-                'null' => true,
-            ],
+            ],            
             'tse_divisi' => [
                 'type' => 'varchar',
                 'constraint' => 5,
-            ],
-            'tse_divisi_initial' => [
-                'type' => 'varchar',
-                'constraint' => 10,
-                'null' => true,
-            ],
-            'tse_disetujui_oleh' => [
-                'type' => 'varchar',
-                'constraint' => 255,
-                'null' => true,
-            ],
+            ],            
             'tse_status' => [
                 'type' => 'int',
                 'constraint' => 1,
+            ],
+            'tse_date' => [
+                'type' => 'datetime',
+                'default' => new RawSql('CURRENT_TIMESTAMP'),
+            ],
+            'tse_user_id' => [
+                'type' => 'bigint',
+                'constraint' => 20,
             ],
             'tse_created_at' => [
                 'type' => 'datetime',
