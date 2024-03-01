@@ -124,6 +124,7 @@ class SubMenu extends BaseController
   public function deleteSubMenu($id)
   {    
     $this->msMenu->delete($id);
+    session()->setFlashdata('message', 'Berhasil menghapus menu');
     return redirect()->to('menu');
   }
 }
