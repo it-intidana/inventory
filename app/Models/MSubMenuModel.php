@@ -29,9 +29,10 @@ class MSubMenuModel extends Model
         return $this->db->table('m_sub_menu')
             ->join('m_menu', 'm_menu.m_id = m_sub_menu.ms_menu_id')
             ->select('ms_id, ms_name, ms_url, ms_menu_id')
-            ->where('m_sub_menu.ms_menu_id', $id)
+            ->where('m_sub_menu.ms_id', $id)
             ->get()->getResultArray();
     }
+
     public function getSubmenu($id)
     {
         $subMenus = $this->db->table('m_sub_menu')

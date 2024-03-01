@@ -45,6 +45,7 @@ class TUsersTable extends Migration
             'tu_level' => [
                 'type' => 'varchar',
                 'constraint' => 11,
+                'null' => true,
             ],
             'tu_status' => [
                 'type' => 'int',

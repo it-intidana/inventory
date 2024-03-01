@@ -15,13 +15,13 @@ class Tpermission extends Migration
                 'auto_increment' => true,
             ],
             'tp_department_id' => [
+                'type' => 'varchar',
+                'constraint' => 100,
+            ],
+            'tp_level_id' => [
                 'type' => 'int',
                 'constraint' => 11,
             ],
-            // 'tp_level_id' => [
-            //     'type' => 'int',
-            //     'constraint' => 11,
-            // ],
             'tp_menu_id' => [
                 'type' => 'int',
                 'constraint' => 11,
