@@ -10,10 +10,11 @@
     <div class="menu-body navbar-vertical">
       <div class="navbar-collapse tab-content" id="sidebarCollapse">
         <ul class="navbar-nav tab-pane active" role="tablist">
-          
+
           <!-- Main Start -->
+          <li class="menu-label mt-0 text-primary font-12 fw-semibold">M<span>ain</span><br><span class="font-10 text-secondary fw-normal"></span></li>
+          <li class="nav-item"><a class="nav-link" href="<?= base_url('dashboard') ?>"><i class="ti ti-device-desktop-analytics menu-icon"></i><span>Dashboard</span></a></li>
           <?php if (session()->get('user_department') == "0000") : ?>
-          <li class="menu-label mt-0 text-primary font-12 fw-semibold">M<span>ain</span><br><span class="font-10 text-secondary fw-normal"></span></li>          
             <li class="nav-item">
               <a class="nav-link" href="#rekonsiliasi" data-bs-toggle="collapse" role="button" aria-expanded="false" aria-controls="rekonsiliasi">
                 <i class="ti ti-scale menu-icon"></i>
@@ -74,12 +75,12 @@
                   <a class="nav-link" href="<?= base_url('booking-mobil/list') ?>">List Peminjaman</a>
                 </li>
                 <?php if (session()->get('user_department') == "0000" || session()->get('user_department') == "0029" || session()->get('user_department') == "0030") : ?>
-                <li class="nav-item">
-                  <a class="nav-link" href="<?= base_url('approval-mobil') ?>">Approval Peminjaman</a>
-                </li>
-                <li class="nav-item">
-                  <a class="nav-link" href="<?= base_url('pengembalian-mobil') ?>">Pengembalian Peminjaman</a>
-                </li>
+                  <li class="nav-item">
+                    <a class="nav-link" href="<?= base_url('approval-mobil') ?>">Approval Peminjaman</a>
+                  </li>
+                  <li class="nav-item">
+                    <a class="nav-link" href="<?= base_url('pengembalian-mobil') ?>">Pengembalian Peminjaman</a>
+                  </li>
                 <?php endif; ?>
                 <li class="nav-item">
                   <a class="nav-link" href="<?= base_url('mobil/history') ?>">Laporan Peminjaman</a>
@@ -104,12 +105,12 @@
                   <a class="nav-link" href="<?= base_url('room/list') ?>">List Peminjaman</a>
                 </li>
                 <?php if (session()->get('user_department') == "0000" || session()->get('user_department') == "0029" || session()->get('user_department') == "0030") : ?>
-                <li class="nav-item">
-                  <a class="nav-link" href="<?= base_url('room/approval') ?>">Approval Peminjaman</a>
-                </li>
-                <li class="nav-item">
-                  <a class="nav-link" href="<?= base_url('room/konfirmasi-selesai') ?>">Konfirmasi Selesai</a>
-                </li>
+                  <li class="nav-item">
+                    <a class="nav-link" href="<?= base_url('room/approval') ?>">Approval Peminjaman</a>
+                  </li>
+                  <li class="nav-item">
+                    <a class="nav-link" href="<?= base_url('room/konfirmasi-selesai') ?>">Konfirmasi Selesai</a>
+                  </li>
                 <?php endif; ?>
                 <li class="nav-item">
                   <a class="nav-link" href="<?= base_url('room/laporan-peminjaman') ?>">Laporan Peminjaman</a>
@@ -168,13 +169,13 @@
               </div>
             </li>
           <?php endif; ?>
-          <?php if (session()->get('user_department') == "0000" || session()->get('user_department') == "0029" ) : ?>
-          <li class="nav-item">
-            <a class="nav-link" href="<?= base_url('mobil') ?>"> <i class="ti ti-car menu-icon"></i><span>Mobil</span></a>
-          </li>          
-          <li class="nav-item">
-            <a class="nav-link" href="<?= base_url('room') ?>"> <i class="ti ti-home menu-icon"></i><span>Ruangan Meeting</span></a>
-          </li>
+          <?php if (session()->get('user_department') == "0000" || session()->get('user_department') == "0029") : ?>
+            <li class="nav-item">
+              <a class="nav-link" href="<?= base_url('mobil') ?>"> <i class="ti ti-car menu-icon"></i><span>Mobil</span></a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="<?= base_url('room') ?>"> <i class="ti ti-home menu-icon"></i><span>Ruangan Meeting</span></a>
+            </li>
           <?php endif; ?>
           <!-- Master End -->
 
