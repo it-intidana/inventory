@@ -4,15 +4,17 @@ namespace App\Controllers\Master;
 
 use App\Controllers\BaseController;
 use App\Models\TMeetingRoomModel;
+use App\Models\TUserModel;
 
 class MeetingRoom extends BaseController
 {
   protected $tMeetingRoom;
   protected $tPeminjamMobil;
   protected $tLogPeminjamMobil;
-  protected $userID;
   protected $title;
   protected $route;
+  protected $userID;
+  protected $tUser;
 
   public function __construct()
   {
@@ -20,6 +22,13 @@ class MeetingRoom extends BaseController
     $this->userID = session()->get('user_id');
     $this->title = "Ruangan Meeting";
     $this->route = "room";
+    $this->tUser = new TUserModel();
+    $this->userID = session('user_id');
+
+    $user = $this->tUser->find($this->userID);
+    if (!in_array($user['tu_department_id'], ['0000', '0029'])) {
+      throw \CodeIgniter\Exceptions\PageNotFoundException::forPageNotFound();
+    }
   }
 
   public function index()

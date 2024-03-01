@@ -7,6 +7,7 @@ use App\Models\PCommonModel;
 use App\Models\TLogPeminjamRoomModel;
 use App\Models\TMeetingRoomModel;
 use App\Models\TPeminjamRoomModel;
+use App\Models\TUserModel;
 
 class MeetingRoom extends BaseController
 {
@@ -17,6 +18,8 @@ class MeetingRoom extends BaseController
   protected $userID;
   protected $title;
   protected $route;
+  protected $department;
+  protected $tUser;
 
   public function __construct()
   {
@@ -24,9 +27,11 @@ class MeetingRoom extends BaseController
     $this->tPeminjamRoom = new TPeminjamRoomModel();
     $this->tLogPeminjamRoom = new TLogPeminjamRoomModel();
     $this->pCommon = new PCommonModel();
+    $this->tUser = new TUserModel();
     $this->userID = session()->get('user_id');
     $this->title = "Ruangan Meeting";
     $this->route = "room/meeting";
+    $this->department = session()->get('user_department');;
   }
 
   public function index()
@@ -172,10 +177,9 @@ class MeetingRoom extends BaseController
   {
     $data = [
       'title' => $this->title,
-      'peminjams' => $this->tPeminjamRoom->getAllPeminjamRoom(),
+      'peminjams' => $this->tPeminjamRoom->getAllPeminjamRoom($this->userID, $this->department),
     ];
 
-    // dd($data);
     return view('pages/booking/meeting_room/list_peminjam', $data);
   }
 
@@ -403,6 +407,11 @@ class MeetingRoom extends BaseController
 
   public function approvalPeminjaman()
   {
+    $user = $this->tUser->find($this->userID);
+
+    if (!in_array($user['tu_department_id'], ['0000', '0029', '0030'])) {
+      throw \CodeIgniter\Exceptions\PageNotFoundException::forPageNotFound();
+    }
     $data = [
       'title' => $this->title,
       'peminjams' => $this->tPeminjamRoom->list_process(0),
@@ -412,6 +421,11 @@ class MeetingRoom extends BaseController
 
   public function formApproval($id)
   {
+    $user = $this->tUser->find($this->userID);
+    
+    if (!in_array($user['tu_department_id'], ['0000', '0029', '0030'])) {
+      throw \CodeIgniter\Exceptions\PageNotFoundException::forPageNotFound();
+    }
     $data = [
       'title' => $this->title,
       'peminjam' => $this->tPeminjamRoom->findPeminjamRoom($id),
@@ -501,6 +515,11 @@ class MeetingRoom extends BaseController
 
   public function konfirmasiSelesaiRoom()
   {
+    $user = $this->tUser->find($this->userID);
+    
+    if (!in_array($user['tu_department_id'], ['0000', '0029', '0030'])) {
+      throw \CodeIgniter\Exceptions\PageNotFoundException::forPageNotFound();
+    }
     $data = [
       'title' => $this->title,
       'peminjams' => $this->tPeminjamRoom->list_process(1),
@@ -511,6 +530,11 @@ class MeetingRoom extends BaseController
 
   public function formKonfirmasiSelesai($id)
   {
+    $user = $this->tUser->find($this->userID);
+    
+    if (!in_array($user['tu_department_id'], ['0000', '0029', '0030'])) {
+      throw \CodeIgniter\Exceptions\PageNotFoundException::forPageNotFound();
+    }
     $data = [
       'title' => $this->title,
       'peminjam' => $this->tPeminjamRoom->findPeminjamRoom($id),
@@ -594,7 +618,7 @@ class MeetingRoom extends BaseController
   {
     $data = [
       'title' => $this->title,
-      'peminjams' => $this->tPeminjamRoom->getLaporanPeminjamRoom(),
+      'peminjams' => $this->tPeminjamRoom->getLaporanPeminjamRoom($this->userID, $this->department),
       'rooms' => $this->tMeetingRoom->findAll(),
     ];
     return view('pages/booking/meeting_room/laporan_peminjaman/index', $data);
@@ -616,7 +640,7 @@ class MeetingRoom extends BaseController
         return redirect()->back();
       }
 
-      $bookings = $this->tPeminjamRoom->riwayatRuangan($convStart, $convEnd, $status, $ruangan);
+      $bookings = $this->tPeminjamRoom->riwayatRuangan($convStart, $convEnd, $status, $ruangan, $this->userID, $this->department);
 
       if (!$bookings) {
         session()->setFlashdata('error', 'Laporan tidak ditemukan');
