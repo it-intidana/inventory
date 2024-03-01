@@ -10,10 +10,8 @@ class TPermission extends Model
     protected $table = 't_permission';
     protected $primaryKey = 'tp_id';
     protected $useAutoIncrement = true;
-    protected $insertID = 0;
-    protected $returnType = 'array';
+    
     protected $useSoftDeletes = false;
-    protected $protectFields = true;
     protected $allowedFields = ['tp_menu_id', 'tp_submenu_id', 'tp_department_id'];
 
     // Dates
