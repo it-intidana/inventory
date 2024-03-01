@@ -19,6 +19,9 @@ class User extends BaseController
 
   protected $tUser;
   protected $tDepartment;
+  protected $department;
+  protected $akses;
+  protected $tu_level;
   protected $pBranch;
 
   protected $mMenu;
@@ -143,7 +146,7 @@ class User extends BaseController
   {
     $validation = $this->validate([
       'password' => [
-        'rules' => 'required|min_length[8]|max_length[200]',
+        'rules' => 'required|min_length[6]|max_length[200]',
         'errors' => [
           'required' => 'Masukkan Password Baru.'
         ]
