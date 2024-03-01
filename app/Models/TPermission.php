@@ -62,8 +62,6 @@ class TPermission extends Model
         return $this->db->table('t_permission')
             ->join('m_menu AS menu', 'menu.m_id = t_permission.tp_menu_id')
             ->join('m_sub_menu AS submenu', 'submenu.ms_id = t_permission.tp_submenu_id')
-            ->join('p_common AS department', 'department.pc_fieldcd = t_permission.tp_department_id')
-            ->select('t_permission.tp_id, m_id, ms_url, ms_name, ms_menu_id, menu.m_name as menu_name, submenu.ms_name as submenu_name, department.pc_descrip as department,')
             ->where([
                 't_permission.tp_department_id' => $department_id
             ])
@@ -85,14 +83,9 @@ class TPermission extends Model
     public function getUserMenu($department_id)
     {
         return $this->db->table('t_permission')
-            ->join('m_menu AS menu', 'menu.m_id = t_permission.tp_menu_id')
-            ->join('p_common AS department', 'department.pc_fieldcd = t_permission.tp_department_id')
-            ->select('t_permission.tp_id, m_id, menu.m_name as menu_name, department.pc_descrip as department,')
-            ->where([
-                't_permission.tp_department_id' => $department_id
-            ])
+            ->join('m_menu', 'm_menu.m_id = t_permission.tp_menu_id')
+            ->where('t_permission.tp_department_id', $department_id)
+            ->groupBy('t_permission.tp_menu_id')
             ->get()->getResultArray();
     }
-
-
 }
