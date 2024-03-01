@@ -40,6 +40,10 @@ class TSuratInternal extends Migration
                 'type' => 'datetime',
                 'default' => new RawSql('CURRENT_TIMESTAMP')
             ],
+            'tsi_user_id' => [
+                'type' => 'bigint',
+                'constraint' => 20,
+            ],
             'tsi_created_at' => [
                 'type' => 'datetime',
                 'default' => new RawSql('CURRENT_TIMESTAMP')

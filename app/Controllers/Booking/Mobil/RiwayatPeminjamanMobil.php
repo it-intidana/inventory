@@ -15,6 +15,7 @@ class RiwayatPeminjamanMobil extends BaseController
   protected $userID;
   protected $title;
   protected $route;
+  protected $department;
 
   public function __construct()
   {
@@ -24,15 +25,15 @@ class RiwayatPeminjamanMobil extends BaseController
     $this->userID = session()->get('user_id');
     $this->title = "Laporan Peminjaman Mobil";
     $this->route = "history";
+    $this->department = session()->get('user_department');
   }
 
   public function index()
   {
-    $department = session()->get('user_department');
     $data = [
       'title' => $this->title,
       'mobils' => $this->tMobil->findAll(),
-      'bookings' => $this->tPeminjamMobil->riwayatPeminjamanMobil($this->userID, $department),
+      'bookings' => $this->tPeminjamMobil->riwayatPeminjamanMobil($this->userID, $this->department),
     ];
     return view('pages/booking/mobil/riwayat_peminjaman/index', $data);
   }
@@ -53,7 +54,7 @@ class RiwayatPeminjamanMobil extends BaseController
         return redirect()->back();
       }
 
-      $bookings = $this->tPeminjamMobil->riwayatMobil($convStart, $convEnd, $status, $mobil);
+      $bookings = $this->tPeminjamMobil->riwayatMobil($convStart, $convEnd, $status, $mobil, $this->userID, $this->department);
 
       if (!$bookings) {
         session()->setFlashdata('error', 'Laporan tidak ditemukan');

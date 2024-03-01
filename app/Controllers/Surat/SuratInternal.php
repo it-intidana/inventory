@@ -6,6 +6,7 @@ use App\Controllers\BaseController;
 use App\Models\PCommonModel;
 use App\Models\TLogSuratInternalModel;
 use App\Models\TSuratInternalModel;
+use App\Models\TUserModel;
 
 class SuratInternal extends BaseController
 {
@@ -17,25 +18,36 @@ class SuratInternal extends BaseController
   protected $userID;
   protected $title;
   protected $route;
+  protected $department;
+  protected $tUser;
 
   public function __construct()
   {
     $this->tSuratInternal = new TSuratInternalModel();
     $this->tLogSuratInternal = new TLogSuratInternalModel();
     $this->tDepartment = new PCommonModel();
+    $this->tUser = new TUserModel();
     $this->userID = session()->get('user_id');
     $this->title = "Surat Internal";
     $this->route = "surat/internal";
+    $this->department = session()->get('user_department');;
   }
 
   public function index()
   {
-    $data = [
-      'title' => $this->title,
-      'data' => $this->tSuratInternal->list(['0', '1']),
-      'req_cancel' => $this->tSuratInternal->list(['3']),
-      'cancels' => $this->tSuratInternal->list(['2']),
-    ];
+    if (in_array($this->department, ['0000', '0006'])) {
+      $data = [
+        'title' => $this->title,
+        'data' => $this->tSuratInternal->list(['0', '1']),
+        'req_cancel' => $this->tSuratInternal->list(['3']),
+        'cancels' => $this->tSuratInternal->list(['2']),
+      ];
+    } else {
+      $data = [
+        'title' => $this->title,
+        'data' => $this->tSuratInternal->listPeminjamUser(['0', '1'], $this->userID),
+      ];
+    }
     return view('pages/surat/internal/index', $data);
   }
 
@@ -143,6 +155,11 @@ class SuratInternal extends BaseController
 
   public function detail($id)
   {
+    $user = $this->tUser->find($this->userID);
+    if (!in_array($user['tu_department_id'], ['0000', '0006'])) {
+      throw \CodeIgniter\Exceptions\PageNotFoundException::forPageNotFound();
+    }
+    
     $data = [
       'title' => $this->title,
       'divisi' => $this->tDepartment->getAllDepartment(),
@@ -163,7 +180,7 @@ class SuratInternal extends BaseController
         'errors' => [
           'required' => 'Nomor surat harus diisi.'
         ]
-      ],      
+      ],
     ]);
 
     $surat = $this->tSuratInternal->find($id);

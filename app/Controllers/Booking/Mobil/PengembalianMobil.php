@@ -6,12 +6,15 @@ use App\Controllers\BaseController;
 use App\Models\TLogPeminjamMobilModel;
 use App\Models\TMobilModel;
 use App\Models\TPeminjamMobilModel;
+use App\Models\TUserModel;
 
 class PengembalianMobil extends BaseController
 {
   protected $tMobil;
   protected $tPeminjamMobil;
   protected $tLogPeminjamMobil;
+  protected $tUser;
+  protected $userID;
   protected $title;
   protected $route;
 
@@ -20,8 +23,17 @@ class PengembalianMobil extends BaseController
     $this->tMobil = new TMobilModel();
     $this->tPeminjamMobil = new TPeminjamMobilModel();
     $this->tLogPeminjamMobil = new TLogPeminjamMobilModel();
+    $this->tUser = new TUserModel();
     $this->title = "Pengembalian Mobil";
     $this->route = "pengembalian-mobil";
+
+    $this->userID = session('user_id');
+
+    $user = $this->tUser->find($this->userID);
+
+    if (!in_array($user['tu_department_id'], ['0000', '0029', '0030'])) {
+      throw \CodeIgniter\Exceptions\PageNotFoundException::forPageNotFound();
+    }
   }
 
   public function index()

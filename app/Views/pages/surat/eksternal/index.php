@@ -21,7 +21,7 @@
                 <th>Nomor Surat</th>
                 <th>Nama Pengaju</th>
                 <th>Divisi</th>
-                <th>Perihal</th>                
+                <th>Perihal</th>
                 <th>Status</th>
                 <th>Aksi</th>
               </tr>
@@ -33,10 +33,10 @@
                 <tr>
                   <td><?= $no++ ?></td>
                   <td><?= date('d/m/Y', strtotime($item['tse_date'])) ?></td>
-                  <td><?= $item['tse_nomor'] ?></td>         
+                  <td><?= $item['tse_nomor'] ?></td>
                   <td><?= $item['tse_diminta_oleh'] ?></td>
                   <td><?= $item['pc_descrip'] ?></td>
-                  <td><?= $item['tse_perihal'] ?></td>                                    
+                  <td><?= $item['tse_perihal'] ?></td>
                   <td><?= $item['tse_status'] == 0 ?
                         '<span class="badge rounded-pill badge-soft-warning">Menunggu</span>'  :
                         '<span class="badge rounded-pill badge-soft-success">Selesai</span>' ?>
@@ -48,7 +48,9 @@
                       </a>
                       <div class="dropdown-menu dropdown-menu-end" aria-labelledby="dLabel11">
                         <a class="dropdown-item" href="<?= base_url('surat/eksternal/edit/' . $item['tse_id']) ?>">Edit</a>
-                        <a class="dropdown-item" href="<?= base_url('surat/eksternal/detail/' . $item['tse_id']) ?>">Detail</a>
+                        <?php if (in_array(session('user_department'), ['0000', '0006'])) { ?>
+                          <a class="dropdown-item" href="<?= base_url('surat/eksternal/detail/' . $item['tse_id']) ?>">Detail</a>
+                        <?php } ?>
                         <?php if ($item['tse_status'] == 0) { ?>
                           <div class="dropdown-divider"></div>
                           <form action="<?= base_url('surat/eksternal/delete/' . $item['tse_id']) ?>" method="POST" id="formDelete">
@@ -60,16 +62,18 @@
                               Hapus Data
                             </button>
                           </li>
-                          <?php   } else if ($item['tse_status'] == 1) { ?>
-                          <div class="dropdown-divider"></div>
-                          <li>
-                            <button type="button" onclick="konfirmasiBatal(<?= $item['tse_id'] ?>)" class="dropdown-item text-danger">
-                              Batalkan
-                            </button>
-                          </li>
-                          <form action="<?= base_url('surat/eksternal/approve-cancel/' . $item['tse_id']) ?>" method="POST" id="formCancel<?= $item['tse_id'] ?>">
-                            <?= csrf_field() ?>
-                          </form>                        
+                        <?php   } else if ($item['tse_status'] == 1) { ?>
+                          <?php if (in_array(session('user_department'), ['0000', '0006'])) { ?>
+                            <div class="dropdown-divider"></div>
+                            <li>
+                              <button type="button" onclick="konfirmasiBatal(<?= $item['tse_id'] ?>)" class="dropdown-item text-danger">
+                                Batalkan
+                              </button>
+                            </li>
+                            <form action="<?= base_url('surat/eksternal/approve-cancel/' . $item['tse_id']) ?>" method="POST" id="formCancel<?= $item['tse_id'] ?>">
+                              <?= csrf_field() ?>
+                            </form>
+                          <?php } ?>
                         <?php   } ?>
 
                       </div>
@@ -84,10 +88,12 @@
     </div>
   </div>
 </div>
-<div class="row">
-  <?= $this->include('pages/surat/eksternal/list_dibatalkan') ?>
-  <?= $this->include('pages/surat/eksternal/list_request_cancel') ?>
-</div>
+<?php if (in_array(session('user_department'), ['0000', '0006'])) { ?>
+  <div class="row">
+    <?= $this->include('pages/surat/eksternal/list_dibatalkan') ?>
+    <?= $this->include('pages/surat/eksternal/list_request_cancel') ?>
+  </div>
+<?php } ?>
 <?= $this->endSection() ?>
 <?= $this->section('script') ?>
 <script src="<?= base_url(''); ?>/assets/plugins/datatables/simple-datatables.js"></script>

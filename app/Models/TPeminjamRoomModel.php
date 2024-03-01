@@ -26,12 +26,16 @@ class TPeminjamRoomModel extends Model
             ->getResultArray();
     }
 
-    public function riwayatRuangan($startDate, $endDate, $status, $ruangan)
+    public function riwayatRuangan($startDate, $endDate, $status, $ruangan, $id, $department)
     {
+
         $query = $this->db->table('t_peminjam_room')
             ->whereNotIn('tpr_status', ['Dipakai', 'Menunggu'])
             ->join('t_meeting_room', 't_meeting_room.tmr_id = t_peminjam_room.tmr_id');
 
+        if (!in_array($department, ['0000', '0029', '0030'])) {
+            $query->where('tpr_user_id', $id);
+        }
         // Filter berdasarkan start_date
         if (!empty($startDate)) {
             $query->where('tpr_start_date >=', $startDate);
@@ -77,14 +81,24 @@ class TPeminjamRoomModel extends Model
             ->getResultArray();
     }
 
-    public function getAllPeminjamRoom()
+    public function getAllPeminjamRoom($id, $department)
     {
-        return $this->db->table('t_peminjam_room')
-            ->orderBy('tpr_id', 'DESC')
-            ->join('t_meeting_room', 't_meeting_room.tmr_id = t_peminjam_room.tmr_id')
-            ->where('tpr_is_active', 1)
-            ->get()
-            ->getResultArray();
+        if (in_array($department, ['0000', '0029', '0030'])) {
+            return $this->db->table('t_peminjam_room')
+                ->orderBy('tpr_id', 'DESC')
+                ->join('t_meeting_room', 't_meeting_room.tmr_id = t_peminjam_room.tmr_id')
+                ->where('tpr_is_active', 1)
+                ->get()
+                ->getResultArray();
+        } else {
+            return $this->db->table('t_peminjam_room')
+                ->orderBy('tpr_id', 'DESC')
+                ->where('tpr_user_id', $id)
+                ->join('t_meeting_room', 't_meeting_room.tmr_id = t_peminjam_room.tmr_id')
+                ->where('tpr_is_active', 1)
+                ->get()
+                ->getResultArray();
+        }
     }
 
     public function getCurrentDipakai()
@@ -100,14 +114,24 @@ class TPeminjamRoomModel extends Model
             ->getResultArray();
     }
 
-    public function getLaporanPeminjamRoom()
+    public function getLaporanPeminjamRoom($id, $department)
     {
-        return $this->db->table('t_peminjam_room')
-            ->orderBy('tpr_updated_at', 'DESC')
-            ->join('t_meeting_room', 't_meeting_room.tmr_id = t_peminjam_room.tmr_id')
-            ->where('tpr_is_active', 0)
-            ->get()
-            ->getResultArray();
+        if (in_array($department, ['0000', '0029', '0030'])) {
+            return $this->db->table('t_peminjam_room')
+                ->orderBy('tpr_updated_at', 'DESC')
+                ->join('t_meeting_room', 't_meeting_room.tmr_id = t_peminjam_room.tmr_id')
+                ->where('tpr_is_active', 0)
+                ->get()
+                ->getResultArray();
+        } else {
+            return $this->db->table('t_peminjam_room')
+                ->orderBy('tpr_updated_at', 'DESC')
+                ->where('tpr_user_id', $id)
+                ->join('t_meeting_room', 't_meeting_room.tmr_id = t_peminjam_room.tmr_id')
+                ->where('tpr_is_active', 0)
+                ->get()
+                ->getResultArray();
+        }
     }
 
     public function list_process($progress)
