@@ -6,6 +6,7 @@ use App\Controllers\BaseController;
 use App\Models\PCommonModel;
 use App\Models\TLogSuratEksternalModel;
 use App\Models\TSuratEksternalModel;
+use App\Models\TUserModel;
 
 class SuratEksternal extends BaseController
 {
@@ -15,25 +16,36 @@ class SuratEksternal extends BaseController
   protected $userID;
   protected $title;
   protected $route;
+  protected $department;
+  protected $tUser;
 
   public function __construct()
   {
     $this->tSuratEksternal = new TSuratEksternalModel();
     $this->tLogSuratEksternal = new TLogSuratEksternalModel();
     $this->tDepartment = new PCommonModel();
+    $this->tUser = new TUserModel();
     $this->userID = session()->get('user_id');
     $this->title = "Surat Eksternal";
     $this->route = "surat/eksternal";
+    $this->department = session()->get('user_department');;
   }
 
   public function index()
   {
-    $data = [
-      'title' => $this->title,
-      'data' => $this->tSuratEksternal->list(['0', '1']),
-      'req_cancel' => $this->tSuratEksternal->list(['3']),
-      'cancels' => $this->tSuratEksternal->list(['2']),
-    ];
+    if (in_array($this->department, ['0000', '0006'])) {
+      $data = [
+        'title' => $this->title,
+        'data' => $this->tSuratEksternal->list(['0', '1']),
+        'req_cancel' => $this->tSuratEksternal->list(['3']),
+        'cancels' => $this->tSuratEksternal->list(['2']),
+      ];
+    } else {
+      $data = [
+        'title' => $this->title,
+        'data' => $this->tSuratEksternal->listPeminjamUser(['0', '1'], $this->userID),
+      ];
+    }
     return view('pages/surat/eksternal/index', $data);
   }
 
@@ -141,6 +153,11 @@ class SuratEksternal extends BaseController
 
   public function detail($id)
   {
+    $user = $this->tUser->find($this->userID);
+    if (!in_array($user['tu_department_id'], ['0000', '0006'])) {
+      throw \CodeIgniter\Exceptions\PageNotFoundException::forPageNotFound();
+    }
+
     $data = [
       'title' => $this->title,
       'divisi' => $this->tDepartment->getAllDepartment(),

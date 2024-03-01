@@ -55,7 +55,9 @@
                       </a>
                       <div class="dropdown-menu dropdown-menu-end" aria-labelledby="dLabel11">
                         <a class="dropdown-item" href="<?= base_url('surat/internal/edit/' . $item['tsi_id']) ?>">Edit</a>
-                        <a class="dropdown-item" href="<?= base_url('surat/internal/detail/' . $item['tsi_id']) ?>">Detail</a>
+                        <?php if (in_array(session('user_department'), ['0000', '0006'])) { ?>
+                          <a class="dropdown-item" href="<?= base_url('surat/internal/detail/' . $item['tsi_id']) ?>">Detail</a>
+                        <?php } ?>
                         <?php if ($item['tsi_status'] == 0) { ?>
                           <div class="dropdown-divider"></div>
                           <form action="<?= base_url('surat/internal/delete/' . $item['tsi_id']) ?>" method="POST" id="formDelete">
@@ -68,15 +70,17 @@
                             </button>
                           </li>
                         <?php   } else if ($item['tsi_status'] == 1) { ?>
-                          <div class="dropdown-divider"></div>
-                          <li>
-                            <button type="button" onclick="konfirmasiBatal(<?= $item['tsi_id'] ?>)" class="dropdown-item text-danger">
-                              Batalkan
-                            </button>
-                          </li>
-                          <form action="<?= base_url('surat/internal/approve-cancel/' . $item['tsi_id']) ?>" method="POST" id="formCancel<?= $item['tsi_id'] ?>">
-                            <?= csrf_field() ?>
-                          </form>
+                          <?php if (in_array(session('user_department'), ['0000', '0006'])) { ?>
+                            <div class="dropdown-divider"></div>
+                            <li>
+                              <button type="button" onclick="konfirmasiBatal(<?= $item['tsi_id'] ?>)" class="dropdown-item text-danger">
+                                Batalkan
+                              </button>
+                            </li>
+                            <form action="<?= base_url('surat/internal/approve-cancel/' . $item['tsi_id']) ?>" method="POST" id="formCancel<?= $item['tsi_id'] ?>">
+                              <?= csrf_field() ?>
+                            </form>
+                          <?php } ?>
                         <?php } ?>
 
                       </div>
@@ -91,10 +95,12 @@
     </div>
   </div>
 </div>
-<div class="row">
-  <?= $this->include('pages/surat/internal/list_dibatalkan') ?>
-  <?= $this->include('pages/surat/internal/list_request_cancel') ?>
-</div>
+<?php if (in_array(session('user_department'), ['0000', '0006'])) { ?>
+  <div class="row">
+    <?= $this->include('pages/surat/internal/list_dibatalkan') ?>
+    <?= $this->include('pages/surat/internal/list_request_cancel') ?>
+  </div>
+<?php } ?>
 <?= $this->endSection() ?>
 <?= $this->section('script') ?>
 <script src="<?= base_url(''); ?>/assets/plugins/datatables/simple-datatables.js"></script>
@@ -135,7 +141,7 @@
   });
 </script>
 <script>
-  function konfirmasiBatal(id) {    
+  function konfirmasiBatal(id) {
     Swal.fire({
       title: 'Apakah anda yakin?',
       text: "Data ini akan dibatalkan",

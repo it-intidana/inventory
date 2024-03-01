@@ -22,6 +22,7 @@ class Surat extends BaseController
   protected $laporaninternal;
   protected $laporaneksternal;
   protected $userID;
+  protected $department;
   protected $title;
   protected $route;
 
@@ -33,6 +34,7 @@ class Surat extends BaseController
     $this->tLogSuratEksternal = new TLogSuratEksternalModel();
     $this->tDepartment = new PCommonModel();
     $this->userID = session()->get('user_id');
+    $this->department = session()->get('user_department');
     $this->title = "Surat";
     $this->laporaninternal = "Laporan Surat Internal";
     $this->laporaneksternal = "Laporan Surat Eksternal";
@@ -51,7 +53,7 @@ class Surat extends BaseController
   {
     $data = [
       'title' => $this->laporaninternal,
-      'data' => $this->tSuratInternal->lapor(['1', '2']),
+      'data' => $this->tSuratInternal->lapor(['1', '2'], $this->userID, $this->department),
     ];
     return view('pages/surat/laporanInternal', $data);
   }
@@ -60,76 +62,76 @@ class Surat extends BaseController
   {
     $data = [
       'title' => $this->laporaneksternal,
-      'data' => $this->tSuratEksternal->lapor(['1', '2']),
+      'data' => $this->tSuratEksternal->lapor(['1', '2'],  $this->userID, $this->department),
     ];
     return view('pages/surat/laporanEksternal', $data);
   }
 
   public function filterTanggal()
   {
-      try {
-          $startDate = $this->request->getVar('start_date');
-          $endDate = $this->request->getVar('end_date');
-          $status = $this->request->getVar('status');
-  
-          $convStart = date("Y-m-d", strtotime(str_replace('/', '-', $startDate)));
-          $convEnd = date("Y-m-d 23:59:59", strtotime(str_replace('/', '-', $endDate)));
-  
-          if ($convStart >= $convEnd) {
-              session()->setFlashdata('error', 'Tanggal akhir harus lebih besar dari tanggal mulai');
-              return redirect()->back();
-          }
-  
-          $suratInternals = $this->tSuratInternal->getSuratInternalByDateRange($convStart, $convEnd, $status);
-  
-          if (!$suratInternals) {
-              session()->setFlashdata('error', 'Laporan tidak ditemukan');
-              return redirect()->back();
-          }
-  
-          $data = [
-              'title' => $this->title,
-              'data' => $suratInternals,
-          ];
-          return view('pages/surat/laporanInternal', $data);
-      } catch (\Exception $e) {
-          session()->setFlashdata('error', $e->getMessage());
-          return redirect()->back();
+    try {
+      $startDate = $this->request->getVar('start_date');
+      $endDate = $this->request->getVar('end_date');
+      $status = $this->request->getVar('status');
+
+      $convStart = date("Y-m-d", strtotime(str_replace('/', '-', $startDate)));
+      $convEnd = date("Y-m-d 23:59:59", strtotime(str_replace('/', '-', $endDate)));
+
+      if ($convStart >= $convEnd) {
+        session()->setFlashdata('error', 'Tanggal akhir harus lebih besar dari tanggal mulai');
+        return redirect()->back();
       }
+
+      $suratInternals = $this->tSuratInternal->getSuratInternalByDateRange($convStart, $convEnd, $status,  $this->userID, $this->department);
+
+      if (!$suratInternals) {
+        session()->setFlashdata('error', 'Laporan tidak ditemukan');
+        return redirect()->back();
+      }
+
+      $data = [
+        'title' => $this->title,
+        'data' => $suratInternals,
+      ];
+      return view('pages/surat/laporanInternal', $data);
+    } catch (\Exception $e) {
+      session()->setFlashdata('error', $e->getMessage());
+      return redirect()->back();
+    }
   }
-  
+
   public function filterEksternal()
   {
     try {
-        $startDate = $this->request->getVar('start_date');
-        $endDate = $this->request->getVar('end_date');
-        $status = $this->request->getVar('status');
+      $startDate = $this->request->getVar('start_date');
+      $endDate = $this->request->getVar('end_date');
+      $status = $this->request->getVar('status');
 
-        $convStart = date("Y-m-d", strtotime(str_replace('/', '-', $startDate)));
-        $convEnd = date("Y-m-d 23:59:59", strtotime(str_replace('/', '-', $endDate)));
+      $convStart = date("Y-m-d", strtotime(str_replace('/', '-', $startDate)));
+      $convEnd = date("Y-m-d 23:59:59", strtotime(str_replace('/', '-', $endDate)));
 
-        if ($convStart >= $convEnd) {
-            session()->setFlashdata('error', 'Tanggal akhir harus lebih besar dari tanggal mulai');
-            return redirect()->back();
-        }
-
-        $suratEksternals = $this->tSuratEksternal->getSuratEksternalByDateRange($convStart, $convEnd, $status);
-
-        if (!$suratEksternals) {
-            session()->setFlashdata('error', 'Laporan tidak ditemukan');
-            return redirect()->back();
-        }
-
-        $data = [
-            'title' => $this->title,
-            'data' => $suratEksternals,
-        ];
-        return view('pages/surat/laporanEksternal', $data);
-    } catch (\Exception $e) {
-        session()->setFlashdata('error', $e->getMessage());
+      if ($convStart >= $convEnd) {
+        session()->setFlashdata('error', 'Tanggal akhir harus lebih besar dari tanggal mulai');
         return redirect()->back();
+      }
+
+      $suratEksternals = $this->tSuratEksternal->getSuratEksternalByDateRange($convStart, $convEnd, $status, $this->userID, $this->department);
+
+      if (!$suratEksternals) {
+        session()->setFlashdata('error', 'Laporan tidak ditemukan');
+        return redirect()->back();
+      }
+
+      $data = [
+        'title' => $this->title,
+        'data' => $suratEksternals,
+      ];
+      return view('pages/surat/laporanEksternal', $data);
+    } catch (\Exception $e) {
+      session()->setFlashdata('error', $e->getMessage());
+      return redirect()->back();
     }
-}
+  }
   public function request()
   {
     $data = [
@@ -184,6 +186,7 @@ class Surat extends BaseController
           'tsi_divisi' => $this->request->getVar('divisi'),
           'tsi_perihal' => $this->request->getVar('perihal'),
           'tsi_status' => 0,
+          'tsi_user_id' => $this->userID,
         ];
 
         $tsiID = $this->tSuratInternal->insert($data);
@@ -209,6 +212,7 @@ class Surat extends BaseController
           'tse_divisi' => $this->request->getVar('divisi'),
           'tse_perihal' => $this->request->getVar('perihal'),
           'tse_status' => 0,
+          'tse_user_id' => $this->userID,
         ];
 
         $tseID = $this->tSuratEksternal->insert($data);
