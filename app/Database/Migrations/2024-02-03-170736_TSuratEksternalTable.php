@@ -40,6 +40,10 @@ class TSuratEksternalTable extends Migration
                 'type' => 'datetime',
                 'default' => new RawSql('CURRENT_TIMESTAMP'),
             ],
+            'tse_user_id' => [
+                'type' => 'bigint',
+                'constraint' => 20,
+            ],
             'tse_created_at' => [
                 'type' => 'datetime',
                 'default' => new RawSql('CURRENT_TIMESTAMP'),
