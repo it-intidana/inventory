@@ -159,7 +159,7 @@ class MeetingRoom extends BaseController
 
         $db->transCommit(); // Commit transaction
         session()->setFlashdata('message', 'Berhasil melakukan request booking mobil');
-        return redirect()->to(base_url($this->route));
+        return redirect()->to(base_url('room/list'));
       } else {
         $db->transRollback(); // rollback data
         session()->setFlashdata('error', 'Ruangan tidak tersedia untuk rentang waktu yang dipilih.');
@@ -422,7 +422,7 @@ class MeetingRoom extends BaseController
   public function formApproval($id)
   {
     $user = $this->tUser->find($this->userID);
-    
+
     if (!in_array($user['tu_department_id'], ['0000', '0029', '0030'])) {
       throw \CodeIgniter\Exceptions\PageNotFoundException::forPageNotFound();
     }
@@ -516,7 +516,7 @@ class MeetingRoom extends BaseController
   public function konfirmasiSelesaiRoom()
   {
     $user = $this->tUser->find($this->userID);
-    
+
     if (!in_array($user['tu_department_id'], ['0000', '0029', '0030'])) {
       throw \CodeIgniter\Exceptions\PageNotFoundException::forPageNotFound();
     }
@@ -531,7 +531,7 @@ class MeetingRoom extends BaseController
   public function formKonfirmasiSelesai($id)
   {
     $user = $this->tUser->find($this->userID);
-    
+
     if (!in_array($user['tu_department_id'], ['0000', '0029', '0030'])) {
       throw \CodeIgniter\Exceptions\PageNotFoundException::forPageNotFound();
     }

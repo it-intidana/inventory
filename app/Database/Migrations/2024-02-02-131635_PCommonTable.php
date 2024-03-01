@@ -31,7 +31,7 @@ class PCommonTable extends Migration
                 'default' => new RawSql('CURRENT_TIMESTAMP'),
             ],
         ]);
-        $this->forge->addPrimaryKey('pc_fieldnm');
+        $this->forge->addPrimaryKey('pc_fieldcd');
         $this->forge->createTable('p_common');
     }
 

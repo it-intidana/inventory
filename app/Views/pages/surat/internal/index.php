@@ -60,12 +60,12 @@
                         <?php } ?>
                         <?php if ($item['tsi_status'] == 0) { ?>
                           <div class="dropdown-divider"></div>
-                          <form action="<?= base_url('surat/internal/delete/' . $item['tsi_id']) ?>" method="POST" id="formDelete">
+                          <form action="<?= base_url('surat/internal/delete/' . $item['tsi_id']) ?>" method="POST" id="formDelete<?= $item['tsi_id'] ?>">
                             <?= csrf_field() ?>
                             <input type="hidden" name="_method" value="DELETE">
                           </form>
                           <li>
-                            <button type="button" id="delete-btn" class="dropdown-item text-danger">
+                            <button type="button"onclick="konfirmasiHapus(<?= $item['tsi_id'] ?>)" class="dropdown-item text-danger">
                               Hapus Data
                             </button>
                           </li>
@@ -119,26 +119,21 @@
   })
 </script>
 <script>
-  $('#delete-btn').click(function(event) {
-    event.preventDefault();
-
-    var form = $('#formDelete');
-    var url = form.attr('action');
-
+  function konfirmasiHapus(id) {
     Swal.fire({
-      title: 'Are you sure?',
-      text: "You won't be able to revert this!",
+      title: 'Apakah anda yakin?',
+      text: "Data ini akan dihapus",
       icon: 'warning',
       showCancelButton: true,
       confirmButtonColor: '#3085d6',
       cancelButtonColor: '#d33',
-      confirmButtonText: 'Yes, delete it!'
+      confirmButtonText: 'Ya'
     }).then((result) => {
       if (result.isConfirmed) {
-        form.submit();
+        $('#formDelete' + id).submit();
       }
     });
-  });
+  }
 </script>
 <script>
   function konfirmasiBatal(id) {

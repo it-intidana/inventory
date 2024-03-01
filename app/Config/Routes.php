@@ -71,13 +71,51 @@ $routes->group('rekonsiliasi', ['filter' => 'auth'], function ($routes) {
 // master
 $routes->get('user', 'Master\User::index', ['filter' => 'auth']);
 $routes->group('user', ['filter' => 'auth'], function ($routes) {
-	$routes->get('register', 'Master\User::register',);
+	$routes->get('register', 'Master\User::register', );
+	$routes->get('permission', 'Master\User::permission');
 	$routes->post('register/save', 'Master\User::save');
+	$routes->get('akses/(:segment)', 'Master\User::akses/$1');
 	$routes->get('edit/(:segment)', 'Master\User::edit/$1');
 	$routes->get('profile/(:segment)', 'Master\User::profile/$1');
 	$routes->post('update/(:segment)', 'Master\User::update/$1');
 	$routes->post('updateProfile/(:num)', 'Master\User::updateProfile/$1');
+	$routes->get('beriAkses/(:segment)', 'Master\User::beriAkses/$1');
+	$routes->post('addAkses/(:segment)', 'Master\User::addAkses/$1');
+	$routes->get('getAkses/(:segment)', 'Master\User::getAkses/$1');
+	$routes->get('getAllAkses', 'Master\User::getAllAkses');
+	$routes->get('getAksesUser/(:segment)', 'Master\User::getAksesUser/$1');
+	$routes->get('ubahAkses/(:segment)', 'Master\User::ubahAkses/$1');
+	$routes->post('updateAkses/(:segment)', 'Master\User::updateAkses/$1');
+	$routes->get('deleteAkses/(:segment)', 'Master\User::deleteAkses/$1');
+	$routes->post('deleteAkses/(:segment)', 'Master\User::deleteAkses/$1');
 });
+
+$routes->get('menu', 'Master\Menu::index');
+$routes->get('add', 'Master\Menu::add');
+$routes->get('update/(:segment)', 'Master\Menu::update/$1');
+$routes->post('addMenu', 'Master\Menu::addMenu');
+$routes->post('updateMenu/(:segment)', 'Master\Menu::updateMenu/$1');
+$routes->get('allMenu', 'Master\Menu::getAllMenu');
+$routes->get('delete/(:segment)', 'Master\Menu::deleteMenu/$1');
+$routes->post('delete/(:segment)', 'Master\Menu::deleteMenu/$1');
+$routes->get('addDepartment', 'Master\Menu::addDepartmentMenu');
+$routes->post('addDepartLevel', 'Master\Menu::addDepartLevel');
+$routes->get('updateDepartment/(:segment)', 'Master\Menu::updateDepartmentMenu/$1');
+$routes->post('updateDepartLevel/(:segment)', 'Master\Menu::updateDepartLevel/$1');
+$routes->get('deleteDepart/(:segment)', 'Master\Menu::deleteDepartLevel/$1');
+$routes->post('deleteDepart/(:segment)', 'Master\Menu::deleteDepartLevel/$1');
+
+$routes->post('addSubMenu/(:segment)', 'Master\SubMenu::addSubMenu/$1');
+$routes->post('updateSubMenu/(:segment)', 'Master\SubMenu::updateSubMenu/$1');
+$routes->get('submenu/(:segment)', 'Master\SubMenu::index/$1');
+$routes->get('updateSub/(:segment)', 'Master\SubMenu::updateSub/$1');
+$routes->get('allSubMenu', 'Master\SubMenu::getAllSubMenu');
+$routes->get('getSubMenu/(:segment)', 'Master\SubMenu::getSubMenu/$1');
+$routes->get('getMenuId/(:segment)', 'Master\SubMenu::getMenuId/$1');
+$routes->get('deleteSubMenu/(:segment)', 'Master\SubMenu::deleteSubMenu/$1');
+$routes->post('deleteSubMenu/(:segment)', 'Master\SubMenu::deleteSubMenu/$1');
+$routes->get('getDepartMenu/(:segment)/(:segment)', 'Master\User::getDepartmentLevel/$1/$2');
+
 
 $routes->get('mobil', 'Master\Mobil::index', ['filter' => 'auth']);
 $routes->group('mobil', ['filter' => 'auth'], function ($routes) {
@@ -122,7 +160,6 @@ $routes->group('pengembalian-mobil', ['filter' => 'auth'], function ($routes) {
 	$routes->post('save/(:segment)', 'Booking\Mobil\PengembalianMobil::approval_pengembalian/$1');
 });
 
-
 $routes->get('surat', 'Surat\Surat::index', ['filter' => 'auth']);
 $routes->group('surat', ['filter' => 'auth'], function ($routes) {
 	$routes->get('request', 'Surat\Surat::request');
@@ -154,7 +191,6 @@ $routes->group('surat/eksternal', ['filter' => 'auth'], function ($routes) {
 	$routes->post('approve-cancel/(:segment)', 'Surat\SuratEksternal::approvalCancel/$1');
 });
 
-
 $routes->get('room', 'Master\MeetingRoom::index', ['filter' => 'auth']);
 $routes->group('room', ['filter' => 'auth'], function ($routes) {
 	$routes->get('create', 'Master\MeetingRoom::create');
@@ -181,6 +217,7 @@ $routes->group('room', ['filter' => 'auth'], function ($routes) {
 	$routes->get('laporan-peminjaman', 'Booking\MeetingRoom::laporanPeminjaman');
 	$routes->post('find', 'Booking\MeetingRoom::riwayatFind');
 });
+
 
 
 
