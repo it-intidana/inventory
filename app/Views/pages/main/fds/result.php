@@ -40,7 +40,7 @@
                   <td><?= $item['ttr_user_id'] ?></td>
                   <td><?= $item['ttr_tujuan'] ?></td>
                   <td><?= $item['ttr_nama_pelanggan'] ?></td>
-                  <td><?= number_format($item['ttr_harga_pokok'], 0) ?></td>
+                  <td><?= number_format($item['total_harga_pokok'], 0) ?></td>
                   <td><?= date('d/m/Y H:i:s', strtotime($item['ttr_tgl_eksekusi'])) ?></td>
                   <td><?= $item['ttr_status'] ?></td>
                 </tr>
@@ -87,7 +87,7 @@
                   <td><?= $item['ttr_user_id'] ?></td>
                   <td><?= $item['ttr_tujuan'] ?></td>
                   <td><?= $item['ttr_nama_pelanggan'] ?></td>
-                  <td><?= number_format($item['ttr_harga_pokok'], 0) ?></td>
+                  <td><?= number_format($item['total_harga_pokok'], 0) ?></td>
                   <td><?= date('d/m/Y H:i:s', strtotime($item['ttr_tgl_eksekusi'])) ?></td>
                   <td><?= $item['ttr_status'] ?></td>
                 </tr>
@@ -134,7 +134,7 @@
                   <td><?= $item['ttr_user_id'] ?></td>
                   <td><?= $item['ttr_tujuan'] ?></td>
                   <td><?= $item['ttr_nama_pelanggan'] ?></td>
-                  <td><?= number_format($item['ttr_harga_pokok'], 0) ?></td>
+                  <td><?= number_format($item['total_harga_pokok'], 0) ?></td>
                   <td><?= date('d/m/Y H:i:s', strtotime($item['ttr_tgl_eksekusi'])) ?></td>
                   <td><?= $item['ttr_status'] ?></td>
                 </tr>
@@ -181,7 +181,7 @@
                   <td><?= $item['ttr_user_id'] ?></td>
                   <td><?= $item['ttr_tujuan'] ?></td>
                   <td><?= $item['ttr_nama_pelanggan'] ?></td>
-                  <td><?= number_format($item['ttr_harga_pokok'], 0) ?></td>
+                  <td><?= number_format($item['total_harga_pokok'], 0) ?></td>
                   <td><?= date('d/m/Y H:i:s', strtotime($item['ttr_tgl_eksekusi'])) ?></td>
                   <td><?= $item['ttr_status'] ?></td>
                 </tr>
