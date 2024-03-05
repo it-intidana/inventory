@@ -44,7 +44,7 @@ class MSubMenuModel extends Model
         // Jika tidak ada submenu yang terkait dengan menu tersebut, tambahkan opsi "Tidak ada Submenu"
         if (empty($subMenus)) {
             $subMenus[] = [
-                'ms_id' => 8, // ms_id untuk "Tidak ada Submenu"
+                'ms_id' => 24, // ms_id untuk "Tidak ada Submenu"
                 'ms_name' => 'Tidak ada Submenu',
                 'ms_url' => '',
                 'ms_menu_id' => $id
@@ -62,4 +62,10 @@ class MSubMenuModel extends Model
             ->select('ms_id, ms_name, ms_url, ms_menu_id')
             ->get()->getResultArray();
     }
+
+    public function deleteSubMenuByMenuId($menuId)
+{
+    $this->db->table('m_sub_menu')->where('ms_menu_id', $menuId)->delete();
+}
+
 }

@@ -44,6 +44,15 @@ class MMenuModel extends Model
             ->get()->getResultArray();
     }    
 
+    public function getAllModule()
+{
+    return $this->db->table('m_menu')
+        ->select('m_module_id')
+        ->distinct()
+        ->get()->getResultArray();
+}
+
+
     public function getSubMenuByMenuId($id)
     {
         return $this->db->table('m_sub_menu')

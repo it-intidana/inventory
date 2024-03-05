@@ -14,18 +14,23 @@ use CodeIgniter\API\ResponseTrait;
 class Menu extends BaseController
 {
   use ResponseTrait;
-
   protected $tUser;
+
   protected $mMenu;
+
   protected $tPermission;
+
   protected $department;
+
   protected $pCommon;
+
   protected $msMenu;
+
   protected $submenu;
+
   protected $title;
+
   protected $role;
-  protected $route;
-  protected $tu_level;
 
   public function __construct()
   {
@@ -39,7 +44,7 @@ class Menu extends BaseController
     $this->submenu = "Submenu";
     $this->route = "menu";
     $this->role = session()->get('user_department');
-    $this->tu_level = session()->get('tu_level');
+    // $this->tu_level = session()->get('tu_level');
   }
 
   public function index()
@@ -59,6 +64,7 @@ class Menu extends BaseController
     $data = [
       'title' => $this->title,
       'submenu' => $this->submenu,
+      'module' => $this->mMenu->getAllModule(),
     ];
     return view('pages/master/menu/addMenu', $data);
   }
@@ -68,20 +74,17 @@ class Menu extends BaseController
     $m_name = $this->request->getPost('m_name');
     $m_url = $this->request->getPost('m_url');
     $m_icon = $this->request->getPost('m_icon');
-    $cabang = $this->request->getPost('cabang');
+    $m_module_id = $this->request->getPost('m_module_id');
 
     $this->mMenu->insert([
       'm_name' => $m_name,
       'm_url' => $m_url,
       'm_icon' => $m_icon,
+      'm_module_id' => $m_module_id,
     ]);
 
     $menu = $this->mMenu->where('m_name', $m_name)->first();
-    $menu_id = $menu['m_id'];
 
-    if ($cabang == 'iya') {
-      return redirect()->to('submenu/' . $menu_id);
-    }
     session()->setFlashdata('message', 'Berhasil menambahkan menu');
     return redirect()->to('menu');
   }
@@ -93,6 +96,7 @@ class Menu extends BaseController
       'menu' => $this->mMenu->find($id),
       'msMenu' => $this->msMenu->where('ms_menu_id', $id)->findAll(),
       'submenu' => $this->submenu,
+      'module' => $this->mMenu->getAllModule(),
     ];
     return view('pages/master/menu/updateMenu', $data);
   }
@@ -102,20 +106,18 @@ class Menu extends BaseController
     $m_name = $this->request->getPost('m_name');
     $m_url = $this->request->getPost('m_url');
     $m_icon = $this->request->getPost('m_icon');
-    $cabang = $this->request->getPost('cabang');
+    $m_module_id = $this->request->getPost('m_module_id');
 
     $data = [
       'm_name' => $m_name,
       'm_url' => $m_url,
       'm_icon' => $m_icon,
+      'm_module_id' => $m_module_id,
     ];
 
     $this->mMenu->update($id, $data);
 
-    if ($cabang == 'iya') {
-      return redirect()->to('submenu/' . $id);
-    }
-    session()->setFlashdata('message', 'Berhasil mengubah data menu');
+    session()->setFlashdata('message', 'Berhasil mengupdate menu');
     return redirect()->to('update/' . $id);
   }
 
@@ -132,12 +134,16 @@ class Menu extends BaseController
   }
 
   public function deleteMenu($id)
-  {
+{
+    // Hapus submenu terlebih dahulu
+    $this->msMenu->deleteSubMenuByMenuId($id);
+
+    // Hapus menu
     $this->mMenu->delete($id);
-    $this->msMenu->where('ms_menu_id', $id)->delete();
+
     session()->setFlashdata('message', 'Berhasil menghapus menu');
     return redirect()->to('menu');
-  }
+}
 
   public function addDepartmentMenu()
   {
@@ -146,7 +152,7 @@ class Menu extends BaseController
       'submenu' => $this->submenu,
       'department' => $this->department,
       'divisi' => $this->pCommon->getAllDepartment(),
-      'level' => $this->pCommon->getAllLevel(),
+      // 'level' => $this->pCommon->getAllLevel(),
     ];
     return view('pages/master/menu/addDepartment', $data);
   }
@@ -263,7 +269,7 @@ class Menu extends BaseController
     $data = [
       'title' => $this->title,
       'divisi' => $this->pCommon->getAllDepartment(),
-      'level' => $this->pCommon->getAllLevel(),
+      // 'level' => $this->pCommon->getAllLevel(),
       'permission' => $this->tPermission->find($id),
     ];
     return view('pages/master/menu/updateDepartment', $data);
@@ -284,9 +290,13 @@ class Menu extends BaseController
   }
 
   public function deleteDepartLevel($id)
-  {
-    $this->tPermission->delete($id);
-    return redirect()->to('user/permission');
-  }
+{
+  $tp_department_id = $this->tPermission->where('tp_id', $id)->first()['tp_department_id'];
+  $this->tPermission->where('tp_department_id', $tp_department_id)->delete();
+
+  session()->setFlashdata('message', 'Berhasil menghapus akses department');
+  return redirect()->to('user/permission');
+}
+
 
 }

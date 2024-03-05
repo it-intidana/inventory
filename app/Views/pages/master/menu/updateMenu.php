@@ -31,16 +31,6 @@
                     placeholder="Masukkan Menu Url">
                 </div>
               </div>
-              <div class="mb-3 row">
-                <label for="m_url" class="col-sm-3 col-form-label text-end">Tambah Submenu?</label>
-                <div class="col-sm-8">
-                  <select class="form-select" name="cabang" id="cabang">
-                    <option disabled selected>-PILIH-</option>
-                      <option value="iya">IYA</option>                    
-                      <option value="tidak">TIDAK</option>
-                  </select> 
-                </div>
-              </div>     
             </div>
             <div class="col-lg-6 mt-4">
               <div class="mb-3 row">
@@ -50,15 +40,32 @@
                     placeholder="Masukkan Menu Icon">
                 </div>
               </div>
-
+              <div class="mb-3 row">
+                <label for="m_icon" class="col-sm-3 col-form-label text-end">Menu Module</label>
+                <div class="col-sm-8">
+                <select class="form-control" id="m_module_id" name="m_module_id">
+    <?php foreach ($module as $moduleId): ?>
+        <option value="<?= $moduleId['m_module_id'] ?>" <?= ($menu['m_module_id'] == $moduleId['m_module_id']) ? 'selected' : '' ?>>
+            <?= $moduleId['m_module_id'] ?>
+        </option>
+    <?php endforeach; ?>
+</select>
+                 
+                </div>
+              </div>
             </div>
           </div>
         </div>
       </div>
       <div class="col-sm-12 text-end">
-        <button class="btn btn-primary px-4">Simpan</button>
+        <button class="btn btn-primary px-4">Update Menu</button>
       </div>
   </form>
+  <form action="<?= base_url('submenu/' . $menu['m_id']) ?>" method="GET">
+    <div class="col-sm-6 text-start">
+      <button class="btn btn-info px-4" type="submit">Tambah Submenu</button>
+  </form>
+</div>
 </div>
 </div>
 
@@ -66,7 +73,9 @@
   <div class="col-12">
     <div class="card">
       <div class="card-header">
-        <h4 class="card-title">List <?= $title ?></h4>
+        <h4 class="card-title">List
+          <?= $title ?>
+        </h4>
       </div>
       <div class="card-body">
         <div class="table-responsive">
@@ -75,7 +84,7 @@
               <tr>
                 <th>No</th>
                 <th>Nama Submenu</th>
-                <th>Url Submenu</th>                
+                <th>Url Submenu</th>
                 <th>Aksi</th>
               </tr>
             </thead>
@@ -83,13 +92,25 @@
               <?php $no = 1;
               foreach ($msMenu as $item) { ?>
                 <tr>
-                  <td><?= $no++ ?></td>
-                  <td><?= $item['ms_name'] ?></td>
-                  <td><?= $item['ms_url'] ?></td>                                
                   <td>
-                  <a href="<?= base_url('updateSub/' . $item['ms_id']) ?>" class="btn btn-sm btn-warning">Update Submenu</a>
-                  <a href="<?= base_url('deleteSubMenu/' . $item['ms_id']) ?>" class="btn btn-sm btn-danger">Hapus Submenu</a>
-                </td>
+                    <?= $no++ ?>
+                  </td>
+                  <td>
+                    <?= $item['ms_name'] ?>
+                  </td>
+                  <td>
+                    <?= $item['ms_url'] ?>
+                  </td>
+                  <td>
+                    <a href="<?= base_url('updateSub/' . $item['ms_id']) ?>" class="btn btn-sm btn-warning">Update
+                      Submenu</a>
+                    <button class="btn btn-sm btn-danger" onclick="konfirmasiHapus(<?= $item['ms_id'] ?>)">Hapus
+                      Submenu</button>
+                    <form id="formDelete<?= $item['ms_id'] ?>" action="<?= base_url('deleteSubMenu/' . $item['ms_id']) ?>"
+                      method="GET" method="POST">
+                      <input type="hidden" name="_method" value="DELETE">
+                    </form>
+                  </td>
                 </tr>
               <?php } ?>
             </tbody>
@@ -100,4 +121,23 @@
   </div>
 </div>
 
+<?= $this->endSection() ?>
+<?= $this->section('script') ?>
+<script>
+  function konfirmasiHapus(id) {
+    Swal.fire({
+      title: 'Apakah anda yakin?',
+      text: "Data ini akan dihapus",
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonColor: '#3085d6',
+      cancelButtonColor: '#d33',
+      confirmButtonText: 'Ya, dihapus'
+    }).then((result) => {
+      if (result.isConfirmed) {
+        $('#formDelete' + id).submit();
+      }
+    });
+  }
+</script>
 <?= $this->endSection() ?>
