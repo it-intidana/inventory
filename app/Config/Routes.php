@@ -117,7 +117,106 @@ $routes->post('deleteSubMenu/(:segment)', 'Master\SubMenu::deleteSubMenu/$1');
 $routes->get('getDepartMenu/(:segment)/(:segment)', 'Master\User::getDepartmentLevel/$1/$2');
 $routes->get('getSub/(:segment)', 'Master\User::getSub/$1');
 
+$routes->get('mobil', 'Master\Mobil::index', ['filter' => 'auth']);
+$routes->group('mobil', ['filter' => 'auth'], function ($routes) {
+	$routes->get('create', 'Master\Mobil::create',);
+	$routes->post('save', 'Master\Mobil::save');
+	$routes->get('edit/(:segment)', 'Master\Mobil::edit/$1');
+	$routes->get('detail/(:segment)', 'Master\Mobil::detail/$1');
+	$routes->post('update/(:segment)', 'Master\Mobil::update/$1');
+	$routes->delete('delete/(:num)', 'Master\Mobil::delete/$1');
+});
 
+$routes->get('booking-mobil', 'Booking\Mobil\BookingMobil::index', ['filter' => 'auth']);
+$routes->group('booking-mobil', ['filter' => 'auth'], function ($routes) {
+	$routes->post('save', 'Booking\Mobil\BookingMobil::save');
+	$routes->get('find-form', 'Booking\Mobil\BookingMobil::findForm');
+	$routes->post('find-available', 'Booking\Mobil\BookingMobil::findAvailable');
+	$routes->post('request/(:segment)', 'Booking\Mobil\BookingMobil::request/$1');
+	$routes->get('detail/(:segment)', 'Booking\Mobil\BookingMobil::detail/$1');
+	$routes->get('list', 'Booking\Mobil\BookingMobil::booked_list');
+	$routes->get('find/(:segment)', 'Booking\Mobil\BookingMobil::getBookedTimeRanges/$1');
+	$routes->post('save/(:segment)', 'Booking\Mobil\BookingMobil::save/$1');
+	$routes->put('update/(:segment)', 'Booking\Mobil\BookingMobil::update/$1');
+});
+
+$routes->get('approval-mobil', 'Booking\Mobil\ApprovalBookingMobil::index', ['filter' => 'auth']);
+$routes->group('approval-mobil', ['filter' => 'auth'], function ($routes) {
+	$routes->get('form/(:segment)', 'Booking\Mobil\ApprovalBookingMobil::create/$1');
+	$routes->post('save/(:segment)', 'Booking\Mobil\ApprovalBookingMobil::approval_booking/$1');
+});
+
+$routes->get('pengembalian-mobil', 'Booking\Mobil\PengembalianMobil::index', ['filter' => 'auth']);
+$routes->group('pengembalian-mobil', ['filter' => 'auth'], function ($routes) {
+	$routes->get('form/(:segment)', 'Booking\Mobil\PengembalianMobil::create/$1');
+	$routes->post('save/(:segment)', 'Booking\Mobil\PengembalianMobil::approval_pengembalian/$1');
+});
+
+$routes->get('mobil/history', 'Booking\Mobil\RiwayatPeminjamanMobil::index', ['filter' => 'auth']);
+$routes->post('mobil/find', 'Booking\Mobil\RiwayatPeminjamanMobil::riwayatFind', ['filter' => 'auth']);
+
+$routes->group('pengembalian-mobil', ['filter' => 'auth'], function ($routes) {
+	$routes->get('form/(:segment)', 'Booking\Mobil\PengembalianMobil::create/$1');
+	$routes->post('save/(:segment)', 'Booking\Mobil\PengembalianMobil::approval_pengembalian/$1');
+});
+
+$routes->get('surat', 'Surat\Surat::index', ['filter' => 'auth']);
+$routes->group('surat', ['filter' => 'auth'], function ($routes) {
+	$routes->get('request', 'Surat\Surat::request');
+	$routes->get('laporanInternal', 'Surat\Surat::laporanInternal');
+	$routes->get('laporanEksternal', 'Surat\Surat::laporanEksternal');
+	$routes->post('request/save/', 'Surat\Surat::save');
+});
+
+$routes->get('surat/internal', 'Surat\SuratInternal::index', ['filter' => 'auth']);
+$routes->group('surat/internal', ['filter' => 'auth'], function ($routes) {
+	$routes->get('edit/(:segment)', 'Surat\SuratInternal::edit/$1');
+	$routes->post('update/(:segment)', 'Surat\SuratInternal::update/$1');
+	$routes->get('detail/(:segment)', 'Surat\SuratInternal::detail/$1');
+	$routes->post('approve/(:segment)', 'Surat\SuratInternal::approval/$1');
+	$routes->delete('delete/(:num)', 'Surat\SuratInternal::delete/$1');
+	$routes->post('approve-cancel/(:segment)', 'Surat\SuratInternal::approvalCancel/$1');
+});
+
+$routes->post('internal/find', 'Surat\Surat::filterTanggal',  ['filter' => 'auth']);
+$routes->post('eksternal/find', 'Surat\Surat::filterEksternal', ['filter' => 'auth']);
+
+$routes->get('surat/eksternal', 'Surat\SuratEksternal::index', ['filter' => 'auth']);
+$routes->group('surat/eksternal', ['filter' => 'auth'], function ($routes) {
+	$routes->get('edit/(:segment)', 'Surat\SuratEksternal::edit/$1');
+	$routes->post('update/(:segment)', 'Surat\SuratEksternal::update/$1');
+	$routes->get('detail/(:segment)', 'Surat\SuratEksternal::detail/$1');
+	$routes->post('approve/(:segment)', 'Surat\SuratEksternal::approval/$1');
+	$routes->delete('delete/(:num)', 'Surat\SuratEksternal::delete/$1');
+	$routes->post('approve-cancel/(:segment)', 'Surat\SuratEksternal::approvalCancel/$1');
+});
+
+$routes->get('room', 'Master\MeetingRoom::index', ['filter' => 'auth']);
+$routes->group('room', ['filter' => 'auth'], function ($routes) {
+	$routes->get('create', 'Master\MeetingRoom::create');
+	$routes->post('save', 'Master\MeetingRoom::save');
+	$routes->get('edit/(:segment)', 'Master\MeetingRoom::edit/$1');
+	$routes->post('update/(:segment)', 'Master\MeetingRoom::update/$1');
+	$routes->delete('delete/(:num)', 'Master\MeetingRoom::delete/$1');
+});
+
+$routes->get('room/meeting', 'Booking\MeetingRoom::index', ['filter' => 'auth']);
+$routes->group('room', ['filter' => 'auth'], function ($routes) {
+	$routes->post('request/save/(:segment)', 'Booking\MeetingRoom::storeRequest/$1');
+	$routes->get('request/(:segment)', 'Booking\MeetingRoom::request/$1');
+	$routes->get('detail/(:segment)', 'Booking\MeetingRoom::detail/$1');
+	$routes->post('update/(:segment)', 'Booking\MeetingRoom::update/$1');
+	$routes->post('update-request/(:segment)', 'Booking\MeetingRoom::updateRequest/$1');
+	$routes->get('list', 'Booking\MeetingRoom::listPeminjaman');
+	$routes->get('approval', 'Booking\MeetingRoom::approvalPeminjaman');
+	$routes->get('approval-form/(:segment)', 'Booking\MeetingRoom::formApproval/$1');
+	$routes->post('approval-save/(:segment)', 'Booking\MeetingRoom::approvalBooking/$1');
+	$routes->get('konfirmasi-selesai', 'Booking\MeetingRoom::konfirmasiSelesaiRoom');
+	$routes->get('selesai-form/(:segment)', 'Booking\MeetingRoom::formKonfirmasiSelesai/$1');
+	$routes->post('selesai-save/(:segment)', 'Booking\MeetingRoom::approvalSelesai/$1');
+	$routes->get('laporan-peminjaman', 'Booking\MeetingRoom::laporanPeminjaman');
+	$routes->post('find', 'Booking\MeetingRoom::riwayatFind');
+});
 /*
  * --------------------------------------------------------------------
  * Additional Routing
