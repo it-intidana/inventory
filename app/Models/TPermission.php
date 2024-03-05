@@ -67,6 +67,17 @@ class TPermission extends Model
             ->get()->getResultArray();
     }
 
+    public function getSubmenu($department_id)
+    {
+        return $this->db->table('t_permission')
+            ->join('m_menu AS menu', 'menu.m_id = t_permission.tp_menu_id')
+            ->join('m_sub_menu AS submenu', 'submenu.ms_id = t_permission.tp_submenu_id')            
+            ->where([
+                't_permission.tp_department_id' => $department_id
+            ])
+            ->get()->getResultArray();
+    }
+
     public function getSubMenuIdDepartment($id, $department_id)
     {
         return $this->db->table('t_permission')

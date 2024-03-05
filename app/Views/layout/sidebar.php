@@ -87,7 +87,7 @@
             <?php } ?>
           <?php } else {
             $menus = $tPermission->getUserMenu($user_department);
-            $subMenus = $tPermission->getsubsub($user_department);
+            $subMenus = $tPermission->getSubmenu($user_department);
           ?>
             <?php
             // Define the desired order of module IDs
@@ -117,7 +117,7 @@
               <?php if (in_array($uMenu['m_id'], array_column($subMenus, 'ms_menu_id'))) {  ?>
                 <li class="nav-item">
                   <a class="nav-link" href="#<?= $uMenu['m_name'] ?>" data-bs-toggle="collapse" role="button" aria-expanded="false" aria-controls="<?= $uMenu['m_name'] ?>">
-                    <i class="<?= $uMenu['m_icon'] ?>"></i>
+                    <i class="<?= $uMenu['m_icon'] ?> menu-icon"></i>
                     <span><?= $uMenu['m_name']; ?></span>
                   </a>
                   <div class="collapse" id="<?= $uMenu['m_name'] ?>">
