@@ -3,6 +3,7 @@
 namespace App\Database\Migrations;
 
 use CodeIgniter\Database\Migration;
+use CodeIgniter\Database\RawSql;
 
 class MMenu extends Migration
 {
@@ -26,13 +27,17 @@ class MMenu extends Migration
                 'type' => 'varchar',
                 'constraint' => 255,
             ],
+            'm_module_id' => [
+                'type' => 'varchar',
+                'constraint' => 255,
+            ],
             'created_at' => [
-                'type' => 'datetime',
-                'default' => date('Y-m-d H:i:s')
+                'type' => 'timestamp',
+                'default' => new RawSql('CURRENT_TIMESTAMP')
             ],
             'updated_at' => [
-                'type' => 'datetime',
-                'default' => date('Y-m-d H:i:s')
+                'type' => 'timestamp',
+                'default' => new RawSql('CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP'),
             ],
         ]);
         $this->forge->addPrimaryKey('m_id');

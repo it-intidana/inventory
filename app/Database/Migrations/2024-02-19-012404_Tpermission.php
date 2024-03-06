@@ -3,6 +3,7 @@
 namespace App\Database\Migrations;
 
 use CodeIgniter\Database\Migration;
+use CodeIgniter\Database\RawSql;
 
 class Tpermission extends Migration
 {
@@ -31,12 +32,12 @@ class Tpermission extends Migration
                 'constraint' => 11,
             ],
             'created_at' => [
-                'type' => 'datetime',
-                'default' => date('Y-m-d H:i:s'),
+                'type' => 'timestamp',
+                'default' => new RawSql('CURRENT_TIMESTAMP')
             ],
             'updated_at' => [
-                'type' => 'datetime',
-                'default' => date('Y-m-d H:i:s'),
+                'type' => 'timestamp',
+                'default' => new RawSql('CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP'),
             ],
         ]);
     

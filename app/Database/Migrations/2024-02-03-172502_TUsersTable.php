@@ -52,11 +52,11 @@ class TUsersTable extends Migration
                 'constraint' => 1,
             ],
             'tu_created_at' => [
-                'type' => 'datetime',
+                'type' => 'timestamp',
                 'default' => new RawSql('CURRENT_TIMESTAMP')
             ],
             'tu_updated_at' => [
-                'type' => 'datetime',
+                'type' => 'timestamp',
                 'default' => new RawSql('CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP'),
             ],
             'tu_last_login' => [

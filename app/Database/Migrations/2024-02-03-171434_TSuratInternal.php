@@ -45,11 +45,11 @@ class TSuratInternal extends Migration
                 'constraint' => 20,
             ],
             'tsi_created_at' => [
-                'type' => 'datetime',
+                'type' => 'timestamp',
                 'default' => new RawSql('CURRENT_TIMESTAMP')
             ],
             'tsi_updated_at' => [
-                'type' => 'datetime',
+                'type' => 'timestamp',
                 'default' => new RawSql('CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP')
             ],
             'tsi_deleted_at' => [
