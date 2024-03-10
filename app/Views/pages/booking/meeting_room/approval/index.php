@@ -1,0 +1,84 @@
+<?= $this->extend('layout/main') ?>
+<?= $this->section('content') ?>
+<div class="row">
+  <div class="page-title-box">
+    <h4 class="page-title"><?= $title ?></h4>
+  </div>
+</div>
+<div class="row">
+  <div class="col-12">
+    <div class="card">
+      <div class="card-header">
+        <h4 class="card-title">List Peminjaman</h4>
+      </div>
+      <div class="card-body">
+        <div class="table-responsive">
+          <table class="table" id="list_booking">
+            <thead class="thead-light">
+              <tr>
+                <th>No</th>
+                <th>Nama Peminjam</th>
+                <th>Ruangan</th>
+                <th>Lantai</th>
+                <th>Dari</th>
+                <th>Sampai</th>
+                <th>Status</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody>
+              <?php
+              $no = 1;
+              foreach ($peminjams as $item) { ?>
+                <tr>
+                  <td><?= $no++; ?></td>
+                  <td><?= $item['tpr_nama']; ?></td>
+                  <td><?= $item['tmr_nama']; ?></td>
+                  <td><?= $item['tmr_lantai']; ?></td>
+                  <td><?= date('d/m/Y H:i', strtotime($item['tpr_start_date'])) ?></td>
+                  <td><?= date('d/m/Y H:i', strtotime($item['tpr_end_date'])) ?></td>
+                  <td>
+                    <?php
+                    $status = $item['tpr_status'];
+                    $color = '';
+
+                    switch ($status) {
+                      case 'Menunggu':
+                        $color = 'warning';
+                        break;
+                      case 'Dipakai':
+                        $color = 'danger';
+                        break;
+                      case 'Reject':
+                        $color = 'danger';
+                        break;
+                      default:
+                        $color = 'success';
+                    }
+                    ?>
+                    <span class="badge rounded-pill badge-soft-<?= $color ?>"><?= $status ?></span>
+                  </td>
+                  <td>
+                    <?php if ($item['tpr_progress'] == '0') { ?>
+                      <a href="<?= base_url('room/approval-form/' . $item['tpr_id']) ?>" class="btn btn-sm btn-primary">Konfirmasi</a>
+                    <?php } ?>
+                  </td>
+                <?php } ?>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<?= $this->endSection() ?>
+<?= $this->section('script') ?>
+<script src="<?= base_url(''); ?>/assets/plugins/datatables/simple-datatables.js"></script>
+<script>
+  const list_booking = new simpleDatatables.DataTable("#list_booking", {
+    searchable: true,
+    fixedWidth: true,
+    sortable: false
+  })
+</script>
+<?= $this->endSection() ?>

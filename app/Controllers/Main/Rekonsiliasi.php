@@ -11,16 +11,18 @@ class Rekonsiliasi extends BaseController
   protected $tCoreBanking;
   protected $tMobileBanking;
   protected $employeeID;
+  protected $userLevel;
   protected $title;
   protected $route;
 
   public function __construct()
   {
     $this->tCoreBanking = new TCoreBankingModel();
-    $this->tMobileBanking = new TMobileBankingModel();
+    $this->tMobileBanking = new TMobileBankingModel();   
     $this->employeeID = session()->get('employee_id');
     $this->title = "Core Banking & Mobile Banking";
     $this->route = "rekonsiliasi";
+    $this->userLevel = session()->get('tu_level');
   }
 
   public function index()
@@ -35,6 +37,7 @@ class Rekonsiliasi extends BaseController
 
   public function find()
   {
+
     $validation = $this->validate([
       'tanggal_transaksi' => [
         'rules' => 'required',
@@ -58,23 +61,24 @@ class Rekonsiliasi extends BaseController
       $check_cb = $this->tCoreBanking->getDate($conv);
       $check_mb = $this->tMobileBanking->getDate($conv);
 
-      if ($check_mb ) {
+      if ($check_mb) {
         $data = [
           'same' => $this->tCoreBanking->getDataSame($conv),
           'na_cb' => $this->tCoreBanking->getDataNotFoundInCB($conv),
           'na_mb' => $this->tCoreBanking->getDataNotFoundInMB($conv),
-          'cb' => $this->tCoreBanking->findAll(),
           'route' => $this->route,
           'title' => $this->title,
         ];
+        // dd($data);
+
         return view('pages/main/rekonsiliasi/result', $data);
       } else {
         session()->setFlashdata('error', 'Tidak dapat menemukan data tanggal transaksi');
         return redirect()->to(base_url($this->route));
       }
     }
-  }
 
+  }
 
   public function import()
   {
@@ -118,8 +122,8 @@ class Rekonsiliasi extends BaseController
       $cb_file = $this->request->getFile('core_banking');
       $mb_file = $this->request->getFile('mobile_banking');
 
-      $tanggal_transaksi = str_replace('/', '-',  $this->request->getVar('tanggal_transaksi'));
-      $date =  date("Y-m-d", strtotime($tanggal_transaksi));
+      $tanggal_transaksi = str_replace('/', '-', $this->request->getVar('tanggal_transaksi'));
+      $date = date("Y-m-d", strtotime($tanggal_transaksi));
 
       $ext = $mb_file->getClientExtension();
 
@@ -141,12 +145,13 @@ class Rekonsiliasi extends BaseController
       $cb_spreadsheet = $reader->load($cb_file);
 
       $cb_worksheet = $cb_spreadsheet->getActiveSheet();
-      $cb_range = 'A1:Q300';
+      $lastRow = $cb_worksheet->getHighestRow();
+      $cb_range = 'A1:Q' . $lastRow;
       $cb_data = $cb_worksheet->rangeToArray($cb_range);
 
 
       $mb_record = $this->tMobileBanking->countAllResults();
-      $cb_record = $this->tMobileBanking->countAllResults();
+      $cb_record = $this->tCoreBanking->countAllResults();
 
       if ($mb_record > 0) {
         // Truncate Mobile Banking data
@@ -155,7 +160,7 @@ class Rekonsiliasi extends BaseController
 
       if ($cb_record > 0) {
         // Truncate Core Banking data
-        $this->tMobileBanking->truncate();
+        $this->tCoreBanking->truncate();
       }
 
       foreach ($mb_data as $x => $row) {
@@ -251,6 +256,7 @@ class Rekonsiliasi extends BaseController
       session()->setFlashdata('message', 'Data berhasil diimport');
       return redirect()->to(base_url('rekonsiliasi/import'));
     }
+
   }
 
   private function readAndInsertData($file, $date, $table, $column, $column_date)

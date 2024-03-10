@@ -147,9 +147,9 @@ class Fds extends BaseController
       }
 
       $spreadsheet = $reader->load($transaksi_file);
-
       $worksheet = $spreadsheet->getActiveSheet();
-      $range = 'A6:K300';
+      $lastRow = $worksheet->getHighestRow();
+      $range = 'A6:K' . $lastRow;
       $data = $worksheet->rangeToArray($range);
 
       // $tanggal_transaksi = str_replace('/', '-',  $this->request->getVar('tanggal_transaksi'));
