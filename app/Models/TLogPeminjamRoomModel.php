@@ -13,6 +13,8 @@ class TLogPeminjamRoomModel extends Model
     protected $allowedFields = [
         'tpr_id', 'tlpr_useride', 'tlpr_keterangan', 'tlpr_created_at'
     ];
+    protected $useTimestamps = true;
+    protected $createdField = 'tlpr_created_at';
 
     public function getAllLog($id)
     {

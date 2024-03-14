@@ -13,6 +13,8 @@ class TLogSuratEksternalModel extends Model
     protected $allowedFields = [
         'tse_id', 'tlse_keterangan', 'tlse_useride', 'tlse_created_at'
     ];
+    protected $useTimestamps = true;
+    protected $createdField = 'tlse_created_at';
 
     public function findLogEksternal($id)
     {

@@ -23,8 +23,10 @@ class TSuratInternalModel extends Model
         'tsi_date',
         'tsi_user_id'
     ];
+    protected $useTimestamps = true;
     protected $deletedField = 'tsi_deleted_at';
     protected $createdField = 'tsi_created_at';
+    protected $updatedField  = 'tsi_updated_at';
 
     public function divisiRequest($id)
     {
