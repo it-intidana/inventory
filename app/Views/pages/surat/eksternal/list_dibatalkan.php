@@ -22,7 +22,7 @@
             foreach ($cancels as $cancel) { ?>
               <tr>
                 <td><?= $no++ ?></td>
-                <td><?= date('d/m/Y', strtotime($cancel['tse_created_at'])) ?></td>
+                <td><?= date('d/m/Y', strtotime($cancel['tse_date'])) ?></td>
                 <td><?= $cancel['tse_nomor'] == null ? '-' : $cancel['tse_nomor'] ?></td>
                 <td><?= $cancel['tse_diminta_oleh'] ?></td>
                 <td><?= $cancel['pc_descrip'] ?></td>
