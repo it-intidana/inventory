@@ -97,7 +97,8 @@ class Mobil extends BaseController
       return view('pages/master/mobil/create', $data);
     } else {
       try {
-        $this->tMobil->db->transBegin(); // init 
+        $db = \Config\Database::connect();
+        $db->transBegin();
         $nomor_polisi = $this->request->getVar('nomor_polisi');
         $numericPart = preg_replace('/[^0-9]/', '', $nomor_polisi);
 
@@ -119,12 +120,17 @@ class Mobil extends BaseController
           'tm_ganjil_genap' => $ganjil_genap,
           "tm_is_booked" => 0,
         ];
-        $this->tMobil->insert($data);
-        $this->tMobil->transCommit();
+
+        $mobil = $this->tMobil->insert($data);
+
+        if (!$mobil) {
+          throw new \Exception('Failed to insert data mobil.');
+        }
+        $db->transCommit(); // Commit transaction
         session()->setFlashdata('message', 'Berhasil menambahkan mobil');
         return redirect()->to(base_url($this->route));
       } catch (\Exception $e) {
-        $this->tMobil->db->transRollback(); // rollback data
+        $db->transRollback(); // rollback data
         log_message('error', $e->getMessage()); // Log the error
         session()->setFlashdata('error', 'Gagal menambahkan mobil');
         return redirect()->back();
@@ -181,7 +187,8 @@ class Mobil extends BaseController
       return view('pages/master/mobil/edit', $data);
     } else {
       try {
-        $this->tMobil->db->transBegin(); // init 
+        $db = \Config\Database::connect();
+        $db->transBegin();
         $data = [
           "tm_merk" => $this->request->getVar('merk'),
           'tm_model' => $this->request->getVar('model'),
@@ -190,11 +197,11 @@ class Mobil extends BaseController
           "tm_bbm" => $this->request->getVar('bensin'),
         ];
         $this->tMobil->update($id, $data);
-        $this->tMobil->transCommit();
+        $db->transCommit(); // Commit transaction
         session()->setFlashdata('message', 'Berhasil memperbarui mobil');
         return redirect()->back();
       } catch (\Exception $e) {
-        $this->tMobil->db->transRollback(); // rollback data
+        $db->transRollback(); // rollback data
         log_message('error', $e->getMessage()); // Log the error
         session()->setFlashdata('error', 'Gagal memperbarui mobil');
         return redirect()->back();
@@ -210,7 +217,6 @@ class Mobil extends BaseController
       'peminjam' => $this->tPeminjamMobil->getSuccessPeminjamanMobil($id),
       'validation' => $this->validator,
     ];
-    // dd($data);
     return view('pages/master/mobil/detail', $data);
   }
 

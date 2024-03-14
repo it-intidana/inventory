@@ -15,7 +15,6 @@ class TPeminjamRoomModel extends Model
         'tmr_id', 'tpr_nama', 'tpr_divisi', 'tpr_posisi', 'tpr_keperluan', 'tpr_start_date', 'tpr_end_date', 'tpr_actual_start',
         'tpr_actual_end', 'tpr_user_id', 'tpr_progress', 'tpr_is_active', 'tpr_status'
     ];
-    protected $useTimestamps = true;
     protected $updatedField  = 'tpr_updated_at';
 
     public function peminjamByRoom($id)

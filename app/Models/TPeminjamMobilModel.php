@@ -14,7 +14,6 @@ class TPeminjamMobilModel extends Model
     'tpm_actual_start', 'tpm_actual_end', 'tpm_start_bbm', 'tpm_end_bbm', 'tpm_status', 'tpm_user_id', 'tpm_progress',
     'tpm_is_active'
   ];
-  protected $useTimestamps = true;
   protected $updatedField  = 'tpm_updated_at';
 
   public function user_request($id)

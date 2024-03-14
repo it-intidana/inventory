@@ -13,7 +13,6 @@ class TLogPeminjamMobilModel extends Model
     protected $allowedFields = [
         'tpm_id', 'tlpm_useride', 'tlpm_message', 'tlpm_created_at'
     ];
-    protected $useTimestamps = true;
     protected $createdField  = 'tlpm_created_at';
 
     public function get_all_log_peminjam($id)
