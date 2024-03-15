@@ -75,14 +75,14 @@ class BookingMobil extends BaseController
   }
 
   public function booked_list()
-{
+  {
     $department = session()->get('user_department');
     $data = [
-        'title' => $this->title,
-        'bookings' => $this->tPeminjamMobil->my_booking($this->userID, $department),
+      'title' => $this->title,
+      'bookings' => $this->tPeminjamMobil->my_booking($this->userID, $department),
     ];
     return view('pages/booking/mobil/booking_mobil/booking_list', $data);
-}
+  }
 
   public function detail($id)
   {
@@ -184,6 +184,12 @@ class BookingMobil extends BaseController
           return redirect()->back();
         }
       } else if ($action == 'B') {
+        $mobil = [
+          'tm_is_booked' => 0,
+        ];
+
+        $this->tMobil->update($peminjam['tm_id'], $mobil);
+
         $data = [
           "tpm_is_active" => 0,
           'tpm_status' => 'Dibatalkan'
@@ -209,7 +215,7 @@ class BookingMobil extends BaseController
     } catch (\Exception $e) {
       $this->tMobil->db->transRollback(); // rollback data
       log_message('error', $e->getMessage()); // Log the error
-      session()->setFlashdata('error', 'Gagal menambahkan mobil');
+      session()->setFlashdata('error', 'Gagal memperbarui mobil');
       return redirect()->back();
     }
   }

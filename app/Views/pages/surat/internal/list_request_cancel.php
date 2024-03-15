@@ -22,7 +22,7 @@
             foreach ($req_cancel as $req) { ?>
               <tr>
                 <td><?= $no++ ?></td>
-                <td><?= date('d/m/Y', strtotime($req['tsi_created_at'])) ?></td>
+                <td><?= date('d/m/Y', strtotime($req['tsi_date'])) ?></td>
                 <td><?= $req['tsi_nomor'] == null ? '-' : $req['tsi_nomor'] ?></td>
                 <td><?= $req['tsi_diminta_oleh'] ?></td>
                 <td><?= $req['pc_descrip'] ?></td>

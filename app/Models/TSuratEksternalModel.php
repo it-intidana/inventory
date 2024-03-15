@@ -21,7 +21,10 @@ class TSuratEksternalModel extends Model
         'tse_date',
         'tse_user_id'
     ];
+    protected $useTimestamps = true;
     protected $deletedField  = 'tse_deleted_at';
+    protected $createdField = 'tse_created_at';
+    protected $updatedField  = 'tse_updated_at';
 
     public function divisiRequest($id)
     {

@@ -14,6 +14,7 @@ class TMobilModel extends Model
     protected $allowedFields = [
         'tm_merk', 'tm_model', 'tm_nomor_polisi', 'tm_ganjil_genap', 'tm_km', 'tm_status', 'tm_bbm', 'tm_is_booked'
     ];
+
     protected $deletedField  = 'tm_deleted_at';
 
     public function getAvailableCar($start_date, $end_date)
