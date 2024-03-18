@@ -1,6 +1,6 @@
 <?= $this->extend('layout/main') ?>
 <?= $this->section('content') ?>
-<div >
+<div>
   <div class="col-sm-12">
     <div class="page-title-box">
       <h4 class="page-title">Detail Request <?= $title ?></h4>
@@ -26,9 +26,7 @@
         </div>
       </div>
     </div>
-
-  
-  <div class="card">
+    <div class="card">
       <div class="card-header">
         <div class="row align-items-center">
           <div class="col">
@@ -40,7 +38,7 @@
         <form action="<?= base_url('surat/eksternal/approve/' . $surat['tse_id']) ?>" class="mb-4" method="POST">
           <?= csrf_field() ?>
           <div class="row">
-          <div class="col-md-6 mb-3">
+            <div class="col-md-6 mb-3">
               <label class="form-label">Tujuan Surat</label>
               <input class="form-control" type="text" value="Eksternal" disabled>
             </div>
@@ -61,10 +59,10 @@
               <?php } ?>
             </div>
             <div class="col-sm-12 mt-3 text-end">
-            <?php if ($surat['tse_status'] == 0 || $surat['tse_status'] == 1) { ?>
+              <?php if ($surat['tse_status'] == 0 || $surat['tse_status'] == 1) { ?>
                 <button type="submit" class="btn btn-primary px-4 me-2"><?= $surat['tse_status'] == 0 ? 'Simpan' : 'Perbarui' ?></button>
               <?php  } ?>
-              <a href="<?= base_url('surat/eksternal') ?>" class="btn btn-secondary px-4">Kembali</a>
+              <a href="javascript:window.history.go(-1);" class="btn btn-secondary px-4">Kembali</a>
             </div>
           </div>
         </form>

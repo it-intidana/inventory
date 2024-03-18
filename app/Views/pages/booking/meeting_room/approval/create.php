@@ -30,7 +30,7 @@
             <div class="col-sm-12 mb-3 mt-5  text-end">
               <button type="submit" name="action" onclick="setRequired()" value="A" class="btn btn-primary px-4 me-2">Approve</button>
               <button type="submit" name="action" onclick="unsetRequired()" value="R" class="btn btn-danger px-4">Reject</button>
-              <a href="<?= base_url('room/approval') ?>" class="btn btn-secondary px-4">Kembali</a>
+              <a href="javascript:window.history.go(-1);" class="btn btn-secondary px-4">Kembali</a>
             </div>
           </div>
         </div>
