@@ -81,7 +81,7 @@
                 <?php if ($peminjam['tpr_is_active'] == 1) { ?>
                 <button type="submit" name="action" value="B" class="btn btn-danger px-4 me-2" id="cancel-btn">Batalkan</button>
                 <?php } ?>
-                <a href="<?= base_url('room/list') ?>" class="btn btn-secondary px-4">Kembali</a>
+                <a href="javascript:window.history.go(-1);" class="btn btn-secondary px-4">Kembali</a>
               </div>
             </div>
           </div>

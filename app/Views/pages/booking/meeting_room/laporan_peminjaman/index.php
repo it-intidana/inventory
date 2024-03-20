@@ -48,7 +48,7 @@
                         $color = 'warning';
                         break;
                       case 'Dipakai':
-                        $color = 'primary';
+                        $color = 'danger';
                         break;
                       case 'Reject':
                         $color = 'danger';

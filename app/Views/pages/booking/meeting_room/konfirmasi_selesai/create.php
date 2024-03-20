@@ -24,12 +24,12 @@
           <div class="row">
             <div class="col-md-3 mb-3">
               <label class="form-label">Selesai Pemakaian</label>
-              <input class="form-control" name="actual_end" type="datetime-local" value="<?=  date('Y-m-d H:i') ?>" min="<?= date('Y-m-d 00:00') ?>">
+              <input class="form-control" name="actual_end" type="datetime-local" value="<?= date('Y-m-d H:i') ?>" min="<?= date('Y-m-d 00:00') ?>">
             </div>
           </div>
           <div class="col-sm-12 mb-3 mt-5  text-end">
             <button type="submit" name="action" onclick="setRequired()" value="A" class="btn btn-primary px-4 me-2">Approve</button>
-            <a href="<?= base_url('room/konfirmasi-selesai') ?>" class="btn btn-secondary px-4">Kembali</a>
+            <a href="javascript:window.history.go(-1);" class="btn btn-secondary px-4">Kembali</a>
           </div>
         </div>
       </div>

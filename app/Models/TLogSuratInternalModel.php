@@ -13,6 +13,7 @@ class TLogSuratInternalModel extends Model
     protected $allowedFields = [
         'tsi_id', 'tlsi_keterangan', 'tlsi_useride', 'tlsi_created_at'
     ];
+    protected $createdField = 'tlsi_created_at';
 
     public function findLogInternal($id)
     {
