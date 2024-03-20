@@ -20,6 +20,8 @@ class SubMenu extends BaseController
     protected $title;    
 
     protected $submenu;
+    protected $route;
+    protected $tu_level;
 
     protected $role;
 
