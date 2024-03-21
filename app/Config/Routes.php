@@ -200,6 +200,35 @@ $routes->group('room', ['filter' => 'auth'], function ($routes) {
 	$routes->delete('delete/(:num)', 'Master\MeetingRoom::delete/$1');
 });
 
+$routes->get('document', 'Master\Document::index', ['filter' => 'auth']);
+$routes->group('document', ['filter' => 'auth'], function ($routes) {
+	$routes->get('create', 'Master\Document::create');
+	$routes->post('save', 'Master\Document::save');
+	$routes->get('edit/(:segment)', 'Master\Document::edit/$1');
+	$routes->post('update/(:segment)', 'Master\Document::update/$1');
+	$routes->delete('delete/(:num)', 'Master\Document::delete/$1');
+});
+
+$routes->get('public/files/(:segment)', 'Booking\Document::view/$1');
+
+$routes->get('document/all', 'Booking\Document::index', ['filter' => 'auth']);
+$routes->group('document', ['filter' => 'auth'], function ($routes) {
+	$routes->post('request/save/(:segment)', 'Booking\Document::storeRequest/$1');
+	$routes->get('request/(:segment)', 'Booking\Document::request/$1');
+	$routes->get('detail/(:segment)', 'Booking\Document::detail/$1');
+	$routes->post('update/(:segment)', 'Booking\Document::update/$1');
+	$routes->post('update-request/(:segment)', 'Booking\Document::updateRequest/$1');
+	$routes->get('list', 'Booking\Document::listPeminjaman');
+	$routes->get('approval', 'Booking\Document::approvalPeminjaman');
+	$routes->get('approval-form/(:segment)', 'Booking\Document::formApproval/$1');
+	$routes->post('approval-save/(:segment)', 'Booking\Document::approvalBooking/$1');
+	$routes->get('konfirmasi-selesai', 'Booking\Document::konfirmasiSelesaiRoom');
+	$routes->get('selesai-form/(:segment)', 'Booking\Document::formKonfirmasiSelesai/$1');
+	$routes->post('selesai-save/(:segment)', 'Booking\Document::approvalSelesai/$1');
+	$routes->get('laporan-peminjaman', 'Booking\Document::laporanPeminjaman');
+	$routes->post('find', 'Booking\Document::riwayatFind');
+});
+
 $routes->get('room/meeting', 'Booking\MeetingRoom::index', ['filter' => 'auth']);
 $routes->group('room', ['filter' => 'auth'], function ($routes) {
 	$routes->post('request/save/(:segment)', 'Booking\MeetingRoom::storeRequest/$1');

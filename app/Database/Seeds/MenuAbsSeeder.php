@@ -40,6 +40,12 @@ class MenuAbsSeeder extends Seeder
                 'm_module_id' => 'MD3'
             ],
             [
+                'm_name' => 'Document',
+                'm_url' => '#document',
+                'm_icon' => 'ti ti-files',                                           
+                'm_module_id' => 'MD3'
+            ],
+            [
                 'm_name' => 'PenomoranSurat',
                 'm_url' => '#surat',
                 'm_icon' => 'ti ti-clipboard-list',                                           
@@ -73,6 +79,12 @@ class MenuAbsSeeder extends Seeder
                 'm_name' => 'Ruangan Meeting',
                 'm_url' => 'room',
                 'm_icon' => 'ti ti-home',                                           
+                'm_module_id' => 'MD2'
+            ],
+            [
+                'm_name' => 'Document',
+                'm_url' => 'document',
+                'm_icon' => 'ti ti-file',                                           
                 'm_module_id' => 'MD2'
             ],
             [

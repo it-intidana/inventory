@@ -88,47 +88,72 @@ class SubmenuAbsSeeder extends Seeder
                 'ms_name' => 'Laporan Peminjaman',
                 'ms_url' => 'room/laporan-peminjaman',
                 'ms_menu_id' => 5,                       
+            ],
+            [
+                'ms_name' => 'List Document',
+                'ms_url' => 'document/all',
+                'ms_menu_id' => 6,                       
+            ],            
+            [
+                'ms_name' => 'List Peminjaman',
+                'ms_url' => 'document/list',
+                'ms_menu_id' => 6,                       
+            ],            
+            [
+                'ms_name' => 'Approval Peminjaman',
+                'ms_url' => 'document/approval',
+                'ms_menu_id' => 6,                       
+            ],            
+            [
+                'ms_name' => 'Konfirmasi Selesai',
+                'ms_url' => 'document/konfirmasi-selesai',
+                'ms_menu_id' => 6,                       
+            ],            
+            [
+                'ms_name' => 'Laporan Peminjaman',
+                'ms_url' => 'document/laporan-peminjaman',
+                'ms_menu_id' => 6,                       
             ],         
             [
                 'ms_name' => 'Request Nomor Surat',
                 'ms_url' => 'surat/request',
-                'ms_menu_id' => 6,                       
+                'ms_menu_id' => 7,                       
             ],
             [
                 'ms_name' => 'List Request Internal',
                 'ms_url' => 'surat/internal',
-                'ms_menu_id' => 6,                       
+                'ms_menu_id' => 7,                       
             ],
             [
                 'ms_name' => 'List Request Eksternal',
                 'ms_url' => 'surat/eksternal',
-                'ms_menu_id' => 6,                       
+                'ms_menu_id' => 7,                       
             ],
             [
                 'ms_name' => 'Laporan Surat Internal',
                 'ms_url' => 'surat/laporanInternal',
-                'ms_menu_id' => 6,                       
+                'ms_menu_id' => 7,                       
             ],
             [
                 'ms_name' => 'Laporan Surat Eksternal',
                 'ms_url' => 'surat/laporanEksternal',
-                'ms_menu_id' => 6,                       
+                'ms_menu_id' => 7,                       
             ],
             //    
             [
                 'ms_name' => 'List User',
                 'ms_url' => 'user',
-                'ms_menu_id' => 9,                       
+                'ms_menu_id' => 10,                       
             ],
             [
                 'ms_name' => 'Register User',
                 'ms_url' => 'user/register',
-                'ms_menu_id' => 9,                       
+                'ms_menu_id' => 10,                       
             ],
             [
                 'ms_name' => 'Tidak ada Submenu',
                 'ms_url' => '#',
-                'ms_menu_id' => 14,                       
+                'ms_menu_id' => 16,                       
             ],
         ];
         
