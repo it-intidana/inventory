@@ -115,6 +115,11 @@ class SubmenuAbsSeeder extends Seeder
                 'ms_menu_id' => 6,                       
             ],         
             [
+                'ms_name' => 'Management Dokumen',
+                'ms_url' => 'document/management-dokumen',
+                'ms_menu_id' => 6,                       
+            ],    
+            [
                 'ms_name' => 'Request Nomor Surat',
                 'ms_url' => 'surat/request',
                 'ms_menu_id' => 7,                       

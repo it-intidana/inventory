@@ -68,7 +68,9 @@
                         <!-- <a class="dropdown-item" href="<?= base_url('document/edit/' . $item['td_id']) ?>">Lihat</a> -->
                         <a class="dropdown-item" href="<?= base_url('document/edit/' . $item['td_id']) ?>">Edit</a>
                         <a class="dropdown-item" href="<?= base_url('document/detail/' . $item['td_id']) ?>">Detail</a>
-                        <div class="dropdown-divider"></div>
+                        <div class="dropdown-divider">
+                          
+                        </div>
                         <form action="<?= base_url('document/delete/' . $item['td_id']) ?>" method="POST"
                           id="formDelete<?= $item['td_id'] ?>">
                           <?= csrf_field() ?>

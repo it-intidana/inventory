@@ -31,7 +31,7 @@ class MeetingRoom extends BaseController
     $this->userID = session()->get('user_id');
     $this->title = "Ruangan Meeting";
     $this->route = "room/meeting";
-    $this->department = session()->get('user_department');;
+    $this->department = session()->get('user_department');
   }
 
   public function index()

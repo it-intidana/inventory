@@ -19,6 +19,9 @@
           <div class="col-md-12 ">
             <div class="">
               <h6><b>Nama Document :</b> <?= $room['td_name'] ?></h6>
+              <h6><b>Deskripsi Document :</b> <?= $room['td_description'] ?></h6>
+              <h6><b>Document dari Divisi :</b> <?= $room['td_divisi'] ?></h6>
+              <h6><b>Dibuat oleh :</b> <?= $room['td_user_id'] ?></h6>
             </div>
           </div>
         </div>
@@ -42,13 +45,13 @@
           <?= csrf_field() ?>
           <div class="row">
             <div class="col-md-6 mb-3">
-              <label class="form-label">Dari</label>
+              <label class="form-label">Tanggal</label>
               <input class="form-control" name="start_date" type="datetime-local" id="start_date" min="<?= date('Y-m-d 00:00') ?>" required>
             </div>
-            <div class="col-md-6 mb-3">
+            <!-- <div class="col-md-6 mb-3">
               <label class="form-label">Sampai</label>
               <input class="form-control" name="end_date" type="datetime-local" id="end_date" min="<?= date('Y-m-d 00:00') ?>" required>
-            </div>
+            </div> -->
             <div class="col-md-6 mb-3">
               <label class="form-label">Nama Peminjam</label>
               <input class="form-control" type="text" name="nama" required>
@@ -103,7 +106,7 @@
                 <tr>
                   <td><?= $no++; ?></td>
                   <td><?= date('d/m/Y H:i', strtotime($item['tpd_start_date'])) ?></td>
-                  <td><?= date('d/m/Y H:i', strtotime($item['tpd_end_date'])) ?></td>
+                  
                   <td><?= $item['tpd_nama']; ?></td>
                   <td><?= $item['tpd_status']  ?></td>
                 </tr>

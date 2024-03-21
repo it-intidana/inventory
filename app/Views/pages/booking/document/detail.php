@@ -18,8 +18,10 @@
         <div class="row">
           <div class="col-md-12 ">
             <div class="">
-              <h6><b>Nama Dokumen :</b> <?= $room['td_name'] ?></h6>
-
+            <h6><b>Nama Document :</b> <?= $room['td_name'] ?></h6>
+              <h6><b>Deskripsi Document :</b> <?= $room['td_description'] ?></h6>
+              <h6><b>Document dari Divisi :</b> <?= $room['td_divisi'] ?></h6>
+              <h6><b>Dibuat oleh :</b> <?= $room['td_user_id'] ?></h6>       
             </div>
           </div>
         </div>
@@ -46,10 +48,10 @@
               <label class="form-label">Dari</label>
               <input class="form-control" value="<?= $peminjam['tpd_start_date'] ?>" name="start_date" type="datetime-local" id="start_date" required>
             </div>
-            <div class="col-md-6 mb-3">
+            <!-- <div class="col-md-6 mb-3">
               <label class="form-label">Sampai</label>
               <input class="form-control" name="end_date" type="datetime-local" value="<?= $peminjam['tpd_end_date'] ?>" id="end_date" required>
-            </div>
+            </div> -->
             <div class="col-md-6 mb-3">
               <label class="form-label">Nama Peminjam</label>
               <input class="form-control" type="text" name="nama_peminjam" value="<?= $peminjam['tpd_nama'] ?>" required>

@@ -22,11 +22,12 @@ class Document extends BaseController
         $this->route = "document";
         $this->tUser = new TUserModel();
         $this->userID = session('user_id');
+        $this->department = session()->get('user_department');        
 
-        $user = $this->tUser->find($this->userID);
-        if (!in_array($user['tu_department_id'], ['0000', '0029'])) {
-            throw \CodeIgniter\Exceptions\PageNotFoundException::forPageNotFound();
-        }
+        $user = $this->tUser->find($this->userID);        
+        // if (!in_array($user['tu_department_id'], ['0000', '0029'])) {
+        //     throw \CodeIgniter\Exceptions\PageNotFoundException::forPageNotFound();
+        // }
     }
 
     public function index()
@@ -79,28 +80,25 @@ class Document extends BaseController
         try {
             // Upload file to public/files folder
             $file = $this->request->getFile('file');
+            $department = session()->get('user_department');
             $newName = $file->getRandomName();
-            $file->move(ROOTPATH . 'public/files', $newName);
-
-            // Get file extension and convert to desired format
-            $fileExtension = pathinfo($file->getName(), PATHINFO_EXTENSION);
+            $file->move(ROOTPATH . 'public/files', $newName);                        
             $fileType = $this->convertFileType($file->getClientMimeType());
-
             $data = [
                 "td_name" => $this->request->getVar('name'),
                 "td_size" => $file->getSize(),
                 "td_type" => $fileType,
                 "td_file_name" => $newName,
+                "td_description" => $this->request->getVar('desc'),
+                "td_user_id" => $this->userID,
+                "td_divisi" => $department,
             ];
-
             $document = $this->tDocument->insert($data);
-
             if (!$document) {
                 throw new \Exception('Gagal menambahkan dokumen baru.');
             }
-
             session()->setFlashdata('message', 'Berhasil menambahkan dokumen.');
-            return redirect()->to(base_url('document'));
+            return redirect()->to(base_url('document/management-dokumen'));
         } catch (\Exception $e) {
             log_message('error', $e->getMessage());
             session()->setFlashdata('error', 'Gagal menambahkan dokumen.');
@@ -227,7 +225,7 @@ class Document extends BaseController
         $document = $this->tDocument->find($id);
         if (!$document) {
             session()->setFlashdata('error', 'Data tidak ditemukan');
-            return redirect()->to(base_url($this->route));
+            return redirect()->to(base_url('document/management-dokumen'));
         }
         $this->tDocument->delete($id);
         // Check and delete the associated file from the public/files folder
@@ -238,6 +236,6 @@ class Document extends BaseController
         } else {
             session()->setFlashdata('error', 'File terkait tidak ditemukan');
         }
-        return redirect()->to(base_url($this->route));
+        return redirect()->to(base_url('document/management-dokumen'));
     }      
 }

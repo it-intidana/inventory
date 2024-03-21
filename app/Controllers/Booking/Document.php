@@ -10,10 +10,10 @@ use App\Models\TpeminjamDocument;
 use App\Models\TUserModel;
 
 class Document extends BaseController
-{    
+{
   protected $pCommon;
   protected $userID;
-  protected $title;  
+  protected $title;
   protected $department;
   protected $tUser;
   protected $tDocument;
@@ -21,15 +21,16 @@ class Document extends BaseController
   protected $tLogPeminjamDocument;
 
   public function __construct()
-  {       
+  {
     $this->pCommon = new PCommonModel();
     $this->tDocument = new TDocument();
     $this->tPeminjamDocument = new TpeminjamDocument();
     $this->tLogPeminjamDocument = new TLogPeminjamDocument();
     $this->tUser = new TUserModel();
     $this->userID = session()->get('user_id');
-    $this->title = "Document";    
-    $this->department = session()->get('user_department');;
+    $this->title = "Document";
+    $this->department = session()->get('user_department');
+    ;
   }
 
   public function index()
@@ -52,38 +53,32 @@ class Document extends BaseController
     ];
     return view('pages/booking/document/request', $data);
   }
-  
+
   public function storeRequest($id)
   {
     helper(['form', 'url']);
 
     $validation = $this->validate([
       'start_date' => [
-        'rules'  => 'required',
+        'rules' => 'required',
         'errors' => [
-          'required' => 'Dari Tanggal harus diisi.'
-        ]
-      ],
-      'end_date' => [
-        'rules'  => 'required',
-        'errors' => [
-          'required' => 'Sampai Tanggal harus diisi.'
+          'required' => 'Tanggal harus diisi.'
         ]
       ],
       'nama' => [
-        'rules'  => 'required',
+        'rules' => 'required',
         'errors' => [
           'required' => 'Nama peminjam harus diisi.'
         ]
       ],
       'posisi' => [
-        'rules'  => 'required',
+        'rules' => 'required',
         'errors' => [
           'required' => 'Posisi harus diisi.'
         ]
       ],
       'keperluan' => [
-        'rules'  => 'required',
+        'rules' => 'required',
         'errors' => [
           'required' => 'Keperluan harus diisi.'
         ]
@@ -91,12 +86,12 @@ class Document extends BaseController
     ]);
 
     $start_date = date("Y-m-d H:i:s", strtotime(str_replace('/', '-', $this->request->getVar('start_date'))));
-    $end_date = date("Y-m-d H:i:s", strtotime(str_replace('/', '-', $this->request->getVar('end_date'))));
+    // $end_date = date("Y-m-d H:i:s", strtotime(str_replace('/', '-', $this->request->getVar('end_date'))));
 
-    if ($start_date >= $end_date) {
-      session()->setFlashdata('error', 'Tanggal akhir harus lebih besar dari tanggal mulai');
-      return redirect()->back();
-    }
+    // if ($start_date >= $end_date) {
+    //   session()->setFlashdata('error', 'Tanggal akhir harus lebih besar dari tanggal mulai');
+    //   return redirect()->back();
+    // }
 
     $room = $this->tDocument->find($id); // init 
 
@@ -119,45 +114,45 @@ class Document extends BaseController
     try {
       $db = \Config\Database::connect();
       $db->transBegin();
+      $data = [
+        "td_id" => $room['td_id'],
+        "tpd_start_date" => $start_date,
+        // "tpd_end_date" => $end_date,
+        'tpd_nama' => $this->request->getVar('nama'),
+        'tpd_divisi' => $this->request->getVar('divisi'),
+        "tpd_posisi" => $this->request->getVar('posisi'),
+        "tpd_keperluan" => $this->request->getVar('keperluan'),
+        "tpd_progress" => 0,
+        "tpd_user_id" => $this->userID,
+        'tpd_status' => 'Menunggu',
+        'tpd_is_active' => 1,
+      ];
 
+      $tpd_id = $this->tPeminjamDocument->insert($data);
+
+      if (!$tpd_id) {
+        throw new \Exception('Failed to insert peminjam room.');
+      }
+
+      $log = [
+        'tpd_id' => $tpd_id,
+        'tlpd_useride' => session()->get('user_name'),
+        'tlpd_keterangan' => 'Request Pemakaian Dokumen'
+      ];
+
+      $logIns = $this->tLogPeminjamDocument->insert($log);
+
+      if (!$logIns) {
+        throw new \Exception('Failed to insert Log peminjam document.');
+      }
+
+      $db->transCommit(); // Commit transaction
+      session()->setFlashdata('message', 'Berhasil melakukan request dokumen');
+      return redirect()->to(base_url('document/list'));
       // Check car availability
       if ($this->isRoomAvailable($room['td_id'], $start_date, $end_date)) {
         // Car is available, proceed with the booking
-        $data = [
-          "td_id" => $room['td_id'],
-          "tpd_start_date" => $start_date,
-          "tpd_end_date" => $end_date,
-          'tpd_nama' => $this->request->getVar('nama'),
-          'tpd_divisi' => $this->request->getVar('divisi'),
-          "tpd_posisi" => $this->request->getVar('posisi'),
-          "tpd_keperluan" => $this->request->getVar('keperluan'),
-          "tpd_progress" => 0,
-          "tpd_user_id" =>  $this->userID,
-          'tpd_status' => 'Menunggu',
-          'tpd_is_active' => 1,
-        ];
 
-        $tpd_id = $this->tPeminjamDocument->insert($data);
-
-        if (!$tpd_id) {
-          throw new \Exception('Failed to insert peminjam room.');
-        }
-
-        $log = [
-          'tpd_id' => $tpd_id,
-          'tlpd_useride' => session()->get('user_name'),
-          'tlpd_keterangan' => 'Request Pemakaian Dokumen'
-        ];
-
-        $logIns = $this->tLogPeminjamDocument->insert($log);
-
-        if (!$logIns) {
-          throw new \Exception('Failed to insert Log peminjam document.');
-        }
-
-        $db->transCommit(); // Commit transaction
-        session()->setFlashdata('message', 'Berhasil melakukan request dokumen');
-        return redirect()->to(base_url('document/list'));
       } else {
         $db->transRollback(); // rollback data
         session()->setFlashdata('error', 'Dokumen sedang dipakai');
@@ -197,25 +192,25 @@ class Document extends BaseController
 
     $validation = $this->validate([
       'nama' => [
-        'rules'  => 'required',
+        'rules' => 'required',
         'errors' => [
           'required' => 'Nama ruangan harus diisi.'
         ]
       ],
       'lantai' => [
-        'rules'  => 'required',
+        'rules' => 'required',
         'errors' => [
           'required' => 'Lantai harus diisi.'
         ]
       ],
       'seat' => [
-        'rules'  => 'required',
+        'rules' => 'required',
         'errors' => [
           'required' => 'Jumlah Seat harus diisi.'
         ]
       ],
       'fasilitas' => [
-        'rules'  => 'required',
+        'rules' => 'required',
         'errors' => [
           'required' => 'Fasilitas harus diisi.'
         ]
@@ -265,12 +260,12 @@ class Document extends BaseController
 
   public function detail($id)
   {
-    $peminjam =  $this->tPeminjamDocument->findPeminjamRoom($id);
+    $peminjam = $this->tPeminjamDocument->findPeminjamRoom($id);
     $data = [
       'title' => $this->title,
       'peminjam' => $peminjam,
       'divisi' => $this->pCommon->getAllDepartment(),
-      'room' => $this->tDocument->find($peminjam['td_id']),      
+      'room' => $this->tDocument->find($peminjam['td_id']),
       'histories' => $this->tLogPeminjamDocument->getAllLog($id),
     ];
     return view('pages/booking/document/detail', $data);
@@ -282,25 +277,19 @@ class Document extends BaseController
 
     $validation = $this->validate([
       'start_date' => [
-        'rules'  => 'required',
+        'rules' => 'required',
         'errors' => [
           'required' => 'Dari Tanggal harus diisi.'
         ]
       ],
-      'end_date' => [
-        'rules'  => 'required',
-        'errors' => [
-          'required' => 'Sampai Tanggal harus diisi.'
-        ]
-      ],
       'nama_peminjam' => [
-        'rules'  => 'required',
+        'rules' => 'required',
         'errors' => [
           'required' => 'Nama peminjam harus diisi.'
         ]
       ],
       'posisi' => [
-        'rules'  => 'required',
+        'rules' => 'required',
         'errors' => [
           'required' => 'Posisi harus diisi.'
         ]
@@ -334,37 +323,29 @@ class Document extends BaseController
 
       if ($action == 'A') {
         $start_date = date("Y-m-d H:i:s", strtotime(str_replace('/', '-', $this->request->getVar('start_date'))));
-        $end_date = date("Y-m-d H:i:s", strtotime(str_replace('/', '-', $this->request->getVar('end_date'))));
+        // $end_date = date("Y-m-d H:i:s", strtotime(str_replace('/', '-', $this->request->getVar('end_date'))));
+        $data = [
+          "tpd_start_date" => $start_date,
+          // "tpd_end_date" => $end_date,
+          'tpd_nama' => $this->request->getVar('nama_peminjam'),
+          "tpd_posisi" => $this->request->getVar('posisi'),
+          "tpd_keperluan" => $this->request->getVar('keperluan'),
+          "tpd_divisi" => $this->request->getVar('divisi'),
+        ];
 
-        if ($this->updateIsRoomAvailable($peminjam['tpd_id'], $peminjam['tpd_id'], $start_date, $end_date)) {
-          // Car is available, proceed with the booking
-          $data = [
-            "tpd_start_date" => $start_date,
-            "tpd_end_date" => $end_date,
-            'tpd_nama' => $this->request->getVar('nama_peminjam'),
-            "tpd_posisi" => $this->request->getVar('posisi'),
-            "tpd_keperluan" => $this->request->getVar('keperluan'),
-            "tpd_divisi" =>  $this->request->getVar('divisi'),
-          ];
+        $this->tPeminjamDocument->update($id, $data);
 
-          $this->tPeminjamDocument->update($id, $data);
+        $log = [
+          'tpd_id' => $id,
+          'tlpd_useride' => session()->get('user_name'),
+          'tlpd_keterangan' => 'Update Pemakaian Dokumen'
+        ];
 
-          $log = [
-            'tpd_id' => $id,
-            'tlpd_useride' => session()->get('user_name'),
-            'tlpd_keterangan' => 'Update Pemakaian Dokumen'
-          ];
+        $this->tLogPeminjamDocument->insert($log);
 
-          $this->tLogPeminjamDocument->insert($log);
-
-          $db->transCommit(); // Commit transaction
-          session()->setFlashdata('message', 'Berhasil melakukan perubahan booking dokumen');
-          return redirect()->to(base_url('document/list'));
-        } else {
-          $db->transRollback(); // rollback data
-          session()->setFlashdata('error', 'Dokumen tidak tersedia untuk rentang waktu yang dipilih.');
-          return redirect()->back();
-        }
+        $db->transCommit(); // Commit transaction
+        session()->setFlashdata('message', 'Berhasil melakukan perubahan booking dokumen');
+        return redirect()->to(base_url('document/list'));
       } else if ($action == 'B') {
         $data = [
           "tpd_is_active" => 0,
@@ -408,9 +389,9 @@ class Document extends BaseController
   {
     $user = $this->tUser->find($this->userID);
 
-    if (!in_array($user['tu_department_id'], ['0000', '0029', '0030'])) {
-      throw \CodeIgniter\Exceptions\PageNotFoundException::forPageNotFound();
-    }
+    // if (!in_array($user['tu_department_id'], ['0000', '0029', '0030'])) {
+    //   throw \CodeIgniter\Exceptions\PageNotFoundException::forPageNotFound();
+    // }
     $data = [
       'title' => $this->title,
       'peminjams' => $this->tPeminjamDocument->list_process(0),
@@ -422,9 +403,9 @@ class Document extends BaseController
   {
     $user = $this->tUser->find($this->userID);
 
-    if (!in_array($user['tu_department_id'], ['0000', '0029', '0030'])) {
-      throw \CodeIgniter\Exceptions\PageNotFoundException::forPageNotFound();
-    }
+    // if (!in_array($user['tu_department_id'], ['0000', '0029', '0030'])) {
+    //   throw \CodeIgniter\Exceptions\PageNotFoundException::forPageNotFound();
+    // }
     $data = [
       'title' => $this->title,
       'peminjam' => $this->tPeminjamDocument->findPeminjamRoom($id),
@@ -447,7 +428,7 @@ class Document extends BaseController
     if ($action == 'A') {
       $validation = $this->validate([
         'actual_start' => [
-          'rules'  => 'required',
+          'rules' => 'required',
           'errors' => [
             'required' => 'Dari Tanggal harus diisi.'
           ]
@@ -516,9 +497,9 @@ class Document extends BaseController
   {
     $user = $this->tUser->find($this->userID);
 
-    if (!in_array($user['tu_department_id'], ['0000', '0029', '0030'])) {
-      throw \CodeIgniter\Exceptions\PageNotFoundException::forPageNotFound();
-    }
+    // if (!in_array($user['tu_department_id'], ['0000', '0029', '0030'])) {
+    //   throw \CodeIgniter\Exceptions\PageNotFoundException::forPageNotFound();
+    // }
     $data = [
       'title' => $this->title,
       'peminjams' => $this->tPeminjamDocument->list_process(1),
@@ -531,9 +512,9 @@ class Document extends BaseController
   {
     $user = $this->tUser->find($this->userID);
 
-    if (!in_array($user['tu_department_id'], ['0000', '0029', '0030'])) {
-      throw \CodeIgniter\Exceptions\PageNotFoundException::forPageNotFound();
-    }
+    // if (!in_array($user['tu_department_id'], ['0000', '0029', '0030'])) {
+    //   throw \CodeIgniter\Exceptions\PageNotFoundException::forPageNotFound();
+    // }
     $data = [
       'title' => $this->title,
       'peminjam' => $this->tPeminjamDocument->findPeminjamRoom($id),
@@ -556,7 +537,7 @@ class Document extends BaseController
     if ($action == 'A') {
       $validation = $this->validate([
         'actual_end' => [
-          'rules'  => 'required',
+          'rules' => 'required',
           'errors' => [
             'required' => 'Selesai Pemakaian harus diisi.'
           ]
@@ -611,6 +592,16 @@ class Document extends BaseController
       session()->setFlashdata('error', 'Gagal melakukan approval selesai pemakaian dokumen');
       return redirect()->back();
     }
+  }
+
+  public function managementDokumen()
+  {
+    $data = [
+      'title' => $this->title,
+      'peminjams' => $this->tPeminjamDocument->getLaporanPeminjamRoom($this->userID, $this->department),
+      'rooms' => $this->tDocument->findAll(),
+    ];
+    return view('pages/booking/document/management_dokumen/index', $data);
   }
 
   public function laporanPeminjaman()
@@ -696,22 +687,22 @@ class Document extends BaseController
   }
 
   public function view($fileName)
-    {
-        $filePath = ROOTPATH . 'public/files/' . $fileName;
-    
-        if (file_exists($filePath)) {
-            $mime = mime_content_type($filePath);
-    
-            header('Content-Type: ' . $mime);
-            header('Content-Disposition: inline; filename="' . $fileName . '"');
-            header('Content-Transfer-Encoding: binary');
-            header('Content-Length: ' . filesize($filePath));
-            header('Accept-Ranges: bytes');
-    
-            readfile($filePath);
-            exit();
-        } else {
-            throw \CodeIgniter\Exceptions\PageNotFoundException::forPageNotFound();
-        }
-    }  
+  {
+    $filePath = ROOTPATH . 'public/files/' . $fileName;
+
+    if (file_exists($filePath)) {
+      $mime = mime_content_type($filePath);
+
+      header('Content-Type: ' . $mime);
+      header('Content-Disposition: inline; filename="' . $fileName . '"');
+      header('Content-Transfer-Encoding: binary');
+      header('Content-Length: ' . filesize($filePath));
+      header('Accept-Ranges: bytes');
+
+      readfile($filePath);
+      exit();
+    } else {
+      throw \CodeIgniter\Exceptions\PageNotFoundException::forPageNotFound();
+    }
+  }
 }

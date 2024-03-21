@@ -23,6 +23,13 @@ class TDocumentTable extends Migration
                 'type' => 'varchar',
                 'constraint' => 255,
             ],
+            'td_description' => [
+                'type' => 'text',                
+            ],
+            'td_user_id' => [
+                'type' => 'INT',
+                'constraint' => 11,
+            ],
             'td_size' => [
                 'type' => 'INT',
                 'constraint' => 255,

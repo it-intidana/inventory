@@ -22,6 +22,12 @@
                   <input class="form-control" type="text" value="<?= set_value('name') ?>" name="name" required>
                 </div>
               </div>
+              <div class="mb-3 row">
+                <label class="col-sm-3 col-form-label text-end">Deskripsi Document</label>
+                <div class="col-sm-9">
+                  <input class="form-control" type="text" value="<?= set_value('desc') ?>" name="desc" required>
+                </div>
+              </div>
             </div>
             <div class="col-lg-6 mt-4">
               <div class="mb-3 row">

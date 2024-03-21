@@ -47,14 +47,14 @@ class PermissionAbsSeeder extends Seeder
             $data[] = [
                 'tp_department_id' => $ga[$i],                
                 // 'tp_level_id' => 8, 
-                'tp_menu_id' => 10,
-                'tp_submenu_id' => 29,
+                'tp_menu_id' => 11,
+                'tp_submenu_id' => 30,
             ];
             $data[] = [
                 'tp_department_id' => $ga[$i],                
                 // 'tp_level_id' => 8, 
-                'tp_menu_id' => 11,
-                'tp_submenu_id' => 29,
+                'tp_menu_id' => 12,
+                'tp_submenu_id' => 30,
             ];
         }
 
@@ -90,7 +90,7 @@ class PermissionAbsSeeder extends Seeder
                 'tp_department_id' => $tp_department_ids[$i],
                 'tp_menu_id' => 1,
                 // 'tp_level_id' => 8,
-                'tp_submenu_id' => 29,
+                'tp_submenu_id' => 30,
             ];
             $data[] = [
                 'tp_department_id' => $tp_department_ids[$i],                
@@ -139,7 +139,13 @@ class PermissionAbsSeeder extends Seeder
                 'tp_menu_id' => 6,
                 // 'tp_level_id' => 8,
                 'tp_submenu_id' => 18,
-            ];           
+            ];        
+            $data[] = [
+                'tp_department_id' => $tp_department_ids[$i],                
+                'tp_menu_id' => 6,
+                // 'tp_level_id' => 8,
+                'tp_submenu_id' => 19,
+            ];      
             $data[] = [
                 'tp_department_id' => $tp_department_ids[$i],                
                 'tp_menu_id' => 6,
@@ -148,7 +154,7 @@ class PermissionAbsSeeder extends Seeder
             ];
             $data[] = [
                 'tp_department_id' => $tp_department_ids[$i],                
-                'tp_menu_id' => 7,
+                'tp_menu_id' => 6,
                 // 'tp_level_id' => 8,
                 'tp_submenu_id' => 22,
             ];
@@ -162,7 +168,7 @@ class PermissionAbsSeeder extends Seeder
                 'tp_department_id' => $tp_department_ids[$i],                
                 'tp_menu_id' => 7,
                 // 'tp_level_id' => 8,
-                'tp_submenu_id' => 29,
+                'tp_submenu_id' => 24,
             ];
             $data[] = [
                 'tp_department_id' => $tp_department_ids[$i],                
@@ -178,39 +184,21 @@ class PermissionAbsSeeder extends Seeder
             ];
             $data[] = [
                 'tp_department_id' => $tp_department_ids[$i],                
-                'tp_menu_id' => 10,
+                'tp_menu_id' => 7,
                 // 'tp_level_id' => 8,
                 'tp_submenu_id' => 27,
             ];
             $data[] = [
                 'tp_department_id' => $tp_department_ids[$i],                
-                'tp_menu_id' => 10,
-                // 'tp_level_id' => 8,
-                'tp_submenu_id' => 28,
-            ];
-            $data[] = [
-                'tp_department_id' => $tp_department_ids[$i],                
-                'tp_menu_id' => 12,
-                // 'tp_level_id' => 8,
-                'tp_submenu_id' => 29,
-            ];
-            $data[] = [
-                'tp_department_id' => $tp_department_ids[$i],                
-                'tp_menu_id' => 13,
-                // 'tp_level_id' => 8,
-                'tp_submenu_id' => 29,
-            ];
-            $data[] = [
-                'tp_department_id' => $tp_department_ids[$i],                
                 'tp_menu_id' => 14,
                 // 'tp_level_id' => 8,
-                'tp_submenu_id' => 29,
+                'tp_submenu_id' => 30,
             ];
             $data[] = [
                 'tp_department_id' => $tp_department_ids[$i],                
                 'tp_menu_id' => 15,
                 // 'tp_level_id' => 8,
-                'tp_submenu_id' => 29,
+                'tp_submenu_id' => 30,
             ];
         }
 

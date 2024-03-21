@@ -226,6 +226,7 @@ $routes->group('document', ['filter' => 'auth'], function ($routes) {
 	$routes->get('selesai-form/(:segment)', 'Booking\Document::formKonfirmasiSelesai/$1');
 	$routes->post('selesai-save/(:segment)', 'Booking\Document::approvalSelesai/$1');
 	$routes->get('laporan-peminjaman', 'Booking\Document::laporanPeminjaman');
+	$routes->get('management-dokumen', 'Booking\Document::managementDokumen');
 	$routes->post('find', 'Booking\Document::riwayatFind');
 });
 

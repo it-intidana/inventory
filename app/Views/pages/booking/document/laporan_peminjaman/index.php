@@ -19,10 +19,10 @@
               <tr>
                 <th>No</th>
                 <th>Nama Peminjam</th>
-                <th>Dokumen</th>
-                <th>File Type</th>
-                <th>Dari</th>
-                <th>Sampai</th>
+                <th>Nama Document</th>
+                <th>Size Document</th>
+                <th>Type Document</th>
+                <th>Tanggal Request</th>
                 <th>Status</th>
                 <th>Aksi</th>
               </tr>
@@ -35,9 +35,10 @@
                   <td><?= $no++; ?></td>
                   <td><?= $item['tpd_nama']; ?></td>
                   <td><?= $item['td_name']; ?></td>
+                  <td><?= $item['td_size']; ?></td>
                   <td><?= $item['td_type']; ?></td>
                   <td><?= date('d/m/Y H:i', strtotime($item['tpd_start_date'])) ?></td>
-                  <td><?= date('d/m/Y H:i', strtotime($item['tpd_end_date'])) ?></td>
+                  <!-- <td><?= date('d/m/Y H:i', strtotime($item['tpd_end_date'])) ?></td> -->
                   <td>
                     <?php
                     $status = $item['tpd_status'];
