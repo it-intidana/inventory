@@ -34,7 +34,7 @@ class Document extends BaseController
     {
         $data = [
             'title' => $this->title,
-            'rooms' => $this->tDocument->findAll()
+            'rooms' => $this->tDocument->getDocumentInfo()
         ];
         return view('pages/master/document/index', $data);
     }
@@ -56,6 +56,24 @@ class Document extends BaseController
                 'rules' => 'required',
                 'errors' => [
                     'required' => 'Nama dokumen harus diisi.'
+                ]
+            ],
+            'desc' => [
+                'rules' => 'required',
+                'errors' => [
+                    'required' => 'Deskripsi dokumen harus diisi.'
+                ]
+            ],
+            'category' => [
+                'rules' => 'required',
+                'errors' => [
+                    'required' => 'Category dokumen harus diisi.'
+                ]
+            ],
+            'ref' => [
+                'rules' => 'required',
+                'errors' => [
+                    'required' => 'No Referensi dokumen harus diisi.'
                 ]
             ],
             'file' => [
@@ -90,6 +108,8 @@ class Document extends BaseController
                 "td_type" => $fileType,
                 "td_file_name" => $newName,
                 "td_description" => $this->request->getVar('desc'),
+                "td_category" => $this->request->getVar('category'),
+                "td_referensi" => $this->request->getVar('ref'),                
                 "td_user_id" => $this->userID,
                 "td_divisi" => $department,
             ];

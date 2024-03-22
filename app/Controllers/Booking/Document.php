@@ -37,7 +37,7 @@ class Document extends BaseController
   {
     $data = [
       'title' => $this->title,
-      'rooms' => $this->tDocument->findAll(),
+      'rooms' => $this->tDocument->getDocumentInfo(),
       'used' => $this->tPeminjamDocument->getCurrentDipakai(),
     ];
     return view('pages/booking/document/index', $data);
@@ -47,7 +47,7 @@ class Document extends BaseController
   {
     $data = [
       'title' => $this->title,
-      'room' => $this->tDocument->find($id),
+      'room' => $this->tDocument->getDocumentInfoById($id),
       'divisi' => $this->pCommon->getAllDepartment(),
       'peminjams' => $this->tPeminjamDocument->peminjamByRoom($id),
     ];
@@ -86,10 +86,15 @@ class Document extends BaseController
     ]);
 
     $start_date = date("Y-m-d H:i:s", strtotime(str_replace('/', '-', $this->request->getVar('start_date'))));
-    // $end_date = date("Y-m-d H:i:s", strtotime(str_replace('/', '-', $this->request->getVar('end_date'))));
+    $end_date = date("Y-m-d H:i:s", strtotime(str_replace('/', '-', $this->request->getVar('end_date'))));
 
-    // if ($start_date >= $end_date) {
-    //   session()->setFlashdata('error', 'Tanggal akhir harus lebih besar dari tanggal mulai');
+    if ($start_date >= $end_date) {
+      session()->setFlashdata('error', 'Tanggal akhir harus lebih besar dari tanggal mulai');
+      return redirect()->back();
+    }
+
+    // if ($start_date <= date('Y-m-d H:i:s')) {
+    //   session()->setFlashdata('error', 'Tanggal tidak boleh mundur');
     //   return redirect()->back();
     // }
 
@@ -117,7 +122,7 @@ class Document extends BaseController
       $data = [
         "td_id" => $room['td_id'],
         "tpd_start_date" => $start_date,
-        // "tpd_end_date" => $end_date,
+        "tpd_end_date" => $end_date,
         'tpd_nama' => $this->request->getVar('nama'),
         'tpd_divisi' => $this->request->getVar('divisi'),
         "tpd_posisi" => $this->request->getVar('posisi'),
@@ -171,6 +176,7 @@ class Document extends BaseController
     $data = [
       'title' => $this->title,
       'peminjams' => $this->tPeminjamDocument->getAllPeminjamRoom($this->userID, $this->department),
+      'rooms' => $this->tDocument->getDocumentDepart($this->department),
     ];
 
     return view('pages/booking/document/list_peminjam', $data);
@@ -264,7 +270,7 @@ class Document extends BaseController
     $data = [
       'title' => $this->title,
       'peminjam' => $peminjam,
-      'divisi' => $this->pCommon->getAllDepartment(),
+      'divisi' => $this->pCommon->getAllDepartment(),      
       'room' => $this->tDocument->find($peminjam['td_id']),
       'histories' => $this->tLogPeminjamDocument->getAllLog($id),
     ];
@@ -323,10 +329,10 @@ class Document extends BaseController
 
       if ($action == 'A') {
         $start_date = date("Y-m-d H:i:s", strtotime(str_replace('/', '-', $this->request->getVar('start_date'))));
-        // $end_date = date("Y-m-d H:i:s", strtotime(str_replace('/', '-', $this->request->getVar('end_date'))));
+        $end_date = date("Y-m-d H:i:s", strtotime(str_replace('/', '-', $this->request->getVar('end_date'))));
         $data = [
           "tpd_start_date" => $start_date,
-          // "tpd_end_date" => $end_date,
+          "tpd_end_date" => $end_date,
           'tpd_nama' => $this->request->getVar('nama_peminjam'),
           "tpd_posisi" => $this->request->getVar('posisi'),
           "tpd_keperluan" => $this->request->getVar('keperluan'),
@@ -394,7 +400,7 @@ class Document extends BaseController
     // }
     $data = [
       'title' => $this->title,
-      'peminjams' => $this->tPeminjamDocument->list_process(0),
+      'peminjams' => $this->tPeminjamDocument->list_approve(0, $this->department),
     ];
     return view('pages/booking/document/approval/index', $data);
   }
@@ -406,9 +412,12 @@ class Document extends BaseController
     // if (!in_array($user['tu_department_id'], ['0000', '0029', '0030'])) {
     //   throw \CodeIgniter\Exceptions\PageNotFoundException::forPageNotFound();
     // }
+    $peminjam = $this->tPeminjamDocument->findPeminjamRoom($id);
     $data = [
       'title' => $this->title,
-      'peminjam' => $this->tPeminjamDocument->findPeminjamRoom($id),
+      'peminjam' => $this->tPeminjamDocument->findPeminjamRoom($id),  
+      'room' => $this->tDocument->find($peminjam['td_id']),    
+      'histories' => $this->tLogPeminjamDocument->getAllLog($id),
     ];
     return view('pages/booking/document/approval/create', $data);
   }
@@ -434,7 +443,6 @@ class Document extends BaseController
           ]
         ],
       ]);
-
 
       if (!$validation) {
         $data = [
@@ -599,7 +607,7 @@ class Document extends BaseController
     $data = [
       'title' => $this->title,
       'peminjams' => $this->tPeminjamDocument->getLaporanPeminjamRoom($this->userID, $this->department),
-      'rooms' => $this->tDocument->findAll(),
+      'rooms' => $this->tDocument->getDocumentDepart($this->department),
     ];
     return view('pages/booking/document/management_dokumen/index', $data);
   }
@@ -644,6 +652,39 @@ class Document extends BaseController
       ];
       session()->setFlashdata('message', 'Berhasil dokumen telah ditemukan');
       return view('pages/booking/document/laporan_peminjaman/index', $data);
+    } catch (\Exception $e) {
+      session()->setFlashdata('error', $e->getMessage());
+      return redirect()->back();
+    }
+  }
+
+  // blm bisa filter
+  public function docFind()
+  {
+    try {
+      $startDate = $this->request->getVar('start_date');
+      $endDate = $this->request->getVar('end_date');
+      $status = $this->request->getVar('status');
+      $type = $this->request->getVar('type');
+      $referensi = $this->request->getVar('ref');
+      $category = $this->request->getVar('category');
+
+      $convStart = date("Y-m-d", strtotime(str_replace('/', '-', $startDate)));      
+
+      $bookings = $this->tPeminjamDocument->riwayatDokumen($convStart, $status, $type, $referensi, $category, $this->userID, $this->department);
+
+      if (!$bookings) {
+        session()->setFlashdata('error', 'Laporan tidak ditemukan');
+        return redirect()->back();
+      }
+
+      $data = [
+        'title' => $this->title,
+        'rooms' => $this->tDocument->findAll(),
+        'peminjams' => $bookings,
+      ];
+      session()->setFlashdata('message', 'Berhasil dokumen telah ditemukan');
+      return view('pages/booking/document/management_dokumen/index', $data);
     } catch (\Exception $e) {
       session()->setFlashdata('error', $e->getMessage());
       return redirect()->back();

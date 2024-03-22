@@ -5,6 +5,7 @@
     <h4 class="page-title"><?= $title ?></h4>
   </div>
 </div>
+
 <div class="row">
   <div class="col-12">
     <div class="card">
@@ -19,8 +20,10 @@
                 <th>No</th>
                 <th>Nama Peminjam</th>
                 <th>Nama Document</th>
-                <th>Size Document</th>
-                <th>Type Document</th>
+                <th>Category Document</th>
+                <th>Deskripsi Document</th>
+                <th>No Referensi Dokumen</th>
+                <th>Dari Divisi</th>
                 <th>Tanggal Request</th>
                 <th>Status</th>
                 <th>Aksi</th>
@@ -34,9 +37,11 @@
                   <td><?= $no++; ?></td>
                   <td><?= $item['tpd_nama']; ?></td>
                   <td><?= $item['td_name']; ?></td>
-                  <td><?= $item['td_size']; ?></td>
-                  <td><?= $item['td_type']; ?></td>
-                  <td><?= date('d/m/Y H:i', strtotime($item['tpd_start_date'])) ?></td>
+                  <td><?= $item['td_category']; ?></td>
+                  <td><?= $item['td_description']; ?></td>
+                  <td><?= $item['td_referensi']; ?></td>
+                  <td><?= $item['pc_descrip']; ?></td>
+                  <td><?= date('d/m/Y', strtotime($item['tpd_start_date'])) ?></td>
                   <!-- <td><?= date('d/m/Y H:i', strtotime($item['tpd_end_date'])) ?></td> -->
                   <td>
                     <?php

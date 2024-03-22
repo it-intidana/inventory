@@ -82,12 +82,6 @@ class MenuAbsSeeder extends Seeder
                 'm_module_id' => 'MD2'
             ],
             [
-                'm_name' => 'Document',
-                'm_url' => 'document',
-                'm_icon' => 'ti ti-file',                                           
-                'm_module_id' => 'MD2'
-            ],
-            [
                 'm_name' => 'Ubah Password',
                 'm_url' => "'user/edit/' . session()->get('user_id')",
                 'm_icon' => 'ti ti-lock-access',                                           

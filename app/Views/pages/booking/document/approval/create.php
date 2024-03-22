@@ -7,7 +7,61 @@
     </div>
   </div>
 </div>
-<?= $this->include('layout/listErrors') ?>
+<?= $this->include('layout/listErrors') ?>  
+<div class="row">
+  <div class="col-lg-6">
+    <div class="card">
+      <div class="card-header">
+        <h4 class="card-title">Informasi Dokumen</h4>
+      </div>
+      <div class="card-body">
+        <div class="row">
+          <div class="col-md-12 ">
+            <div class="">
+              <h6><b>Nama Dokument :</b> <?= $room['td_name'] ?></h6>
+              <h6><b>Deskripsi Dokument :</b> <?= $room['td_description'] ?></h6>
+              <h6><b>Dokument dari Divisi :</b> <?= $room['td_divisi'] ?></h6>
+              <h6><b>Dibuat oleh :</b> <?= $room['td_user_id'] ?></h6>       
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-6">
+    <div class="card">
+      <div class="card-header">
+        <h4 class="card-title">History User</h4>
+      </div>
+      <div class="card-body">
+        <div class="table-responsive">
+          <table class="table" id="list_booking">
+            <thead class="thead-light">
+              <tr>
+                <th>No</th>
+                <th>User</th>
+                <th>Keterangan</th>
+                <th>Data Entry</th>
+              </tr>
+            </thead>
+            <tbody>
+              <?php
+              $no = 1;
+              foreach ($histories as $item) { ?>
+                <tr>
+                  <td><?= $no++ ?></td>
+                  <td><?= $item['tlpd_useride'] ?></td>
+                  <td><?= $item['tlpd_keterangan'] ?></td>
+                  <td><?= date('d/m/Y', strtotime($item['tlpd_created_at'])) ?></td>
+                </tr>
+              <?php } ?>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
 <div class="row">
   <form action="<?= base_url('document/approval-save/' . $peminjam['tpd_id']) ?>" class="mb-4" id="approval" method="POST">
     <?= csrf_field() ?>

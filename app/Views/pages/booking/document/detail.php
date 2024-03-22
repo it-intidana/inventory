@@ -18,9 +18,9 @@
         <div class="row">
           <div class="col-md-12 ">
             <div class="">
-            <h6><b>Nama Document :</b> <?= $room['td_name'] ?></h6>
-              <h6><b>Deskripsi Document :</b> <?= $room['td_description'] ?></h6>
-              <h6><b>Document dari Divisi :</b> <?= $room['td_divisi'] ?></h6>
+              <h6><b>Nama Dokument :</b> <?= $room['td_name'] ?></h6>
+              <h6><b>Deskripsi Dokument :</b> <?= $room['td_description'] ?></h6>
+              <h6><b>Dokument dari Divisi :</b> <?= $room['td_divisi'] ?></h6>
               <h6><b>Dibuat oleh :</b> <?= $room['td_user_id'] ?></h6>       
             </div>
           </div>
@@ -48,10 +48,10 @@
               <label class="form-label">Dari</label>
               <input class="form-control" value="<?= $peminjam['tpd_start_date'] ?>" name="start_date" type="datetime-local" id="start_date" required>
             </div>
-            <!-- <div class="col-md-6 mb-3">
+            <div class="col-md-6 mb-3">
               <label class="form-label">Sampai</label>
               <input class="form-control" name="end_date" type="datetime-local" value="<?= $peminjam['tpd_end_date'] ?>" id="end_date" required>
-            </div> -->
+            </div>
             <div class="col-md-6 mb-3">
               <label class="form-label">Nama Peminjam</label>
               <input class="form-control" type="text" name="nama_peminjam" value="<?= $peminjam['tpd_nama'] ?>" required>
@@ -66,7 +66,7 @@
               </select>
             </div>
             <div class="col-md-6 mb-3">
-              <label class="form-label">Posisi</label>
+              <label class="form-label">Jabatan</label>
               <input class="form-control" type="text" name="posisi" value="<?= $peminjam['tpd_posisi'] ?>" required>
             </div>
             <div class="col-md-6 mb-3">
@@ -77,7 +77,8 @@
               <div class="col-sm-12 text-end">
                 <?php if ($peminjam['tpd_progress'] == 0 && $peminjam['tpd_is_active'] == 1) { ?>
                   <button type="submit" name="action" value="A" class="btn btn-primary px-4 me-2">Perbarui</button>
-                <?php } ?>
+                  <button type="submit" name="action" value="B" class="btn btn-danger px-4 me-2" id="cancel-btn">Batalkan</button>
+                  <?php } ?>
                 <!-- <?php if ($peminjam['tpd_is_active'] == 1) { ?>
                 <button type="submit" name="action" value="B" class="btn btn-danger px-4 me-2" id="cancel-btn">Batalkan</button>
                 <?php } ?> -->
@@ -113,7 +114,7 @@
                   <td><?= $no++ ?></td>
                   <td><?= $item['tlpd_useride'] ?></td>
                   <td><?= $item['tlpd_keterangan'] ?></td>
-                  <td><?= date('d/m/Y H:i:s', strtotime($item['tlpd_created_at'])) ?></td>
+                  <td><?= date('d/m/Y', strtotime($item['tlpd_created_at'])) ?></td>
                 </tr>
               <?php } ?>
             </tbody>

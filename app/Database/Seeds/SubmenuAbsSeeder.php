@@ -158,7 +158,7 @@ class SubmenuAbsSeeder extends Seeder
             [
                 'ms_name' => 'Tidak ada Submenu',
                 'ms_url' => '#',
-                'ms_menu_id' => 16,                       
+                'ms_menu_id' => 15,                       
             ],
         ];
         

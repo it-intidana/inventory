@@ -1,13 +1,13 @@
 <?= $this->extend('layout/main') ?>
 <?= $this->section('content') ?>
+<?= $this->include('pages/booking/document/management_dokumen/filter') ?>
 <div class="row">
   <div class="page-title-box">
     <h4 class="page-title"><?= $title ?></h4>
   </div>
 </div>
-<?= $this->include('pages/booking/document/laporan_peminjaman/filter') ?>
 <div class="align-self-center mb-3">
-        <a class="btn btn-md btn-primary" href="<?= base_url('document/create') ?>">Tambah Document</a>
+        <a class="btn btn-md btn-primary" href="<?= base_url('document/create') ?>">Tambah Dokumen</a>
       </div>
 <div class="row">
   <div class="col-12">
@@ -22,9 +22,11 @@
               <tr>
                 <th>No</th>
                 <th>User Pembuat</th>
-                <th>Dokumen</th>                
-                <th>File Type</th>
-                <th>Size Dokumen</th>
+                <th>Nama Dokumen</th>                
+                <th>Category Dokumen</th>
+                <th>Deskripsi Dokumen</th>
+                <th>No Referensi Dokumen</th>
+                <th>Dari Divisi</th>
                 <th>Tanggal Dibuat</th>             
                 <th>Lihat Dokumen</th>   
                 <th>Aksi</th>
@@ -36,11 +38,13 @@
               foreach ($rooms as $item) { ?>
                 <tr>
                   <td><?= $no++; ?></td>
-                  <td><?= $item['td_user_id']; ?></td>
+                  <td><?= $item['td_user']; ?></td>
                   <td><?= $item['td_name']; ?></td>
-                  <td><?= $item['td_type']; ?></td>
-                  <td><?= number_format($item['td_size'] / 1024 / 1024, 2) . ' MB'; ?></td>
-                  <td><?= $item['td_created_at']; ?></td>
+                  <td><?= $item['td_category']; ?></td>
+                  <td><?= $item['td_description']; ?></td>
+                  <td><?= $item['td_referensi']; ?></td>
+                  <td><?= $item['td_descrip']; ?></td>                                 
+                  <td><?= date('d/m/Y', strtotime($item['td_created_at'])) ?></td>
                   <td>
                     <a href="<?= base_url('public/files/' . $item['td_file_name']) ?>" class="btn btn-sm btn-primary" target="_blank">Lihat</a>
                   </td>

@@ -15,16 +15,24 @@ class TDocumentTable extends Migration
                 'constraint' => 11,
                 'auto_increment' => true,
             ],
-            'td_name'=>[
-                'type' => 'varchar',
-                'constraint' => 255,
-            ],        
-            'td_file_name' => [
+            'td_name' => [
                 'type' => 'varchar',
                 'constraint' => 255,
             ],
             'td_description' => [
-                'type' => 'text',                
+                'type' => 'text',
+            ],
+            'td_divisi' => [
+                'type' => 'varchar',
+                'constraint' => 50,
+            ],
+            'td_category' => [
+                'type' => 'varchar',
+                'constraint' => 50,
+            ],
+            'td_referensi' => [
+                'type' => 'varchar',
+                'constraint' => 50,
             ],
             'td_user_id' => [
                 'type' => 'INT',
@@ -37,6 +45,30 @@ class TDocumentTable extends Migration
             'td_type' => [
                 'type' => 'varchar',
                 'constraint' => 50,
+            ],
+            'td_file_name' => [
+                'type' => 'varchar',
+                'constraint' => 255,
+            ],
+            'td_file_name_2' => [
+                'type' => 'varchar',
+                'constraint' => 255,
+                null => true,
+            ],
+            'td_file_name_3' => [
+                'type' => 'varchar',
+                'constraint' => 255,
+                null => true,
+            ],
+            'td_file_name_4' => [
+                'type' => 'varchar',
+                'constraint' => 255,
+                null => true,
+            ],
+            'td_file_name_5' => [
+                'type' => 'varchar',
+                'constraint' => 255,
+                null => true,
             ],
             'td_is_booked' => [
                 'type' => 'INT',
@@ -52,7 +84,7 @@ class TDocumentTable extends Migration
             ],
             'td_deleted_at' => [
                 'type' => 'datetime',
-                'null' =>true,
+                'null' => true,
             ],
         ]);
         $this->forge->addPrimaryKey('td_id');

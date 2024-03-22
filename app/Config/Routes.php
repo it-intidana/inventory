@@ -228,6 +228,7 @@ $routes->group('document', ['filter' => 'auth'], function ($routes) {
 	$routes->get('laporan-peminjaman', 'Booking\Document::laporanPeminjaman');
 	$routes->get('management-dokumen', 'Booking\Document::managementDokumen');
 	$routes->post('find', 'Booking\Document::riwayatFind');
+	$routes->post('doc/find', 'Booking\Document::docFind');
 });
 
 $routes->get('room/meeting', 'Booking\MeetingRoom::index', ['filter' => 'auth']);

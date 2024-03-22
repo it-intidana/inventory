@@ -66,7 +66,7 @@
               </select>
             </div>
             <div class="col-md-6 mb-3">
-              <label class="form-label">Posisi</label>
+              <label class="form-label">Jabatan</label>
               <input class="form-control" type="text" name="posisi" value="<?= $peminjam['tpr_posisi'] ?>" required>
             </div>
             <div class="col-md-6 mb-3">

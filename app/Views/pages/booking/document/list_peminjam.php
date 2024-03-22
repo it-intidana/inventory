@@ -19,9 +19,12 @@
                 <th>No</th>
                 <th>Nama Peminjam</th>
                 <th>Nama Document</th>
-                <th>Size Document</th>
-                <th>Type Document</th>
+                <th>Category Document</th>
+                <th>Deskripsi Document</th>
+                <th>No Referensi Dokumen</th>
+                <th>Dari Divisi</th>
                 <th>Tanggal Request</th>
+               
                 <th>Status</th>
                 <th>Aksi</th>
               </tr>
@@ -34,10 +37,15 @@
                   <td><?= $no++; ?></td>
                   <td><?= $item['tpd_nama']; ?></td>
                   <td><?= $item['td_name']; ?></td>
-                  <td><?= number_format($item['td_size'] / 1024 / 1024, 2) . ' MB'; ?></td>
-                  <td><?= $item['td_type']; ?></td>
-                  <td><?= date('H:i d/m/Y ', strtotime($item['tpd_start_date'])) ?></td>
+                  <td><?= $item['td_category']; ?></td>
+                  <td><?= $item['td_description']; ?></td>
+                  <td><?= $item['td_referensi']; ?></td>
+                  <td><?= $item['pc_descrip']; ?></td>
+                  <td><?= date('d/m/Y ', strtotime($item['tpd_start_date'])) ?></td>
                   <!-- <td><?= date('d/m/Y H:i', strtotime($item['tpd_end_date'])) ?></td> -->
+                  <?php if ($item['tpd_status'] == "Dipakai") { ?>
+                  <td><a class="dropdown-item"  href="<?= base_url('public/files/' . $item['td_file_name']) ?>" target="_blank">Lihat</a><td>
+                  <?php } ?>
                   <td>
                     <?php
                     $status = $item['tpd_status'];

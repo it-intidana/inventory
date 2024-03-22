@@ -48,7 +48,7 @@
                   </td>
                   <td>
                     <?= $item['td_name']; ?>
-                  </td>                  
+                  </td>
                   <td>
                     <?= number_format($item['td_size'] / 1024 / 1024, 2) . ' MB'; ?>
                   </td>
@@ -56,7 +56,8 @@
                     <?= $item['td_type']; ?>
                   </td>
                   <td>
-                    <a href="<?= base_url('public/files/' . $item['td_file_name']) ?>" class="btn btn-sm btn-primary" target="_blank">Lihat</a>
+                    <a href="<?= base_url('public/files/' . $item['td_file_name']) ?>" class="btn btn-sm btn-primary"
+                      target="_blank">Lihat</a>
                   </td>
                   <td>
                     <div class="dropdown d-inline-block">
@@ -69,7 +70,6 @@
                         <a class="dropdown-item" href="<?= base_url('document/edit/' . $item['td_id']) ?>">Edit</a>
                         <a class="dropdown-item" href="<?= base_url('document/detail/' . $item['td_id']) ?>">Detail</a>
                         <div class="dropdown-divider">
-                          
                         </div>
                         <form action="<?= base_url('document/delete/' . $item['td_id']) ?>" method="POST"
                           id="formDelete<?= $item['td_id'] ?>">

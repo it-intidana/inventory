@@ -22,6 +22,7 @@
                 <th>Nama Document</th>
                 <th>Size Document</th>
                 <th>Type Document</th>
+                <th>Divisi Document</th>
                 <th>Tanggal Request</th>
                 <th>Status</th>
                 <th>Aksi</th>
@@ -35,9 +36,10 @@
                   <td><?= $no++; ?></td>
                   <td><?= $item['tpd_nama']; ?></td>
                   <td><?= $item['td_name']; ?></td>
-                  <td><?= $item['td_size']; ?></td>
+                  <td><?= number_format($item['td_size'] / 1024 / 1024, 2) . ' MB'; ?></td>    
                   <td><?= $item['td_type']; ?></td>
-                  <td><?= date('d/m/Y H:i', strtotime($item['tpd_start_date'])) ?></td>
+                  <td><?= $item['td_divisi']; ?></td>
+                  <td><?= date('d/m/Y', strtotime($item['tpd_start_date'])) ?></td>
                   <!-- <td><?= date('d/m/Y H:i', strtotime($item['tpd_end_date'])) ?></td> -->
                   <td>
                     <?php

@@ -16,10 +16,12 @@
           <table class="table" id="datatable_1">
             <thead class="thead-light">
               <tr>
-              <th>No</th>
-                <th>Nama Document</th>                
-                <th>Size Document</th>
-                <th>Type Document</th>
+              <th>No</th>              
+                <th>Nama Dokumen</th>                
+                <th>Category Dokumen</th>
+                <th>Deskripsi Dokumen</th>
+                <th>No Referensi Dokumen</th>
+                <th>Dari Divisi</th>                                
                 <th>Status</th>
                 <th>Aksi</th>
               </tr>
@@ -39,8 +41,10 @@
                 <tr>
                   <td><?= $no++; ?></td>
                   <td><?= $item['td_name']; ?></td>                  
-                  <td><?= number_format($item['td_size'] / 1024 / 1024, 2) . ' MB'; ?></td>
-                  <td><?= $item['td_type']; ?></td>
+                  <td><?= $item['td_category']; ?></td>
+                  <td><?= $item['td_description']; ?></td>
+                  <td><?= $item['td_referensi']; ?></td>                  
+                  <td><?= $item['td_descrip']; ?></td>
                   <td>
                     <?php if ($action === 'Check') { ?>
                       <span class="badge rounded-pill badge-soft-danger">Dipakai</span>
