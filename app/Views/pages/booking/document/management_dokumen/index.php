@@ -3,12 +3,14 @@
 <?= $this->include('pages/booking/document/management_dokumen/filter') ?>
 <div class="row">
   <div class="page-title-box">
-    <h4 class="page-title"><?= $title ?></h4>
+    <h4 class="page-title">
+      <?= $title ?>
+    </h4>
   </div>
 </div>
 <div class="align-self-center mb-3">
-        <a class="btn btn-md btn-primary" href="<?= base_url('document/create') ?>">Tambah Dokumen</a>
-      </div>
+  <a class="btn btn-md btn-primary" href="<?= base_url('document/create') ?>">Tambah Dokumen</a>
+</div>
 <div class="row">
   <div class="col-12">
     <div class="card">
@@ -22,13 +24,13 @@
               <tr>
                 <th>No</th>
                 <th>User Pembuat</th>
-                <th>Nama Dokumen</th>                
+                <th>Nama Dokumen</th>
                 <th>Category Dokumen</th>
                 <th>Deskripsi Dokumen</th>
                 <th>No Referensi Dokumen</th>
                 <th>Dari Divisi</th>
-                <th>Tanggal Dibuat</th>             
-                <th>Lihat Dokumen</th>   
+                <th>Tanggal Dibuat</th>
+                <th>Lihat Dokumen</th>
                 <th>Aksi</th>
               </tr>
             </thead>
@@ -37,28 +39,55 @@
               $no = 1;
               foreach ($rooms as $item) { ?>
                 <tr>
-                  <td><?= $no++; ?></td>
-                  <td><?= $item['td_user']; ?></td>
-                  <td><?= $item['td_name']; ?></td>
-                  <td><?= $item['td_category']; ?></td>
-                  <td><?= $item['td_description']; ?></td>
-                  <td><?= $item['td_referensi']; ?></td>
-                  <td><?= $item['td_descrip']; ?></td>                                 
-                  <td><?= date('d/m/Y', strtotime($item['td_created_at'])) ?></td>
                   <td>
-                    <a href="<?= base_url('public/files/' . $item['td_file_name']) ?>" class="btn btn-sm btn-primary" target="_blank">Lihat</a>
+                    <?= $no++; ?>
                   </td>
+                  <td>
+                    <?= $item['td_user']; ?>
+                  </td>
+                  <td>
+                    <?= $item['td_name']; ?>
+                  </td>
+                  <td>
+                    <?= $item['td_category']; ?>
+                  </td>
+                  <td>
+                    <?= $item['td_description']; ?>
+                  </td>
+                  <td>
+                    <?= $item['td_referensi']; ?>
+                  </td>
+                  <td>
+                    <?= $item['td_descrip']; ?>
+                  </td>
+                  <td>
+                    <?= date('d/m/Y', strtotime($item['td_created_at'])) ?>
+                  </td>
+                  <?php if (!empty ($item['td_file_name_1'])): ?>
+                    <td>
+                      <?php for ($i = 1; $i <= 5; $i++): ?>
+                        <?php if (!empty ($item['td_file_name_' . $i])): ?>
+                          <a href="<?= base_url('public/files/' . $item['td_file_name_' . $i]) ?>"
+                            class="btn btn-sm btn-primary" download>
+                            Download File
+                            <?= $i ?>
+                          </a>
+                        <?php endif; ?>
+                      <?php endfor; ?>
+                    </td>
+                  <?php endif; ?>
+
                   <td>
                     <div class="dropdown d-inline-block">
                       <a class="dropdown-toggle arrow-none" id="dLabel11" data-bs-toggle="dropdown" href="#" role="button"
                         aria-haspopup="false" aria-expanded="false">
                         <i class="las la-ellipsis-v font-16 text-muted"></i>
                       </a>
-                      <div class="dropdown-menu dropdown-menu-end" aria-labelledby="dLabel11">                        
+                      <div class="dropdown-menu dropdown-menu-end" aria-labelledby="dLabel11">
                         <a class="dropdown-item" href="<?= base_url('document/edit/' . $item['td_id']) ?>">Edit</a>
                         <a class="dropdown-item" href="<?= base_url('document/detail/' . $item['td_id']) ?>">Detail</a>
                         <div class="dropdown-divider">
-                          
+
                         </div>
                         <form action="<?= base_url('document/delete/' . $item['td_id']) ?>" method="POST"
                           id="formDelete<?= $item['td_id'] ?>">
@@ -66,7 +95,7 @@
                           <input type="hidden" name="_method" value="DELETE">
                         </form>
                         <li>
-                          <button type="button" onclick="konfirmasiHapus(<?= $item['td_id'] ?>)" id="delete-btn"
+                          <button type="button" onclick="konfirmasiHapus(<?= $item['td_id'] ?>)" id="konfirmasiHapus"
                             class="dropdown-item text-danger">
                             Hapus Data
                           </button>
@@ -89,7 +118,7 @@
 <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>
 
 <script>
-  $(function() {
+  $(function () {
     $(".datepicker").datepicker({
       dateFormat: "dd/mm/yy"
     });

@@ -36,10 +36,19 @@
               </div>
             </div>
             <div class="col-lg-6 mt-4">
-              <div class="mb-3 row">
+              <!-- <div class="mb-3 row">
                 <label class="col-sm-3 col-form-label text-end">Input Document</label>
                 <div class="col-sm-9">
                   <input type="file" class="form-control" name="file" required>
+                </div>
+              </div> -->
+              <div class="mb-3 row">
+                <label class="col-sm-3 col-form-label text-end">Input Document</label>
+                <div class="col-sm-9">
+                  <div id="dropArea" class="drop-area">
+                    <p>Drag and drop files here</p>
+                    <input type="file" id="fileInput" class="form-control" name="file[]" required multiple>
+                  </div>
                 </div>
               </div>
               <div class="mb-3 row">
@@ -58,8 +67,33 @@
       </div>
   </form>
 </div>
+
 <?= $this->endSection() ?>
 <?= $this->section('script') ?>
 <script>
+  const dropArea = document.getElementById('dropArea');
+  const fileInput = document.getElementById('fileInput');
+
+  dropArea.addEventListener('dragover', (event) => {
+    event.preventDefault();
+    dropArea.classList.add('dragover');
+  });
+
+  dropArea.addEventListener('dragleave', () => {
+    dropArea.classList.remove('dragover');
+  });
+
+  dropArea.addEventListener('drop', (event) => {
+    event.preventDefault();
+    dropArea.classList.remove('dragover');
+    const files = event.dataTransfer.files;
+    if (files.length > 0) {
+      fileInput.files = files;
+    }
+  });
+
+  fileInput.addEventListener('change', () => {
+    dropArea.classList.remove('dragover');
+  });
 </script>
 <?= $this->endSection() ?>

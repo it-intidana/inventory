@@ -14,14 +14,14 @@ class TDocument extends Model
     protected $returnType       = 'array';
     protected $useSoftDeletes   = false;
     protected $protectFields    = true;
-    protected $allowedFields    = ['td_id','td_name','td_category', 'td_referensi', 'td_description', 'td_divisi', 'td_user_id', 'td_size','td_type', 'td_file_name', 'td_file_name_2', 'td_file_name_3', 'td_file_name_4', 'td_file_name_5', 'td_is_booked','td_created_at','td_updated_at'];    
+    protected $allowedFields    = ['td_id','td_name','td_category', 'td_referensi', 'td_description', 'td_divisi', 'td_user_id', 'td_size','td_type', 'td_file_name_1', 'td_file_name_2', 'td_file_name_3', 'td_file_name_4', 'td_file_name_5', 'td_is_booked','td_created_at','td_updated_at'];    
 
     public function getDocumentInfo()
     {
         return $this->db->table('t_document')
             ->join('p_common', 'p_common.pc_fieldcd = t_document.td_divisi')
             ->join('t_users', 't_users.tu_id = t_document.td_user_id')
-            ->select('td_id, td_type, td_name,td_category, td_referensi, td_file_name, td_description, td_divisi, p_common.pc_descrip AS td_descrip, t_users.tu_nama AS td_user, td_size, td_is_booked, td_created_at, td_updated_at')
+            ->select('td_id, td_type, td_name,td_category, td_referensi, td_file_name_1, td_file_name_2, td_file_name_3, td_file_name_4, td_file_name_5, td_description, td_divisi, p_common.pc_descrip AS td_descrip, t_users.tu_nama AS td_user, td_size, td_is_booked, td_created_at, td_updated_at')
             ->get()
             ->getResultArray();
     }
@@ -31,7 +31,7 @@ class TDocument extends Model
         return $this->db->table('t_document')
             ->join('p_common', 'p_common.pc_fieldcd = t_document.td_divisi')
             ->join('t_users', 't_users.tu_id = t_document.td_user_id')
-            ->select('td_id, td_name, td_category, td_referensi, td_file_name, td_description, td_divisi, p_common.pc_descrip AS td_descrip, t_users.tu_nama AS td_user, td_size, td_is_booked, td_created_at, td_updated_at')
+            ->select('td_id, td_name, td_category, td_referensi, td_file_name_1, td_file_name_2, td_file_name_3, td_file_name_4, td_file_name_5, td_description, td_divisi, p_common.pc_descrip AS td_descrip, t_users.tu_nama AS td_user, td_size, td_is_booked, td_created_at, td_updated_at')
             ->where('td_id', $id)
             ->get()
             ->getRowArray();       
@@ -43,7 +43,7 @@ class TDocument extends Model
         return $this->db->table('t_document')
             ->join('p_common', 'p_common.pc_fieldcd = t_document.td_divisi')
             ->join('t_users', 't_users.tu_id = t_document.td_user_id')
-            ->select('td_id, td_type, td_name,td_category, td_referensi, td_file_name, td_description, td_divisi, p_common.pc_descrip AS td_descrip, t_users.tu_nama AS td_user, td_size, td_is_booked, td_created_at, td_updated_at')
+            ->select('td_id, td_type, td_name,td_category, td_referensi, td_file_name_1, td_file_name_2, td_file_name_3, td_file_name_4, td_file_name_5, td_description, td_divisi, p_common.pc_descrip AS td_descrip, t_users.tu_nama AS td_user, td_size, td_is_booked, td_created_at, td_updated_at')
             ->get()
             ->getResultArray();
         } else {
@@ -52,7 +52,7 @@ class TDocument extends Model
             ->where('td_divisi', $department)
             ->join('p_common', 'p_common.pc_fieldcd = t_document.td_divisi')
             ->join('t_users', 't_users.tu_id = t_document.td_user_id')
-            ->select('td_id, td_type, td_name,td_category, td_referensi, td_file_name, td_description, td_divisi, p_common.pc_descrip AS td_descrip, t_users.tu_nama AS td_user, td_size, td_is_booked, td_created_at, td_updated_at')                    
+            ->select('td_id, td_type, td_name,td_category, td_referensi, td_file_name_1, td_file_name_2, td_file_name_3, td_file_name_4, td_file_name_5, td_description, td_divisi, p_common.pc_descrip AS td_descrip, t_users.tu_nama AS td_user, td_size, td_is_booked, td_created_at, td_updated_at')                    
             ->get()
             ->getResultArray();
         }
