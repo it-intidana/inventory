@@ -409,9 +409,9 @@ class MeetingRoom extends BaseController
   {
     $user = $this->tUser->find($this->userID);
 
-    if (!in_array($user['tu_department_id'], ['0000', '0029', '0030'])) {
-      throw \CodeIgniter\Exceptions\PageNotFoundException::forPageNotFound();
-    }
+    // if (!in_array($user['tu_department_id'], ['0000', '0029', '0030'])) {
+    //   throw \CodeIgniter\Exceptions\PageNotFoundException::forPageNotFound();
+    // }
     $data = [
       'title' => $this->title,
       'peminjams' => $this->tPeminjamRoom->list_process(0),
@@ -423,9 +423,9 @@ class MeetingRoom extends BaseController
   {
     $user = $this->tUser->find($this->userID);
 
-    if (!in_array($user['tu_department_id'], ['0000', '0029', '0030'])) {
-      throw \CodeIgniter\Exceptions\PageNotFoundException::forPageNotFound();
-    }
+    // if (!in_array($user['tu_department_id'], ['0000', '0029', '0030'])) {
+    //   throw \CodeIgniter\Exceptions\PageNotFoundException::forPageNotFound();
+    // }
     $data = [
       'title' => $this->title,
       'peminjam' => $this->tPeminjamRoom->findPeminjamRoom($id),
@@ -517,9 +517,9 @@ class MeetingRoom extends BaseController
   {
     $user = $this->tUser->find($this->userID);
 
-    if (!in_array($user['tu_department_id'], ['0000', '0029', '0030'])) {
-      throw \CodeIgniter\Exceptions\PageNotFoundException::forPageNotFound();
-    }
+    // if (!in_array($user['tu_department_id'], ['0000', '0029', '0030'])) {
+    //   throw \CodeIgniter\Exceptions\PageNotFoundException::forPageNotFound();
+    // }
     $data = [
       'title' => $this->title,
       'peminjams' => $this->tPeminjamRoom->list_process(1),
@@ -532,9 +532,9 @@ class MeetingRoom extends BaseController
   {
     $user = $this->tUser->find($this->userID);
 
-    if (!in_array($user['tu_department_id'], ['0000', '0029', '0030'])) {
-      throw \CodeIgniter\Exceptions\PageNotFoundException::forPageNotFound();
-    }
+    // if (!in_array($user['tu_department_id'], ['0000', '0029', '0030'])) {
+    //   throw \CodeIgniter\Exceptions\PageNotFoundException::forPageNotFound();
+    // }
     $data = [
       'title' => $this->title,
       'peminjam' => $this->tPeminjamRoom->findPeminjamRoom($id),
