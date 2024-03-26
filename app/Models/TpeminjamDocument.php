@@ -71,28 +71,12 @@ class TpeminjamDocument extends Model
         }
         // Filter berdasarkan start_date
         if (!empty($startDate)) {
-            $query->where('t_document.td_id', $startDate);
+            $query->where('tpd_start_date >=', $startDate);
         }
 
-
-        if (!empty($status)) {
-            if ($status === '0') {
-                // Jika status adalah '0' adalah (Semua)
-            } else {
-                $query->where('tpd_status', $status);
-            }
-        }
-
-        if (!empty($type)) {
-            $query->where('t_document.td_id', $type);
-        }
-
-        if (!empty($referensi)) {
-            $query->where('t_document.td_id', $referensi);
-        }
-
-        if (!empty($category)) {
-            $query->where('t_document.td_id', $category);
+        // Filter berdasarkan end_date
+        if (!empty($endDate)) {
+            $query->where('tpd_end_date <=', $endDate);
         }
 
         $query->orderBy('t_peminjam_document.tpd_updated_at', 'DESC');
@@ -215,7 +199,7 @@ class TpeminjamDocument extends Model
             ->where('tpd_id', $id)
             ->join('t_document', 't_document.td_id = t_peminjam_document.td_id')
             ->join('p_common', 'p_common.pc_fieldcd = t_peminjam_document.tpd_divisi')
-            ->join('t_users', 't_users.tu_id = t_peminjam_document.tpd_user_id')            
+            ->join('t_users', 't_users.tu_id = t_peminjam_document.tpd_user_id')     
             ->orderBy('tpd_id', 'DESC')
             ->get()
             ->getRowArray();

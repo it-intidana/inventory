@@ -68,7 +68,7 @@
                       <?php for ($i = 1; $i <= 5; $i++): ?>
                         <?php if (!empty ($item['td_file_name_' . $i])): ?>
                           <a href="<?= base_url('public/files/' . $item['td_file_name_' . $i]) ?>"
-                            class="btn btn-sm btn-primary" download>
+                            class="btn btn-sm btn-primary mb-2" download>
                             Download File
                             <?= $i ?>
                           </a>

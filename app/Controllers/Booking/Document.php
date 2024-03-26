@@ -37,7 +37,7 @@ class Document extends BaseController
   {
     $data = [
       'title' => $this->title,
-      'rooms' => $this->tDocument->getDocumentInfo(),
+      'rooms' => $this->tDocument->getDocumentInfo($this->department),
       'used' => $this->tPeminjamDocument->getCurrentDipakai(),
     ];
     return view('pages/booking/document/index', $data);
@@ -98,7 +98,7 @@ class Document extends BaseController
     //   return redirect()->back();
     // }
 
-    $room = $this->tDocument->find($id); // init 
+    $room = $this->tDocument->find($id);
 
     if (!$room) {
       session()->setFlashdata('error', 'Dokumen tidak dapat ditemukan');
@@ -197,69 +197,88 @@ class Document extends BaseController
     helper(['form', 'url']);
 
     $validation = $this->validate([
-      'nama' => [
+      'name' => [
         'rules' => 'required',
         'errors' => [
-          'required' => 'Nama ruangan harus diisi.'
+          'required' => 'Nama dokumen harus diisi.'
         ]
       ],
-      'lantai' => [
+      'desc' => [
         'rules' => 'required',
         'errors' => [
-          'required' => 'Lantai harus diisi.'
+          'required' => 'Deskripsi dokumen harus diisi.'
         ]
       ],
-      'seat' => [
+      'category' => [
         'rules' => 'required',
         'errors' => [
-          'required' => 'Jumlah Seat harus diisi.'
+          'required' => 'Category dokumen harus diisi.'
         ]
       ],
-      'fasilitas' => [
+      'ref' => [
         'rules' => 'required',
         'errors' => [
-          'required' => 'Fasilitas harus diisi.'
+          'required' => 'No Referensi dokumen harus diisi.'
+        ]
+      ],
+      'file' => [
+        'rules' => 'uploaded[file]|max_size[file,10240]|mime_in[file,application/pdf,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/csv,application/vnd.ms-powerpoint,application/vnd.openxmlformats-officedocument.presentationml.presentation]',
+        'errors' => [
+          'uploaded' => 'File dokumen harus diupload.',
+          'max_size' => 'Ukuran file tidak boleh lebih dari 10MB.',
+          'mime_in' => 'Tipe file harus PDF, Excel, Word, CSV, PowerPoint.'
         ]
       ],
     ]);
-
-    $room = $this->tDocument->find($id);
-
-    if (!$room) {
-      session()->setFlashdata('error', 'Dokumen tidak di temukan');
-      return redirect()->back();
-    }
 
     if (!$validation) {
       $data = [
         'title' => $this->title,
         'validation' => $this->validator,
-        'room' => $this->tDocument->find($id),
       ];
-      session()->setFlashdata('error', 'Gagal melakukan update dokumen');
+      session()->setFlashdata('error', 'Gagal melakukan update dokumen.');
       return view('pages/master/document/edit', $data);
     }
 
-    // ini belum karena ini ada size, file dan typenya
     try {
-      $data = [
-        "td_name" => $this->request->getVar('nama'),
-        "td_lantai" => $this->request->getVar('lantai'),
-        "td_seat" => $this->request->getVar('seat'),
-        'td_fasilitas' => $this->request->getVar('fasilitas'),
-      ];
-
-      $room = $this->tDocument->update($id, $data);
-
-      if (!$room) {
-        throw new \Exception('Failed to update data meeting room.');
+      // Get existing document data
+      $existingDocument = $this->tDocument->find($id);
+      if (!$existingDocument) {
+        throw new \Exception('Dokumen tidak ditemukan.');
       }
 
-      session()->setFlashdata('message', 'Berhasil melakukan penambahan dokumen');
-      return redirect()->to(base_url('room'));
+      // Delete old file
+      $oldFileName = $existingDocument['td_file_name_1'];
+      unlink(ROOTPATH . 'public/files/' . $oldFileName);
+
+      // Upload new file
+      $file = $this->request->getFile('file');
+      $department = session()->get('user_department');
+      $newName = $file->getName();
+      $file->move(ROOTPATH . 'public/files', $newName);
+      $fileType = $this->convertFileType($file->getClientMimeType());
+
+      // Update document data
+      $data = [
+        "td_name" => $this->request->getVar('name'),
+        "td_size" => $file->getSize(),
+        "td_type" => $fileType,
+        "td_file_name_1" => $newName,
+        "td_description" => $this->request->getVar('desc'),
+        "td_category" => $this->request->getVar('category'),
+        "td_referensi" => $this->request->getVar('ref'),
+        "td_user_id" => $this->userID,
+        "td_divisi" => $department,
+      ];
+      $document = $this->tDocument->update($id, $data);
+      if (!$document) {
+        throw new \Exception('Gagal mengupdate dokumen.');
+      }
+      session()->setFlashdata('message', 'Berhasil mengupdate dokumen.');
+      return redirect()->to(base_url('document/management-dokumen'));
     } catch (\Exception $e) {
-      log_message('error', $e->getMessage()); // Log the error
-      session()->setFlashdata('error', 'Gagal menambahkan dokumen');
+      log_message('error', $e->getMessage());
+      session()->setFlashdata('error', 'Gagal mengupdate dokumen.');
       return redirect()->back();
     }
   }
@@ -270,7 +289,7 @@ class Document extends BaseController
     $data = [
       'title' => $this->title,
       'peminjam' => $peminjam,
-      'divisi' => $this->pCommon->getAllDepartment(),      
+      'divisi' => $this->pCommon->getAllDepartment(),
       'room' => $this->tDocument->find($peminjam['td_id']),
       'histories' => $this->tLogPeminjamDocument->getAllLog($id),
     ];
@@ -353,10 +372,12 @@ class Document extends BaseController
         session()->setFlashdata('message', 'Berhasil melakukan perubahan booking dokumen');
         return redirect()->to(base_url('document/list'));
       } else if ($action == 'B') {
+        $end_date = date("Y-m-d H:i:s");
         $data = [
+          "tpd_actual_end" => $end_date,
           "tpd_is_active" => 0,
-          "tpd_progress" => 0,
-          'tpd_status' => 'Dibatalkan'
+          "tpd_progress" => 2,
+          'tpd_status' => 'Selesai'
         ];
 
         $this->tPeminjamDocument->update($id, $data);
@@ -364,7 +385,7 @@ class Document extends BaseController
         $log = [
           'tpd_id' => $id,
           'tlpd_useride' => session()->get('user_name'),
-          'tlpd_keterangan' => 'Batal Pemakaian Dokumen'
+          'tlpd_keterangan' => 'Selesai Pemakaian Dokumen'
         ];
 
         $dataRoom = [
@@ -415,8 +436,8 @@ class Document extends BaseController
     $peminjam = $this->tPeminjamDocument->findPeminjamRoom($id);
     $data = [
       'title' => $this->title,
-      'peminjam' => $this->tPeminjamDocument->findPeminjamRoom($id),  
-      'room' => $this->tDocument->find($peminjam['td_id']),    
+      'peminjam' => $this->tPeminjamDocument->findPeminjamRoom($id),
+      'room' => $this->tDocument->find($peminjam['td_id']),
       'histories' => $this->tLogPeminjamDocument->getAllLog($id),
     ];
     return view('pages/booking/document/approval/create', $data);
@@ -426,14 +447,11 @@ class Document extends BaseController
   {
     helper(['form', 'url']);
     $action = $this->request->getVar('action');
-
-
     $peminjam_room = $this->tPeminjamDocument->findPeminjamRoom($id);
     if (!$peminjam_room) {
       session()->setFlashdata('error', 'Peminjam dokumen tidak ditemukan');
       return redirect()->back();
     }
-
     if ($action == 'A') {
       $validation = $this->validate([
         'actual_start' => [
@@ -443,7 +461,6 @@ class Document extends BaseController
           ]
         ],
       ]);
-
       if (!$validation) {
         $data = [
           'title' => $this->title,
@@ -454,23 +471,23 @@ class Document extends BaseController
         return view('pages/booking/document/approval/create', $data);
       }
     }
-
     try {
       $db = \Config\Database::connect();
       $db->transBegin();
       $actual_start = date("Y-m-d H:i:s", strtotime(str_replace('/', '-', $this->request->getVar('actual_start'))));
       $message = ($action == 'A') ? 'Approve' : 'Reject';
-      if ($action == 'A') {
-        $data = [
-          "tpd_actual_start" => $actual_start,
-          "tpd_progress" => 1,
-          "tpd_status" => 'Dipakai',
-        ];
-
+      $tpd_end_date = date("Y-m-d H:i:s", strtotime($peminjam_room['tpd_end_date']));
+      $data = [
+        "tpd_actual_start" => $actual_start,
+        "tpd_actual_end" => $tpd_end_date,
+        "tpd_progress" => ($actual_start <= $tpd_end_date) ? 1 : 2,
+        "tpd_status" => ($actual_start <= $tpd_end_date) ? 'Dipakai' : 'Selesai',
+        "tpd_is_active" => ($actual_start <= $tpd_end_date) ? 1 : 0,
+      ];
+      if ($actual_start <= $tpd_end_date) {
         $data_room = [
           'td_is_booked' => 1,
         ];
-
         $this->tDocument->update($peminjam_room['tpd_id'], $data_room);
       } else {
         $data = [
@@ -479,17 +496,13 @@ class Document extends BaseController
           "tpd_is_active" => 0,
         ];
       }
-
       $this->tPeminjamDocument->update($id, $data);
-
       $log = [
         'tpd_id' => $id,
         'tlpd_useride' => session()->get('user_name'),
         'tlpd_keterangan' => $message . ' Peminjaman Dokumen'
       ];
-
       $this->tLogPeminjamDocument->insert($log);
-
       $db->transCommit(); // Commit transaction
       session()->setFlashdata('message', 'Berhasil melakukan ' . $message . ' peminjaman dokumen');
       return redirect()->to(base_url('document/approval'));
@@ -627,8 +640,8 @@ class Document extends BaseController
     try {
       $startDate = $this->request->getVar('start_date');
       $endDate = $this->request->getVar('end_date');
-      $status = $this->request->getVar('status');
-      $type = $this->request->getVar('type');
+      $category = $this->request->getVar('category');
+      $divisi = $this->request->getVar('divisi');
 
       $convStart = date("Y-m-d", strtotime(str_replace('/', '-', $startDate)));
       $convEnd = date("Y-m-d 23:59:59", strtotime(str_replace('/', '-', $endDate)));
@@ -638,7 +651,7 @@ class Document extends BaseController
         return redirect()->back();
       }
 
-      $bookings = $this->tPeminjamDocument->riwayatRuangan($convStart, $convEnd, $status, $type, $this->userID, $this->department);
+      $bookings = $this->tPeminjamDocument->riwayatRuangan($convStart, $convEnd, $category, $divisi, $this->userID, $this->department);
 
       if (!$bookings) {
         session()->setFlashdata('error', 'Laporan tidak ditemukan');
@@ -665,13 +678,14 @@ class Document extends BaseController
       $startDate = $this->request->getVar('start_date');
       $endDate = $this->request->getVar('end_date');
       $status = $this->request->getVar('status');
-      $type = $this->request->getVar('type');
+      $divisi = $this->request->getVar('divisi');
       $referensi = $this->request->getVar('ref');
       $category = $this->request->getVar('category');
 
-      $convStart = date("Y-m-d", strtotime(str_replace('/', '-', $startDate)));      
+      $convStart = date("Y-m-d", strtotime(str_replace('/', '-', $startDate)));
+      $convEnd = date("Y-m-d 23:59:59", strtotime(str_replace('/', '-', $endDate)));
 
-      $bookings = $this->tPeminjamDocument->riwayatDokumen($convStart, $status, $type, $referensi, $category, $this->userID, $this->department);
+      $bookings = $this->tPeminjamDocument->riwayatDokumen($convStart, $convEnd, $status, $divisi, $referensi, $category, $this->userID, $this->department);
 
       if (!$bookings) {
         session()->setFlashdata('error', 'Laporan tidak ditemukan');

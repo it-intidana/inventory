@@ -106,7 +106,7 @@
                 <tr>
                   <td><?= $no++; ?></td>
                   <td><?= date('d/m/Y', strtotime($item['tpd_start_date'])) ?></td>
-                  
+                  <td><?= date('d/m/Y', strtotime($item['tpd_end_date'])) ?></td>
                   <td><?= $item['tpd_nama']; ?></td>
                   <td><?= $item['tpd_status']  ?></td>
                 </tr>

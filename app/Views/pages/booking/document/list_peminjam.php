@@ -43,9 +43,9 @@
                   <td><?= $item['pc_descrip']; ?></td>
                   <td><?= date('d/m/Y ', strtotime($item['tpd_start_date'])) ?></td>
                   <!-- <td><?= date('d/m/Y H:i', strtotime($item['tpd_end_date'])) ?></td> -->
-                  <?php if ($item['tpd_status'] == "Dipakai") { ?>
+                  <!-- <?php if ($item['tpd_status'] == "Dipakai") { ?>
                   <td><a class="dropdown-item"  href="<?= base_url('public/files/' . $item['td_file_name_1']) ?>" target="_blank">Lihat</a><td>
-                  <?php } ?>
+                  <?php } ?> -->
                   <td>
                     <?php
                     $status = $item['tpd_status'];

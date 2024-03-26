@@ -36,6 +36,18 @@
             </div>
             <div class="col-lg-6 mt-4">
             <div class="mb-3 row">
+                <label for="divisi" class="col-sm-3 col-form-label text-end">Divisi</label>
+                <div class="col-sm-9">
+                <select class="form-select" name="divisi" id="divisi">
+                    <option selected disabled>Pilih</option>
+                    <option value="0" <?= set_select('divisi', '0') ?>>Semua</option>
+                    <?php foreach ($rooms as $item) { ?>
+                      <option value="<?= $item['td_id'] ?>" <?= set_select('divisi', $item['td_id']) ?>><?= $item['td_divisi'] ?></option>
+                    <?php   } ?>
+                  </select>
+                </div>
+              </div>
+              <div class="mb-3 row">
                 <label for="category" class="col-sm-3 col-form-label text-end">Category</label>
                 <div class="col-sm-9">
                   <select class="form-select" name="category" id="category">
@@ -43,18 +55,6 @@
                     <option value="0" <?= set_select('category', '0') ?>>Semua</option>
                     <?php foreach ($rooms as $item) { ?>
                       <option value="<?= $item['td_id'] ?>" <?= set_select('category', $item['td_id']) ?>><?= $item['td_category'] ?></option>
-                    <?php   } ?>
-                  </select>
-                </div>
-              </div>
-              <div class="mb-3 row">
-                <label for="type" class="col-sm-3 col-form-label text-end">Type</label>
-                <div class="col-sm-9">
-                  <select class="form-select" name="type" id="type">
-                    <option selected disabled>Pilih</option>
-                    <option value="0" <?= set_select('type', '0') ?>>Semua</option>
-                    <?php foreach ($rooms as $item) { ?>
-                      <option value="<?= $item['td_id'] ?>" <?= set_select('type', $item['td_id']) ?>><?= $item['td_type'] ?></option>
                     <?php   } ?>
                   </select>
                 </div>

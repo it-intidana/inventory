@@ -20,9 +20,10 @@
                 <th>No</th>
                 <th>Nama Peminjam</th>
                 <th>Nama Document</th>
-                <th>Size Document</th>
-                <th>Type Document</th>
-                <th>Divisi Document</th>
+                <th>Category Dokumen</th>
+                <th>Deskripsi Dokumen</th>
+                <th>No Referensi Dokumen</th>
+                <th>Dari Divisi</th>
                 <th>Tanggal Request</th>
                 <th>Status</th>
                 <th>Aksi</th>
@@ -36,8 +37,9 @@
                   <td><?= $no++; ?></td>
                   <td><?= $item['tpd_nama']; ?></td>
                   <td><?= $item['td_name']; ?></td>
-                  <td><?= number_format($item['td_size'] / 1024 / 1024, 2) . ' MB'; ?></td>    
-                  <td><?= $item['td_type']; ?></td>
+                  <td><?= $item['td_category']; ?></td>
+                  <td><?= $item['td_description']; ?></td>
+                  <td><?= $item['td_referensi']; ?></td>
                   <td><?= $item['td_divisi']; ?></td>
                   <td><?= date('d/m/Y', strtotime($item['tpd_start_date'])) ?></td>
                   <!-- <td><?= date('d/m/Y H:i', strtotime($item['tpd_end_date'])) ?></td> -->
