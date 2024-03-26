@@ -63,7 +63,7 @@
               <?php if ($surat['tsi_status'] == 0 || $surat['tsi_status'] == 1) { ?>
                 <button type="submit" class="btn btn-primary px-4 me-2"><?= $surat['tsi_status'] == 0 ? 'Simpan' : 'Perbarui' ?></button>
               <?php  } ?>
-              <a href="<?= base_url('surat/internal') ?>" class="btn btn-secondary px-4">Kembali</a>
+              <a href="javascript:window.history.go(-1);" class="btn btn-secondary px-4">Kembali</a>
             </div>
           </div>
         </form>

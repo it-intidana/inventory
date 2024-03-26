@@ -94,6 +94,7 @@
     },
     start: [start],
     connect: [true, false],
+    step: 25,
     pips: {
       mode: 'count',
       values: 5
