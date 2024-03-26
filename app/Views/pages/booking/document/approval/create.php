@@ -78,7 +78,7 @@
           <div class="row">
             <div class="col-md-3 mb-3">
               <label class="form-label">Pemakaian Ruangan</label>
-              <input class="form-control" name="actual_start" type="datetime-local" value="<?=  date('Y-m-d H:i') ?>" min="<?= date('Y-m-d 00:00') ?>">
+              <input class="form-control" name="actual_start" type="datetime-local" value="<?=  date('Y-m-d H:i:s') ?>" min="<?= date('Y-m-d H:i:s') ?>">
             </div>
             </div>
             <div class="col-sm-12 mb-3 mt-5  text-end">

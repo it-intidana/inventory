@@ -397,7 +397,33 @@ class Document extends BaseController
         $this->tLogPeminjamDocument->insert($log);
 
         $db->transCommit(); // Commit transaction
-        session()->setFlashdata('message', 'Berhasil melakukan perubahan booking dokumen');
+        session()->setFlashdata('message', 'Berhasil melakukan penyelesaian booking dokumen');
+        return redirect()->to(base_url('document/list'));
+      } else if ($action == 'C') {
+        $data = [          
+          "tpd_is_active" => 0,
+          "tpd_progress" => 0,
+          'tpd_status' => 'Dibatalkan'
+        ];
+
+        $this->tPeminjamDocument->update($id, $data);
+
+        $log = [
+          'tpd_id' => $id,
+          'tlpd_useride' => session()->get('user_name'),
+          'tlpd_keterangan' => 'Batal Pemakaian Dokumen'
+        ];
+
+        $dataRoom = [
+          'td_is_booked' => 0,
+        ];
+
+        $this->tDocument->update($peminjam['tpd_id'], $dataRoom);
+
+        $this->tLogPeminjamDocument->insert($log);
+
+        $db->transCommit(); // Commit transaction
+        session()->setFlashdata('message', 'Berhasil melakukan pembatalan booking dokumen');
         return redirect()->to(base_url('document/list'));
       } else {
         $db->transRollback(); // rollback data
@@ -642,6 +668,7 @@ class Document extends BaseController
       $endDate = $this->request->getVar('end_date');
       $category = $this->request->getVar('category');
       $divisi = $this->request->getVar('divisi');
+      $referensi = $this->request->getVar('referensi');
 
       $convStart = date("Y-m-d", strtotime(str_replace('/', '-', $startDate)));
       $convEnd = date("Y-m-d 23:59:59", strtotime(str_replace('/', '-', $endDate)));
@@ -651,7 +678,7 @@ class Document extends BaseController
         return redirect()->back();
       }
 
-      $bookings = $this->tPeminjamDocument->riwayatRuangan($convStart, $convEnd, $category, $divisi, $this->userID, $this->department);
+      $bookings = $this->tPeminjamDocument->riwayatRuangan($convStart, $convEnd, $category, $divisi, $referensi, $this->userID, $this->department);
 
       if (!$bookings) {
         session()->setFlashdata('error', 'Laporan tidak ditemukan');
@@ -671,21 +698,18 @@ class Document extends BaseController
     }
   }
 
-  // blm bisa filter
   public function docFind()
   {
     try {
       $startDate = $this->request->getVar('start_date');
-      $endDate = $this->request->getVar('end_date');
-      $status = $this->request->getVar('status');
-      $divisi = $this->request->getVar('divisi');
+      $endDate = $this->request->getVar('end_date');    
       $referensi = $this->request->getVar('ref');
       $category = $this->request->getVar('category');
 
       $convStart = date("Y-m-d", strtotime(str_replace('/', '-', $startDate)));
       $convEnd = date("Y-m-d 23:59:59", strtotime(str_replace('/', '-', $endDate)));
 
-      $bookings = $this->tPeminjamDocument->riwayatDokumen($convStart, $convEnd, $status, $divisi, $referensi, $category, $this->userID, $this->department);
+      $bookings = $this->tPeminjamDocument->riwayatDokumen($convStart, $convEnd, $referensi, $category, $this->userID, $this->department);
 
       if (!$bookings) {
         session()->setFlashdata('error', 'Laporan tidak ditemukan');

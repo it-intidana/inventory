@@ -23,7 +23,7 @@ class TpeminjamDocument extends Model
             ->getResultArray();
     }
 
-    public function riwayatRuangan($startDate, $endDate, $status, $type, $id, $department)
+    public function riwayatRuangan($startDate, $endDate,  $category, $divisi, $referensi, $id, $department)
     {
 
         $query = $this->db->table('t_peminjam_document')
@@ -41,25 +41,25 @@ class TpeminjamDocument extends Model
         // Filter berdasarkan end_date
         if (!empty($endDate)) {
             $query->where('tpd_end_date <=', $endDate);
+        }    
+
+        if (!empty($category)) {
+            $query->where('t_document.td_id', $category);
         }
 
-        if (!empty($status)) {
-            if ($status === '0') {
-                // Jika status adalah '0' adalah (Semua)
-            } else {
-                $query->where('tpd_status', $status);
-            }
+        if (!empty($divisi)) {
+            $query->where('t_document.td_id', $divisi);
         }
 
-        if (!empty($type)) {
-            $query->where('t_document.td_id', $type);
+        if (!empty($referensi)) {
+            $query->where('t_document.td_id', $referensi);
         }
 
         $query->orderBy('t_peminjam_document.tpd_updated_at', 'DESC');
         return $query->get()->getResultArray();
     }
 
-    public function riwayatDokumen($startDate, $status, $type, $referensi, $category, $id, $department)
+    public function riwayatDokumen($startDate, $endDate, $referensi, $category, $id, $department)
     {
 
         $query = $this->db->table('t_peminjam_document')
@@ -77,6 +77,14 @@ class TpeminjamDocument extends Model
         // Filter berdasarkan end_date
         if (!empty($endDate)) {
             $query->where('tpd_end_date <=', $endDate);
+        }
+
+        if (!empty($category)) {
+            $query->where('t_document.td_id', $category);
+        }
+
+        if (!empty($referensi)) {
+            $query->where('t_document.td_id', $referensi);
         }
 
         $query->orderBy('t_peminjam_document.tpd_updated_at', 'DESC');

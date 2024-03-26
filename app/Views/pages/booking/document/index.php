@@ -30,7 +30,7 @@
               <?php
               $no = 1;
               foreach ($rooms as $item) {
-                $action = 'Request'; // Assume the default action is 'Booking' unless changed
+                $action = 'Request'; // Assume the default action is 'Booking' unless changed                
                 foreach ($used as $dipakai) {
                   if ($dipakai['td_id'] == $item['td_id']) {
                     $action = 'Check'; // If the room is in use, change the action to 'Check'

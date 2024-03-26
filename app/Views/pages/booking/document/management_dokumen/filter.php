@@ -22,13 +22,13 @@
                 </div>
               </div>
               <div class="mb-3 row">
-                <label for="ref" class="col-sm-3 col-form-label text-end">No Referensi</label>
+                <label for="referensi" class="col-sm-3 col-form-label text-end">No Referensi</label>
                 <div class="col-sm-9">
-                  <select class="form-select" name="ref" id="ref">
+                  <select class="form-select" name="referensi" id="referensi">
                     <option selected disabled>Pilih</option>
-                    <option value="0" <?= set_select('ref', '0') ?>>Semua</option>
+                    <option value="0" <?= set_select('referensi', '0') ?>>Semua</option>
                     <?php foreach ($rooms as $item) { ?>
-                      <option value="<?= $item['td_id'] ?>" <?= set_select('ref', $item['td_id']) ?>><?= $item['td_referensi'] ?></option>
+                      <option value="<?= $item['td_id'] ?>" <?= set_select('referensi', $item['td_id']) ?>><?= $item['td_referensi'] ?></option>
                     <?php   } ?>
                   </select>
                 </div>
