@@ -515,11 +515,6 @@ class MeetingRoom extends BaseController
 
   public function konfirmasiSelesaiRoom()
   {
-    $user = $this->tUser->find($this->userID);
-
-    if (!in_array($user['tu_department_id'], ['0000', '0029', '0030'])) {
-      throw \CodeIgniter\Exceptions\PageNotFoundException::forPageNotFound();
-    }
     $data = [
       'title' => $this->title,
       'peminjams' => $this->tPeminjamRoom->list_process(1),
@@ -530,11 +525,6 @@ class MeetingRoom extends BaseController
 
   public function formKonfirmasiSelesai($id)
   {
-    $user = $this->tUser->find($this->userID);
-
-    if (!in_array($user['tu_department_id'], ['0000', '0029', '0030'])) {
-      throw \CodeIgniter\Exceptions\PageNotFoundException::forPageNotFound();
-    }
     $data = [
       'title' => $this->title,
       'peminjam' => $this->tPeminjamRoom->findPeminjamRoom($id),
