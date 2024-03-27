@@ -9,8 +9,7 @@
 </div>
 <?= $this->include('layout/listErrors') ?>
 <div class="row">
-  <?= csrf_field() ?>
-  <!-- <form action="<?= base_url('document/update/' . $room['td_id']) ?>" class="mb-4" method="POST"> -->
+  <?= csrf_field() ?>  
   <form action="<?= base_url('document/update/' . $room['td_id']) ?>" class="mb-4" method="POST"
     enctype="multipart/form-data">
     <div class="col-lg-12">
@@ -52,7 +51,7 @@
                 <label class="col-sm-3 col-form-label text-end">Dokumen 1</label>
                 <div class="col-sm-9">
                   <input type="text" class="form-control" value="<?= $room['td_file_name_1'] ?>" readonly>
-                  <input type="file" class="form-control" id="file_1" name="file_1"> 
+                  <input type="file" class="form-control" id="file" name="file"> 
                 </div>
               </div>
 
@@ -60,7 +59,7 @@
                 <label class="col-sm-3 col-form-label text-end">Dokumen 2</label>
                 <div class="col-sm-9">
                   <input type="text" class="form-control" value="<?= $room['td_file_name_2'] ?>" readonly>
-                  <input type="file" class="form-control" id="file_2" name="file_2">
+                  <input type="file" class="form-control" for="file_2" id="file_2" name="file_2">
                 </div>
               </div>
 

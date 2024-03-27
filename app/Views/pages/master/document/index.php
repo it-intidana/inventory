@@ -50,12 +50,6 @@
                     <?= $item['td_name']; ?>
                   </td>
                   <td>
-                    <?= number_format($item['td_size'] / 1024 / 1024, 2) . ' MB'; ?>
-                  </td>
-                  <td>
-                    <?= $item['td_type']; ?>
-                  </td>
-                  <td>
                     <a href="<?= base_url('public/files/' . $item['td_file_name_1']) ?>" class="btn btn-sm btn-primary"
                       target="_blank">Lihat</a>
                   </td>

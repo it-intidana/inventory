@@ -33,8 +33,7 @@
                 <tr>
                   <td><?= $no++; ?></td>
                   <td><?= $item['tpd_nama']; ?></td>
-                  <td><?= $item['td_name']; ?></td>
-                  <td><?= $item['td_type']; ?></td>
+                  <td><?= $item['td_name']; ?></td>                  
                   <td><?= date('d/m/Y H:i', strtotime($item['tpd_start_date'])) ?></td>
                   <td><?= date('d/m/Y H:i', strtotime($item['tpd_end_date'])) ?></td>
                   <td>

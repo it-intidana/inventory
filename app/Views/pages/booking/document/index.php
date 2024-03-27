@@ -46,7 +46,7 @@
                   <td><?= $item['td_referensi']; ?></td>                  
                   <td><?= $item['td_descrip']; ?></td>
                   <td>
-                    <?php if ($action === 'Check') { ?>
+                    <?php if ($action === 'Check') { ?>                      
                       <span class="badge rounded-pill badge-soft-danger">Dipakai</span>
                     <?php } else { ?>
                       <span class="badge rounded-pill badge-soft-success">Tersedia</span>

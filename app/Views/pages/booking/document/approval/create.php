@@ -20,8 +20,10 @@
             <div class="">
               <h6><b>Nama Dokument :</b> <?= $room['td_name'] ?></h6>
               <h6><b>Deskripsi Dokument :</b> <?= $room['td_description'] ?></h6>
-              <h6><b>Dokument dari Divisi :</b> <?= $room['td_divisi'] ?></h6>
-              <h6><b>Dibuat oleh :</b> <?= $room['td_user_id'] ?></h6>       
+              <h6><b>Category Dokument :</b> <?= $room['td_category'] ?></h6>
+              <h6><b>Referensi Dokument :</b> <?= $room['td_referensi'] ?></h6>
+              <!-- <h6><b>Dokument dari Divisi :</b> <?= $room['td_divisi'] ?></h6>
+              <h6><b>Dibuat oleh :</b> <?= $room['td_user_id'] ?></h6>        -->
             </div>
           </div>
         </div>
@@ -70,14 +72,14 @@
         <div class="card-header">
           <div class="row align-items-center">
             <div class="col">
-              <h4 class="card-title">Form Approval Peminjaman Ruangan Meeting</h4>
+              <h4 class="card-title">Form Approval Peminjaman Dokumen</h4>
             </div>
           </div>
         </div>
         <div class="card-body">
           <div class="row">
             <div class="col-md-3 mb-3">
-              <label class="form-label">Pemakaian Ruangan</label>
+              <label class="form-label">Pemakaian Dokumen</label>
               <input class="form-control" name="actual_start" type="datetime-local" value="<?=  date('Y-m-d H:i:s') ?>" min="<?= date('Y-m-d H:i:s') ?>">
             </div>
             </div>
