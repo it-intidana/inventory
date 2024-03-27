@@ -45,8 +45,7 @@
               <div class="mb-3 row">
                 <label class="col-sm-3 col-form-label text-end">Input Document</label>
                 <div class="col-sm-9">
-                  <div id="dropArea" class="drop-area">
-                    <p>Drag and drop files here</p>
+                  <div id="dropArea" class="drop-area">                   
                     <input type="file" id="fileInput" class="form-control" name="file[]" required multiple>
                   </div>
                 </div>
