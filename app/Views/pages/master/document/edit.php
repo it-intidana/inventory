@@ -9,7 +9,7 @@
 </div>
 <?= $this->include('layout/listErrors') ?>
 <div class="row">
-  <?= csrf_field() ?>  
+  <?= csrf_field() ?>
   <form action="<?= base_url('document/update/' . $room['td_id']) ?>" class="mb-4" method="POST"
     enctype="multipart/form-data">
     <div class="col-lg-12">
@@ -51,7 +51,9 @@
                 <label class="col-sm-3 col-form-label text-end">Dokumen 1</label>
                 <div class="col-sm-9">
                   <input type="text" class="form-control" value="<?= $room['td_file_name_1'] ?>" readonly>
-                  <input type="file" class="form-control" id="file" name="file"> 
+                  <input type="file" class="form-control" id="file" name="file">
+                  <a href="<?= base_url('document/deleteFile/' . $room['td_id'] . '/1') ?>"
+                    class="btn btn-danger">Hapus</a>
                 </div>
               </div>
 
@@ -60,22 +62,40 @@
                 <div class="col-sm-9">
                   <input type="text" class="form-control" value="<?= $room['td_file_name_2'] ?>" readonly>
                   <input type="file" class="form-control" for="file_2" id="file_2" name="file_2">
+                  <a href="<?= base_url('document/deleteFile/' . $room['td_id'] . '/2') ?>"
+                    class="btn btn-danger">Hapus</a>
                 </div>
               </div>
 
+              <!-- bisa hapus file -->
               <div class="mb-3 row">
                 <label class="col-sm-3 col-form-label text-end">Dokumen 3</label>
                 <div class="col-sm-9">
                   <input type="text" class="form-control" value="<?= $room['td_file_name_3'] ?>" readonly>
                   <input type="file" class="form-control" id="file_3" name="file_3">
+                  <a href="<?= base_url('document/deleteFile/' . $room['td_id'] . '/3') ?>"
+                    class="btn btn-danger">Hapus</a>
                 </div>
               </div>
+
+              <!-- blm bisa pake alert -->
+              <!-- <div class="mb-3 row">
+                <label class="col-sm-3 col-form-label text-end">Dokumen 3</label>
+                <div class="col-sm-9">
+                  <input type="text" class="form-control" value="<?= $room['td_file_name_3'] ?>" readonly>
+                  <input type="file" class="form-control" id="file_3" name="file_3">
+                  <button type="button" onclick="konfirmasiHapusFile(<?= $room['td_id'] ?>, 3)"
+                    class="btn btn-danger">Hapus</button>
+                </div>
+              </div> -->
 
               <div class="mb-3 row">
                 <label class="col-sm-3 col-form-label text-end">Dokumen 4</label>
                 <div class="col-sm-9">
                   <input type="text" class="form-control" value="<?= $room['td_file_name_4'] ?>" readonly>
                   <input type="file" class="form-control" id="file_4" name="file_4">
+                  <a href="<?= base_url('document/deleteFile/' . $room['td_id'] . '/4') ?>"
+                    class="btn btn-danger">Hapus</a>
                 </div>
               </div>
 
@@ -84,9 +104,11 @@
                 <div class="col-sm-9">
                   <input type="text" class="form-control" value="<?= $room['td_file_name_5'] ?>" readonly>
                   <input type="file" class="form-control" id="file_5" name="file_5">
+                  <a href="<?= base_url('document/deleteFile/' . $room['td_id'] . '/5') ?>"
+                    class="btn btn-danger">Hapus</a>
                 </div>
               </div>
-              
+
             </div>
           </div>
           <div class="col-sm-12 text-end">
@@ -97,4 +119,32 @@
       </div>
   </form>
 </div>
+<?= $this->endSection() ?>
+<?= $this->section('script') ?>
+<script>
+  $('#delete-btn').click(function (event) {
+    event.preventDefault();
+    var form = $('#formDelete');
+    var url = form.attr('action');    
+  });
+</script>
+
+<script>
+  function konfirmasiHapusFile(td_id, file_number) {
+    Swal.fire({
+      title: 'Apakah anda yakin?',
+      text: "File ini akan dihapus",
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonColor: '#3085d6',
+      cancelButtonColor: '#d33',
+      confirmButtonText: 'Iya, hapus file ini'
+    }).then((result) => {
+      if (result.isConfirmed) {
+        $('#formDeleteFile' + td_id + file_number).submit();        
+      }
+    });
+  }
+</script>
+
 <?= $this->endSection() ?>

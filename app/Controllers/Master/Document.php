@@ -104,7 +104,7 @@ class Document extends BaseController
                 }
             }
             $data = [
-                "td_name" => $this->request->getVar('name'),                
+                "td_name" => $this->request->getVar('name'),
                 "td_file_name_1" => isset($fileNames[0]) ? $fileNames[0] : null,
                 "td_file_name_2" => isset($fileNames[1]) ? $fileNames[1] : null,
                 "td_file_name_3" => isset($fileNames[2]) ? $fileNames[2] : null,
@@ -153,104 +153,6 @@ class Document extends BaseController
         ];
         return view('pages/master/document/edit', $data);
     }
-
-    // public function update($id)
-    // {
-    //     helper(['form', 'url']);
-    //     $validation = $this->validate([
-    //         'name' => [
-    //             'rules' => 'required',
-    //             'errors' => [
-    //                 'required' => 'Nama dokumen harus diisi.'
-    //             ]
-    //         ],
-    //         'desc' => [
-    //             'rules' => 'required',
-    //             'errors' => [
-    //                 'required' => 'Deskripsi dokumen harus diisi.'
-    //             ]
-    //         ],
-    //         'category' => [
-    //             'rules' => 'required',
-    //             'errors' => [
-    //                 'required' => 'Category dokumen harus diisi.'
-    //             ]
-    //         ],
-    //         'ref' => [
-    //             'rules' => 'required',
-    //             'errors' => [
-    //                 'required' => 'No Referensi dokumen harus diisi.'
-    //             ]
-    //         ],
-    //         'file' => [
-    //             'rules' => 'max_size[file,10240]|mime_in[file,application/pdf,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/csv,application/vnd.ms-powerpoint,application/vnd.openxmlformats-officedocument.presentationml.presentation]',
-    //             'errors' => [
-    //                 'uploaded' => 'File dokumen harus diupload.',
-    //                 'max_size' => 'Ukuran file tidak boleh lebih dari 10MB.',
-    //                 'mime_in' => 'Tipe file harus PDF, Excel, Word, CSV, PowerPoint.'
-    //             ]
-    //         ],    
-    //         'file2' => [
-    //             'rules' => 'max_size[file,10240]|mime_in[file,application/pdf,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/csv,application/vnd.ms-powerpoint,application/vnd.openxmlformats-officedocument.presentationml.presentation]',
-    //             'errors' => [
-    //                 'uploaded' => 'File dokumen harus diupload.',
-    //                 'max_size' => 'Ukuran file tidak boleh lebih dari 10MB.',
-    //                 'mime_in' => 'Tipe file harus PDF, Excel, Word, CSV, PowerPoint.'
-    //             ]
-    //         ],          
-    //     ]);
-    //     if (!$validation) {
-    //         $data = [
-    //             'title' => $this->title,
-    //             'room' => $this->tDocument->find($id),
-    //             'validation' => $this->validator,
-    //         ];
-    //         session()->setFlashdata('error', 'Gagal melakukan update dokumen.');
-    //         return view('pages/master/document/edit', $data);
-    //     }
-    //     try {
-    //         $file = $this->request->getFile('file');
-    //         $file2 = $this->request->getFile('file2');
-    //         // $file3 = $this->request->getFile('file_3');
-    //         // $file4 = $this->request->getFile('file_4');
-    //         // $file5 = $this->request->getFile('file_5');
-    //         $department = session()->get('user_department');
-    //         $newName = $file->getName();                     
-    //         $name2 = $file2->getName();
-    //         $file->move(ROOTPATH . 'public/files', $newName);
-    //         $file2->move(ROOTPATH . 'public/files', $name2);
-    //         $fileType = $this->convertFileType($file->getClientMimeType());            
-            
-    //         $existingDocument = $this->tDocument->find($id);
-    //         if (!$existingDocument) {
-    //             throw new \Exception('Dokumen tidak ditemukan.');
-    //         }
-            
-    //         $oldFileName = $existingDocument['td_file_name_1'];
-    //         unlink(ROOTPATH . 'public/files/' . $oldFileName);                        
-            
-    //         $data = [
-    //             "td_name" => $this->request->getVar('name'),
-    //             "td_file_name_1" => $newName,
-    //             "td_file_name_2" => $name2,
-    //             "td_description" => $this->request->getVar('desc'),
-    //             "td_category" => $this->request->getVar('category'),
-    //             "td_referensi" => $this->request->getVar('ref'),
-    //             "td_user_id" => $this->userID,
-    //             "td_divisi" => $department,
-    //         ];
-    //         $document = $this->tDocument->update($id, $data);
-    //         if (!$document) {
-    //             throw new \Exception('Gagal mengupdate dokumen.');
-    //         }
-    //         session()->setFlashdata('message', 'Berhasil mengupdate dokumen.');
-    //         return redirect()->to(base_url('document/management-dokumen'));
-    //     } catch (\Exception $e) {
-    //         log_message('error', $e->getMessage());
-    //         session()->setFlashdata('error', 'Gagal mengupdate dokumen.');
-    //         return redirect()->back();
-    //     }
-    // }
 
     public function update($id)
     {
@@ -375,21 +277,21 @@ class Document extends BaseController
     {
         $existingDocument = $this->tDocument->find($id);
 
+        // Check if new file is uploaded
+        if ($file && $file->isValid() && !$file->hasMoved()) {
             // Delete old file if it exists
             if ($existingDocument && !empty($existingDocument[$fileNameField])) {
                 unlink(ROOTPATH . 'public/files/' . $existingDocument[$fileNameField]);
             }
 
-            if ($file && $file->isValid() && !$file->hasMoved()) {
             $newName = $file->getName();
             $file->move(ROOTPATH . 'public/files', $newName);
 
-            // Get existing document data
-            
             return $newName;
+        } else {
+            // No new file uploaded, return existing file name
+            return $existingDocument[$fileNameField] ?? null;
         }
-
-        return null;
     }
 
     public function delete($id)
@@ -411,5 +313,26 @@ class Document extends BaseController
         session()->setFlashdata('message', 'Data dan file berhasil dihapus');
         return redirect()->to(base_url('document/management-dokumen'));
     }
-    
+
+    public function deleteFile($td_id, $file_number)
+    {
+        $document = $this->tDocument->find($td_id);
+
+        if (!$document) {
+            return redirect()->back()->with('error', 'Dokumen tidak ditemukan.');
+        }
+
+        $fileField = 'td_file_name_' . $file_number;
+        $filePath = ROOTPATH . 'public/files/' . $document[$fileField];
+
+        if (unlink($filePath)) {
+            $this->tDocument->set($fileField, null)->where('td_id', $td_id)->update();
+            session()->setFlashdata('message', 'Data dan file berhasil dihapus');
+            return redirect()->back()->with('success', 'File berhasil dihapus.');
+        } else {
+            session()->setFlashdata('error', 'Gagal melakukan update dokumen.');
+            return redirect()->back()->with('error', 'Gagal menghapus file.');
+        }
+    }
+
 }

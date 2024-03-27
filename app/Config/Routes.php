@@ -207,6 +207,7 @@ $routes->group('document', ['filter' => 'auth'], function ($routes) {
 	$routes->get('edit/(:segment)', 'Master\Document::edit/$1');
 	$routes->post('update/(:segment)', 'Master\Document::update/$1');
 	$routes->delete('delete/(:num)', 'Master\Document::delete/$1');
+	$routes->get('deleteFile/(:num)/(:num)', 'Master\Document::deleteFile/$1/$2');
 });
 
 $routes->get('public/files/(:segment)', 'Booking\Document::view/$1');
