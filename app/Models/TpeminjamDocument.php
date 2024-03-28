@@ -151,14 +151,15 @@ class TpeminjamDocument extends Model
             return $this->db->table('t_peminjam_document')
                 ->orderBy('tpd_updated_at', 'DESC')
                 ->join('t_document', 't_document.td_id = t_peminjam_document.td_id')
-                ->where('tpd_is_active', 0)
+                ->join('p_common', 'p_common.pc_fieldcd = t_peminjam_document.tpd_divisi')
+                ->where('tpd_is_active', 0)                
                 ->get()
                 ->getResultArray();
         } else {
             return $this->db->table('t_peminjam_document')
                 ->orderBy('tpd_updated_at', 'DESC')
                 ->where('tpd_user_id', $id)
-                ->join('t_document', 't_document.td_id = t_peminjam_document.td_id')
+                ->join('t_document', 't_document.td_id = t_peminjam_document.td_id')                
                 ->where('tpd_is_active', 0)
                 ->get()
                 ->getResultArray();

@@ -34,6 +34,7 @@ class Document extends BaseController
     {
         $data = [
             'title' => $this->title,
+            'document' => $this->tDocument->findAll(),
         ];
         return view('pages/master/document/create', $data);
     }
@@ -53,19 +54,7 @@ class Document extends BaseController
                 'errors' => [
                     'required' => 'Deskripsi dokumen harus diisi.'
                 ]
-            ],
-            'category' => [
-                'rules' => 'required',
-                'errors' => [
-                    'required' => 'Category dokumen harus diisi.'
-                ]
-            ],
-            'ref' => [
-                'rules' => 'required',
-                'errors' => [
-                    'required' => 'No Referensi dokumen harus diisi.'
-                ]
-            ],
+            ],                 
             'file' => [
                 'rules' => 'uploaded[file]|max_size[file,10240]|mime_in[file,application/pdf,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/csv,application/vnd.ms-powerpoint,application/vnd.openxmlformats-officedocument.presentationml.presentation]',
                 'errors' => [
@@ -78,6 +67,7 @@ class Document extends BaseController
         if (!$validation) {
             $data = [
                 'title' => $this->title,
+                'document' => $this->tDocument->findAll(),
                 'validation' => $this->validator,
             ];
             session()->setFlashdata('error', 'Gagal melakukan penambahan dokumen.');
@@ -111,8 +101,8 @@ class Document extends BaseController
                 "td_file_name_4" => isset($fileNames[3]) ? $fileNames[3] : null,
                 "td_file_name_5" => isset($fileNames[4]) ? $fileNames[4] : null,
                 "td_description" => $this->request->getVar('desc'),
-                "td_category" => $this->request->getVar('category'),
-                "td_referensi" => $this->request->getVar('ref'),
+                "td_category" => $this->request->getVar('new-category') ? : $this->request->getVar('existing-category'),
+                "td_referensi" => $this->request->getVar('new-ref') ? : $this->request->getVar('existing-ref'),
                 "td_user_id" => $this->userID,
                 "td_divisi" => $department,
             ];
@@ -150,6 +140,7 @@ class Document extends BaseController
         $data = [
             'title' => $this->title,
             'room' => $this->tDocument->find($id),
+            'document' => $this->tDocument->findAll(),
         ];
         return view('pages/master/document/edit', $data);
     }
@@ -227,6 +218,7 @@ class Document extends BaseController
             $data = [
                 'title' => $this->title,
                 'room' => $this->tDocument->find($id),
+                'document' => $this->tDocument->findAll(),
                 'validation' => $this->validator,
             ];
             session()->setFlashdata('error', 'Gagal melakukan update dokumen.');

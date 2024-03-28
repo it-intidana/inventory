@@ -565,7 +565,7 @@ class Document extends BaseController
     $data = [
       'title' => $this->title,
       'peminjams' => $this->tPeminjamDocument->getLaporanPeminjamRoom($this->userID, $this->department),
-      'rooms' => $this->tDocument->findAll(),
+      'rooms' => $this->tDocument->getDepartment(),
     ];
     return view('pages/booking/document/laporan_peminjaman/index', $data);
   }

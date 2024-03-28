@@ -42,7 +42,7 @@
                     <option selected disabled>Pilih</option>
                     <option value="0" <?= set_select('divisi', '0') ?>>Semua</option>
                     <?php foreach ($rooms as $item) { ?>
-                      <option value="<?= $item['td_id'] ?>" <?= set_select('divisi', $item['td_id']) ?>><?= $item['td_divisi'] ?></option>
+                      <option value="<?= $item['td_id'] ?>" <?= set_select('divisi', $item['td_id']) ?>><?= $item['pc_descrip'] ?></option>
                     <?php   } ?>
                   </select>
                 </div>

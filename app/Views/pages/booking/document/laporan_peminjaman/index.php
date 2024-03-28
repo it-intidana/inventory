@@ -40,7 +40,7 @@
                   <td><?= $item['td_category']; ?></td>
                   <td><?= $item['td_description']; ?></td>
                   <td><?= $item['td_referensi']; ?></td>
-                  <td><?= $item['td_divisi']; ?></td>
+                  <td><?= $item['pc_descrip']; ?></td>
                   <td><?= date('d/m/Y', strtotime($item['tpd_start_date'])) ?></td>
                   <!-- <td><?= date('d/m/Y H:i', strtotime($item['tpd_end_date'])) ?></td> -->
                   <td>

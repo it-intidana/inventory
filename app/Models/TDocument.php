@@ -38,6 +38,14 @@ class TDocument extends Model
             ->getRowArray();
     }
 
+    public function getDepartment()
+    {
+        return $this->db->table('t_document')
+            ->join('p_common', 'p_common.pc_fieldcd = t_document.td_divisi')            
+            ->get()
+            ->getResultArray();
+    }
+
     public function getDocumentDepart($department)
     {
         if (in_array($department, ['0000'])) {

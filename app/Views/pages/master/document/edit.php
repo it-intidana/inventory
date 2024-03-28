@@ -38,6 +38,7 @@
                     name="ref" required>
                 </div>
               </div>
+              
               <div class="mb-3 row">
                 <label class="col-sm-3 col-form-label text-end">Category Dokumen</label>
                 <div class="col-sm-9">
@@ -50,10 +51,10 @@
               <div class="mb-3 row">
                 <label class="col-sm-3 col-form-label text-end">Dokumen 1</label>
                 <div class="col-sm-9">
-                  <input type="text" class="form-control" value="<?= $room['td_file_name_1'] ?>" readonly>
-                  <input type="file" class="form-control" id="file" name="file">
-                  <a href="<?= base_url('document/deleteFile/' . $room['td_id'] . '/1') ?>"
-                    class="btn btn-danger">Hapus</a>
+                  <input type="text" class="form-control" value="<?= $room['td_file_name_1'] ?>" readonly>                  
+                    <input type="file" class="form-control" id="file" name="file">
+                    <a href="<?= base_url('document/deleteFile/' . $room['td_id'] . '/1') ?>"
+                      class="btn btn-danger">Hapus</a>                  
                 </div>
               </div>
 
@@ -143,8 +144,33 @@
       if (result.isConfirmed) {
         $('#formDeleteFile' + td_id + file_number).submit();        
       }
+      console.log(konfirmasiHapusFile);
     });
   }
+</script>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+  $(document).ready(function () {
+    $('#existing-category').change(function () {
+      if ($(this).val() === '') {
+        $('#new-category').show();
+      } else {
+        $('#new-category').hide();
+      }
+    });
+  });
+</script>
+<script>
+  $(document).ready(function () {
+    $('#existing-ref').change(function () {
+      if ($(this).val() === '') {
+        $('#new-ref').show();
+      } else {
+        $('#new-ref').hide();
+      }
+    });
+  });
 </script>
 
 <?= $this->endSection() ?>

@@ -2,7 +2,9 @@
 <?= $this->section('content') ?>
 <div class="row">
   <div class="page-title-box">
-    <h4 class="page-title"><?= $title ?></h4>
+    <h4 class="page-title">
+      <?= $title ?>
+    </h4>
   </div>
 </div>
 <div class="row">
@@ -24,7 +26,7 @@
                 <th>No Referensi Dokumen</th>
                 <th>Dari Divisi</th>
                 <th>Tanggal Request</th>
-               
+
                 <th>Status</th>
                 <th>Aksi</th>
               </tr>
@@ -34,18 +36,30 @@
               $no = 1;
               foreach ($peminjams as $item) { ?>
                 <tr>
-                  <td><?= $no++; ?></td>
-                  <td><?= $item['tpd_nama']; ?></td>
-                  <td><?= $item['td_name']; ?></td>
-                  <td><?= $item['td_category']; ?></td>
-                  <td><?= $item['td_description']; ?></td>
-                  <td><?= $item['td_referensi']; ?></td>
-                  <td><?= $item['pc_descrip']; ?></td>
-                  <td><?= date('d/m/Y ', strtotime($item['tpd_start_date'])) ?></td>
-                  <!-- <td><?= date('d/m/Y H:i', strtotime($item['tpd_end_date'])) ?></td> -->
-                  <!-- <?php if ($item['tpd_status'] == "Dipakai") { ?>
-                  <td><a class="dropdown-item"  href="<?= base_url('public/files/' . $item['td_file_name_1']) ?>" target="_blank">Lihat</a><td>
-                  <?php } ?> -->
+                  <td>
+                    <?= $no++; ?>
+                  </td>
+                  <td>
+                    <?= $item['tpd_nama']; ?>
+                  </td>
+                  <td>
+                    <?= $item['td_name']; ?>
+                  </td>
+                  <td>
+                    <?= $item['td_category']; ?>
+                  </td>
+                  <td>
+                    <?= $item['td_description']; ?>
+                  </td>
+                  <td>
+                    <?= $item['td_referensi']; ?>
+                  </td>
+                  <td>
+                    <?= $item['pc_descrip']; ?>
+                  </td>
+                  <td>
+                    <?= date('d/m/Y ', strtotime($item['tpd_start_date'])) ?>
+                  </td>
                   <td>
                     <?php
                     $status = $item['tpd_status'];
@@ -68,16 +82,47 @@
                         $color = 'success';
                     }
                     ?>
-                    <span class="badge rounded-pill badge-soft-<?= $color ?>"><?= $status ?></span>
+                    <span class="badge rounded-pill badge-soft-<?= $color ?>">
+                      <?= $status ?>
+                    </span>
                   </td>
                   <td>
                     <div class="dropdown d-inline-block">
-                      <a class="dropdown-toggle arrow-none" id="dLabel11" data-bs-toggle="dropdown" href="#" role="button" aria-haspopup="false" aria-expanded="false">
+                      <a class="dropdown-toggle arrow-none" id="dLabel11" data-bs-toggle="dropdown" href="#" role="button"
+                        aria-haspopup="false" aria-expanded="false">
                         <i class="las la-ellipsis-v font-18 text-muted"></i>
                       </a>
                       <div class="dropdown-menu dropdown-menu-end" aria-labelledby="dLabel11">
-                      <?php if ($item['tpd_status'] == "Dipakai") { ?>
-                        <a class="dropdown-item"  href="<?= base_url('public/files/' . $item['td_file_name_1']) ?>" target="_blank">Lihat</a>
+                        <?php if ($item['tpd_status'] == "Dipakai") { ?>
+                          <?php                          
+                          $filePaths = [];
+                          $zipFileName = 'Download Files';                          
+                          for ($i = 1; $i <= 5; $i++) {
+                            $fileField = 'td_file_name_' . $i;
+                            if (!empty($item[$fileField])) {
+                              $filePaths[] = ROOTPATH . 'public/files/' . $item[$fileField];
+                            }
+                          }
+                          // Jika lebih dari satu file tersedia, membuat zip/rar dan menyiapkan tombol download
+                          if (count($filePaths) > 1) {
+                            $zip = new ZipArchive();
+                            $zipPath = ROOTPATH . 'public/files/' . $zipFileName . '.zip'; 
+                            if ($zip->open($zipPath, ZipArchive::CREATE | ZipArchive::OVERWRITE) === TRUE) {
+                              foreach ($filePaths as $filePath) {
+                                $zip->addFile($filePath, basename($filePath));
+                              }
+                              $zip->close();
+                              echo '<a class="dropdown-item" href="' . base_url('public/files/' . $zipFileName . '.zip') . '" target="_blank">Download Files</a>';
+                            } else {
+                              echo 'Failed to create ZIP file.';
+                            }
+                          } elseif (count($filePaths) === 1) { // Jika hanya satu file tersedia, maka langsung mendownload file tersebut
+                            $fileName = 'Download File';
+                            echo '<a class="dropdown-item" href="' . base_url('public/files/' . basename($filePaths[0])) . '" target="_blank">' . $fileName . '</a>';
+                          } else { 
+                            echo 'No files available for download.';
+                          }
+                          ?>
                         <?php } ?>
                         <a class="dropdown-item" href="<?= base_url('document/detail/' . $item['tpd_id']) ?>">Detail</a>
                       </div>
