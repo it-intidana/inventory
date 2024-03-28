@@ -54,7 +54,7 @@ class Document extends BaseController
                 'errors' => [
                     'required' => 'Deskripsi dokumen harus diisi.'
                 ]
-            ],                 
+            ],
             'file' => [
                 'rules' => 'uploaded[file]|max_size[file,10240]|mime_in[file,application/pdf,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/csv,application/vnd.ms-powerpoint,application/vnd.openxmlformats-officedocument.presentationml.presentation]',
                 'errors' => [
@@ -76,7 +76,6 @@ class Document extends BaseController
         try {
             $files = $this->request->getFiles();
             $department = session()->get('user_department');
-            $fileType = [];
             $fileNames = [];
             if (count($files['file']) > 5) {
                 session()->setFlashdata('error', 'Maaf, Anda hanya dapat mengunggah maksimal 5 file.');
@@ -85,9 +84,10 @@ class Document extends BaseController
             foreach ($files['file'] as $index => $file) {
                 if ($file->isValid() && !$file->hasMoved()) {
                     $originalName = $file->getName();
-                    $file->move(ROOTPATH . 'public/files', $originalName);
-                    $fileType[] = $this->convertFileType($file->getClientMimeType());
+                    $randomName = $file->getRandomName();
+                    $file->move(ROOTPATH . 'public/files', $randomName);
                     $fileNames[] = $originalName;
+                    $fileRandomNames[] = $randomName;
 
                     if ($index === 4)
                         break;
@@ -100,9 +100,14 @@ class Document extends BaseController
                 "td_file_name_3" => isset($fileNames[2]) ? $fileNames[2] : null,
                 "td_file_name_4" => isset($fileNames[3]) ? $fileNames[3] : null,
                 "td_file_name_5" => isset($fileNames[4]) ? $fileNames[4] : null,
+                "td_file_1" => isset($fileRandomNames[0]) ? $fileRandomNames[0] : null,
+                "td_file_2" => isset($fileRandomNames[1]) ? $fileRandomNames[1] : null,
+                "td_file_3" => isset($fileRandomNames[2]) ? $fileRandomNames[2] : null,
+                "td_file_4" => isset($fileRandomNames[3]) ? $fileRandomNames[3] : null,
+                "td_file_5" => isset($fileRandomNames[4]) ? $fileRandomNames[4] : null,
                 "td_description" => $this->request->getVar('desc'),
-                "td_category" => $this->request->getVar('new-category') ? : $this->request->getVar('existing-category'),
-                "td_referensi" => $this->request->getVar('new-ref') ? : $this->request->getVar('existing-ref'),
+                "td_category" => $this->request->getVar('new-category') ?: $this->request->getVar('existing-category'),
+                "td_referensi" => $this->request->getVar('new-ref') ?: $this->request->getVar('existing-ref'),
                 "td_user_id" => $this->userID,
                 "td_divisi" => $department,
             ];
@@ -231,21 +236,31 @@ class Document extends BaseController
             $file4 = $this->request->getFile('file_4');
             $file5 = $this->request->getFile('file_5');
 
-            // Move and update files if they are uploaded
-            $file1Name = $this->moveAndUpdateFile($file1, 'td_file_name_1', $id);
-            $file2Name = $this->moveAndUpdateFile($file2, 'td_file_name_2', $id);
-            $file3Name = $this->moveAndUpdateFile($file3, 'td_file_name_3', $id);
-            $file4Name = $this->moveAndUpdateFile($file4, 'td_file_name_4', $id);
-            $file5Name = $this->moveAndUpdateFile($file5, 'td_file_name_5', $id);
+            $originalName1 = $file1->getName();
+            $originalName2 = $file2->getName();
+            $originalName3 = $file3->getName();
+            $originalName4 = $file4->getName();
+            $originalName5 = $file5->getName();            
+
+            $file1Name = $this->moveAndUpdateFile($file1, 'td_file_1', $id);
+            $file2Name = $this->moveAndUpdateFile($file2, 'td_file_2', $id);
+            $file3Name = $this->moveAndUpdateFile($file3, 'td_file_3', $id);
+            $file4Name = $this->moveAndUpdateFile($file4, 'td_file_4', $id);
+            $file5Name = $this->moveAndUpdateFile($file5, 'td_file_5', $id);
 
             $department = session()->get('user_department');
             $data = [
                 "td_name" => $this->request->getVar('name'),
-                "td_file_name_1" => $file1Name,
-                "td_file_name_2" => $file2Name,
-                "td_file_name_3" => $file3Name,
-                "td_file_name_4" => $file4Name,
-                "td_file_name_5" => $file5Name,
+                "td_file_1" => $file1Name,
+                "td_file_2" => $file2Name,
+                "td_file_3" => $file3Name,
+                "td_file_4" => $file4Name,
+                "td_file_5" => $file5Name,
+                "td_file_name_1" => $originalName1,
+                "td_file_name_2" => $originalName2,
+                "td_file_name_3" => $originalName3,
+                "td_file_name_4" => $originalName4,
+                "td_file_name_5" => $originalName5,
                 "td_description" => $this->request->getVar('desc'),
                 "td_category" => $this->request->getVar('category'),
                 "td_referensi" => $this->request->getVar('ref'),
@@ -268,23 +283,16 @@ class Document extends BaseController
     private function moveAndUpdateFile($file, $fileNameField, $id)
     {
         $existingDocument = $this->tDocument->find($id);
-
-        // Check if new file is uploaded
+        $existingFileName = $existingDocument[$fileNameField] ?? null;
         if ($file && $file->isValid() && !$file->hasMoved()) {
-            // Delete old file if it exists
-            if ($existingDocument && !empty($existingDocument[$fileNameField])) {
-                unlink(ROOTPATH . 'public/files/' . $existingDocument[$fileNameField]);
-            }
-
-            $newName = $file->getName();
-            $file->move(ROOTPATH . 'public/files', $newName);
-
-            return $newName;
+            $randomName = $file->getRandomName();
+            $file->move(ROOTPATH . 'public/files', $randomName);
+            return $randomName;
         } else {
-            // No new file uploaded, return existing file name
-            return $existingDocument[$fileNameField] ?? null;
+            return $existingFileName;
         }
     }
+
 
     public function delete($id)
     {
@@ -309,16 +317,13 @@ class Document extends BaseController
     public function deleteFile($td_id, $file_number)
     {
         $document = $this->tDocument->find($td_id);
-
         if (!$document) {
             return redirect()->back()->with('error', 'Dokumen tidak ditemukan.');
         }
-
-        $fileField = 'td_file_name_' . $file_number;
+        $fileField = 'td_file_' . $file_number;
         $filePath = ROOTPATH . 'public/files/' . $document[$fileField];
-
         if (unlink($filePath)) {
-            $this->tDocument->set($fileField, null)->where('td_id', $td_id)->update();
+            $this->tDocument->set($fileField, null)->set('td_file_name_' . $file_number, null)->where('td_id', $td_id)->update();
             session()->setFlashdata('message', 'Data dan file berhasil dihapus');
             return redirect()->back()->with('success', 'File berhasil dihapus.');
         } else {

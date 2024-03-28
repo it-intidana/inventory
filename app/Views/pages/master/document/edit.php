@@ -38,7 +38,7 @@
                     name="ref" required>
                 </div>
               </div>
-              
+
               <div class="mb-3 row">
                 <label class="col-sm-3 col-form-label text-end">Category Dokumen</label>
                 <div class="col-sm-9">
@@ -51,10 +51,10 @@
               <div class="mb-3 row">
                 <label class="col-sm-3 col-form-label text-end">Dokumen 1</label>
                 <div class="col-sm-9">
-                  <input type="text" class="form-control" value="<?= $room['td_file_name_1'] ?>" readonly>                  
-                    <input type="file" class="form-control" id="file" name="file">
-                    <a href="<?= base_url('document/deleteFile/' . $room['td_id'] . '/1') ?>"
-                      class="btn btn-danger">Hapus</a>                  
+                  <input type="text" class="form-control" value="<?= $room['td_file_name_1'] ?>" readonly>
+                  <input type="file" class="form-control" id="file" name="file">
+                  <a href="<?= base_url('document/deleteFile/' . $room['td_id'] . '/1') ?>"
+                    class="btn btn-danger">Hapus</a>
                 </div>
               </div>
 
@@ -62,11 +62,11 @@
                 <label class="col-sm-3 col-form-label text-end">Dokumen 2</label>
                 <div class="col-sm-9">
                   <input type="text" class="form-control" value="<?= $room['td_file_name_2'] ?>" readonly>
-                  <input type="file" class="form-control" for="file_2" id="file_2" name="file_2">    
-                  <?php if (!empty($room['td_file_name_2'])) : ?>              
-                  <a href="<?= base_url('document/deleteFile/' . $room['td_id'] . '/2') ?>"
-                    class="btn btn-danger">Hapus</a>        
-                  <?php endif ?>          
+                  <input type="file" class="form-control" for="file_2" id="file_2" name="file_2">
+                  <?php if (!empty($room['td_file_name_2'])): ?>
+                    <a href="<?= base_url('document/deleteFile/' . $room['td_id'] . '/2') ?>"
+                      class="btn btn-danger">Hapus</a>
+                  <?php endif ?>
                 </div>
               </div>
 
@@ -76,12 +76,15 @@
                 <div class="col-sm-9">
                   <input type="text" class="form-control" value="<?= $room['td_file_name_3'] ?>" readonly>
                   <input type="file" class="form-control" id="file_3" name="file_3">
-                  <?php if (!empty($room['td_file_name_3'])) : ?>
-                  <a href="<?= base_url('document/deleteFile/' . $room['td_id'] . '/3') ?>"
-                    class="btn btn-danger">Hapus</a>
+                  <?php if (!empty($room['td_file_name_3'])): ?>
+                    <a href="<?= base_url('document/deleteFile/' . $room['td_id'] . '/3') ?>"
+                      class="btn btn-danger">Hapus</a>
                   <?php endif ?>
                 </div>
               </div>
+
+              <!-- Sama seperti di atas, tambahkan form input dan logika untuk td_file_2 hingga td_file_5 -->
+
 
               <!-- blm bisa pake alert -->
               <!-- <div class="mb-3 row">
@@ -99,9 +102,9 @@
                 <div class="col-sm-9">
                   <input type="text" class="form-control" value="<?= $room['td_file_name_4'] ?>" readonly>
                   <input type="file" class="form-control" id="file_4" name="file_4">
-                  <?php if (!empty($room['td_file_name_4'])) : ?>
-                  <a href="<?= base_url('document/deleteFile/' . $room['td_id'] . '/4') ?>"
-                    class="btn btn-danger">Hapus</a>
+                  <?php if (!empty($room['td_file_name_4'])): ?>
+                    <a href="<?= base_url('document/deleteFile/' . $room['td_id'] . '/4') ?>"
+                      class="btn btn-danger">Hapus</a>
                   <?php endif ?>
                 </div>
               </div>
@@ -111,9 +114,9 @@
                 <div class="col-sm-9">
                   <input type="text" class="form-control" value="<?= $room['td_file_name_5'] ?>" readonly>
                   <input type="file" class="form-control" id="file_5" name="file_5">
-                  <?php if (!empty($room['td_file_name_5'])) : ?>
-                  <a href="<?= base_url('document/deleteFile/' . $room['td_id'] . '/5') ?>"
-                    class="btn btn-danger">Hapus</a>
+                  <?php if (!empty($room['td_file_name_5'])): ?>
+                    <a href="<?= base_url('document/deleteFile/' . $room['td_id'] . '/5') ?>"
+                      class="btn btn-danger">Hapus</a>
                   <?php endif ?>
                 </div>
               </div>
@@ -134,7 +137,7 @@
   $('#delete-btn').click(function (event) {
     event.preventDefault();
     var form = $('#formDelete');
-    var url = form.attr('action');    
+    var url = form.attr('action');
   });
 </script>
 
@@ -150,7 +153,7 @@
       confirmButtonText: 'Iya, hapus file ini'
     }).then((result) => {
       if (result.isConfirmed) {
-        $('#formDeleteFile' + td_id + file_number).submit();        
+        $('#formDeleteFile' + td_id + file_number).submit();
       }
       console.log(konfirmasiHapusFile);
     });

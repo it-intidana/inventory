@@ -69,7 +69,7 @@
                     $zipFileName = 'Download Files'; 
                     $tdId = $item['td_id'];
                     for ($i = 1; $i <= 5; $i++) {
-                      $fileField = 'td_file_name_' . $i;
+                      $fileField = 'td_file_' . $i;
                       if (!empty($item[$fileField])) {
                         $filePaths[] = ROOTPATH . 'public/files/' . $item[$fileField];
                       }
