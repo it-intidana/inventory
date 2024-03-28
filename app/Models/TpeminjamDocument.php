@@ -75,16 +75,13 @@ class TpeminjamDocument extends Model
         return $query->get()->getResultArray();
     }
 
-    public function riwayatDokumen($startDate, $endDate, $referensi, $divisi, $category, $id, $department)
+    public function riwayatDokumen($startDate, $endDate, $referensi, $category, $department)
     {
 
         $query = $this->db->table('t_peminjam_document')
             ->whereNotIn('tpd_status', ['Dipakai', 'Menunggu'])
             ->join('t_document', 't_document.td_id = t_peminjam_document.td_id');
 
-        if (!in_array($department, ['0000', '0029', '0030'])) {
-            $query->where('tpd_user_id', $id);
-        }
         // Filter berdasarkan start_date
         if (!empty($startDate)) {
             $query->where('tpd_start_date >=', $startDate);

@@ -606,8 +606,7 @@ class Document extends BaseController
     try {
       $startDate = $this->request->getVar('start_date');
       $endDate = $this->request->getVar('end_date');
-      $category = $this->request->getVar('category');
-      $divisi = $this->request->getVar('divisi');
+      $category = $this->request->getVar('category');      
       $referensi = $this->request->getVar('referensi');
 
       $convStart = date("Y-m-d", strtotime(str_replace('/', '-', $startDate)));
@@ -618,17 +617,17 @@ class Document extends BaseController
         return redirect()->back();
       }
 
-      $bookings = $this->tPeminjamDocument->riwayatDokumen($convStart, $convEnd, $category, $divisi, $referensi, $this->userID, $this->department);
+      $bookings = $this->tDocument->riwayatDokumen($convStart, $convEnd, $category, $referensi, $this->department);
 
       if (!$bookings) {
-        session()->setFlashdata('error', 'Laporan tidak ditemukan');
+        session()->setFlashdata('error', 'Dokumen tidak ditemukan');
         return redirect()->back();
       }
 
       $data = [
         'title' => $this->title,
-        'rooms' => $this->tDocument->findAll(),
-        'peminjams' => $bookings,
+        'peminjams' => $this->tPeminjamDocument->getLaporanPeminjamRoom($this->userID, $this->department),
+      'rooms' => $this->tDocument->getDocumentDepart($this->department),  
       ];
       session()->setFlashdata('message', 'Berhasil dokumen telah ditemukan');
       return view('pages/booking/document/management_dokumen/index', $data);
