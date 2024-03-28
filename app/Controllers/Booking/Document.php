@@ -555,7 +555,7 @@ class Document extends BaseController
     $data = [
       'title' => $this->title,
       'peminjams' => $this->tPeminjamDocument->getLaporanPeminjamRoom($this->userID, $this->department),
-      'rooms' => $this->tDocument->getDocumentDepart($this->department),
+      'rooms' => $this->tDocument->getDocumentDepart($this->department),      
     ];
     return view('pages/booking/document/management_dokumen/index', $data);
   }
@@ -611,14 +611,20 @@ class Document extends BaseController
   {
     try {
       $startDate = $this->request->getVar('start_date');
-      $endDate = $this->request->getVar('end_date');    
-      $referensi = $this->request->getVar('ref');
+      $endDate = $this->request->getVar('end_date');
       $category = $this->request->getVar('category');
+      $divisi = $this->request->getVar('divisi');
+      $referensi = $this->request->getVar('referensi');
 
       $convStart = date("Y-m-d", strtotime(str_replace('/', '-', $startDate)));
       $convEnd = date("Y-m-d 23:59:59", strtotime(str_replace('/', '-', $endDate)));
 
-      $bookings = $this->tPeminjamDocument->riwayatDokumen($convStart, $convEnd, $referensi, $category, $this->userID, $this->department);
+      if ($convStart >= $convEnd) {
+        session()->setFlashdata('error', 'Tanggal akhir harus lebih besar dari tanggal mulai');
+        return redirect()->back();
+      }
+
+      $bookings = $this->tPeminjamDocument->riwayatDokumen($convStart, $convEnd, $category, $divisi, $referensi, $this->userID, $this->department);
 
       if (!$bookings) {
         session()->setFlashdata('error', 'Laporan tidak ditemukan');

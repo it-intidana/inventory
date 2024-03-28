@@ -2,12 +2,12 @@
   <div class="col-lg-12">
     <div class="card">
       <div class="card-header">
-        <h4 class="card-title">Cari <?= $title ?></h4>
+        <h4 class="card-title">Cari Dokumen</h4>
       </div>
       <form action="<?= base_url('document/doc/find') ?>" method="POST">
         <?= csrf_field(); ?>
         <div class="card-body">
-          <div class="row">
+        <div class="row">
             <div class="col-lg-6 mt-4">
               <div class="mb-3 row">
                 <label for="start_date" class="col-sm-3 col-form-label text-end">Tanggal Awal</label>
@@ -35,14 +35,14 @@
               </div>
             </div>
             <div class="col-lg-6 mt-4">
-            <div class="mb-3 row">
+              <div class="mb-3 row">
                 <label for="divisi" class="col-sm-3 col-form-label text-end">Divisi</label>
                 <div class="col-sm-9">
                 <select class="form-select" name="divisi" id="divisi">
                     <option selected disabled>Pilih</option>
                     <option value="0" <?= set_select('divisi', '0') ?>>Semua</option>
                     <?php foreach ($rooms as $item) { ?>
-                      <option value="<?= $item['td_id'] ?>" <?= set_select('divisi', $item['td_id']) ?>><?= $item['td_divisi'] ?></option>
+                      <option value="<?= $item['td_id'] ?>" <?= set_select('divisi', $item['td_id']) ?>><?= $item['td_descrip'] ?></option>
                     <?php   } ?>
                   </select>
                 </div>
