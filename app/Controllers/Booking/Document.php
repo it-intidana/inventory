@@ -38,6 +38,7 @@ class Document extends BaseController
     $data = [
       'title' => $this->title,
       'rooms' => $this->tDocument->getDocumentInfo($this->department),
+      // 'used' => $this->tPeminjamDocument->getCurrentDipakai($this->department),
       'used' => $this->tPeminjamDocument->getCurrentDipakai(),
     ];
     return view('pages/booking/document/index', $data);
@@ -155,14 +156,7 @@ class Document extends BaseController
       session()->setFlashdata('message', 'Berhasil melakukan request dokumen');
       return redirect()->to(base_url('document/list'));
       // Check car availability
-      if ($this->isRoomAvailable($room['td_id'], $start_date, $end_date)) {
-        // Car is available, proceed with the booking
-
-      } else {
-        $db->transRollback(); // rollback data
-        session()->setFlashdata('error', 'Dokumen sedang dipakai');
-        return redirect()->back();
-      }
+      
     } catch (\Exception $e) {
       $db->transRollback(); // rollback data
       log_message('error', $e->getMessage()); // Log the error
@@ -642,42 +636,6 @@ class Document extends BaseController
       session()->setFlashdata('error', $e->getMessage());
       return redirect()->back();
     }
-  }
-
-  private function isRoomAvailable($roomID, $newStartDate, $newEndDate)
-  {
-    // Query your database to get existing bookings for the specified car
-    $existingBookings = $this->tPeminjamDocument->getBookingsForRoom($roomID);
-
-    foreach ($existingBookings as $booking) {
-      $startDatetime = strtotime($booking['tpd_start_date']);
-      $endDatetime = strtotime($booking['tpd_end_date']);
-
-      // Check for overlap
-      if ((strtotime($newStartDate) < $endDatetime) && (strtotime($newEndDate) > $startDatetime)) {
-        return false; // Overlap found, car not available
-      }
-    }
-
-    return true; // No overlap found, car is available
-  }
-
-  private function updateIsRoomAvailable($roomID, $tprID, $newStartDate, $newEndDate)
-  {
-    // Query your database to get existing bookings for the specified car
-    $existingBookings = $this->tPeminjamDocument->getUpdateBookingForRoom($roomID, $tprID);
-
-    foreach ($existingBookings as $booking) {
-      $startDatetime = strtotime($booking['tpd_start_date']);
-      $endDatetime = strtotime($booking['tpd_end_date']);
-
-      // Check for overlap
-      if ((strtotime($newStartDate) < $endDatetime) && (strtotime($newEndDate) > $startDatetime)) {
-        return false; // Overlap found, car not available
-      }
-    }
-
-    return true; // No overlap found, car is available
   }
 
   public function view($fileName)
