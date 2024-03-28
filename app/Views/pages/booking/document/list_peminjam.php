@@ -94,32 +94,33 @@
                       </a>
                       <div class="dropdown-menu dropdown-menu-end" aria-labelledby="dLabel11">
                         <?php if ($item['tpd_status'] == "Dipakai") { ?>
-                          <?php                          
+                          <?php
                           $filePaths = [];
-                          $zipFileName = 'Download Files';                          
+                          $zipFileName = 'Download Files';
+                          $tdId = $item['td_id'];
                           for ($i = 1; $i <= 5; $i++) {
                             $fileField = 'td_file_name_' . $i;
                             if (!empty($item[$fileField])) {
                               $filePaths[] = ROOTPATH . 'public/files/' . $item[$fileField];
                             }
                           }
-                          // Jika lebih dari satu file tersedia, membuat zip/rar dan menyiapkan tombol download
                           if (count($filePaths) > 1) {
                             $zip = new ZipArchive();
-                            $zipPath = ROOTPATH . 'public/files/' . $zipFileName . '.zip'; 
+                            $zipPath = ROOTPATH . 'public/files/' . $zipFileName . '_' . $tdId . '.zip';
+
                             if ($zip->open($zipPath, ZipArchive::CREATE | ZipArchive::OVERWRITE) === TRUE) {
                               foreach ($filePaths as $filePath) {
                                 $zip->addFile($filePath, basename($filePath));
                               }
                               $zip->close();
-                              echo '<a class="dropdown-item" href="' . base_url('public/files/' . $zipFileName . '.zip') . '" target="_blank">Download Files</a>';
+                              echo '<a class="dropdown-item" href="' . base_url('public/files/' . $zipFileName . '_' . $tdId . '.zip') . '" target="_blank">Download Files</a>';
                             } else {
                               echo 'Failed to create ZIP file.';
                             }
-                          } elseif (count($filePaths) === 1) { // Jika hanya satu file tersedia, maka langsung mendownload file tersebut
+                          } elseif (count($filePaths) === 1) {
                             $fileName = 'Download File';
                             echo '<a class="dropdown-item" href="' . base_url('public/files/' . basename($filePaths[0])) . '" target="_blank">' . $fileName . '</a>';
-                          } else { 
+                          } else {
                             echo 'No files available for download.';
                           }
                           ?>
