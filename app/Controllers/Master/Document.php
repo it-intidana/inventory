@@ -247,7 +247,7 @@ class Document extends BaseController
             $file3Name = $this->moveAndUpdateFile($file3, 'td_file_3', $id);
             $file4Name = $this->moveAndUpdateFile($file4, 'td_file_4', $id);
             $file5Name = $this->moveAndUpdateFile($file5, 'td_file_5', $id);
-
+            $doc = $this->tDocument->find($id);
             $department = session()->get('user_department');
             $data = [
                 "td_name" => $this->request->getVar('name'),
@@ -256,11 +256,11 @@ class Document extends BaseController
                 "td_file_3" => $file3Name,
                 "td_file_4" => $file4Name,
                 "td_file_5" => $file5Name,
-                "td_file_name_1" => $originalName1,
-                "td_file_name_2" => $originalName2,
-                "td_file_name_3" => $originalName3,
-                "td_file_name_4" => $originalName4,
-                "td_file_name_5" => $originalName5,
+                "td_file_name_1" => $originalName1 ?: $doc['td_file_name_1'],
+                "td_file_name_2" => $originalName2 ?: $doc['td_file_name_2'],
+                "td_file_name_3" => $originalName3 ?: $doc['td_file_name_3'],
+                "td_file_name_4" => $originalName4 ?: $doc['td_file_name_4'],
+                "td_file_name_5" => $originalName5 ?: $doc['td_file_name_5'],
                 "td_description" => $this->request->getVar('desc'),
                 "td_category" => $this->request->getVar('category'),
                 "td_referensi" => $this->request->getVar('ref'),
@@ -272,7 +272,8 @@ class Document extends BaseController
                 throw new \Exception('Gagal mengupdate dokumen.');
             }
             session()->setFlashdata('message', 'Berhasil mengupdate dokumen.');
-            return redirect()->to(base_url('document/management-dokumen'));
+            // return redirect()->to(base_url('document/management-dokumen'));
+            return redirect()->to(base_url('document/edit/' . $id));
         } catch (\Exception $e) {
             log_message('error', $e->getMessage());
             session()->setFlashdata('error', 'Gagal mengupdate dokumen.');
@@ -292,7 +293,6 @@ class Document extends BaseController
             return $existingFileName;
         }
     }
-
 
     public function delete($id)
     {
