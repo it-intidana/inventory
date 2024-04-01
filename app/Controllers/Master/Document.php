@@ -332,4 +332,32 @@ class Document extends BaseController
         }
     }
 
+    public function viewFile($td_id, $file_number)
+{
+    $document = $this->tDocument->find($td_id);
+    if (!$document) {
+        return redirect()->back()->with('error', 'Dokumen tidak ditemukan.');
+    }
+
+    $fileField = 'td_file_' . $file_number;
+    $fileNameField = 'td_file_name_' . $file_number;
+    
+    if ($document[$fileField]) {
+        $filePath = ROOTPATH . 'public/files/' . $document[$fileField];
+
+        if (!is_readable($filePath)) {
+            return redirect()->back()->with('error', 'File tidak dapat diakses.');
+        }
+
+        header('Content-Type: ' . mime_content_type($filePath));
+        header('Content-Disposition: inline; filename="' . $document[$fileNameField] . '"');
+        header('Content-Length: ' . filesize($filePath));
+        readfile($filePath);
+        exit(); // Prevent further code execution
+    } else {
+        return redirect()->back()->with('error', 'File tidak ditemukan.');
+    }
+}
+
+
 }

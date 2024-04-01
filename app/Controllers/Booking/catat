@@ -1,0 +1,72 @@
+ini adalah function deleteFile 
+
+public function __construct()
+    {
+        $this->tDocument = new TDocument();
+        $this->userID = session()->get('user_id');
+        $this->title = "Document";
+        $this->route = "document";
+        $this->tUser = new TUserModel();
+        $this->userID = session('user_id');
+        $this->department = session()->get('user_department');
+
+        $user = $this->tUser->find($this->userID);
+        // if (!in_array($user['tu_department_id'], ['0000', '0029'])) {
+        //     throw \CodeIgniter\Exceptions\PageNotFoundException::forPageNotFound();
+        // }
+    }
+
+    public function deleteFile($td_id, $file_number)
+    {
+        $document = $this->tDocument->find($td_id);
+        if (!$document) {
+            return redirect()->back()->with('error', 'Dokumen tidak ditemukan.');
+        }
+        $fileField = 'td_file_' . $file_number;
+        $filePath = ROOTPATH . 'public/files/' . $document[$fileField];
+        if (unlink($filePath)) {
+            $this->tDocument->set($fileField, null)->set('td_file_name_' . $file_number, null)->where('td_id', $td_id)->update();
+            session()->setFlashdata('message', 'Data dan file berhasil dihapus');
+            return redirect()->back()->with('success', 'File berhasil dihapus.');
+        } else {
+            session()->setFlashdata('error', 'Gagal melakukan update dokumen.');
+            return redirect()->back()->with('error', 'Gagal menghapus file.');
+        }
+    }
+
+    ini model tDocument
+    class TDocument extends Model
+{
+    protected $DBGroup = 'default';
+    protected $table = 't_document';
+    protected $primaryKey = 'td_id';
+    protected $useAutoIncrement = true;
+    protected $insertID = 0;
+    protected $returnType = 'array';
+    protected $useSoftDeletes = false;
+    protected $protectFields = true;
+    protected $allowedFields = ['td_id', 'td_name', 'td_category', 'td_referensi', 'td_description', 'td_divisi', 'td_user_id', 'td_file_1', 'td_file_2', 'td_file_3', 'td_file_4', 'td_file_5', 'td_file_name_1', 'td_file_name_2', 'td_file_name_3', 'td_file_name_4', 'td_file_name_5', 'td_is_booked', 'td_created_at',];
+}
+
+ini adalah form dokumen
+<div class="mb-3 row">
+                <label class="col-sm-3 col-form-label text-end">Dokumen 2</label>
+                <div class="col-sm-9">
+                  <input type="text" class="form-control" value="<?= $room['td_file_name_2'] ?>" readonly>
+                  <div class="row">
+                    <div class="col-lg-10">
+                      <input type="file" class="form-control" for="file_2" id="file_2" name="file_2">
+                    </div>
+                    <div class="col-lg-1">
+                      <?php if (!empty($room['td_file_name_2'])): ?>
+                        <a href="<?= base_url('document/deleteFile/' . $room['td_id'] . '/2') ?>"
+                          class="btn btn-danger"><i class="fas fa-trash"></i></a>
+                      <?php endif ?>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+            
+
+saya ingin buatkan saya function baru untuk melihat atau mendownload file td_file_name_1 sampai td_file_name_5 dengan contoh mengikuti function deleteFile
