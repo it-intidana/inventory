@@ -50,10 +50,10 @@
               <label class="form-label">Dari</label>
               <input class="form-control" value="<?= $peminjam['tpd_start_date'] ?>" name="start_date" type="datetime-local" id="start_date" required>
             </div>
-            <div class="col-md-6 mb-3">
+            <!-- <div class="col-md-6 mb-3">
               <label class="form-label">Sampai</label>
               <input class="form-control" name="end_date" type="datetime-local" value="<?= $peminjam['tpd_end_date'] ?>" id="end_date" required>
-            </div>
+            </div> -->
             <div class="col-md-6 mb-3">
               <label class="form-label">Nama Peminjam</label>
               <input class="form-control" type="text" name="nama_peminjam" value="<?= $peminjam['tpd_nama'] ?>" required>

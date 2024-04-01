@@ -46,12 +46,12 @@
           <div class="row">
             <div class="col-md-6 mb-3">
               <label class="form-label">Tanggal</label>
-              <input class="form-control" name="start_date" type="datetime-local" id="start_date" min="<?= date('Y-m-d 00:00') ?>" required>
+              <input class="form-control" name="start_date" type="date" id="start_date" min="<?= date('Y-m-d') ?>" required>
             </div>
-            <div class="col-md-6 mb-3">
+            <!-- <div class="col-md-6 mb-3">
               <label class="form-label">Sampai</label>
               <input class="form-control" name="end_date" type="datetime-local" id="end_date" min="<?= date('Y-m-d 00:00') ?>" required>
-            </div>
+            </div> -->
             <div class="col-md-6 mb-3">
               <label class="form-label">Nama Peminjam</label>
               <input class="form-control" type="text" name="nama" required>

@@ -39,24 +39,19 @@ class TpeminjamDocument extends Model
             ->getResultArray();
     }
 
-    public function riwayatRuangan($startDate, $endDate, $category, $divisi, $referensi, $id, $department)
+    public function riwayatRuangan($startDate, $endDate, $category, $divisi, $referensi, $status, $id, $department)
     {
-
         $query = $this->db->table('t_peminjam_document')
             ->whereNotIn('tpd_status', ['Dipakai', 'Menunggu'])
-            ->join('t_document', 't_document.td_id = t_peminjam_document.td_id');
+            ->join('t_document', 't_document.td_id = t_peminjam_document.td_id')
+            ->join('p_common', 'p_common.pc_fieldcd = t_peminjam_document.tpd_divisi');
 
-        if (!in_array($department, ['0000', '0029', '0030'])) {
-            $query->where('tpd_user_id', $id);
-        }
-        // Filter berdasarkan start_date
         if (!empty($startDate)) {
             $query->where('tpd_start_date >=', $startDate);
         }
 
-        // Filter berdasarkan end_date
         if (!empty($endDate)) {
-            $query->where('tpd_end_date <=', $endDate);
+            $query->where('tpd_actual_end <=', $endDate);
         }
 
         if (!empty($category)) {
@@ -69,6 +64,18 @@ class TpeminjamDocument extends Model
 
         if (!empty($referensi)) {
             $query->where('t_document.td_id', $referensi);
+        }
+
+        if (!empty($status)) {
+            if ($status === '0') {
+                // Jika status adalah '0' adalah (Semua)
+            } else {
+                $query->where('tpr_status', $status);
+            }
+        }
+
+        if (!in_array($department, ['0000'])) {
+            $query->where('tpd_user_id', $id);
         }
 
         $query->orderBy('t_peminjam_document.tpd_updated_at', 'DESC');

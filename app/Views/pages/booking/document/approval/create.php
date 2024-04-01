@@ -80,7 +80,7 @@
           <div class="row">
             <div class="col-md-3 mb-3">
               <label class="form-label">Pemakaian Dokumen</label>
-              <input class="form-control" name="actual_start" type="datetime-local" value="<?=  date('Y-m-d H:i:s') ?>" min="<?= date('Y-m-d H:i:s') ?>">
+              <input class="form-control" name="actual_start" type="datetime-local" value="<?=  date('Y-m-d H:i:s') ?>" min="<?= date('Y-m-d') ?>">
             </div>
             </div>
             <div class="col-sm-12 mb-3 mt-5  text-end">

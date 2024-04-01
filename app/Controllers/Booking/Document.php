@@ -86,15 +86,15 @@ class Document extends BaseController
       ],
     ]);
 
-    $start_date = date("Y-m-d H:i:s", strtotime(str_replace('/', '-', $this->request->getVar('start_date'))));
-    $end_date = date("Y-m-d H:i:s", strtotime(str_replace('/', '-', $this->request->getVar('end_date'))));
+    $start_date = date("Y-m-d ", strtotime(str_replace('/', '-', $this->request->getVar('start_date'))));
+    // $end_date = date("Y-m-d ", strtotime(str_replace('/', '-', $this->request->getVar('end_date'))));
 
-    if ($start_date >= $end_date) {
-      session()->setFlashdata('error', 'Tanggal akhir harus lebih besar dari tanggal mulai');
-      return redirect()->back();
-    }
+    // if ($start_date >= $end_date) {
+    //   session()->setFlashdata('error', 'Tanggal akhir harus lebih besar dari tanggal mulai');
+    //   return redirect()->back();
+    // }
 
-    // if ($start_date <= date('Y-m-d H:i:s')) {
+    // if ($start_date <= date('Y-m-d ')) {
     //   session()->setFlashdata('error', 'Tanggal tidak boleh mundur');
     //   return redirect()->back();
     // }
@@ -123,7 +123,7 @@ class Document extends BaseController
       $data = [
         "td_id" => $room['td_id'],
         "tpd_start_date" => $start_date,
-        "tpd_end_date" => $end_date,
+        // "tpd_end_date" => $end_date,
         'tpd_nama' => $this->request->getVar('nama'),
         'tpd_divisi' => $this->request->getVar('divisi'),
         "tpd_posisi" => $this->request->getVar('posisi'),
@@ -156,7 +156,7 @@ class Document extends BaseController
       session()->setFlashdata('message', 'Berhasil melakukan request dokumen');
       return redirect()->to(base_url('document/list'));
       // Check car availability
-      
+
     } catch (\Exception $e) {
       $db->transRollback(); // rollback data
       log_message('error', $e->getMessage()); // Log the error
@@ -250,8 +250,8 @@ class Document extends BaseController
       $action = $this->request->getVar('action');
 
       if ($action == 'A') {
-        $start_date = date("Y-m-d H:i:s", strtotime(str_replace('/', '-', $this->request->getVar('start_date'))));
-        $end_date = date("Y-m-d H:i:s", strtotime(str_replace('/', '-', $this->request->getVar('end_date'))));
+        $start_date = date("Y-m-d ", strtotime(str_replace('/', '-', $this->request->getVar('start_date'))));
+        $end_date = date("Y-m-d ", strtotime(str_replace('/', '-', $this->request->getVar('end_date'))));
         $data = [
           "tpd_start_date" => $start_date,
           "tpd_end_date" => $end_date,
@@ -275,7 +275,7 @@ class Document extends BaseController
         session()->setFlashdata('message', 'Berhasil melakukan perubahan booking dokumen');
         return redirect()->to(base_url('document/list'));
       } else if ($action == 'B') {
-        $end_date = date("Y-m-d H:i:s");
+        $end_date = date("Y-m-d ");
         $data = [
           "tpd_actual_end" => $end_date,
           "tpd_is_active" => 0,
@@ -303,7 +303,7 @@ class Document extends BaseController
         session()->setFlashdata('message', 'Berhasil melakukan penyelesaian booking dokumen');
         return redirect()->to(base_url('document/list'));
       } else if ($action == 'C') {
-        $data = [          
+        $data = [
           "tpd_is_active" => 0,
           "tpd_progress" => 0,
           'tpd_status' => 'Dibatalkan'
@@ -403,17 +403,15 @@ class Document extends BaseController
     try {
       $db = \Config\Database::connect();
       $db->transBegin();
-      $actual_start = date("Y-m-d H:i:s", strtotime(str_replace('/', '-', $this->request->getVar('actual_start'))));
+      $actual_start = date("Y-m-d ", strtotime(str_replace('/', '-', $this->request->getVar('actual_start'))));
       $message = ($action == 'A') ? 'Approve' : 'Reject';
-      $tpd_end_date = date("Y-m-d H:i:s", strtotime($peminjam_room['tpd_end_date']));
-      $data = [
-        "tpd_actual_start" => $actual_start,
-        "tpd_actual_end" => $tpd_end_date,
-        "tpd_progress" => ($actual_start <= $tpd_end_date) ? 1 : 2,
-        "tpd_status" => ($actual_start <= $tpd_end_date) ? 'Dipakai' : 'Selesai',
-        "tpd_is_active" => ($actual_start <= $tpd_end_date) ? 1 : 0,
-      ];
-      if ($actual_start <= $tpd_end_date) {
+      if ($action == 'A') {
+        $data = [
+          "tpd_actual_start" => $actual_start,
+          "tpd_progress" => 1,
+          "tpd_status" => "Dipakai",
+          "tpd_is_active" => 1
+        ];
         $data_room = [
           'td_is_booked' => 1,
         ];
@@ -509,7 +507,7 @@ class Document extends BaseController
     try {
       $db = \Config\Database::connect();
       $db->transBegin();
-      $actual_end = date("Y-m-d H:i:s", strtotime(str_replace('/', '-', $this->request->getVar('actual_end'))));
+      $actual_end = date("Y-m-d ", strtotime(str_replace('/', '-', $this->request->getVar('actual_end'))));
 
       $data = [
         "tpd_actual_end" => $actual_end,
@@ -549,7 +547,7 @@ class Document extends BaseController
     $data = [
       'title' => $this->title,
       'peminjams' => $this->tPeminjamDocument->getLaporanPeminjamRoom($this->userID, $this->department),
-      'rooms' => $this->tDocument->getDocumentDepart($this->department),      
+      'rooms' => $this->tDocument->getDocumentDepart($this->department),
     ];
     return view('pages/booking/document/management_dokumen/index', $data);
   }
@@ -572,6 +570,7 @@ class Document extends BaseController
       $category = $this->request->getVar('category');
       $divisi = $this->request->getVar('divisi');
       $referensi = $this->request->getVar('referensi');
+      $status = $this->request->getVar('status');
 
       $convStart = date("Y-m-d", strtotime(str_replace('/', '-', $startDate)));
       $convEnd = date("Y-m-d 23:59:59", strtotime(str_replace('/', '-', $endDate)));
@@ -581,7 +580,7 @@ class Document extends BaseController
         return redirect()->back();
       }
 
-      $bookings = $this->tPeminjamDocument->riwayatRuangan($convStart, $convEnd, $category, $divisi, $referensi, $this->userID, $this->department);
+      $bookings = $this->tPeminjamDocument->riwayatRuangan($convStart, $convEnd, $category, $divisi, $referensi, $status, $this->userID, $this->department);
 
       if (!$bookings) {
         session()->setFlashdata('error', 'Laporan tidak ditemukan');
@@ -606,7 +605,7 @@ class Document extends BaseController
     try {
       $startDate = $this->request->getVar('start_date');
       $endDate = $this->request->getVar('end_date');
-      $category = $this->request->getVar('category');      
+      $category = $this->request->getVar('category');
       $referensi = $this->request->getVar('referensi');
 
       $convStart = date("Y-m-d", strtotime(str_replace('/', '-', $startDate)));
@@ -627,7 +626,7 @@ class Document extends BaseController
       $data = [
         'title' => $this->title,
         'peminjams' => $this->tPeminjamDocument->getLaporanPeminjamRoom($this->userID, $this->department),
-      'rooms' => $this->tDocument->getDocumentDepart($this->department),  
+        'rooms' => $this->tDocument->getDocumentDepart($this->department),
       ];
       session()->setFlashdata('message', 'Berhasil dokumen telah ditemukan');
       return view('pages/booking/document/management_dokumen/index', $data);

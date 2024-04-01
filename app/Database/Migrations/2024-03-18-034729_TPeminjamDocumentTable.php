@@ -39,6 +39,7 @@ class TPeminjamDocumentTable extends Migration
             ],
             'tpd_end_date' => [
                 'type' => 'datetime',
+                'null' => true,
             ],
             'tpd_actual_start' => [
                 'type' => 'datetime',

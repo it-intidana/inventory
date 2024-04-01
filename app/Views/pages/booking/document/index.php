@@ -22,7 +22,7 @@
                 <th>Deskripsi Dokumen</th>
                 <th>No Referensi Dokumen</th>
                 <th>Dari Divisi</th>                                
-                <th>Status</th>
+                <!-- <th>Status</th> -->
                 <th>Aksi</th>
               </tr>
             </thead>
@@ -45,13 +45,13 @@
                   <td><?= $item['td_description']; ?></td>
                   <td><?= $item['td_referensi']; ?></td>                  
                   <td><?= $item['td_descrip']; ?></td>
-                  <td>
+                  <!-- <td>
                     <?php if ($action === 'Check') { ?>                      
                       <span class="badge rounded-pill badge-soft-danger">Dipakai</span>
                     <?php } else { ?>
                       <span class="badge rounded-pill badge-soft-success">Tersedia</span>
                     <?php } ?>
-                  </td>
+                  </td> -->
                   <td>
                     <a href="<?= base_url('document/request/' . $item['td_id']) ?>" class="btn btn-sm btn-primary"><?= $action ?></a>
                   </td>
