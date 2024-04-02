@@ -42,9 +42,10 @@ class TpeminjamDocument extends Model
     public function riwayatRuangan($startDate, $endDate, $status, $id, $department)
     {
         $query = $this->db->table('t_peminjam_document')
-            ->whereNotIn('tpd_status', ['Dipakai', 'Menunggu'])
-            ->join('t_document', 't_document.td_id = t_peminjam_document.td_id')
-            ->join('p_common', 'p_common.pc_fieldcd = t_peminjam_document.tpd_divisi');
+        ->join('t_document', 't_document.td_id = t_peminjam_document.td_id')
+        ->join('p_common', 'p_common.pc_fieldcd = t_peminjam_document.tpd_divisi')
+        ->where('tpd_divisi', $department)
+        ->whereNotIn('tpd_status', ['Dipakai', 'Menunggu']);
 
         if (!empty($startDate)) {
             $query->where('tpd_start_date >=', $startDate);
@@ -62,9 +63,9 @@ class TpeminjamDocument extends Model
             }
         }
 
-        if (!in_array($department, ['0000'])) {
-            $query->where('tpd_user_id', $id);
-        }
+        // if (!in_array($department, ['0000'])) {
+        //     $query->where('tpd_user_id', $id);
+        // }
 
         $query->orderBy('t_peminjam_document.tpd_updated_at', 'DESC');
         return $query->get()->getResultArray();
@@ -87,7 +88,7 @@ class TpeminjamDocument extends Model
                 ->join('t_document', 't_document.td_id = t_peminjam_document.td_id')
                 ->join('p_common', 'p_common.pc_fieldcd = t_peminjam_document.tpd_divisi')
                 // ->where('tpd_is_active', 0)
-                ->where('t_document.td_divisi', $department)
+                ->where('tpd_divisi', $department)
                 ->whereIn('tpd_status', $status)                                
                 ->get()
                 ->getResultArray();
@@ -162,7 +163,7 @@ class TpeminjamDocument extends Model
                 ->join('p_common', 'p_common.pc_fieldcd = t_peminjam_document.tpd_divisi')
                 ->join('t_document', 't_document.td_id = t_peminjam_document.td_id')
                 ->where('tpd_is_active', 1)
-                // ->where('tpd_divisi', $department)
+                ->where('tpd_divisi', $department)
                 ->get()
                 ->getResultArray();
         }
