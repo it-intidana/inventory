@@ -68,7 +68,7 @@ class TDocument extends Model
         }
     }
 
-    public function riwayatDokumen($startDate, $endDate, $status, $referensi, $department)
+    public function riwayatDokumen($startDate, $endDate, $category, $referensi, $department)
     {
         $query = $this->db->table('t_document')               
             ->join('p_common', 'p_common.pc_fieldcd = t_document.td_divisi')
@@ -84,11 +84,11 @@ class TDocument extends Model
         }
 
         if (!empty($category)) {
-            $query->where('td_category', $category);
+            $query->where('td_id', $category);
         }
 
         if (!empty($referensi)) {
-            $query->where('td_referensi', $referensi);
+            $query->where('td_id', $referensi);
         }
         
         $query->orderBy('t_document.td_id', 'DESC');
