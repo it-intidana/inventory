@@ -21,7 +21,7 @@
                   <input class="form-control datepicker" type="text" value="<?= set_value('end_date', date('t/m/Y')) ?>" id="end_date" name="end_date">
                 </div>
               </div>
-              <div class="mb-3 row">
+              <!-- <div class="mb-3 row">
                 <label for="referensi" class="col-sm-3 col-form-label text-end">No Referensi</label>
                 <div class="col-sm-9">
                   <select class="form-select" name="referensi" id="referensi">
@@ -32,10 +32,10 @@
                     <?php   } ?>
                   </select>
                 </div>
-              </div>
+              </div> -->
             </div>
             <div class="col-lg-6 mt-4">
-              <div class="mb-3 row">
+              <!-- <div class="mb-3 row">
                 <label for="divisi" class="col-sm-3 col-form-label text-end">Divisi</label>
                 <div class="col-sm-9">
                 <select class="form-select" name="divisi" id="divisi">
@@ -58,13 +58,13 @@
                     <?php   } ?>
                   </select>
                 </div>
-              </div>
+              </div> -->
               <div class="mb-3 row">
                 <label for="status" class="col-sm-3 col-form-label text-end">Status</label>
                 <div class="col-sm-9">
                   <select class="form-select" name="status" id="status">
                     <option selected disabled>Pilih</option>
-                    <option value="0" <?= set_select('status', '0') ?>>Semua</option>
+                    <option value="Semua" <?= set_select('status', 'Semua') ?>>Semua</option>
                     <option value="Selesai" <?= set_select('status', 'Selesai') ?>>Selesai</option>
                     <option value="Dibatalkan" <?= set_select('status', 'Dibatalkan') ?>>Dibatalkan</option>
                     <option value="Reject" <?= set_select('status', 'Reject') ?>>Reject</option>

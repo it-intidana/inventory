@@ -39,7 +39,7 @@ class TpeminjamDocument extends Model
             ->getResultArray();
     }
 
-    public function riwayatRuangan($startDate, $endDate, $category, $divisi, $referensi, $status, $id, $department)
+    public function riwayatRuangan($startDate, $endDate, $status, $id, $department)
     {
         $query = $this->db->table('t_peminjam_document')
             ->whereNotIn('tpd_status', ['Dipakai', 'Menunggu'])
@@ -54,23 +54,11 @@ class TpeminjamDocument extends Model
             $query->where('tpd_actual_end <=', $endDate);
         }
 
-        if (!empty($category)) {
-            $query->where('t_document.td_id', $category);
-        }
-
-        if (!empty($divisi)) {
-            $query->where('t_document.td_id', $divisi);
-        }
-
-        if (!empty($referensi)) {
-            $query->where('t_document.td_id', $referensi);
-        }
-
         if (!empty($status)) {
-            if ($status === '0') {
-                // Jika status adalah '0' adalah (Semua)
+            if ($status === 'Semua') {
+                $query = $query->whereIn('tpd_status', ['Selesai', 'Dibatalkan', 'Reject']);
             } else {
-                $query->where('tpr_status', $status);
+                $query->where('tpd_status', $status);
             }
         }
 
@@ -80,6 +68,29 @@ class TpeminjamDocument extends Model
 
         $query->orderBy('t_peminjam_document.tpd_updated_at', 'DESC');
         return $query->get()->getResultArray();
+    }
+
+    public function getLaporanPeminjamRoom($status, $id, $department)
+    {
+        if (in_array($department, ['0000'])) {
+            return $this->db->table('t_peminjam_document')
+                ->orderBy('tpd_updated_at', 'DESC')
+                ->join('t_document', 't_document.td_id = t_peminjam_document.td_id')
+                ->join('p_common', 'p_common.pc_fieldcd = t_peminjam_document.tpd_divisi')
+                // ->where('tpd_is_active', 0)
+                ->whereIn('tpd_status', $status)
+                ->get()
+                ->getResultArray();
+        } else {
+            return $this->db->table('t_peminjam_document')
+                ->orderBy('tpd_updated_at', 'DESC')
+                ->where('tpd_user_id', $id)
+                ->join('t_document', 't_document.td_id = t_peminjam_document.td_id')
+                // ->where('tpd_is_active', 0)
+                ->whereIn('tpd_status', $status)
+                ->get()
+                ->getResultArray();
+        }
     }
 
     public function riwayatDokumen($startDate, $endDate, $referensi, $category, $department)
@@ -167,40 +178,6 @@ class TpeminjamDocument extends Model
             ->where('tpd_status', 'Dipakai')
             ->get()
             ->getResultArray();
-    }
-
-    // public function getCurrentDipakai($userDepartment)
-    // {
-    //     return $this->db->table('t_peminjam_document')
-    //         ->select('t_peminjam_document.td_id, tpd_id')
-    //         ->orderBy('tpd_id', 'DESC')
-    //         ->join('t_document', 't_document.td_id = t_peminjam_document.td_id')
-    //         ->where('DATE_FORMAT(tpd_start_date, "%Y-%m-%d")', date('Y-m-d'))
-    //         ->where('tpd_status', 'Dipakai')
-    //         ->where('t_document.td_divisi', $userDepartment)
-    //         ->get()
-    //         ->getResultArray();
-    // }
-
-    public function getLaporanPeminjamRoom($id, $department)
-    {
-        if (in_array($department, ['0000'])) {
-            return $this->db->table('t_peminjam_document')
-                ->orderBy('tpd_updated_at', 'DESC')
-                ->join('t_document', 't_document.td_id = t_peminjam_document.td_id')
-                ->join('p_common', 'p_common.pc_fieldcd = t_peminjam_document.tpd_divisi')
-                ->where('tpd_is_active', 0)
-                ->get()
-                ->getResultArray();
-        } else {
-            return $this->db->table('t_peminjam_document')
-                ->orderBy('tpd_updated_at', 'DESC')
-                ->where('tpd_user_id', $id)
-                ->join('t_document', 't_document.td_id = t_peminjam_document.td_id')
-                ->where('tpd_is_active', 0)
-                ->get()
-                ->getResultArray();
-        }
     }
 
     public function list_process($progress)
