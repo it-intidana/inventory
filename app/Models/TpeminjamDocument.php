@@ -84,10 +84,11 @@ class TpeminjamDocument extends Model
         } else {
             return $this->db->table('t_peminjam_document')
                 ->orderBy('tpd_updated_at', 'DESC')
-                ->where('tpd_user_id', $id)
                 ->join('t_document', 't_document.td_id = t_peminjam_document.td_id')
+                ->join('p_common', 'p_common.pc_fieldcd = t_peminjam_document.tpd_divisi')
                 // ->where('tpd_is_active', 0)
-                ->whereIn('tpd_status', $status)
+                ->where('t_document.td_divisi', $department)
+                ->whereIn('tpd_status', $status)                                
                 ->get()
                 ->getResultArray();
         }
@@ -161,7 +162,7 @@ class TpeminjamDocument extends Model
                 ->join('p_common', 'p_common.pc_fieldcd = t_peminjam_document.tpd_divisi')
                 ->join('t_document', 't_document.td_id = t_peminjam_document.td_id')
                 ->where('tpd_is_active', 1)
-                ->where('tpd_divisi', $department)
+                // ->where('tpd_divisi', $department)
                 ->get()
                 ->getResultArray();
         }
