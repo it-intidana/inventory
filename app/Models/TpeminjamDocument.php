@@ -159,9 +159,9 @@ class TpeminjamDocument extends Model
             return $this->db->table('t_peminjam_document')
                 ->orderBy('tpd_id', 'DESC')
                 ->join('p_common', 'p_common.pc_fieldcd = t_peminjam_document.tpd_divisi')
-                ->where('tpd_user_id', $id)
                 ->join('t_document', 't_document.td_id = t_peminjam_document.td_id')
                 ->where('tpd_is_active', 1)
+                ->where('tpd_divisi', $department)
                 ->get()
                 ->getResultArray();
         }
