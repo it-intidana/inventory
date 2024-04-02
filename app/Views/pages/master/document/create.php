@@ -28,23 +28,29 @@
                   <input class="form-control" type="text" value="<?= set_value('desc') ?>" name="desc" required>
                 </div>
               </div>
-            <div class="mb-3 row">
-              <label class="col-sm-3 col-form-label text-end">No Referensi Document</label>
-              <div class="col-sm-9">
-                <div class="input-group">
-                  <select class="form-select" id="existing-ref" name="existing-ref">
-                    <option disabled>Pilih No Referensi</option>
-                    <?php foreach ($document as $item): ?>
-                      <option value="<?= $item['td_referensi'] ?>">
-                        <?= $item['td_referensi'] ?>
-                      </option>
-                    <?php endforeach; ?>
-                  </select>
-                  <input type="text" class="form-control" id="new-ref" name="new-ref" placeholder="Referensi Baru">
+              <div class="mb-3 row">
+                <label class="col-sm-3 col-form-label text-end">No Referensi Document</label>
+                <div class="col-sm-9">
+                  <input class="form-control" type="text" value="<?= set_value('ref') ?>" name="new-ref" required>
                 </div>
               </div>
+              <!-- <div class="mb-3 row">
+                <label class="col-sm-3 col-form-label text-end">No Referensi Document</label>
+                <div class="col-sm-9">
+                  <div class="input-group">
+                    <select class="form-select" id="existing-ref" name="existing-ref">
+                      <option disabled>Pilih No Referensi</option>
+                      <?php foreach ($document as $item): ?>
+                        <option value="<?= $item['td_referensi'] ?>">
+                          <?= $item['td_referensi'] ?>
+                        </option>
+                      <?php endforeach; ?>
+                    </select>
+                    <input type="text" class="form-control" id="new-ref" name="new-ref" placeholder="Referensi Baru">
+                  </div>
+                </div>
+              </div> -->
             </div>
-                    </div>
             <div class="col-lg-6 mt-4">
               <div class="mb-3 row">
                 <label class="col-sm-3 col-form-label text-end">Input Document</label>
@@ -54,16 +60,18 @@
                   </div>
                 </div>
               </div>
-
+              <?php                          
+              $uniqueCategory = array_unique(array_column($document, 'td_category'));
+              ?>
               <div class="mb-3 row">
                 <label class="col-sm-3 col-form-label text-end">Category Document</label>
                 <div class="col-sm-9">
                   <div class="input-group">
                     <select class="form-select" id="existing-category" name="existing-category">
-                      <option disabled>Pilih Category</option>
-                      <?php foreach ($document as $item): ?>
-                        <option value="<?= $item['td_category'] ?>">
-                          <?= $item['td_category'] ?>
+                      <option>Pilih Category</option>
+                      <?php foreach ($uniqueCategory as $item): ?>
+                        <option value="<?= $item ?>">
+                          <?= $item ?>
                         </option>
                       <?php endforeach; ?>
                     </select>
