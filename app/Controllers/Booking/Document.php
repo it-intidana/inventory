@@ -549,9 +549,8 @@ class Document extends BaseController
   public function managementDokumen()
   {
     $data = [
-      'title' => $this->title,
-      'peminjams' => $this->tPeminjamDocument->getLaporanPeminjamRoom(['Selesai', 'Dibatalkan', 'Reject'], $this->userID, $this->department),
-      'rooms' => $this->tDocument->getDocumentDepart($this->department),
+      'title' => $this->title,      
+      'rooms' => $this->tDocument->getDocumentDepart($this->department),      
     ];
     return view('pages/booking/document/management_dokumen/index', $data);
   }
@@ -610,7 +609,7 @@ class Document extends BaseController
       $referensi = $this->request->getVar('referensi');
 
       $convStart = date("Y-m-d", strtotime(str_replace('/', '-', $startDate)));
-      $convEnd = date("Y-m-d 23:59:59", strtotime(str_replace('/', '-', $endDate)));
+      $convEnd = date("Y-m-d", strtotime(str_replace('/', '-', $endDate)));
 
       if ($convStart >= $convEnd) {
         session()->setFlashdata('error', 'Tanggal akhir harus lebih besar dari tanggal mulai');
@@ -625,9 +624,9 @@ class Document extends BaseController
       }
 
       $data = [
-        'title' => $this->title,
-        'peminjams' => $this->tPeminjamDocument->getLaporanPeminjamRoom(['Selesai', 'Dibatalkan', 'Reject'], $this->userID, $this->department),
-        'rooms' => $this->tDocument->getDocumentDepart($this->department),
+        'title' => $this->title,        
+        // 'rooms' => $this->tDocument->getDocumentDepart($this->department),
+        'rooms' => $bookings 
       ];
       session()->setFlashdata('message', 'Berhasil dokumen telah ditemukan');
       return view('pages/booking/document/management_dokumen/index', $data);

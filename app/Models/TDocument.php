@@ -53,48 +53,45 @@ class TDocument extends Model
                 ->join('p_common', 'p_common.pc_fieldcd = t_document.td_divisi')
                 ->join('t_users', 't_users.tu_id = t_document.td_user_id')
                 ->select('td_id,  td_name,td_category, td_referensi, td_file_1, td_file_2, td_file_3, td_file_4, td_file_5, td_file_name_1, td_file_name_2, td_file_name_3, td_file_name_4, td_file_name_5, td_description, td_divisi, p_common.pc_descrip AS td_descrip, t_users.tu_nama AS td_user,  td_is_booked, td_created_at, ')
+                ->where('td_divisi', $department)
                 ->get()
                 ->getResultArray();
         } else {
             return $this->db->table('t_document')
                 ->orderBy('td_id', 'DESC')
-                ->where('td_divisi', $department)
                 ->join('p_common', 'p_common.pc_fieldcd = t_document.td_divisi')
                 ->join('t_users', 't_users.tu_id = t_document.td_user_id')
                 ->select('td_id,  td_name,td_category, td_referensi, td_file_1, td_file_2, td_file_3, td_file_4, td_file_5, td_file_name_1, td_file_name_2, td_file_name_3, td_file_name_4, td_file_name_5, td_description, td_divisi, p_common.pc_descrip AS td_descrip, t_users.tu_nama AS td_user,  td_is_booked, td_created_at, ')
+                ->where('td_divisi', $department)                
                 ->get()
                 ->getResultArray();
         }
     }
 
-    public function riwayatDokumen($startDate, $endDate, $referensi, $category, $department)
-{
-    $builder = $this->db->table('t_document');
-    
-    $builder->select('*');
-    $builder->where('td_divisi', $department);
-    
-    if (!empty($startDate)) {
-        $builder->where('DATE(td_created_at) >=', $startDate);
-    }
-    
-    if (!empty($endDate)) {
-        $builder->where('DATE(td_created_at) <=', $endDate);
-    }
-    
-    if (!empty($referensi) && $referensi != '0') {
-        $builder->where('td_referensi', $referensi);
-    }
-    
-    if (!empty($category) && $category != '0') {
-        $builder->where('td_category', $category);
-    }
-    
-    // Filter data unik
-    $builder->groupBy('td_referensi, td_category');
-    
-    return $builder->get()->getResultArray();
-}
+    public function riwayatDokumen($startDate, $endDate, $status, $referensi, $department)
+    {
+        $query = $this->db->table('t_document')               
+            ->join('p_common', 'p_common.pc_fieldcd = t_document.td_divisi')
+            ->join('t_users', 't_users.tu_id = t_document.td_user_id')            
+            ->select('td_id,  td_name,td_category, td_referensi, td_file_1, td_file_2, td_file_3, td_file_4, td_file_5, td_file_name_1, td_file_name_2, td_file_name_3, td_file_name_4, td_file_name_5, td_description, td_divisi, p_common.pc_descrip AS td_descrip, t_users.tu_nama AS td_user,  td_is_booked, td_created_at, ');
 
-    
+        if (!empty($startDate)) {
+            $query->where('td_created_at >=', $startDate);
+        }
+
+        if (!empty($endDate)) {
+            $query->where('td_created_at <=', $endDate);
+        }
+
+        if (!empty($category)) {
+            $query->where('td_category', $category);
+        }
+
+        if (!empty($referensi)) {
+            $query->where('td_referensi', $referensi);
+        }
+        
+        $query->orderBy('t_document.td_id', 'DESC');
+        return $query->get()->getResultArray();
+    }
 }

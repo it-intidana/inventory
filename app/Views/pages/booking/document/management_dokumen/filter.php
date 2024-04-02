@@ -29,13 +29,12 @@
               $uniqueReferensi = array_unique(array_column($rooms, 'td_referensi'), SORT_REGULAR);
               $uniqueCategory = array_unique(array_column($rooms, 'td_category'), SORT_REGULAR);
               ?>
-
               <div class="mb-3 row">
                 <label for="category" class="col-sm-3 col-form-label text-end">Category</label>
                 <div class="col-sm-9">
                   <select class="form-select" name="category" id="category">
                     <option selected disabled>Pilih</option>
-                    <option value="0" <?= set_select('category', '0') ?>>Semua</option>
+                    <option value="Semua" <?= set_select('category', 'Semua') ?>>Semua</option>
                     <?php foreach ($uniqueCategory as $category) { ?>
                       <option value="<?= $category ?>" <?= set_select('category', $category) ?>>
                         <?= $category ?>
@@ -49,7 +48,7 @@
                 <div class="col-sm-9">
                   <select class="form-select" name="referensi" id="referensi">
                     <option selected disabled>Pilih</option>
-                    <option value="0" <?= set_select('referensi', '0') ?>>Semua</option>
+                    <option value="Semua" <?= set_select('referensi', 'Semua') ?>>Semua</option>
                     <?php foreach ($uniqueReferensi as $referensi) { ?>
                       <option value="<?= $referensi ?>" <?= set_select('referensi', $referensi) ?>>
                         <?= $referensi ?>
