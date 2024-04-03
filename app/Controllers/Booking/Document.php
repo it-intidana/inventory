@@ -557,16 +557,7 @@ class Document extends BaseController
       session()->setFlashdata('error', 'Gagal melakukan approval selesai pemakaian dokumen');
       return redirect()->back();
     }
-  }
-
-  public function managementDokumen()
-  {
-    $data = [
-      'title' => $this->title,      
-      'rooms' => $this->tDocument->getDocumentDepart($this->department),      
-    ];
-    return view('pages/booking/document/management_dokumen/index', $data);
-  }
+  }  
 
   public function laporanPeminjaman()
   {
@@ -611,6 +602,15 @@ class Document extends BaseController
       session()->setFlashdata('error', $e->getMessage());
       return redirect()->back();
     }
+  }
+
+  public function managementDokumen()
+  {
+    $data = [
+      'title' => $this->title,      
+      'rooms' => $this->tDocument->getDocumentDepart($this->department),      
+    ];
+    return view('pages/booking/document/management_dokumen/index', $data);
   }
 
   public function docFind()
