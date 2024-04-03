@@ -392,7 +392,36 @@ class MeetingRoom extends BaseController
         $db->transCommit(); // Commit transaction
         session()->setFlashdata('message', 'Berhasil melakukan perubahan booking ruangan');
         return redirect()->to(base_url('room/list'));
-      } else {
+      } else if ($action == 'C') {
+        $date = date("Y-m-d H:i:s");
+        $data = [
+          "tpr_actual_end" => $date,
+          "tpr_is_active" => 0,
+          "tpr_progress" => 2,
+          'tpr_status' => 'Selesai'
+        ];
+
+        $this->tPeminjamRoom->update($id, $data);
+
+        $log = [
+          'tpr_id' => $id,
+          'tlpr_useride' => session()->get('user_name'),
+          'tlpr_keterangan' => 'Selesai Peminjaman Ruangan'
+        ];
+
+        $dataRoom = [
+          'tmr_is_booked' => 0,
+        ];
+
+        $this->tMeetingRoom->update($peminjam['tmr_id'], $dataRoom);
+
+        $this->tLogPeminjamRoom->insert($log);
+
+        $db->transCommit(); // Commit transaction
+        session()->setFlashdata('message', 'Berhasil menyelesaikan pinjaman ruangan');
+        return redirect()->to(base_url('room/list'));
+      } 
+      else {
         $db->transRollback(); // rollback data
         session()->setFlashdata('error', 'Aksi tidak di temukan');
         return redirect()->back();
