@@ -104,7 +104,7 @@
                       </a>
                       <div class="dropdown-menu dropdown-menu-end" aria-labelledby="dLabel11">
                         <a class="dropdown-item" href="<?= base_url('document/edit/' . $item['td_id']) ?>">Edit</a>
-                        <a class="dropdown-item" href="<?= base_url('document/detail/' . $item['td_id']) ?>">Detail</a>
+                        <a class="dropdown-item" href="<?= base_url('document/detailDokumen/' . $item['td_id']) ?>">Detail</a>
                         <div class="dropdown-divider">
 
                         </div>

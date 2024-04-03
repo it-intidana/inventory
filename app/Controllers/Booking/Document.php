@@ -199,6 +199,19 @@ class Document extends BaseController
     return view('pages/booking/document/detail', $data);
   }
 
+  public function detailDokumen($id)
+  {
+    // $peminjam = $this->tPeminjamDocument->findPeminjamRoom($id);
+    $data = [
+      'title' => $this->title,
+      // 'peminjam' => $peminjam,
+      'divisi' => $this->pCommon->getAllDepartment(),
+      'room' => $this->tDocument->getDocumentInfoById($id),
+      'histories' => $this->tLogPeminjamDocument->getAllLog($id),
+    ];
+    return view('pages/booking/document/detailDoc', $data);
+  }
+
   public function updateRequest($id)
   {
     helper(['form', 'url']);
