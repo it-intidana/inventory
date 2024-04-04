@@ -22,8 +22,8 @@
               <h6><b>Deskripsi Dokument :</b> <?= $room['td_description'] ?></h6>
               <h6><b>Category Dokument :</b> <?= $room['td_category'] ?></h6>
               <h6><b>Referensi Dokument :</b> <?= $room['td_referensi'] ?></h6>
-              <!-- <h6><b>Dokument dari Divisi :</b> <?= $room['td_divisi'] ?></h6>
-              <h6><b>Dibuat oleh :</b> <?= $room['td_user_id'] ?></h6>        -->
+              <h6><b>Dokument dari Divisi :</b> <?= $doc['td_descrip'] ?></h6>
+              <h6><b>Dibuat oleh :</b> <?= $doc['td_user'] ?></h6>       
             </div>
           </div>
         </div>

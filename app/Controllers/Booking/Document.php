@@ -86,17 +86,6 @@ class Document extends BaseController
     ]);
 
     $start_date = date("Y-m-d ", strtotime(str_replace('/', '-', $this->request->getVar('start_date'))));
-    // $end_date = date("Y-m-d ", strtotime(str_replace('/', '-', $this->request->getVar('end_date'))));
-
-    // if ($start_date >= $end_date) {
-    //   session()->setFlashdata('error', 'Tanggal akhir harus lebih besar dari tanggal mulai');
-    //   return redirect()->back();
-    // }
-
-    // if ($start_date <= date('Y-m-d ')) {
-    //   session()->setFlashdata('error', 'Tanggal tidak boleh mundur');
-    //   return redirect()->back();
-    // }
 
     $room = $this->tDocument->find($id);
 
@@ -122,9 +111,8 @@ class Document extends BaseController
       $data = [
         "td_id" => $room['td_id'],
         "tpd_start_date" => $start_date,
-        // "tpd_end_date" => $end_date,
         'tpd_nama' => $this->request->getVar('nama'),
-        'tpd_divisi' => $this->request->getVar('divisi'),
+        'tpd_divisi' => $this->department,
         "tpd_posisi" => $this->request->getVar('posisi'),
         "tpd_keperluan" => $this->request->getVar('keperluan'),
         "tpd_progress" => 0,
@@ -286,7 +274,7 @@ class Document extends BaseController
           'tpd_nama' => $this->request->getVar('nama_peminjam'),
           "tpd_posisi" => $this->request->getVar('posisi'),
           "tpd_keperluan" => $this->request->getVar('keperluan'),
-          "tpd_divisi" => $this->request->getVar('divisi'),
+          'tpd_divisi' => $this->department,
         ];
 
         $this->tPeminjamDocument->update($id, $data);
