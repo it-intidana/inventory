@@ -19,7 +19,7 @@
               <tr>
                 <th>No</th>
                 <th>Nama Peminjam</th>
-                <th>Nama Document</th>
+                <th>Nama Dokumen</th>
                 <th>Category Dokumen</th>
                 <th>Deskripsi Dokumen</th>
                 <th>No Referensi Dokumen</th>

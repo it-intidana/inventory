@@ -11,7 +11,7 @@
   <div class="col-lg-12">
     <div class="d-flex justify-content-between mb-3">
       <div class="align-self-center">
-        <a class="btn btn-sm btn-primary" href="<?= base_url('document/create') ?>">Tambah Document</a>
+        <a class="btn btn-sm btn-primary" href="<?= base_url('document/create') ?>">Tambah Dokumen</a>
       </div>
     </div>
   </div>
@@ -30,11 +30,11 @@
             <thead class="thead-light">
               <tr>
                 <th>No</th>
-                <th>Nama Document</th>
-                <!-- <th>Category Document</th> -->
-                <th>Size Document</th>
-                <th>Type Document</th>
-                <th>Lihat Document</th>
+                <th>Nama Dokumen</th>
+                <!-- <th>Category Dokumen</th> -->
+                <th>Size Dokumen</th>
+                <th>Type Dokumen</th>
+                <th>Lihat Dokumen</th>
                 <th>Aksi</th>
               </tr>
             </thead>

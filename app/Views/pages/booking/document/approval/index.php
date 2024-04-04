@@ -19,9 +19,9 @@
               <tr>
                 <th>No</th>
                 <th>Nama Peminjam</th>
-                <th>Nama Document</th>
-                <th>Category Document</th>
-                <th>Deskripsi Document</th>
+                <th>Nama Dokumen</th>
+                <th>Category Dokumen</th>
+                <th>Deskripsi Dokumen</th>
                 <th>No Referensi Dokumen</th>
                 <th>Dari Divisi</th>
                 <th>Tanggal Request</th>

@@ -17,25 +17,25 @@
           <div class="row">
             <div class="col-lg-6 mt-4">
               <div class="mb-3 row">
-                <label class="col-sm-3 col-form-label text-end">Nama Document</label>
+                <label class="col-sm-3 col-form-label text-end">Nama Dokumen</label>
                 <div class="col-sm-9">
                   <input class="form-control" type="text" value="<?= set_value('name') ?>" name="name" required>
                 </div>
               </div>
               <div class="mb-3 row">
-                <label class="col-sm-3 col-form-label text-end">Deskripsi Document</label>
+                <label class="col-sm-3 col-form-label text-end">Deskripsi Dokumen</label>
                 <div class="col-sm-9">
                   <input class="form-control" type="text" value="<?= set_value('desc') ?>" name="desc" required>
                 </div>
               </div>
               <div class="mb-3 row">
-                <label class="col-sm-3 col-form-label text-end">No Referensi Document</label>
+                <label class="col-sm-3 col-form-label text-end">No Referensi Dokumen</label>
                 <div class="col-sm-9">
                   <input class="form-control" type="text" value="<?= set_value('ref') ?>" name="new-ref" required>
                 </div>
               </div>
               <!-- <div class="mb-3 row">
-                <label class="col-sm-3 col-form-label text-end">No Referensi Document</label>
+                <label class="col-sm-3 col-form-label text-end">No Referensi Dokumen</label>
                 <div class="col-sm-9">
                   <div class="input-group">
                     <select class="form-select" id="existing-ref" name="existing-ref">
@@ -53,7 +53,7 @@
             </div>
             <div class="col-lg-6 mt-4">
               <div class="mb-3 row">
-                <label class="col-sm-3 col-form-label text-end">Input Document</label>
+                <label class="col-sm-3 col-form-label text-end">Input Dokumen</label>
                 <div class="col-sm-9">
                   <div id="dropArea" class="drop-area">
                     <input type="file" id="fileInput" class="form-control" name="file[]" required multiple>
@@ -64,7 +64,7 @@
               $uniqueCategory = array_unique(array_column($document, 'td_category'));
               ?>
               <div class="mb-3 row">
-                <label class="col-sm-3 col-form-label text-end">Category Document</label>
+                <label class="col-sm-3 col-form-label text-end">Category Dokumen</label>
                 <div class="col-sm-9">
                   <div class="input-group">
                     <select class="form-select" id="existing-category" name="existing-category">

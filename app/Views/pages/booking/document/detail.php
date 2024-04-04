@@ -9,7 +9,7 @@
 </div>
 <?= $this->include('layout/listErrors') ?>
 <div class="row">
-  <div class="col-lg-4">
+  <div class="col-lg-12">
     <div class="card">
       <div class="card-header">
         <h4 class="card-title">Informasi Dokumen</h4>
@@ -18,12 +18,12 @@
         <div class="row">
           <div class="col-md-12 ">
             <div class="">
-              <h6><b>Nama Dokument :</b> <?= $room['td_name'] ?></h6>
-              <h6><b>Deskripsi Dokument :</b> <?= $room['td_description'] ?></h6>
-              <h6><b>Category Dokument :</b> <?= $room['td_category'] ?></h6>
-              <h6><b>Referensi Dokument :</b> <?= $room['td_referensi'] ?></h6>
-              <!-- <h6><b>Dokument dari Divisi :</b> <?= $room['td_divisi'] ?></h6>
-              <h6><b>Dibuat oleh :</b> <?= $room['td_user_id'] ?></h6>        -->
+              <h6><b>Nama Dokumen :</b> <?= $room['td_name'] ?></h6>
+              <h6><b>Deskripsi Dokumen :</b> <?= $room['td_description'] ?></h6>
+              <h6><b>Category Dokumen :</b> <?= $room['td_category'] ?></h6>
+              <h6><b>Referensi Dokumen :</b> <?= $room['td_referensi'] ?></h6>
+              <h6><b>Dokumen dari Divisi :</b> <?= $doc['td_descrip'] ?></h6>
+              <h6><b>Dibuat oleh :</b> <?= $doc['td_user'] ?></h6>       
             </div>
           </div>
         </div>
@@ -33,7 +33,7 @@
 
 </div>
 <div class="row">
-  <div class="col-lg-7">
+  <div class="col-lg-6">
     <div class="card">
       <div class="card-header">
         <div class="row align-items-center">
@@ -92,7 +92,7 @@
       </div>
     </div>
   </div>
-  <div class="col-lg-5">
+  <div class="col-lg-6">
     <div class="card">
       <div class="card-header">
         <h4 class="card-title">History User</h4>

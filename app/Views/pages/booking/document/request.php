@@ -3,24 +3,26 @@
 <div class="row">
   <div class="col-sm-12">
     <div class="page-title-box">
-      <h4 class="page-title">Request <?= $title ?></h4>
+      <h4 class="page-title">Request Dokumen</h4>
     </div>
   </div>
 </div>
 <?= $this->include('layout/listErrors') ?>
 <div class="row">
-  <div class="col-lg-4">
+  <div class="col-lg-12">
     <div class="card">
       <div class="card-header">
-        <h4 class="card-title">Informasi Document</h4>
+        <h4 class="card-title">Informasi Dokumen</h4>
       </div>
       <div class="card-body">
         <div class="row">
           <div class="col-md-12 ">
             <div class="">
-              <h6><b>Nama Document :</b> <?= $room['td_name'] ?></h6>
-              <h6><b>Deskripsi Document :</b> <?= $room['td_description'] ?></h6>
-              <h6><b>Document dari Divisi :</b> <?= $room['td_descrip'] ?></h6>
+              <h6><b>Nama Dokumen :</b> <?= $room['td_name'] ?></h6>
+              <h6><b>Deskripsi Dokumen :</b> <?= $room['td_description'] ?></h6>
+              <h6><b>Dokumen Category :</b> <?= $room['td_category'] ?></h6>
+              <h6><b>Dokumen No Referensi :</b> <?= $room['td_referensi'] ?></h6>
+              <h6><b>Dokumen dari Divisi :</b> <?= $room['td_descrip'] ?></h6>
               <h6><b>Dibuat oleh :</b> <?= $room['td_user'] ?></h6>
             </div>
           </div>
@@ -36,7 +38,7 @@
       <div class="card-header">
         <div class="row align-items-center">
           <div class="col">
-            <h4 class="card-title">Form Request Document</h4>
+            <h4 class="card-title">Form Request Dokumen</h4>
           </div>
         </div>
       </div>

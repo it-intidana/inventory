@@ -28,7 +28,7 @@ class Document extends BaseController
     $this->tLogPeminjamDocument = new TLogPeminjamDocument();
     $this->tUser = new TUserModel();
     $this->userID = session()->get('user_id');
-    $this->title = "Document";
+    $this->title = "Dokumen";
     $this->department = session()->get('user_department');
     ;
   }
@@ -195,6 +195,7 @@ class Document extends BaseController
       'divisi' => $this->pCommon->getAllDepartment(),
       'room' => $this->tDocument->find($peminjam['td_id']),
       'histories' => $this->tLogPeminjamDocument->getAllLog($id),
+      'doc' => $this->tDocument->getDocumentInfoById($peminjam['td_id']),
     ];
     return view('pages/booking/document/detail', $data);
   }
