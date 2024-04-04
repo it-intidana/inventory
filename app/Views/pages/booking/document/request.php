@@ -93,8 +93,8 @@
             <thead class="thead-light">
               <tr>
                 <th>No</th>
-                <th>Dari</th>
-                <th>Sampai</th>
+                <th>Tanggal Request</th>
+                <!-- <th>Sampai</th> -->
                 <th>Nama Peminjam</th>
                 <th>Status</th>
               </tr>
@@ -106,7 +106,7 @@
                 <tr>
                   <td><?= $no++; ?></td>
                   <td><?= date('d/m/Y', strtotime($item['tpd_start_date'])) ?></td>
-                  <td><?= date('d/m/Y', strtotime($item['tpd_end_date'])) ?></td>
+                  <!-- <td><?= date('d/m/Y', strtotime($item['tpd_end_date'])) ?></td> -->
                   <td><?= $item['tpd_nama']; ?></td>
                   <td><?= $item['tpd_status']  ?></td>
                 </tr>

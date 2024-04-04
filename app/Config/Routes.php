@@ -219,6 +219,7 @@ $routes->group('document', ['filter' => 'auth'], function ($routes) {
 	$routes->get('request/(:segment)', 'Booking\Document::request/$1');
 	$routes->get('detail/(:segment)', 'Booking\Document::detail/$1');
 	$routes->get('detailDokumen/(:segment)', 'Booking\Document::detailDokumen/$1');
+	$routes->get('detailLaporan/(:segment)', 'Booking\Document::detailLaporan/$1');
 	$routes->post('update-request/(:segment)', 'Booking\Document::updateRequest/$1');
 	$routes->get('list', 'Booking\Document::listPeminjaman');
 	$routes->get('approval', 'Booking\Document::approvalPeminjaman');

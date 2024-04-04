@@ -73,7 +73,7 @@
                         <i class="las la-ellipsis-v font-18 text-muted"></i>
                       </a>
                       <div class="dropdown-menu dropdown-menu-end" aria-labelledby="dLabel11">
-                        <a class="dropdown-item" href="<?= base_url('document/detail/' . $item['tpd_id']) ?>">Detail</a>
+                        <a class="dropdown-item" href="<?= base_url('document/detailLaporan/' . $item['tpd_id']) ?>">Detail</a>
                       </div>
                     </div>
                   </td>
