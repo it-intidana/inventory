@@ -30,7 +30,6 @@ class Document extends BaseController
     $this->userID = session()->get('user_id');
     $this->title = "Dokumen";
     $this->department = session()->get('user_department');
-    ;
   }
 
   public function index()
@@ -209,6 +208,7 @@ class Document extends BaseController
       'divisi' => $this->pCommon->getAllDepartment(),
       'room' => $this->tDocument->getDocumentInfoById($id),
       'histories' => $this->tLogPeminjamDocument->getAllLog($id),
+      'peminjams' => $this->tPeminjamDocument->peminjamByRoom($id),
     ];
     return view('pages/booking/document/detailDoc', $data);
   }
@@ -398,6 +398,7 @@ class Document extends BaseController
       'peminjam' => $this->tPeminjamDocument->findPeminjamRoom($id),
       'room' => $this->tDocument->find($peminjam['td_id']),
       'histories' => $this->tLogPeminjamDocument->getAllLog($id),
+      'doc' => $this->tDocument->getDocumentInfoById($peminjam['td_id']),
     ];
     return view('pages/booking/document/approval/create', $data);
   }

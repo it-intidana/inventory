@@ -60,11 +60,11 @@
   </div>
 
 </div>
-<div class="row">
+<div class="row">  
   <div class="col-lg-12">
     <div class="card">
       <div class="card-header">
-        <h4 class="card-title">History User</h4>
+        <h4 class="card-title">List Peminjaman</h4>
       </div>
       <div class="card-body">
         <div class="table-responsive">
@@ -72,20 +72,51 @@
             <thead class="thead-light">
               <tr>
                 <th>No</th>
-                <th>User</th>
-                <th>Keterangan</th>
-                <th>Data Entry</th>
+                <th>Nama Peminjam</th>
+                <th>Tanggal Request</th>
+                <th>Dari Divisi</th>
+                <th>Keperluan</th>
+                <th>Tanggal Selesai</th>
+                <th>Status</th>
               </tr>
             </thead>
             <tbody>
               <?php
               $no = 1;
-              foreach ($histories as $item) { ?>
+              foreach ($peminjams as $item) { ?>
                 <tr>
-                  <td><?= $no++ ?></td>
-                  <td><?= $item['tlpd_useride'] ?></td>
-                  <td><?= $item['tlpd_keterangan'] ?></td>
-                  <td><?= date('d/m/Y', strtotime($item['tlpd_created_at'])) ?></td>
+                  <td><?= $no++; ?></td>
+                  <td><?= $item['tpd_nama']; ?></td>
+                  <td><?= date('d/m/Y', strtotime($item['tpd_start_date'])) ?></td>
+                  <td><?= $item['pc_descrip']; ?></td>
+                  <td><?= $item['tpd_keperluan']; ?></td>
+                  <td><?= !empty($item['tpd_actual_end']) ? date('d/m/Y', strtotime($item['tpd_actual_end'])) : '-' ?></td>
+                  <td>
+                    <?php
+                    $status = $item['tpd_status'];
+                    $color = '';
+
+                    switch ($status) {
+                      case 'Menunggu':
+                        $color = 'warning';
+                        break;
+                      case 'Dipakai':
+                        $color = 'danger';
+                        break;
+                      case 'Reject':
+                        $color = 'info';
+                        break;
+                      case 'Dibatalkan':
+                        $color = 'danger';
+                        break;
+                      default:
+                        $color = 'success';
+                    }
+                    ?>
+                    <span class="badge badge-soft-<?= $color ?>">
+                      <?= $status ?>
+                    </span>
+                  </td>
                 </tr>
               <?php } ?>
             </tbody>

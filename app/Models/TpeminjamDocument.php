@@ -33,6 +33,7 @@ class TpeminjamDocument extends Model
     public function peminjamByRoom($id)
     {
         return $this->db->table('t_peminjam_document')
+            ->join('p_common', 'p_common.pc_fieldcd = t_peminjam_document.tpd_divisi')
             ->where('td_id', $id)
             ->orderBy('tpd_id', 'DESC')
             ->get()

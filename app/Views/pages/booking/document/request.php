@@ -110,7 +110,32 @@
                   <td><?= date('d/m/Y', strtotime($item['tpd_start_date'])) ?></td>
                   <!-- <td><?= date('d/m/Y', strtotime($item['tpd_end_date'])) ?></td> -->
                   <td><?= $item['tpd_nama']; ?></td>
-                  <td><?= $item['tpd_status']  ?></td>
+                  <td>
+                    <?php
+                    $status = $item['tpd_status'];
+                    $color = '';
+
+                    switch ($status) {
+                      case 'Menunggu':
+                        $color = 'warning';
+                        break;
+                      case 'Dipakai':
+                        $color = 'danger';
+                        break;
+                      case 'Reject':
+                        $color = 'info';
+                        break;
+                      case 'Dibatalkan':
+                        $color = 'danger';
+                        break;
+                      default:
+                        $color = 'success';
+                    }
+                    ?>
+                    <span class="badge badge-soft-<?= $color ?>">
+                      <?= $status ?>
+                    </span>
+                  </td>
                 </tr>
 
               <?php } ?>
