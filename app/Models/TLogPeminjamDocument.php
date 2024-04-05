@@ -20,6 +20,7 @@ class TLogPeminjamDocument extends Model
     {
         return $this->db->table('t_log_peminjam_document')
             ->where('tpd_id', $id)
+            ->orderBy('tlpd_id', 'DESC')
             ->get()
             ->getResultArray();
     }

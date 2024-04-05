@@ -74,13 +74,13 @@
           <?= csrf_field() ?>
           <div class="row">
             <div class="col-md-6 mb-3">
-              <label class="form-label">Dari</label>
+              <label class="form-label">Tanggal Request</label>
               <input class="form-control" value="<?= $peminjam['tpd_start_date'] ?>" name="start_date" type="date" id="start_date" required>
             </div>
-            <!-- <div class="col-md-6 mb-3">
-              <label class="form-label">Sampai</label>
-              <input class="form-control" name="end_date" type="datetime-local" value="<?= $peminjam['tpd_end_date'] ?>" id="end_date" required>
-            </div> -->
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Tanggal Selesai</label>
+              <input class="form-control" name="end_date" type="date" value="<?= $peminjam['tpd_actual_end'] ?>" id="end_date" required>
+            </div>
             <div class="col-md-6 mb-3">
               <label class="form-label">Nama Peminjam</label>
               <input class="form-control" type="text" name="nama_peminjam" value="<?= $peminjam['tpd_nama'] ?>" required>
@@ -132,7 +132,7 @@
                 <th>No</th>
                 <th>User</th>
                 <th>Keterangan</th>
-                <th>Data Entry</th>
+                <th>Tanggal Info</th>
               </tr>
             </thead>
             <tbody>
