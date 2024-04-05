@@ -10,6 +10,9 @@
 </div>
 <div class="align-self-center mb-3">
   <a class="btn btn-md btn-primary" href="<?= base_url('document/create') ?>">Tambah Dokumen</a>
+  <?php if (session()->get('user_department') == '0018') { ?>
+    <a class="btn btn-md btn-info" href="<?= base_url('document/sertifikat/create') ?>">Tambah Sertifikat</a>
+  <?php } ?>
 </div>
 <div class="row">
   <div class="col-12">
@@ -66,28 +69,28 @@
                   <td class="btn btn-soft-primary">
                     <?php
                     $filePaths = [];
-                    $zipFileName = 'Download Files'; 
+                    $zipFileName = 'Download Files';
                     $tdId = $item['td_id'];
                     for ($i = 1; $i <= 5; $i++) {
                       $fileField = 'td_file_' . $i;
                       if (!empty($item[$fileField])) {
                         $filePaths[] = ROOTPATH . 'public/files/' . $item[$fileField];
                       }
-                    }                    
+                    }
                     if (count($filePaths) > 1) {
-                      $zip = new ZipArchive(); 
+                      $zip = new ZipArchive();
                       $zipPath = ROOTPATH . 'public/files/' . $zipFileName . '_' . $tdId . '.zip';
-                  
+
                       if ($zip->open($zipPath, ZipArchive::CREATE | ZipArchive::OVERWRITE) === TRUE) {
                         foreach ($filePaths as $filePath) {
-                          $zip->addFile($filePath, basename($filePath)); 
+                          $zip->addFile($filePath, basename($filePath));
                         }
                         $zip->close();
                         echo '<a class="dropdown-item" href="' . base_url('public/files/' . $zipFileName . '_' . $tdId . '.zip') . '" target="_blank">Download Files</a>';
                       } else {
                         echo 'Failed to create ZIP file.';
                       }
-                    } elseif (count($filePaths) === 1) { 
+                    } elseif (count($filePaths) === 1) {
                       $fileName = 'Download File';
                       echo '<a class="dropdown-item" href="' . base_url('public/files/' . basename($filePaths[0])) . '" target="_blank">' . $fileName . '</a>';
                     } else {
@@ -104,7 +107,8 @@
                       </a>
                       <div class="dropdown-menu dropdown-menu-end" aria-labelledby="dLabel11">
                         <a class="dropdown-item" href="<?= base_url('document/edit/' . $item['td_id']) ?>">Edit</a>
-                        <a class="dropdown-item" href="<?= base_url('document/detailDokumen/' . $item['td_id']) ?>">Detail</a>
+                        <a class="dropdown-item"
+                          href="<?= base_url('document/detailDokumen/' . $item['td_id']) ?>">Detail</a>
                         <div class="dropdown-divider">
 
                         </div>

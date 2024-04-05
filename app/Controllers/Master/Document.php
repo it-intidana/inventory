@@ -39,6 +39,15 @@ class Document extends BaseController
         return view('pages/master/document/create', $data);
     }
 
+    public function createSertificate()
+    {
+        $data = [
+            'title' => $this->title,
+            'document' => $this->tDocument->findAll(),
+        ];
+        return view('pages/master/document/createSertif', $data);
+    }
+
     public function save()
     {
         helper(['form', 'url']);

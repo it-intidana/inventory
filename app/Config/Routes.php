@@ -203,6 +203,7 @@ $routes->group('room', ['filter' => 'auth'], function ($routes) {
 $routes->get('document', 'Master\Document::index', ['filter' => 'auth']);
 $routes->group('document', ['filter' => 'auth'], function ($routes) {
 	$routes->get('create', 'Master\Document::create');
+	$routes->get('sertifikat/create', 'Master\Document::createSertificate');
 	$routes->post('save', 'Master\Document::save');
 	$routes->get('edit/(:segment)', 'Master\Document::edit/$1');
 	$routes->post('update/(:segment)', 'Master\Document::update/$1');

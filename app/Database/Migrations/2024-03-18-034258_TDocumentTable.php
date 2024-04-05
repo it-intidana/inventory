@@ -34,6 +34,14 @@ class TDocumentTable extends Migration
                 'type' => 'varchar',
                 'constraint' => 50,
             ],
+            'td_nomor' => [
+                'type' => 'varchar',
+                'constraint' => 50,
+            ],
+            'td_kelurahan' => [
+                'type' => 'varchar',
+                'constraint' => 50,
+            ],
             'td_user_id' => [
                 'type' => 'INT',
                 'constraint' => 11,
