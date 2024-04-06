@@ -29,18 +29,22 @@ class TDocumentTable extends Migration
             'td_category' => [
                 'type' => 'varchar',
                 'constraint' => 50,
+                'null' => true,
             ],
             'td_referensi' => [
                 'type' => 'varchar',
                 'constraint' => 50,
+                'null' => true,
             ],
             'td_nomor' => [
                 'type' => 'varchar',
                 'constraint' => 50,
+                'null' => true,
             ],
             'td_kelurahan' => [
                 'type' => 'varchar',
                 'constraint' => 50,
+                'null' => true,
             ],
             'td_user_id' => [
                 'type' => 'INT',
@@ -104,7 +108,7 @@ class TDocumentTable extends Migration
                 'default' => new RawSql('current_timestamp'),
             ],
             'td_deleted_at' => [
-                'type' => 'datetime',
+                'type' => 'date',
                 'null' => true,
             ],
         ]);
