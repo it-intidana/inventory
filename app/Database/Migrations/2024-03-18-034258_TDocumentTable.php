@@ -28,19 +28,12 @@ class TDocumentTable extends Migration
             ],
             'td_category' => [
                 'type' => 'varchar',
-                'constraint' => 50,
-                'null' => true,
+                'constraint' => 50,                
             ],
             'td_referensi' => [
                 'type' => 'varchar',
-                'constraint' => 50,
-                'null' => true,
-            ],
-            'td_nomor' => [
-                'type' => 'varchar',
-                'constraint' => 50,
-                'null' => true,
-            ],
+                'constraint' => 50,                
+            ],            
             'td_kelurahan' => [
                 'type' => 'varchar',
                 'constraint' => 50,

@@ -90,7 +90,7 @@ class SubmenuAbsSeeder extends Seeder
                 'ms_menu_id' => 5,                       
             ],
             [
-                'ms_name' => 'List Document',
+                'ms_name' => 'List Dokumen',
                 'ms_url' => 'document/all',
                 'ms_menu_id' => 6,                       
             ],            
@@ -103,22 +103,22 @@ class SubmenuAbsSeeder extends Seeder
                 'ms_name' => 'Approval Peminjaman',
                 'ms_url' => 'document/approval',
                 'ms_menu_id' => 6,                       
-            ],            
-            [
-                'ms_name' => 'Konfirmasi Selesai',
-                'ms_url' => 'document/konfirmasi-selesai',
-                'ms_menu_id' => 6,                       
-            ],            
+            ],                                  
             [
                 'ms_name' => 'Laporan Peminjaman',
                 'ms_url' => 'document/laporan-peminjaman',
                 'ms_menu_id' => 6,                       
             ],         
             [
-                'ms_name' => 'Management Dokumen',
-                'ms_url' => 'document/management-dokumen',
+                'ms_name' => 'Managemen Dokumen',
+                'ms_url' => 'sertifikat',
                 'ms_menu_id' => 6,                       
             ],    
+            [
+                'ms_name' => 'Sertifikat Dokumen',
+                'ms_url' => 'document/konfirmasi-selesai',
+                'ms_menu_id' => 6,                       
+            ],  
             [
                 'ms_name' => 'Request Nomor Surat',
                 'ms_url' => 'surat/request',
