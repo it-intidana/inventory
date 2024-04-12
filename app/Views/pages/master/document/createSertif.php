@@ -9,7 +9,7 @@
 </div>
 <?= $this->include('layout/listErrors') ?>
 <div class="row">
-  <form action="<?= base_url('document/save') ?>" class="mb-4" method="POST" enctype="multipart/form-data">
+  <form action="<?= base_url('sertifikat/save') ?>" class="mb-4" method="POST" enctype="multipart/form-data">
     <?= csrf_field() ?>
     <div class="col-lg-12">
       <div class="card">
@@ -23,33 +23,17 @@
                 </div>
               </div>
               <div class="mb-3 row">
-                <label class="col-sm-3 col-form-label text-end">Nomor Sertifikat</label>
+                <label class="col-sm-3 col-form-label text-end">Deskripsi Dokumen</label>
                 <div class="col-sm-9">
-                  <input class="form-control" type="text" value="<?= set_value('nomor') ?>" name="nomor" required>
+                  <input class="form-control" type="text" value="<?= set_value('desc') ?>" name="desc" required>
                 </div>
               </div>
               <div class="mb-3 row">
-                <label class="col-sm-3 col-form-label text-end">Kelurahan Sertifikat</label>
-                <div class="col-sm-9">
-                  <input class="form-control" type="text" value="<?= set_value('kelurahan') ?>" name="new-kelurahan" required>
-                </div>
-              </div>
-              <!-- <div class="mb-3 row">
                 <label class="col-sm-3 col-form-label text-end">No Referensi Dokumen</label>
                 <div class="col-sm-9">
-                  <div class="input-group">
-                    <select class="form-select" id="existing-ref" name="existing-ref">
-                      <option disabled>Pilih No Referensi</option>
-                      <?php foreach ($document as $item): ?>
-                        <option value="<?= $item['td_referensi'] ?>">
-                          <?= $item['td_referensi'] ?>
-                        </option>
-                      <?php endforeach; ?>
-                    </select>
-                    <input type="text" class="form-control" id="new-ref" name="new-ref" placeholder="Referensi Baru">
-                  </div>
+                  <input class="form-control" type="text" value="<?= set_value('ref') ?>" name="ref" required>
                 </div>
-              </div> -->
+              </div>                                
             </div>
             <div class="col-lg-6 mt-4">
               <div class="mb-3 row">
@@ -61,14 +45,14 @@
                 </div>
               </div>
               <?php                          
-              $uniqueCategory = array_unique(array_column($document, 'td_category'));
+              $uniqueCategory = array_unique(array_column($document, 'td_kelurahan'));
               ?>
               <div class="mb-3 row">
-                <label class="col-sm-3 col-form-label text-end">Category Dokumen</label>
+                <label class="col-sm-3 col-form-label text-end">Kelurahan Dokumen</label>
                 <div class="col-sm-9">
                   <div class="input-group">
                     <select class="form-select" id="existing-category" name="existing-category">
-                      <option>Pilih Category</option>
+                      <option>Pilih Kelurahan</option>
                       <?php foreach ($uniqueCategory as $item): ?>
                         <option value="<?= $item ?>">
                           <?= $item ?>
@@ -76,7 +60,7 @@
                       <?php endforeach; ?>
                     </select>
                     <input type="text" class="form-control" id="new-category" name="new-category"
-                      placeholder="Category Baru">
+                      placeholder="Kelurahan Baru">
                   </div>
                 </div>
               </div>
@@ -84,7 +68,7 @@
           </div>
           <div class="col-sm-12 text-end">
             <button type="submit" class="btn btn-primary px-4 me-2">Simpan</button>
-            <a href="<?= base_url('document/management-dokumen') ?>" class="btn btn-secondary px-4">Kembali</a>
+            <a href="<?= base_url('sertifikat') ?>" class="btn btn-secondary px-4">Kembali</a>
           </div>
         </div>
       </div>
@@ -127,17 +111,6 @@
         $('#new-category').show();
       } else {
         $('#new-category').hide();
-      }
-    });
-  });
-</script>
-<script>
-  $(document).ready(function () {
-    $('#existing-ref').change(function () {
-      if ($(this).val() === '') {
-        $('#new-ref').show();
-      } else {
-        $('#new-ref').hide();
       }
     });
   });
