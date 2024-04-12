@@ -4,7 +4,7 @@
       <div class="card-header">
         <h4 class="card-title">Cari Dokumen</h4>
       </div>
-      <form action="<?= base_url('document/doc/find') ?>" method="POST">
+      <form action="<?= base_url('document/management-dokumen') ?>" method="POST">
         <?= csrf_field(); ?>
         <div class="card-body">
           <div class="row">
@@ -24,11 +24,7 @@
                 </div>
               </div>
             </div>
-            <div class="col-lg-6 mt-4">
-              <?php
-              $uniqueReferensi = array_unique(array_column($rooms, 'td_referensi'), SORT_REGULAR);
-              $uniqueCategory = array_unique(array_column($rooms, 'td_category'), SORT_REGULAR);
-              ?>
+            <div class="col-lg-6 mt-4">              
               <div class="mb-3 row">
                 <label for="category" class="col-sm-3 col-form-label text-end">Category</label>
                 <div class="col-sm-9">
@@ -63,7 +59,6 @@
                   </select>
                 </div>
               </div>
-
             </div>
           </div>
           <div class="col-sm-12 text-end my-3">

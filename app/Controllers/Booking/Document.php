@@ -36,8 +36,7 @@ class Document extends BaseController
   {
     $data = [
       'title' => $this->title,
-      'rooms' => $this->tDocument->getDocumentInfo($this->department),
-      // 'used' => $this->tPeminjamDocument->getCurrentDipakai($this->department),
+      'rooms' => $this->tDocument->getDocumentInfo($this->department),      
       'used' => $this->tPeminjamDocument->getCurrentDipakai(),
     ];
     return view('pages/booking/document/index', $data);
@@ -209,7 +208,7 @@ class Document extends BaseController
       'peminjam' => $peminjam,
       'divisi' => $this->pCommon->getAllDepartment(),
       'room' => $this->tDocument->find($peminjam['td_id']),
-      'doc' => $this->tDocument->getDocumentInfoById($id),
+      'doc' => $this->tDocument->getDocumentInfoById($peminjam['td_id']),
       'histories' => $this->tLogPeminjamDocument->getAllLog($id),
     ];
     return view('pages/booking/document/detailSelesai', $data);
@@ -462,107 +461,6 @@ class Document extends BaseController
     }
   }
 
-  public function konfirmasiSelesaiRoom()
-  {
-    $user = $this->tUser->find($this->userID);
-
-    // if (!in_array($user['tu_department_id'], ['0000', '0029', '0030'])) {
-    //   throw \CodeIgniter\Exceptions\PageNotFoundException::forPageNotFound();
-    // }
-    $data = [
-      'title' => $this->title,
-      'peminjams' => $this->tPeminjamDocument->list_process(1),
-    ];
-
-    return view('pages/booking/document/konfirmasi_selesai/index', $data);
-  }
-
-  public function formKonfirmasiSelesai($id)
-  {
-    $user = $this->tUser->find($this->userID);
-
-    // if (!in_array($user['tu_department_id'], ['0000', '0029', '0030'])) {
-    //   throw \CodeIgniter\Exceptions\PageNotFoundException::forPageNotFound();
-    // }
-    $data = [
-      'title' => $this->title,
-      'peminjam' => $this->tPeminjamDocument->findPeminjamRoom($id),
-    ];
-    return view('pages/booking/document/konfirmasi_selesai/create', $data);
-  }
-
-  public function approvalSelesai($id)
-  {
-    helper(['form', 'url']);
-    $action = $this->request->getVar('action');
-
-
-    $peminjam_room = $this->tPeminjamDocument->findPeminjamRoom($id);
-    if (!$peminjam_room) {
-      session()->setFlashdata('error', 'Peminjam dokumen tidak ditemukan');
-      return redirect()->back();
-    }
-
-    if ($action == 'A') {
-      $validation = $this->validate([
-        'actual_end' => [
-          'rules' => 'required',
-          'errors' => [
-            'required' => 'Selesai Pemakaian harus diisi.'
-          ]
-        ],
-      ]);
-
-
-      if (!$validation) {
-        $data = [
-          'title' => $this->title,
-          'validation' => $this->validator,
-          'peminjam' => $this->tPeminjamDocument->findPeminjamRoom($id),
-        ];
-        session()->setFlashdata('error', 'Gagal melakukan approval selesai dokumen');
-        return view('pages/booking/document/konfirmasi_selesai/create', $data);
-      }
-    }
-
-    try {
-      $db = \Config\Database::connect();
-      $db->transBegin();
-      $actual_end = date("Y-m-d ", strtotime(str_replace('/', '-', $this->request->getVar('actual_end'))));
-
-      $data = [
-        "tpd_actual_end" => $actual_end,
-        "tpd_progress" => 2,
-        "tpd_status" => 'Selesai',
-        "tpd_is_active" => 0,
-      ];
-
-      $data_room = [
-        'td_is_booked' => 0,
-      ];
-
-      $this->tPeminjamDocument->update($id, $data);
-      $this->tDocument->update($peminjam_room['tpd_id'], $data_room);
-
-      $log = [
-        'tpd_id' => $id,
-        'tlpd_useride' => session()->get('user_name'),
-        'tlpd_keterangan' => 'Approval Selesai Pemakaian Dokumen'
-      ];
-
-      $this->tLogPeminjamDocument->insert($log);
-
-      $db->transCommit(); // Commit transaction
-      session()->setFlashdata('message', 'Berhasil melakukan approval selesai pemakaian dokumen');
-      return redirect()->to(base_url('document/konfirmasi-selesai'));
-    } catch (\Exception $e) {
-      $db->transRollback(); // rollback data
-      log_message('error', $e->getMessage()); // Log the error
-      session()->setFlashdata('error', 'Gagal melakukan approval selesai pemakaian dokumen');
-      return redirect()->back();
-    }
-  }  
-
   public function laporanPeminjaman()
   {
     $data = [
@@ -579,6 +477,7 @@ class Document extends BaseController
       $startDate = $this->request->getVar('start_date');
       $endDate = $this->request->getVar('end_date');      
       $status = $this->request->getVar('status');
+      $category = $this->request->getVar('category');
 
       $convStart = date("Y-m-d", strtotime(str_replace('/', '-', $startDate)));
       $convEnd = date("Y-m-d", strtotime(str_replace('/', '-', $endDate)));
@@ -588,7 +487,7 @@ class Document extends BaseController
         return redirect()->back();
       }
 
-      $bookings = $this->tPeminjamDocument->riwayatRuangan($convStart, $convEnd,  $status, $this->userID, $this->department);
+      $bookings = $this->tPeminjamDocument->riwayatRuangan($convStart, $convEnd, $category, $status, $this->userID, $this->department);
 
       if (!$bookings) {
         session()->setFlashdata('error', 'Laporan tidak ditemukan');
@@ -597,7 +496,7 @@ class Document extends BaseController
 
       $data = [
         'title' => $this->title,
-        'rooms' => $this->tDocument->findAll(),
+        'rooms' => $this->tDocument->findAll(),             
         'peminjams' => $bookings,
       ];
       session()->setFlashdata('message', 'Berhasil dokumen telah ditemukan');

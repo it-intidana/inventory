@@ -10,9 +10,6 @@
 </div>
 <div class="align-self-center mb-3">
   <a class="btn btn-md btn-primary" href="<?= base_url('document/create') ?>">Tambah Dokumen</a>
-  <?php if (session()->get('user_department') == '0018') { ?>
-    <a class="btn btn-md btn-info" href="<?= base_url('document/sertifikat/create') ?>">Tambah Sertifikat</a>
-  <?php } ?>
 </div>
 <div class="row">
   <div class="col-12">

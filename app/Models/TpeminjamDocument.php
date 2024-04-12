@@ -40,9 +40,38 @@ class TpeminjamDocument extends Model
             ->getResultArray();
     }
 
-    public function riwayatRuangan($startDate, $endDate, $status, $id, $department)
+    public function riwayatRuangan($startDate, $endDate, $category, $status, $id, $department)
     {
+        if (in_array($department, ['0000','0018'])) {
         $query = $this->db->table('t_peminjam_document')
+        ->join('t_document', 't_document.td_id = t_peminjam_document.td_id')
+        ->join('p_common', 'p_common.pc_fieldcd = t_peminjam_document.tpd_divisi')        
+        ->whereNotIn('tpd_status', ['Dipakai', 'Menunggu']);
+
+        if (!empty($startDate)) {
+            $query->where('tpd_start_date >=', $startDate);
+        }
+
+        if (!empty($endDate)) {
+            $query->where('tpd_actual_end <=', $endDate);
+        }
+
+        if (!empty($status)) {
+            if ($status === 'Semua') {
+                $query = $query->whereIn('tpd_status', ['Selesai', 'Dibatalkan', 'Reject']);
+            } else {
+                $query->where('tpd_status', $status);
+            }
+        }
+
+        if (!empty($category) && $category != '0') {
+            $query->where('t_document.td_category', $category);
+        }
+
+        $query->orderBy('t_peminjam_document.tpd_updated_at', 'DESC');
+        return $query->get()->getResultArray();
+        } else {
+            $query = $this->db->table('t_peminjam_document')
         ->join('t_document', 't_document.td_id = t_peminjam_document.td_id')
         ->join('p_common', 'p_common.pc_fieldcd = t_peminjam_document.tpd_divisi')
         ->where('tpd_divisi', $department)
@@ -64,69 +93,35 @@ class TpeminjamDocument extends Model
             }
         }
 
-        // if (!in_array($department, ['0000'])) {
-        //     $query->where('tpd_user_id', $id);
-        // }
+        if (!empty($category) && $category != '0') {
+            $query->where('t_document.td_category', $category);
+        }
 
         $query->orderBy('t_peminjam_document.tpd_updated_at', 'DESC');
         return $query->get()->getResultArray();
+        }
     }
 
     public function getLaporanPeminjamRoom($status, $id, $department)
     {
-        if (in_array($department, ['0000'])) {
-            return $this->db->table('t_peminjam_document')
-                ->orderBy('tpd_updated_at', 'DESC')
+        if (in_array($department, ['0000','0018'])) {
+            return $this->db->table('t_peminjam_document')                
                 ->join('t_document', 't_document.td_id = t_peminjam_document.td_id')
-                ->join('p_common', 'p_common.pc_fieldcd = t_peminjam_document.tpd_divisi')
-                // ->where('tpd_is_active', 0)
+                ->join('p_common', 'p_common.pc_fieldcd = t_document.td_divisi')                
                 ->whereIn('tpd_status', $status)
+                ->orderBy('tpd_updated_at', 'DESC')          
                 ->get()
                 ->getResultArray();
         } else {
-            return $this->db->table('t_peminjam_document')
-                ->orderBy('tpd_updated_at', 'DESC')
+            return $this->db->table('t_peminjam_document')                
                 ->join('t_document', 't_document.td_id = t_peminjam_document.td_id')
-                ->join('p_common', 'p_common.pc_fieldcd = t_peminjam_document.tpd_divisi')
-                // ->where('tpd_is_active', 0)
+                ->join('p_common', 'p_common.pc_fieldcd = t_peminjam_document.tpd_divisi')                
                 ->where('tpd_divisi', $department)
-                ->whereIn('tpd_status', $status)                                
+                ->whereIn('tpd_status', $status)
+                ->orderBy('tpd_updated_at', 'DESC')                
                 ->get()
                 ->getResultArray();
         }
-    }
-
-    public function riwayatDokumen($startDate, $endDate, $referensi, $category, $department)
-    {
-
-        $query = $this->db->table('t_peminjam_document')
-            ->whereNotIn('tpd_status', ['Dipakai', 'Menunggu'])
-            ->join('t_document', 't_document.td_id = t_peminjam_document.td_id');
-
-        // Filter berdasarkan start_date
-        if (!empty($startDate)) {
-            $query->where('tpd_start_date >=', $startDate);
-        }
-
-        if (!empty($divisi)) {
-            $query->where('t_document.td_id', $divisi);
-        }
-
-        // Filter berdasarkan end_date
-        if (!empty($endDate)) {
-            $query->where('tpd_end_date <=', $endDate);
-        }
-
-        if (!empty($category)) {
-            $query->where('t_document.td_id', $category);
-        }
-
-        if (!empty($referensi)) {
-            $query->where('t_document.td_id', $referensi);
-        }
-
-        $query->orderBy('t_peminjam_document.tpd_updated_at', 'DESC');
-        return $query->get()->getResultArray();
     }
 
     public function getBookingsForRoom($id)
@@ -150,7 +145,7 @@ class TpeminjamDocument extends Model
 
     public function getAllPeminjamRoom($id, $department)
     {
-        if (in_array($department, ['0000'])) {
+        if (in_array($department, ['0000', '0018'])) {
             return $this->db->table('t_peminjam_document')
                 ->orderBy('tpd_id', 'DESC')
                 ->join('p_common', 'p_common.pc_fieldcd = t_peminjam_document.tpd_divisi')
@@ -197,7 +192,7 @@ class TpeminjamDocument extends Model
 
     public function list_approve($progress, $department)
     {
-        if (in_array($department, ['0000'])) {
+        if (in_array($department, ['0000', '0018'])) {
             return $this->db->table('t_peminjam_document')
                 ->join('t_document', 't_document.td_id = t_peminjam_document.td_id')
                 ->join('p_common', 'p_common.pc_fieldcd = t_peminjam_document.tpd_divisi')

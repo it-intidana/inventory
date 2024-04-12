@@ -202,12 +202,21 @@ $routes->group('room', ['filter' => 'auth'], function ($routes) {
 
 $routes->get('document', 'Master\Document::index', ['filter' => 'auth']);
 $routes->group('document', ['filter' => 'auth'], function ($routes) {
-	$routes->get('create', 'Master\Document::create');
-	$routes->get('sertifikat/create', 'Master\Document::createSertificate');
+	$routes->get('create', 'Master\Document::create');	
 	$routes->post('save', 'Master\Document::save');
 	$routes->get('edit/(:segment)', 'Master\Document::edit/$1');
 	$routes->post('update/(:segment)', 'Master\Document::update/$1');
 	$routes->delete('delete/(:num)', 'Master\Document::delete/$1');
+	$routes->get('deleteFile/(:num)/(:num)', 'Master\Document::deleteFile/$1/$2');
+	$routes->get('viewFile/(:num)/(:num)', 'Master\Document::viewFile/$1/$2');
+});
+
+$routes->get('sertifikat', 'Master\Document::index', ['filter' => 'auth']);
+$routes->group('sertifikat', ['filter' => 'auth'], function ($routes) {
+	$routes->get('create', 'Master\Document::createSertif');	
+	$routes->post('save', 'Master\Document::saveSertif');
+	$routes->get('edit/(:segment)', 'Master\Document::editSertif/$1');	
+	$routes->post('update/(:segment)', 'Master\Document::updateSertif/$1');	
 	$routes->get('deleteFile/(:num)/(:num)', 'Master\Document::deleteFile/$1/$2');
 	$routes->get('viewFile/(:num)/(:num)', 'Master\Document::viewFile/$1/$2');
 });
@@ -230,9 +239,9 @@ $routes->group('document', ['filter' => 'auth'], function ($routes) {
 	$routes->get('selesai-form/(:segment)', 'Booking\Document::formKonfirmasiSelesai/$1');
 	$routes->post('selesai-save/(:segment)', 'Booking\Document::approvalSelesai/$1');
 	$routes->get('laporan-peminjaman', 'Booking\Document::laporanPeminjaman');
+	$routes->post('laporan-peminjaman', 'Booking\Document::riwayatFind');
 	$routes->get('management-dokumen', 'Booking\Document::managementDokumen');
-	$routes->post('find', 'Booking\Document::riwayatFind');
-	$routes->post('doc/find', 'Booking\Document::docFind');
+	$routes->post('management-dokumen', 'Booking\Document::docFind');
 });
 
 $routes->get('room/meeting', 'Booking\MeetingRoom::index', ['filter' => 'auth']);
