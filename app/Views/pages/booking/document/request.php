@@ -22,6 +22,9 @@
               <h6><b>Deskripsi Dokumen :</b> <?= $room['td_description'] ?></h6>
               <h6><b>Dokumen Category :</b> <?= $room['td_category'] ?></h6>
               <h6><b>Dokumen No Referensi :</b> <?= $room['td_referensi'] ?></h6>
+              <?php if (!empty($room['td_kelurahan'])): ?> 
+              <h6><b>Kelurahan Sertifikat Dokumen :</b> <?= $room['td_kelurahan'] ?></h6>
+              <?php endif ?>
               <h6><b>Dokumen dari Divisi :</b> <?= $room['td_descrip'] ?></h6>
               <h6><b>Dibuat oleh :</b> <?= $room['td_user'] ?></h6>
             </div>
@@ -48,21 +51,12 @@
           <div class="row">
             <div class="col-md-6 mb-3">
               <label class="form-label">Tanggal</label>
-              <input class="form-control" name="start_date" type="date" id="start_date" min="<?= date('Y-m-d') ?>" required>
+              <input class="form-control" name="start_date" type="date" id="start_date" value="<?= date('Y-m-d') ?>" min="<?= date('Y-m-d') ?>" required>
             </div>
             <div class="col-md-6 mb-3">
               <label class="form-label">Nama Peminjam</label>
-              <input class="form-control" type="text" name="nama" required>
-            </div>
-            <!-- <div class="col-md-6 mb-3">
-              <label class="form-label">Divisi</label>
-              <select class="form-select" name="divisi" required>
-                <option value="">-Pilih-</option>
-                <?php foreach ($divisi as $item) { ?>
-                  <option value="<?= $item['pc_fieldcd'] ?>" <?= set_select('department', $item['pc_fieldcd']) ?>><?= $item['pc_descrip'] ?></option>
-                <?php  } ?>
-              </select>
-            </div> -->
+              <input class="form-control" type="text" name="nama" value="<?= session()->get('user_name') ?>" required>
+            </div>            
             <div class="col-md-6 mb-3">
               <label class="form-label">Jabatan</label>
               <input class="form-control" type="text" name="posisi" required>

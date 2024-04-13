@@ -22,6 +22,9 @@
               <h6><b>Deskripsi Dokumen :</b> <?= $room['td_description'] ?></h6>
               <h6><b>Category Dokumen :</b> <?= $room['td_category'] ?></h6>
               <h6><b>Referensi Dokumen :</b> <?= $room['td_referensi'] ?></h6>
+              <?php if (!empty($room['td_kelurahan'])): ?> 
+              <h6><b>Kelurahan Sertifikat Dokumen :</b> <?= $room['td_kelurahan'] ?></h6>
+              <?php endif ?>
               <h6><b>Dokumen dari Divisi :</b> <?= $room['td_descrip'] ?></h6>
               <h6><b>Dibuat oleh :</b> <?= $room['td_user'] ?></h6>       
             </div>
