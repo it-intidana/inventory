@@ -81,7 +81,7 @@ class TDocument extends Model
     }
 
 
-    public function riwayatDokumen($startDate, $endDate, $category, $referensi, $department)
+    public function riwayatDokumen($startDate, $endDate, $category, $divisi, $department)
 {
     if (in_array($department, ['0000', '0018'])) {
         $query = $this->db->table('t_document')
@@ -101,8 +101,8 @@ class TDocument extends Model
         $query->where('td_category', $category);
     }
 
-    if (!empty($referensi) && $referensi != '0') {
-        $query->where('td_referensi', $referensi);
+    if (!empty($divisi) && $divisi != '0') {
+        $query->where('td_divisi', $divisi);
     }
 
     $query->orderBy('t_document.td_id', 'DESC');
@@ -126,8 +126,8 @@ class TDocument extends Model
         $query->where('td_category', $category);
     }
 
-    if (!empty($referensi) && $referensi != '0') {
-        $query->where('td_referensi', $referensi);
+    if (!empty($divisi) && $divisi != '0') {
+        $query->where('td_divisi', $divisi);
     }
 
     $query->orderBy('t_document.td_id', 'DESC');

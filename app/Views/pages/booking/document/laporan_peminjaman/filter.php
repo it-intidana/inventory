@@ -12,13 +12,32 @@
               <div class="mb-3 row">
                 <label for="start_date" class="col-sm-3 col-form-label text-end">Tanggal Awal</label>
                 <div class="col-sm-9">
-                  <input class="form-control datepicker" type="text" value="<?= set_value('start_date', date('01/m/Y')) ?>" id="start_date" name="start_date">
+                  <input class="form-control datepicker" type="text"
+                    value="<?= set_value('start_date', date('01/m/Y')) ?>" id="start_date" name="start_date">
                 </div>
               </div>
               <div class="mb-3 row">
                 <label for="end_date" class="col-sm-3 col-form-label text-end">Tanggal Akhir</label>
                 <div class="col-sm-9">
-                  <input class="form-control datepicker" type="text" value="<?= set_value('end_date', date('t/m/Y')) ?>" id="end_date" name="end_date">
+                  <input class="form-control datepicker" type="text" value="<?= set_value('end_date', date('t/m/Y')) ?>"
+                    id="end_date" name="end_date">
+                </div>
+              </div>
+              <div class="mb-3 row">
+                <label for="divisi" class="col-sm-3 col-form-label text-end">divisi</label>
+                <div class="col-sm-9">
+                  <select class="form-select" name="divisi" id="divisi">
+                    <option selected disabled>Pilih</option>
+                    <option value="0" <?= set_select('divisi', '0') ?>>Semua</option>
+                    <?php
+                    $uniqueCategories = array_unique(array_column($peminjams, 'td_divisi', 'pc_descrip'));
+                    foreach ($uniqueCategories as $pc_descrip => $divisi) {
+                      ?>
+                      <option value="<?= $divisi ?>" <?= set_select('divisi', $divisi) ?>>
+                        <?= $pc_descrip ?> 
+                      </option>
+                    <?php } ?>
+                  </select>
                 </div>
               </div>
             </div>
@@ -42,8 +61,8 @@
                     <option selected disabled>Pilih</option>
                     <option value="0" <?= set_select('category', '0') ?>>Semua</option>
                     <?php
-                    $uniqueCategories = array_unique(array_column($peminjams, 'td_category')); 
-                    foreach ($uniqueCategories as $category) { 
+                    $uniqueCategories = array_unique(array_column($peminjams, 'td_category'));
+                    foreach ($uniqueCategories as $category) {
                       ?>
                       <option value="<?= $category ?>" <?= set_select('category', $category) ?>>
                         <?= $category ?>
@@ -51,7 +70,7 @@
                     <?php } ?>
                   </select>
                 </div>
-              </div>              
+              </div>
             </div>
           </div>
           <div class="col-sm-12 text-end my-3">

@@ -42,23 +42,25 @@
                   </select>
                 </div>
               </div>
+              <?php if (session()->get('user_department') == '0000' || session()->get('user_department') == '0018') { ?>
               <div class="mb-3 row">
-                <label for="referensi" class="col-sm-3 col-form-label text-end">Referensi</label>
+                <label for="divisi" class="col-sm-3 col-form-label text-end">divisi</label>
                 <div class="col-sm-9">
-                  <select class="form-select" name="referensi" id="referensi">
+                  <select class="form-select" name="divisi" id="divisi">
                     <option selected disabled>Pilih</option>
-                    <option value="0" <?= set_select('referensi', '0') ?>>Semua</option>
+                    <option value="0" <?= set_select('divisi', '0') ?>>Semua</option>
                     <?php
-                    $uniqueReferensi = array_unique(array_column($rooms, 'td_referensi')); 
-                    foreach ($uniqueReferensi as $referensi) { 
+                    $uniqueCategories = array_unique(array_column($rooms, 'td_divisi', 'td_descrip'));
+                    foreach ($uniqueCategories as $pc_descrip => $divisi) {
                       ?>
-                      <option value="<?= $referensi ?>" <?= set_select('referensi', $referensi) ?>>
-                        <?= $referensi ?>
+                      <option value="<?= $divisi ?>" <?= set_select('divisi', $divisi) ?>>
+                        <?= $pc_descrip ?> 
                       </option>
                     <?php } ?>
                   </select>
                 </div>
               </div>
+              <?php } ?>
             </div>
           </div>
           <div class="col-sm-12 text-end my-3">

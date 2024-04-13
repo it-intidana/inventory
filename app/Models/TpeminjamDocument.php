@@ -40,12 +40,12 @@ class TpeminjamDocument extends Model
             ->getResultArray();
     }
 
-    public function riwayatRuangan($startDate, $endDate, $category, $status, $id, $department)
+    public function riwayatRuangan($startDate, $endDate, $divisi, $category, $status, $id, $department)
     {
         if (in_array($department, ['0000','0018'])) {
         $query = $this->db->table('t_peminjam_document')
-        ->join('t_document', 't_document.td_id = t_peminjam_document.td_id')
-        ->join('p_common', 'p_common.pc_fieldcd = t_peminjam_document.tpd_divisi')        
+        ->join('t_document', 't_document.td_id = t_peminjam_document.td_id')        
+        ->join('p_common', 'p_common.pc_fieldcd = t_document.td_divisi')
         ->whereNotIn('tpd_status', ['Dipakai', 'Menunggu']);
 
         if (!empty($startDate)) {
@@ -68,12 +68,16 @@ class TpeminjamDocument extends Model
             $query->where('t_document.td_category', $category);
         }
 
+        if (!empty($divisi) && $divisi != '0') {
+            $query->where('t_document.td_divisi', $divisi);
+        }
+
         $query->orderBy('t_peminjam_document.tpd_updated_at', 'DESC');
         return $query->get()->getResultArray();
         } else {
             $query = $this->db->table('t_peminjam_document')
-        ->join('t_document', 't_document.td_id = t_peminjam_document.td_id')
-        ->join('p_common', 'p_common.pc_fieldcd = t_peminjam_document.tpd_divisi')
+        ->join('t_document', 't_document.td_id = t_peminjam_document.td_id')        
+        ->join('p_common', 'p_common.pc_fieldcd = t_document.td_divisi')
         ->where('tpd_divisi', $department)
         ->whereNotIn('tpd_status', ['Dipakai', 'Menunggu']);
 
@@ -95,6 +99,10 @@ class TpeminjamDocument extends Model
 
         if (!empty($category) && $category != '0') {
             $query->where('t_document.td_category', $category);
+        }
+
+        if (!empty($divisi) && $divisi != '0') {
+            $query->where('t_document.td_divisi', $divisi);
         }
 
         $query->orderBy('t_peminjam_document.tpd_updated_at', 'DESC');

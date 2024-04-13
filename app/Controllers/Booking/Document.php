@@ -478,6 +478,7 @@ class Document extends BaseController
       $endDate = $this->request->getVar('end_date');      
       $status = $this->request->getVar('status');
       $category = $this->request->getVar('category');
+      $divisi = $this->request->getVar('divisi');
 
       $convStart = date("Y-m-d", strtotime(str_replace('/', '-', $startDate)));
       $convEnd = date("Y-m-d", strtotime(str_replace('/', '-', $endDate)));
@@ -487,7 +488,7 @@ class Document extends BaseController
         return redirect()->back();
       }
 
-      $bookings = $this->tPeminjamDocument->riwayatRuangan($convStart, $convEnd, $category, $status, $this->userID, $this->department);
+      $bookings = $this->tPeminjamDocument->riwayatRuangan($convStart, $convEnd, $divisi, $category, $status, $this->userID, $this->department);
 
       if (!$bookings) {
         session()->setFlashdata('error', 'Laporan tidak ditemukan');
@@ -522,7 +523,7 @@ class Document extends BaseController
       $startDate = $this->request->getVar('start_date');
       $endDate = $this->request->getVar('end_date');
       $category = $this->request->getVar('category');
-      $referensi = $this->request->getVar('referensi');
+      $divisi = $this->request->getVar('divisi');
 
       $convStart = date("Y-m-d", strtotime(str_replace('/', '-', $startDate)));
       $convEnd = date("Y-m-d", strtotime(str_replace('/', '-', $endDate)));
@@ -532,7 +533,7 @@ class Document extends BaseController
         return redirect()->back();
       }
 
-      $bookings = $this->tDocument->riwayatDokumen($convStart, $convEnd, $category, $referensi, $this->department);
+      $bookings = $this->tDocument->riwayatDokumen($convStart, $convEnd, $category, $divisi, $this->department);
 
       if (!$bookings) {
         session()->setFlashdata('error', 'Dokumen tidak ditemukan');
