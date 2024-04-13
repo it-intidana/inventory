@@ -45,11 +45,12 @@ class Document extends BaseController
 
     public function create()
     {
-        $data = [
-            'title' => $this->title,
-            'document' => $this->tDocument->findAll(),
-        ];
-        return view('pages/master/document/create', $data);
+      $categories = $this->tDocument->distinct('td_category')->where('td_divisi', $this->department)->findAll();       
+      $data = [
+          'title' => $this->title,
+          'document' => $categories,
+      ];
+      return view('pages/master/document/create', $data);
     }
 
     public function createSertif()
