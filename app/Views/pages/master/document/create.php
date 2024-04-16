@@ -54,14 +54,15 @@
                 <label class="col-sm-3 col-form-label text-end">Input Dokumen</label>
                 <div class="col-sm-9">
                   <div id="dropArea" class="drop-area">
-                    <input type="file" id="fileInput" class="form-control" name="file[]" required multiple>
+                    <input type="file" id="fileInput" class="form-control" name="file[]" required multiple accept=".pdf,.doc,.docx,.csv,.xlsx,.xls,.ppt,.pptx">
                   </div>
+                  <p class="text-muted mt-2">*Notes : Input file bisa multiple dokumen</p>
                 </div>
               </div>   
               <div class="mb-3 row">
                 <label class="col-sm-3 col-form-label text-end">Deskripsi Dokumen</label>
                 <div class="col-sm-9">
-                  <input class="form-control" type="text" value="<?= set_value('desc') ?>" name="desc" required>
+                  <textarea class="form-control" type="text" value="<?= set_value('desc') ?>" name="desc" rows="4" required></textarea>
                 </div>
               </div>           
             </div>

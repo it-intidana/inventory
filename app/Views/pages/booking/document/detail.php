@@ -10,41 +10,6 @@
 <?= $this->include('layout/listErrors') ?>
 <?php if ($peminjam['tpd_progress'] == 0 && $peminjam['tpd_is_active'] == 1) { ?>
 <div class="row">
-  <div class="col-lg-12">
-    <div class="card">
-      <div class="card-header">
-        <h4 class="card-title">Informasi Dokumen</h4>
-      </div>
-      <div class="card-body">
-        <div class="row">
-          <div class="col-md-12 ">
-            <div class="">
-              <h6><b>Nama Dokumen :</b> <?= $room['td_name'] ?></h6>
-              <h6><b>Deskripsi Dokumen :</b> <?= $room['td_description'] ?></h6>
-              <h6><b>Category Dokumen :</b> <?= $room['td_category'] ?></h6>
-              <h6><b>Referensi Dokumen :</b> <?= $room['td_referensi'] ?></h6>
-              <?php if (!empty($room['td_kelurahan'])): ?> 
-              <h6><b>Kelurahan Sertifikat Dokumen :</b> <?= $room['td_kelurahan'] ?></h6>
-              <?php endif ?>
-              <h6><b>Dokumen dari Divisi :</b> <?= $doc['td_descrip'] ?></h6>
-              <h6><b>Dibuat oleh :</b> <?= $doc['td_user'] ?></h6>       
-              <?php if (!empty($doc['td_user_update'])): ?> 
-              <h6><b>Dokumen diupdate oleh :</b> <?= $doc['td_user_update'] ?></h6>
-              <?php endif ?>
-              <?php if (!empty($doc['td_updated_at'])): ?> 
-              <h6><b>Tanggal dokumen diupdate :</b> <?= $doc['td_updated_at'] ?></h6>
-              <?php endif ?>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-</div>
-<?php } ?>
-<?php if ($peminjam['tpd_progress'] == 1 && $peminjam['tpd_is_active'] == 1) { ?>
-<div class="row">
   <div class="col-lg-6">
     <div class="card">
       <div class="card-header">
@@ -105,6 +70,78 @@
   </div>
 </div>
 <?php } ?>
+<?php if ($peminjam['tpd_progress'] == 1 && $peminjam['tpd_is_active'] == 1) { ?>
+<div class="row">
+  <div class="col-lg-6">
+    <div class="card">
+      <div class="card-header">
+        <h4 class="card-title">Informasi Dokumen</h4>
+      </div>
+      <div class="card-body">
+        <div class="row">
+          <div class="col-md-12 ">
+            <div class="">
+              <h6><b>Nama Dokumen :</b> <?= $room['td_name'] ?></h6>
+              <h6><b>Deskripsi Dokumen :</b> <?= $room['td_description'] ?></h6>
+              <h6><b>Category Dokumen :</b> <?= $room['td_category'] ?></h6>
+              <h6><b>Referensi Dokumen :</b> <?= $room['td_referensi'] ?></h6>
+              <?php if (!empty($room['td_kelurahan'])): ?> 
+              <h6><b>Kelurahan Sertifikat Dokumen :</b> <?= $room['td_kelurahan'] ?></h6>
+              <?php endif ?>
+              <h6><b>Dokumen dari Divisi :</b> <?= $doc['td_descrip'] ?></h6>
+              <h6><b>Dibuat oleh :</b> <?= $doc['td_user'] ?></h6>       
+              <?php if (!empty($doc['td_user_update'])): ?> 
+              <h6><b>Dokumen diupdate oleh :</b> <?= $doc['td_user_update'] ?></h6>
+              <?php endif ?>
+              <?php if (!empty($doc['td_updated_at'])): ?> 
+              <h6><b>Tanggal dokumen diupdate :</b> <?= $doc['td_updated_at'] ?></h6>
+              <?php endif ?>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-6">
+    <div class="card">
+      <div class="card-header">
+        <h4 class="card-title">Isi File Dokumen</h4>
+      </div>
+      <div class="card-body">
+        <div class="row">
+          <div class="col-md-12 ">
+            <div class="">
+              <h6 class="input-group"><b>Nama Dokumen Ke-1 :</b> <?= $doc['td_file_name_1'] ?></h6>
+              <a href="<?= base_url('document/viewFile/' . $room['td_id'] . '/1') ?>" class="btn btn-primary"><i
+                      class="fas fa-download"></i></a>                    
+              <?php if (!empty($doc['td_file_name_2'])): ?> 
+              <h6><b>Nama Dokumen Ke-2 :</b> <?= $doc['td_file_name_2'] ?></h6>
+              <a href="<?= base_url('document/viewFile/' . $room['td_id'] . '/2') ?>" class="btn btn-primary"><i
+                      class="fas fa-download"></i></a>   
+              <?php endif ?>
+              <?php if (!empty($doc['td_file_name_3'])): ?> 
+              <h6><b>Nama Dokumen Ke-3 :</b> <?= $doc['td_file_name_3'] ?></h6>
+              <a href="<?= base_url('document/viewFile/' . $room['td_id'] . '/3') ?>" class="btn btn-primary"><i
+                      class="fas fa-download"></i></a>   
+              <?php endif ?>
+              <?php if (!empty($doc['td_file_name_4'])): ?> 
+              <h6><b>Nama Dokumen Ke-4 :</b> <?= $doc['td_file_name_4'] ?></h6>
+              <a href="<?= base_url('document/viewFile/' . $room['td_id'] . '/4') ?>" class="btn btn-primary"><i
+                      class="fas fa-download"></i></a>   
+              <?php endif ?>
+              <?php if (!empty($doc['td_file_name_5'])): ?> 
+              <h6><b>Nama Dokumen Ke-5 :</b> <?= $doc['td_file_name_5'] ?></h6>    
+              <a href="<?= base_url('document/viewFile/' . $room['td_id'] . '/5') ?>" class="btn btn-primary"><i
+                      class="fas fa-download"></i></a>               
+              <?php endif ?>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<?php } ?>
 <div class="row">
   <div class="col-lg-6">
     <div class="card">
@@ -126,23 +163,14 @@
             <div class="col-md-6 mb-3">
               <label class="form-label">Nama Peminjam</label>
               <input class="form-control" type="text" name="nama_peminjam" value="<?= $peminjam['tpd_nama'] ?>" required>
-            </div>
-            <!-- <div class="col-md-6 mb-3">
-              <label class="form-label">Divisi</label>
-              <select class="form-select" name="divisi" required>
-                <option value="">-Pilih-</option>
-                <?php foreach ($divisi as $item) { ?>
-                  <option value="<?= $item['pc_fieldcd'] ?>" <?= $peminjam['tpd_divisi'] == $item['pc_fieldcd'] ? 'selected' : '' ?>><?= $item['pc_descrip'] ?></option>
-                <?php  } ?>
-              </select>
-            </div> -->
+            </div>            
             <div class="col-md-6 mb-3">
               <label class="form-label">Jabatan</label>
               <input class="form-control" type="text" name="posisi" value="<?= $peminjam['tpd_posisi'] ?>" required>
             </div>
             <div class="col-md-6 mb-3">
               <label class="form-label">Keperluan</label>
-              <input class="form-control" type="text" name="keperluan" value="<?= $peminjam['tpd_keperluan'] ?>" required>
+              <textarea class="form-control" type="text" name="keperluan" rows="3" required><?= $peminjam['tpd_keperluan'] ?></textarea>
             </div>
             <div class="col-sm-12 mt-2 text-end">
               <div class="col-sm-12 text-end">

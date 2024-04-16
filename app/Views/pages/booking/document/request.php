@@ -9,7 +9,7 @@
 </div>
 <?= $this->include('layout/listErrors') ?>
 <div class="row">
-  <div class="col-lg-12">
+  <div class="col-lg-6">
     <div class="card">
       <div class="card-header">
         <h4 class="card-title">Informasi Dokumen</h4>
@@ -39,7 +39,34 @@
       </div>
     </div>
   </div>
-
+  <div class="col-lg-6">
+    <div class="card">
+      <div class="card-header">
+        <h4 class="card-title">Isi File Dokumen</h4>
+      </div>
+      <div class="card-body">
+        <div class="row">
+          <div class="col-md-12 ">
+            <div class="">
+              <h6><b>Nama Dokumen Ke-1 :</b> <?= $room['td_file_name_1'] ?></h6>
+              <?php if (!empty($room['td_file_name_2'])): ?> 
+              <h6><b>Nama Dokumen Ke-2 :</b> <?= $room['td_file_name_2'] ?></h6>
+              <?php endif ?>
+              <?php if (!empty($room['td_file_name_3'])): ?> 
+              <h6><b>Nama Dokumen Ke-3 :</b> <?= $room['td_file_name_3'] ?></h6>
+              <?php endif ?>
+              <?php if (!empty($room['td_file_name_4'])): ?> 
+              <h6><b>Nama Dokumen Ke-4 :</b> <?= $room['td_file_name_4'] ?></h6>
+              <?php endif ?>
+              <?php if (!empty($room['td_file_name_5'])): ?> 
+              <h6><b>Nama Dokumen Ke-5 :</b> <?= $room['td_file_name_5'] ?></h6>                
+              <?php endif ?>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 </div>
 <div class="row">
   <div class="col-lg-6">
@@ -69,7 +96,7 @@
             </div>
             <div class="col-md-6 mb-3">
               <label class="form-label">Keperluan</label>
-              <input class="form-control" type="text" name="keperluan" required>
+              <textarea class="form-control" type="text" name="keperluan" rows="3" required></textarea>
             </div>
             <div class="col-sm-12 mt-2 text-end">
               <button type="submit" class="btn btn-primary px-4 me-2">Simpan</button>

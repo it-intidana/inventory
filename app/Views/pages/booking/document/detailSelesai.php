@@ -109,7 +109,7 @@
             </div>
             <div class="col-md-6 mb-3">
               <label class="form-label">Keperluan</label>
-              <input class="form-control" type="text" name="keperluan" value="<?= $peminjam['tpd_keperluan'] ?>" required>
+              <textarea class="form-control" type="text" name="keperluan" rows="3" required><?= $peminjam['tpd_keperluan'] ?></textarea>
             </div>
             <div class="col-sm-12 mt-2 text-end">
               <div class="col-sm-12 text-end">
