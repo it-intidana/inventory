@@ -111,12 +111,12 @@ class SubmenuAbsSeeder extends Seeder
             ],         
             [
                 'ms_name' => 'Managemen Dokumen',
-                'ms_url' => 'sertifikat',
+                'ms_url' => 'document/management-dokumen',
                 'ms_menu_id' => 6,                       
             ],    
             [
                 'ms_name' => 'Sertifikat Dokumen',
-                'ms_url' => 'document/konfirmasi-selesai',
+                'ms_url' => 'sertifikat',
                 'ms_menu_id' => 6,                       
             ],  
             [

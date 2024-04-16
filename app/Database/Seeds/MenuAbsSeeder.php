@@ -40,7 +40,7 @@ class MenuAbsSeeder extends Seeder
                 'm_module_id' => 'MD3'
             ],
             [
-                'm_name' => 'Document',
+                'm_name' => 'Dokumen',
                 'm_url' => '#document',
                 'm_icon' => 'ti ti-files',                                           
                 'm_module_id' => 'MD3'
