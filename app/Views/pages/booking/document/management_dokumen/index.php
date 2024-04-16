@@ -29,7 +29,9 @@
                 <th>Deskripsi Dokumen</th>
                 <th>No Referensi Dokumen</th>
                 <th>Dari Divisi</th>
+                <th>User Pengupdate</th>
                 <th>Tanggal Dibuat</th>
+                <th>Tanggal Diupdate</th>
                 <th>Lihat Dokumen</th>
                 <th>Aksi</th>
               </tr>
@@ -61,7 +63,13 @@
                     <?= $item['td_descrip']; ?>
                   </td>
                   <td>
-                    <?= date('d/m/Y', strtotime($item['td_created_at'])) ?>
+                    <?= $item['td_user_update'] !== null ? $item['td_user_update'] : '-'; ?>
+                  </td>
+                  <td>
+                    <?= $item['td_created_at'] ? date('d/m/Y', strtotime($item['td_created_at'])) : '-'; ?>
+                  </td>
+                  <td>
+                    <?= $item['td_updated_at'] ? date('d/m/Y', strtotime($item['td_updated_at'])) : '-'; ?>
                   </td>
                   <td class="btn btn-soft-primary">
                     <?php

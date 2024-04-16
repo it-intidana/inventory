@@ -43,6 +43,10 @@ class TDocumentTable extends Migration
                 'type' => 'INT',
                 'constraint' => 11,
             ],
+            'td_user_update' => [
+                'type' => 'INT',
+                'constraint' => 11,
+            ],
             'td_file_name_1' => [
                 'type' => 'varchar',
                 'constraint' => 255,
@@ -99,6 +103,10 @@ class TDocumentTable extends Migration
             'td_created_at' => [
                 'type' => 'date',
                 'default' => new RawSql('current_timestamp'),
+            ],            
+            'td_updated_at' => [
+                'type' => 'date',
+                'null' => true,
             ],
             'td_deleted_at' => [
                 'type' => 'date',

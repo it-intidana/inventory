@@ -28,6 +28,12 @@
               <?php endif ?>
               <h6><b>Dokumen dari Divisi :</b> <?= $doc['td_descrip'] ?></h6>
               <h6><b>Dibuat oleh :</b> <?= $doc['td_user'] ?></h6>       
+              <?php if (!empty($doc['td_user_update'])): ?> 
+              <h6><b>Dokumen diupdate oleh :</b> <?= $doc['td_user_update'] ?></h6>
+              <?php endif ?>
+              <?php if (!empty($doc['td_updated_at'])): ?> 
+              <h6><b>Tanggal dokumen diupdate :</b> <?= $doc['td_updated_at'] ?></h6>
+              <?php endif ?>
             </div>
           </div>
         </div>
@@ -57,6 +63,12 @@
               <?php endif ?>
               <h6><b>Dokumen dari Divisi :</b> <?= $doc['td_descrip'] ?></h6>
               <h6><b>Dibuat oleh :</b> <?= $doc['td_user'] ?></h6>       
+              <?php if (!empty($doc['td_user_update'])): ?> 
+              <h6><b>Dokumen diupdate oleh :</b> <?= $doc['td_user_update'] ?></h6>
+              <?php endif ?>
+              <?php if (!empty($doc['td_updated_at'])): ?> 
+              <h6><b>Tanggal dokumen diupdate :</b> <?= $doc['td_updated_at'] ?></h6>
+              <?php endif ?>
             </div>
           </div>
         </div>

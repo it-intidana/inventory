@@ -27,6 +27,12 @@
               <?php endif ?>
               <h6><b>Dokumen dari Divisi :</b> <?= $room['td_descrip'] ?></h6>
               <h6><b>Dibuat oleh :</b> <?= $room['td_user'] ?></h6>
+              <?php if (!empty($room['td_user_update'])): ?> 
+              <h6><b>Dokumen diupdate oleh :</b> <?= $room['td_user_update'] ?></h6>
+              <?php endif ?>
+              <?php if (!empty($room['td_updated_at'])): ?> 
+              <h6><b>Tanggal dokumen diupdate :</b> <?= $room['td_updated_at'] ?></h6>
+              <?php endif ?>
             </div>
           </div>
         </div>

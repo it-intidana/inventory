@@ -374,7 +374,6 @@ class Document extends BaseController
             $file4Name = $this->moveAndUpdateFile($file4, 'td_file_4', $id);
             $file5Name = $this->moveAndUpdateFile($file5, 'td_file_5', $id);
             $doc = $this->tDocument->find($id);
-            $department = session()->get('user_department');
             $data = [
                 "td_name" => $this->request->getVar('name'),
                 "td_file_1" => $file1Name,
@@ -390,8 +389,8 @@ class Document extends BaseController
                 "td_description" => $this->request->getVar('desc'),
                 "td_category" => $this->request->getVar('category'),
                 "td_referensi" => $this->request->getVar('ref'),
-                "td_user_id" => $this->userID,
-                "td_divisi" => $department,
+                "td_user_update" => $this->userID,
+                "td_updated_at" => date('Y-m-d'),
             ];
             $document = $this->tDocument->update($id, $data);
             if (!$document) {
@@ -516,8 +515,8 @@ class Document extends BaseController
                 "td_description" => $this->request->getVar('desc'),
                 "td_kelurahan" => $this->request->getVar('kelurahan'),
                 "td_referensi" => $this->request->getVar('ref'),
-                "td_user_id" => $this->userID,
-                "td_divisi" => $department,
+                "td_user_update" => $this->userID,
+                "td_updated_at" => date('Y-m-d'),
             ];
             $document = $this->tDocument->update($id, $data);
             if (!$document) {
