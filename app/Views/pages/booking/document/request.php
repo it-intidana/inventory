@@ -56,8 +56,8 @@
           <?= csrf_field() ?>
           <div class="row">
             <div class="col-md-6 mb-3">
-              <label class="form-label">Tanggal</label>
-              <input class="form-control" name="start_date" type="date" id="start_date" value="<?= date('Y-m-d') ?>" min="<?= date('Y-m-d') ?>" required>
+              <label class="form-label">Tanggal Request Dokumen</label>
+              <input class="form-control" name="start_date" type="datetime-local" id="start_date" value="<?= date('Y-m-d H:i') ?>" min="<?= date('Y-m-d H:i') ?>" required>
             </div>
             <div class="col-md-6 mb-3">
               <label class="form-label">Nama Peminjam</label>
@@ -103,7 +103,7 @@
               foreach ($peminjams as $item) { ?>
                 <tr>
                   <td><?= $no++; ?></td>
-                  <td><?= date('d/m/Y', strtotime($item['tpd_start_date'])) ?></td>
+                  <td><?= date('d/m/Y H:i', strtotime($item['tpd_start_date'])) ?></td>
                   <td><?= $item['tpd_nama']; ?></td>
                   <td>
                     <?php

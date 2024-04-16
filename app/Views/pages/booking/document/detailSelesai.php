@@ -84,11 +84,11 @@
           <div class="row">
             <div class="col-md-6 mb-3">
               <label class="form-label">Tanggal Request</label>
-              <input class="form-control" value="<?= $peminjam['tpd_start_date'] ?>" name="start_date" type="date" id="start_date" required>
+              <input class="form-control" value="<?= $peminjam['tpd_start_date'] ?>" name="start_date" type="datetime-local" id="start_date" required>
             </div>
             <div class="col-md-6 mb-3">
               <label class="form-label">Tanggal Selesai</label>
-              <input class="form-control" name="end_date" type="date" value="<?= $peminjam['tpd_actual_end'] ?>" id="end_date" required>
+              <input class="form-control" name="end_date" type="datetime-local" value="<?= $peminjam['tpd_actual_end'] ?>" id="end_date" required>
             </div>
             <div class="col-md-6 mb-3">
               <label class="form-label">Nama Peminjam</label>
@@ -152,7 +152,7 @@
                   <td><?= $no++ ?></td>
                   <td><?= $item['tlpd_useride'] ?></td>
                   <td><?= $item['tlpd_keterangan'] ?></td>
-                  <td><?= date('d/m/Y', strtotime($item['tlpd_created_at'])) ?></td>
+                  <td><?= date('d/m/Y H:i', strtotime($item['tlpd_created_at'])) ?></td>
                 </tr>
               <?php } ?>
             </tbody>

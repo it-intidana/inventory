@@ -35,14 +35,14 @@ class TPeminjamDocumentTable extends Migration
                 'type' => 'text',
             ],
             'tpd_start_date' => [
-                'type' => 'date',
+                'type' => 'datetime',
             ],            
             'tpd_actual_start' => [
-                'type' => 'date',
+                'type' => 'datetime',
                 'null' => true,
             ],
             'tpd_actual_end' => [
-                'type' => 'date',
+                'type' => 'datetime',
                 'null' => true,
             ],
             'tpd_user_id' => [
@@ -62,11 +62,11 @@ class TPeminjamDocumentTable extends Migration
                 'constraint' => 25,
             ],
             'tpd_created_at' => [
-                'type' => 'timestamp',
+                'type' => 'datetime',
                 'default' => new RawSql('CURRENT_TIMESTAMP'),
             ],
             'tpd_updated_at' => [
-                'type' => 'timestamp',
+                'type' => 'datetime',
                 'default' => new RawSql('CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP'),
             ],
         ]);

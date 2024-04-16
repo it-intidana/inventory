@@ -96,10 +96,10 @@
                 <tr>
                   <td><?= $no++; ?></td>
                   <td><?= $item['tpd_nama']; ?></td>
-                  <td><?= date('d/m/Y', strtotime($item['tpd_start_date'])) ?></td>
+                  <td><?= date('d/m/Y H:i', strtotime($item['tpd_start_date'])) ?></td>
                   <td><?= $item['pc_descrip']; ?></td>
                   <td><?= $item['tpd_keperluan']; ?></td>
-                  <td><?= !empty($item['tpd_actual_end']) ? date('d/m/Y', strtotime($item['tpd_actual_end'])) : '-' ?></td>
+                  <td><?= !empty($item['tpd_actual_end']) ? date('d/m/Y H:i', strtotime($item['tpd_actual_end'])) : '-' ?></td>
                   <td>
                     <?php
                     $status = $item['tpd_status'];

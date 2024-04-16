@@ -101,15 +101,15 @@ class TDocumentTable extends Migration
                 'constraint' => 2,
             ],
             'td_created_at' => [
-                'type' => 'date',
+                'type' => 'datetime',
                 'default' => new RawSql('current_timestamp'),
             ],            
             'td_updated_at' => [
-                'type' => 'date',
+                'type' => 'datetime',
                 'null' => true,
             ],
             'td_deleted_at' => [
-                'type' => 'date',
+                'type' => 'datetime',
                 'null' => true,
             ],
         ]);

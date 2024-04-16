@@ -84,7 +84,7 @@ class Document extends BaseController
       ],
     ]);
 
-    $start_date = date("Y-m-d ", strtotime(str_replace('/', '-', $this->request->getVar('start_date'))));
+    $start_date = date("Y-m-d H:i:s", strtotime(str_replace('/', '-', $this->request->getVar('start_date'))));
 
     $room = $this->tDocument->find($id);
 
@@ -265,8 +265,8 @@ class Document extends BaseController
       $action = $this->request->getVar('action');
 
       if ($action == 'A') {
-        $start_date = date("Y-m-d ", strtotime(str_replace('/', '-', $this->request->getVar('start_date'))));
-        $end_date = date("Y-m-d ", strtotime(str_replace('/', '-', $this->request->getVar('end_date'))));
+        $start_date = date("Y-m-d H:i:s", strtotime(str_replace('/', '-', $this->request->getVar('start_date'))));
+        $end_date = date("Y-m-d H:i:s", strtotime(str_replace('/', '-', $this->request->getVar('end_date'))));
         $data = [
           "tpd_start_date" => $start_date,
           'tpd_nama' => $this->request->getVar('nama_peminjam'),
@@ -289,7 +289,7 @@ class Document extends BaseController
         session()->setFlashdata('message', 'Berhasil melakukan perubahan booking dokumen');
         return redirect()->to(base_url('document/list'));
       } else if ($action == 'B') {
-        $end_date = date("Y-m-d ");
+        $end_date = date("Y-m-d H:i:s");
         $data = [
           "tpd_actual_end" => $end_date,
           "tpd_is_active" => 0,
@@ -317,7 +317,7 @@ class Document extends BaseController
         session()->setFlashdata('message', 'Berhasil melakukan penyelesaian booking dokumen');
         return redirect()->to(base_url('document/list'));
       } else if ($action == 'C') {
-        $end_date = date("Y-m-d ");
+        $end_date = date("Y-m-d H:i:s");
         $data = [
           "tpd_actual_end" => $end_date,
           "tpd_is_active" => 0,
@@ -420,7 +420,7 @@ class Document extends BaseController
     try {
       $db = \Config\Database::connect();
       $db->transBegin();
-      $actual_start = date("Y-m-d ", strtotime(str_replace('/', '-', $this->request->getVar('actual_start'))));
+      $actual_start = date("Y-m-d H:i:s", strtotime(str_replace('/', '-', $this->request->getVar('actual_start'))));
       $message = ($action == 'A') ? 'Approve' : 'Reject';
       if ($action == 'A') {
         $data = [
@@ -434,7 +434,7 @@ class Document extends BaseController
         ];
         $this->tDocument->update($peminjam_room['tpd_id'], $data_room);
       } else {
-        $end_date = date("Y-m-d ");
+        $end_date = date("Y-m-d H:i:s");
         $data = [
           "tpd_actual_end" => $end_date,
           "tpd_progress" => 1,
