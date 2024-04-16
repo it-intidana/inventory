@@ -95,8 +95,9 @@ class TDocument extends Model
         $query = $this->db->table('t_document')
         ->join('p_common', 'p_common.pc_fieldcd = t_document.td_divisi')
         ->join('t_users', 't_users.tu_id = t_document.td_user_id')      
+        ->join('t_users as t_users2', 't_users2.tu_id = t_document.td_user_update', 'left')
         ->where('td_deleted_at', null)  
-        ->select('td_id, td_name, td_category, td_referensi, td_kelurahan, td_file_1, td_file_2, td_file_3, td_file_4, td_file_5, td_file_name_1, td_file_name_2, td_file_name_3, td_file_name_4, td_file_name_5, td_description, td_divisi, p_common.pc_descrip AS td_descrip, t_users.tu_nama AS td_user, td_is_booked, td_created_at');
+        ->select('td_id, td_name, td_category, td_referensi, td_kelurahan, td_file_1, td_file_2, td_file_3, td_file_4, td_file_5, td_file_name_1, td_file_name_2, td_file_name_3, td_file_name_4, td_file_name_5, td_description, td_divisi, p_common.pc_descrip AS td_descrip, t_users.tu_nama AS td_user, COALESCE(t_users2.tu_nama, "-") AS td_user_update, td_is_booked, td_created_at, td_updated_at');
 
     if (!empty($startDate)) {
         $query->where('td_created_at >=', $startDate);
@@ -120,9 +121,10 @@ class TDocument extends Model
         $query = $this->db->table('t_document')
         ->join('p_common', 'p_common.pc_fieldcd = t_document.td_divisi')
         ->join('t_users', 't_users.tu_id = t_document.td_user_id')
+        ->join('t_users as t_users2', 't_users2.tu_id = t_document.td_user_update', 'left')
         ->where('td_divisi', $department)
         ->where('td_deleted_at', null)
-        ->select('td_id, td_name, td_category, td_referensi, td_kelurahan, td_file_1, td_file_2, td_file_3, td_file_4, td_file_5, td_file_name_1, td_file_name_2, td_file_name_3, td_file_name_4, td_file_name_5, td_description, td_divisi, p_common.pc_descrip AS td_descrip, t_users.tu_nama AS td_user, td_is_booked, td_created_at');
+        ->select('td_id, td_name, td_category, td_referensi, td_kelurahan, td_file_1, td_file_2, td_file_3, td_file_4, td_file_5, td_file_name_1, td_file_name_2, td_file_name_3, td_file_name_4, td_file_name_5, td_description, td_divisi, p_common.pc_descrip AS td_descrip, t_users.tu_nama AS td_user, COALESCE(t_users2.tu_nama, "-") AS td_user_update, td_is_booked, td_created_at');
 
     if (!empty($startDate)) {
         $query->where('td_created_at >=', $startDate);
