@@ -300,37 +300,36 @@ class Document extends BaseController
             'file' => [
                 'rules' => 'max_size[file,10240]|mime_in[file,application/pdf,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/csv,application/vnd.ms-powerpoint,application/vnd.openxmlformats-officedocument.presentationml.presentation]',
                 'errors' => [
-                    'uploaded' => 'File dokumen harus diupload.',
                     'max_size' => 'Ukuran file tidak boleh lebih dari 10MB.',
                     'mime_in' => 'Tipe file harus PDF, Excel, Word, CSV, PowerPoint.'
                 ]
             ],
             'file_2' => [
-                'rules' => 'max_size[file,10240]|mime_in[file,application/pdf,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/csv,application/vnd.ms-powerpoint,application/vnd.openxmlformats-officedocument.presentationml.presentation]',
+                'rules' => 'max_size[file_2,10240]|mime_in[file_2,application/pdf,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/csv,application/vnd.ms-powerpoint,application/vnd.openxmlformats-officedocument.presentationml.presentation]',
                 'errors' => [                    
                     'max_size' => 'Ukuran file 2 tidak boleh lebih dari 10MB.',
-                    'mime_in' => 'Tipe file harus PDF, Excel, Word, CSV, PowerPoint.'
+                    'mime_in' => 'Tipe file ke-2 harus PDF, Excel, Word, CSV, PowerPoint.'
                 ]
             ],
             'file_3' => [
-                'rules' => 'max_size[file,10240]|mime_in[file,application/pdf,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/csv,application/vnd.ms-powerpoint,application/vnd.openxmlformats-officedocument.presentationml.presentation]',
+                'rules' => 'max_size[file_3,10240]|mime_in[file_3,application/pdf,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/csv,application/vnd.ms-powerpoint,application/vnd.openxmlformats-officedocument.presentationml.presentation]',
                 'errors' => [                    
                     'max_size' => 'Ukuran file 3 tidak boleh lebih dari 10MB.',
-                    'mime_in' => 'Tipe file harus PDF, Excel, Word, CSV, PowerPoint.'
+                    'mime_in' => 'Tipe file ke-3 harus PDF, Excel, Word, CSV, PowerPoint.'
                 ]
             ],
             'file_4' => [
-                'rules' => 'max_size[file,10240]|mime_in[file,application/pdf,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/csv,application/vnd.ms-powerpoint,application/vnd.openxmlformats-officedocument.presentationml.presentation]',
+                'rules' => 'max_size[file_4,10240]|mime_in[file_4,application/pdf,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/csv,application/vnd.ms-powerpoint,application/vnd.openxmlformats-officedocument.presentationml.presentation]',
                 'errors' => [                    
                     'max_size' => 'Ukuran file 4 tidak boleh lebih dari 10MB.',
-                    'mime_in' => 'Tipe file harus PDF, Excel, Word, CSV, PowerPoint.'
+                    'mime_in' => 'Tipe file ke-4 harus PDF, Excel, Word, CSV, PowerPoint.'
                 ]
             ],
             'file_5' => [
-                'rules' => 'max_size[file,10240]|mime_in[file,application/pdf,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/csv,application/vnd.ms-powerpoint,application/vnd.openxmlformats-officedocument.presentationml.presentation]',
+                'rules' => 'max_size[file_5,10240]|mime_in[file_5,application/pdf,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/csv,application/vnd.ms-powerpoint,application/vnd.openxmlformats-officedocument.presentationml.presentation]',
                 'errors' => [                    
                     'max_size' => 'Ukuran file 5 tidak boleh lebih dari 10MB.',
-                    'mime_in' => 'Tipe file harus PDF, Excel, Word, CSV, PowerPoint.'
+                    'mime_in' => 'Tipe file ke-5 harus PDF, Excel, Word, CSV, PowerPoint.'
                 ]
             ],
         ]);
@@ -432,30 +431,30 @@ class Document extends BaseController
                 ]
             ],
             'file_2' => [
-                'rules' => 'max_size[file,30240]|mime_in[file,application/pdf]',
+                'rules' => 'max_size[file_2,30240]|mime_in[file_2,application/pdf]',
                 'errors' => [                    
-                    'max_size' => 'Ukuran file 2 tidak boleh lebih dari 30MB.',
+                    'max_size' => 'Ukuran file ke-2 tidak boleh lebih dari 30MB.',
                     'mime_in' => 'Tipe file harus PDF.'
                 ]
             ],
             'file_3' => [
-                'rules' => 'max_size[file,30240]|mime_in[file,application/pdf]',
+                'rules' => 'max_size[file_3,30240]|mime_in[file_3,application/pdf]',
                 'errors' => [                    
-                    'max_size' => 'Ukuran file 3 tidak boleh lebih dari 30MB.',
+                    'max_size' => 'Ukuran file ke-3 tidak boleh lebih dari 30MB.',
                     'mime_in' => 'Tipe file harus PDF.'
                 ]
             ],
             'file_4' => [
-                'rules' => 'max_size[file,30240]|mime_in[file,application/pdf]',
+                'rules' => 'max_size[file_4,30240]|mime_in[file_4,application/pdf]',
                 'errors' => [                    
-                    'max_size' => 'Ukuran file 4 tidak boleh lebih dari 30MB.',
+                    'max_size' => 'Ukuran file ke-4 tidak boleh lebih dari 30MB.',
                     'mime_in' => 'Tipe file harus PDF.'
                 ]
             ],
             'file_5' => [
-                'rules' => 'max_size[file,30240]|mime_in[file,application/pdf]',
+                'rules' => 'max_size[file_5,30240]|mime_in[file_5,application/pdf]',
                 'errors' => [                    
-                    'max_size' => 'Ukuran file 5 tidak boleh lebih dari 30MB.',
+                    'max_size' => 'Ukuran file ke-5 tidak boleh lebih dari 30MB.',
                     'mime_in' => 'Tipe file harus PDF.'
                 ]
             ],
