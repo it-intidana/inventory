@@ -23,6 +23,7 @@ class TDocument extends Model
             ->join('t_users', 't_users.tu_id = t_document.td_user_id')
             ->select('td_id,  td_name,td_category, td_referensi, td_kelurahan, td_file_1, td_file_2, td_file_3, td_file_4, td_file_5, td_file_name_1, td_file_name_2, td_file_name_3, td_file_name_4, td_file_name_5, td_description, td_divisi, p_common.pc_descrip AS td_descrip, t_users.tu_nama AS td_user,  td_is_booked, td_created_at, ')
             ->where('td_divisi !=', $userDepartment)
+            ->where('t_document.td_deleted_at', null)
             ->get()
             ->getResultArray();
     }

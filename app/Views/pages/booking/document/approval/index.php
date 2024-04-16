@@ -42,7 +42,6 @@
                   <td><?= $item['td_referensi']; ?></td>
                   <td><?= $item['pc_descrip']; ?></td>
                   <td><?= date('d/m/Y', strtotime($item['tpd_start_date'])) ?></td>
-                  <!-- <td><?= date('d/m/Y H:i', strtotime($item['tpd_end_date'])) ?></td> -->
                   <td>
                     <?php
                     $status = $item['tpd_status'];

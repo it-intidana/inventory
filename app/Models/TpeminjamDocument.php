@@ -17,7 +17,6 @@ class TpeminjamDocument extends Model
         'tpd_posisi',
         'tpd_keperluan',
         'tpd_start_date',
-        'tpd_end_date',
         'tpd_actual_start',
         'tpd_actual_end',
         'tpd_status',

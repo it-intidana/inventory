@@ -269,7 +269,6 @@ class Document extends BaseController
         $end_date = date("Y-m-d ", strtotime(str_replace('/', '-', $this->request->getVar('end_date'))));
         $data = [
           "tpd_start_date" => $start_date,
-          "tpd_end_date" => $end_date,
           'tpd_nama' => $this->request->getVar('nama_peminjam'),
           "tpd_posisi" => $this->request->getVar('posisi'),
           "tpd_keperluan" => $this->request->getVar('keperluan'),
