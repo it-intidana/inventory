@@ -16,51 +16,7 @@
         <div class="card-body">
           <div class="row">
             <div class="col-lg-6 mt-4">
-              <div class="mb-3 row">
-                <label class="col-sm-3 col-form-label text-end">Nama Dokumen</label>
-                <div class="col-sm-9">
-                  <input class="form-control" type="text" value="<?= set_value('name') ?>" name="name" required>
-                </div>
-              </div>
-              <div class="mb-3 row">
-                <label class="col-sm-3 col-form-label text-end">Deskripsi Dokumen</label>
-                <div class="col-sm-9">
-                  <input class="form-control" type="text" value="<?= set_value('desc') ?>" name="desc" required>
-                </div>
-              </div>
-              <div class="mb-3 row">
-                <label class="col-sm-3 col-form-label text-end">No Referensi Dokumen</label>
-                <div class="col-sm-9">
-                  <input class="form-control" type="text" value="<?= set_value('ref') ?>" name="new-ref" required>
-                </div>
-              </div>
-              <!-- <div class="mb-3 row">
-                <label class="col-sm-3 col-form-label text-end">No Referensi Dokumen</label>
-                <div class="col-sm-9">
-                  <div class="input-group">
-                    <select class="form-select" id="existing-ref" name="existing-ref">
-                      <option disabled>Pilih No Referensi</option>
-                      <?php foreach ($document as $item): ?>
-                        <option value="<?= $item['td_referensi'] ?>">
-                          <?= $item['td_referensi'] ?>
-                        </option>
-                      <?php endforeach; ?>
-                    </select>
-                    <input type="text" class="form-control" id="new-ref" name="new-ref" placeholder="Referensi Baru">
-                  </div>
-                </div>
-              </div> -->
-            </div>
-            <div class="col-lg-6 mt-4">
-              <div class="mb-3 row">
-                <label class="col-sm-3 col-form-label text-end">Input Dokumen</label>
-                <div class="col-sm-9">
-                  <div id="dropArea" class="drop-area">
-                    <input type="file" id="fileInput" class="form-control" name="file[]" required multiple>
-                  </div>
-                </div>
-              </div>
-              <?php                          
+            <?php                          
               $uniqueCategory = array_unique(array_column($document, 'td_category'));
               ?>
               <div class="mb-3 row">
@@ -80,6 +36,34 @@
                   </div>
                 </div>
               </div>
+              <div class="mb-3 row">
+                <label class="col-sm-3 col-form-label text-end">No Referensi Dokumen</label>
+                <div class="col-sm-9">
+                  <input class="form-control" type="text" value="<?= set_value('ref') ?>" name="new-ref" required>
+                </div>
+              </div>
+              <div class="mb-3 row">
+                <label class="col-sm-3 col-form-label text-end">Nama Dokumen</label>
+                <div class="col-sm-9">
+                  <input class="form-control" type="text" value="<?= set_value('name') ?>" name="name" required>
+                </div>
+              </div>                            
+            </div>
+            <div class="col-lg-6 mt-4">
+              <div class="mb-3 row">
+                <label class="col-sm-3 col-form-label text-end">Input Dokumen</label>
+                <div class="col-sm-9">
+                  <div id="dropArea" class="drop-area">
+                    <input type="file" id="fileInput" class="form-control" name="file[]" required multiple>
+                  </div>
+                </div>
+              </div>   
+              <div class="mb-3 row">
+                <label class="col-sm-3 col-form-label text-end">Deskripsi Dokumen</label>
+                <div class="col-sm-9">
+                  <input class="form-control" type="text" value="<?= set_value('desc') ?>" name="desc" required>
+                </div>
+              </div>           
             </div>
           </div>
           <div class="col-sm-12 text-end">

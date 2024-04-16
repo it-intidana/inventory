@@ -17,6 +17,20 @@
         <div class="card-body">
           <div class="row">
             <div class="col-lg-6 mt-4">
+            <div class="mb-3 row">
+                <label class="col-sm-3 col-form-label text-end">Category Dokumen</label>
+                <div class="col-sm-9">
+                  <input class="form-control" type="text" value="<?= $room['td_category'] ?>" for="category"
+                    id="category" name="category" required>
+                </div>
+              </div>
+              <div class="mb-3 row">
+                <label class="col-sm-3 col-form-label text-end">No Referensi Dokumen</label>
+                <div class="col-sm-9">
+                  <input class="form-control" type="text" value="<?= $room['td_referensi'] ?>" for="ref" id="ref"
+                    name="ref" required>
+                </div>
+              </div>
               <div class="mb-3 row">
                 <label class="col-sm-3 col-form-label text-end">Nama Dokumen</label>
                 <div class="col-sm-9">
@@ -30,21 +44,7 @@
                   <input class="form-control" type="text" value="<?= $room['td_description'] ?>" for="desc" id="desc"
                     name="desc" required>
                 </div>
-              </div>
-              <div class="mb-3 row">
-                <label class="col-sm-3 col-form-label text-end">No Referensi Dokumen</label>
-                <div class="col-sm-9">
-                  <input class="form-control" type="text" value="<?= $room['td_referensi'] ?>" for="ref" id="ref"
-                    name="ref" required>
-                </div>
-              </div>
-              <div class="mb-3 row">
-                <label class="col-sm-3 col-form-label text-end">Category Dokumen</label>
-                <div class="col-sm-9">
-                  <input class="form-control" type="text" value="<?= $room['td_category'] ?>" for="category"
-                    id="category" name="category" required>
-                </div>
-              </div>
+              </div>                            
             </div>
             <div class="col-lg-6 mt-4">
               <div class="mb-3 row">
