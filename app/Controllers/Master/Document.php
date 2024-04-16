@@ -36,6 +36,10 @@ class Document extends BaseController
 
     public function index()
   {    
+    $user = $this->tUser->find($this->userID);
+    if (!in_array($user['tu_department_id'], ['0000', '0018'])) {
+        throw \CodeIgniter\Exceptions\PageNotFoundException::forPageNotFound();
+    }
     $data = [
         'title' => $this->title,      
         'rooms' => $this->tDocument->getAllSertifikat($this->department),      
@@ -55,6 +59,10 @@ class Document extends BaseController
 
     public function createSertif()
     {
+        $user = $this->tUser->find($this->userID);
+        if (!in_array($user['tu_department_id'], ['0000', '0018'])) {
+            throw \CodeIgniter\Exceptions\PageNotFoundException::forPageNotFound();
+        }
         $data = [
             'title' => $this->title,
             'document' => $this->tDocument->findAll(),
@@ -261,6 +269,10 @@ class Document extends BaseController
 
     public function editSertif($id)
     {
+        $user = $this->tUser->find($this->userID);
+        if (!in_array($user['tu_department_id'], ['0000', '0018'])) {
+            throw \CodeIgniter\Exceptions\PageNotFoundException::forPageNotFound();
+        }
         $data = [
             'title' => $this->title,
             'room' => $this->tDocument->find($id),
