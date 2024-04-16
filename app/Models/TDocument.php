@@ -14,7 +14,7 @@ class TDocument extends Model
     protected $returnType = 'array';
     protected $useSoftDeletes = false;
     protected $protectFields = true;
-    protected $allowedFields = ['td_id', 'td_name', 'td_category', 'td_referensi', 'td_kelurahan', 'td_description', 'td_divisi', 'td_user_id', 'td_file_1', 'td_file_2', 'td_file_3', 'td_file_4', 'td_file_5', 'td_file_name_1', 'td_file_name_2', 'td_file_name_3', 'td_file_name_4', 'td_file_name_5', 'td_is_booked', 'td_created_at',];
+    protected $allowedFields = ['td_id', 'td_name', 'td_category', 'td_referensi', 'td_kelurahan', 'td_description', 'td_divisi', 'td_user_id', 'td_file_1', 'td_file_2', 'td_file_3', 'td_file_4', 'td_file_5', 'td_file_name_1', 'td_file_name_2', 'td_file_name_3', 'td_file_name_4', 'td_file_name_5', 'td_is_booked', 'td_created_at', 'td_deleted_at'];
 
     public function getDocumentInfo($userDepartment)
     {
@@ -53,6 +53,7 @@ class TDocument extends Model
                 ->join('p_common', 'p_common.pc_fieldcd = t_document.td_divisi')
                 ->join('t_users', 't_users.tu_id = t_document.td_user_id')
                 ->whereNotIn('td_category', ['Sertifikat Nasabah'])
+                ->where('td_deleted_at', null)
                 ->select('td_id,  td_name,td_category, td_referensi, td_kelurahan, td_file_1, td_file_2, td_file_3, td_file_4, td_file_5, td_file_name_1, td_file_name_2, td_file_name_3, td_file_name_4, td_file_name_5, td_description, td_divisi, p_common.pc_descrip AS td_descrip, t_users.tu_nama AS td_user,  td_is_booked, td_created_at, ')                
                 ->get()
                 ->getResultArray();
@@ -63,6 +64,7 @@ class TDocument extends Model
                 ->join('t_users', 't_users.tu_id = t_document.td_user_id')
                 ->whereNotIn('td_category', ['Sertifikat Nasabah'])
                 ->select('td_id,  td_name,td_category, td_referensi, td_kelurahan, td_file_1, td_file_2, td_file_3, td_file_4, td_file_5, td_file_name_1, td_file_name_2, td_file_name_3, td_file_name_4, td_file_name_5, td_description, td_divisi, p_common.pc_descrip AS td_descrip, t_users.tu_nama AS td_user,  td_is_booked, td_created_at, ')
+                ->where('td_deleted_at', null)
                 ->where('td_divisi', $department)                
                 ->get()
                 ->getResultArray();
@@ -75,6 +77,7 @@ class TDocument extends Model
                 ->join('p_common', 'p_common.pc_fieldcd = t_document.td_divisi')
                 ->join('t_users', 't_users.tu_id = t_document.td_user_id')        
                 ->whereIn('td_category', ['Sertifikat Nasabah'])        
+                ->where('td_deleted_at', null)
                 ->select('td_id,  td_name,td_category, td_referensi, td_kelurahan, td_file_1, td_file_2, td_file_3, td_file_4, td_file_5, td_file_name_1, td_file_name_2, td_file_name_3, td_file_name_4, td_file_name_5, td_description, td_divisi, p_common.pc_descrip AS td_descrip, t_users.tu_nama AS td_user,  td_is_booked, td_created_at, ')                
                 ->get()
                 ->getResultArray();        
@@ -86,7 +89,8 @@ class TDocument extends Model
     if (in_array($department, ['0000', '0018'])) {
         $query = $this->db->table('t_document')
         ->join('p_common', 'p_common.pc_fieldcd = t_document.td_divisi')
-        ->join('t_users', 't_users.tu_id = t_document.td_user_id')        
+        ->join('t_users', 't_users.tu_id = t_document.td_user_id')      
+        ->where('td_deleted_at', null)  
         ->select('td_id, td_name, td_category, td_referensi, td_kelurahan, td_file_1, td_file_2, td_file_3, td_file_4, td_file_5, td_file_name_1, td_file_name_2, td_file_name_3, td_file_name_4, td_file_name_5, td_description, td_divisi, p_common.pc_descrip AS td_descrip, t_users.tu_nama AS td_user, td_is_booked, td_created_at');
 
     if (!empty($startDate)) {
@@ -112,6 +116,7 @@ class TDocument extends Model
         ->join('p_common', 'p_common.pc_fieldcd = t_document.td_divisi')
         ->join('t_users', 't_users.tu_id = t_document.td_user_id')
         ->where('td_divisi', $department)
+        ->where('td_deleted_at', null)
         ->select('td_id, td_name, td_category, td_referensi, td_kelurahan, td_file_1, td_file_2, td_file_3, td_file_4, td_file_5, td_file_name_1, td_file_name_2, td_file_name_3, td_file_name_4, td_file_name_5, td_description, td_divisi, p_common.pc_descrip AS td_descrip, t_users.tu_nama AS td_user, td_is_booked, td_created_at');
 
     if (!empty($startDate)) {

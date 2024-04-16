@@ -536,22 +536,27 @@ class Document extends BaseController
 
     public function delete($id)
     {
-        $document = $this->tDocument->find($id);
-        if (!$document) {
-            session()->setFlashdata('error', 'Data tidak ditemukan');
-            return redirect()->to(base_url('document/management-dokumen'));
-        }
-        // Check and delete associated files
-        for ($i = 1; $i <= 5; $i++) {
-            $fieldName = 'td_file_name_' . $i;
-            $filePath = ROOTPATH . 'public/files/' . $document[$fieldName];
-            if (!empty($document[$fieldName]) && file_exists($filePath)) {
-                unlink($filePath);
-            }
-        }
-        $this->tDocument->delete($id);
-        session()->setFlashdata('message', 'Data dan file berhasil dihapus');
+    $document = $this->tDocument->find($id);
+    if (!$document) {
+        session()->setFlashdata('error', 'Data tidak ditemukan');
         return redirect()->to(base_url('document/management-dokumen'));
+    }
+    // Check and delete associated files
+    for ($i = 1; $i <= 5; $i++) {
+        $fieldName = 'td_file_name_' . $i;
+        $filePath = ROOTPATH . 'public/files/' . $document[$fieldName];
+        if (!empty($document[$fieldName]) && file_exists($filePath)) {
+            unlink($filePath);
+        }
+    }
+    
+    $deletedDate = date('Y-m-d');
+    $this->tDocument->update($id, ['td_deleted_at' => $deletedDate]);
+    
+    // $this->tDocument->delete($id);
+
+    session()->setFlashdata('message', 'Data dan file berhasil dihapus');
+    return redirect()->to(base_url('document/management-dokumen'));
     }
 
     public function deleteFile($td_id, $file_number)
