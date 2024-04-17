@@ -23,6 +23,14 @@ class PCommonModel extends Model
             ->get()->getResultArray();
     }
 
+    public function getAllCategoryDokumen()
+    {
+        return $this->db->table('p_common')
+            ->select('pc_descrip, pc_fieldcd')
+            ->where('pc_fieldnm', 'CATEGORYDOC')
+            ->get()->getResultArray();
+    }
+
     public function getAllLevel()
     {
         return $this->db->table('p_common')

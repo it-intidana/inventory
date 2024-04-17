@@ -15,27 +15,18 @@
       <div class="card">
         <div class="card-body">
           <div class="row">
-            <div class="col-lg-6 mt-4">
-            <?php                          
-              $uniqueCategory = array_unique(array_column($document, 'td_category'));
-              ?>
+            <div class="col-lg-6 mt-4">                          
               <div class="mb-3 row">
-                <label class="col-sm-3 col-form-label text-end">Category Dokumen</label>
-                <div class="col-sm-9">
-                  <div class="input-group">
-                    <select class="form-select" id="existing-category" name="existing-category">
-                      <option>Pilih Category</option>
-                      <?php foreach ($uniqueCategory as $item): ?>
-                        <option value="<?= $item ?>">
-                          <?= $item ?>
-                        </option>
-                      <?php endforeach; ?>
-                    </select>
-                    <input type="text" class="form-control" id="new-category" name="new-category"
-                      placeholder="Category Baru">
-                  </div>
-                </div>
+              <label class="col-sm-3 col-form-label text-end">Category</label>
+              <div class="col-sm-9">
+                <select class="form-select" name="category" required>
+                  <option value="">-Pilih-</option>
+                  <?php foreach ($category as $item) { ?>
+                    <option value="<?= $item['pc_descrip'] ?>" <?= set_select('category', $item['pc_fieldcd']) ?>><?= $item['pc_descrip'] ?></option>
+                  <?php  } ?>
+                </select>
               </div>
+            </div>
               <div class="mb-3 row">
                 <label class="col-sm-3 col-form-label text-end">No Referensi Dokumen</label>
                 <div class="col-sm-9">
@@ -56,7 +47,7 @@
                   <div id="dropArea" class="drop-area">
                     <input type="file" id="fileInput" class="form-control" name="file[]" required multiple accept=".pdf,.doc,.docx,.csv,.xlsx,.xls,.ppt,.pptx">
                   </div>
-                  <p class="text-muted mt-2">*Notes : Input file bisa multiple dokumen</p>
+                  <small class="text-danger mt-2">* Notes :</small><small class="text-muted mt-2"> Input file bisa multiple dokumen</small>
                 </div>
               </div>   
               <div class="mb-3 row">

@@ -18,12 +18,17 @@
           <div class="row">
             <div class="col-lg-6 mt-4">
             <div class="mb-3 row">
-                <label class="col-sm-3 col-form-label text-end">Category Dokumen</label>
-                <div class="col-sm-9">
-                  <input class="form-control" type="text" value="<?= $room['td_category'] ?>" for="category"
-                    id="category" name="category" required>
-                </div>
+              <label class="col-sm-3 col-form-label text-end">Category</label>
+              <div class="col-sm-9">
+                <select class="form-select" name="category" required>
+                  <option value="">-Pilih-</option>
+                  <?php foreach ($category as $item) { ?>
+                    <!-- <option value="<?= $item['pc_descrip'] ?>" <?= set_select('category', $item['pc_fieldcd']) ?>><?= $item['pc_descrip'] ?></option> -->
+                    <option value="<?= $item['pc_descrip'] ?>" <?= $room['td_category'] == $item['pc_fieldcd'] ? 'selected' : '' ?>><?= $item['pc_descrip'] ?></option>
+                  <?php  } ?>
+                </select>
               </div>
+            </div>
               <div class="mb-3 row">
                 <label class="col-sm-3 col-form-label text-end">No Referensi Dokumen</label>
                 <div class="col-sm-9">

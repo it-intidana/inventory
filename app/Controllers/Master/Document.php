@@ -3,6 +3,7 @@
 namespace App\Controllers\Master;
 
 use App\Controllers\BaseController;
+use App\Models\PCommonModel;
 use App\Models\TDocument;
 use App\Models\TpeminjamDocument;
 use App\Models\TUserModel;
@@ -16,11 +17,13 @@ class Document extends BaseController
     protected $tUser;
     protected $department;
     protected $tPeminjamDocument;
+    protected $pCommon;
 
     public function __construct()
     {
         $this->tDocument = new TDocument();
         $this->tPeminjamDocument = new TpeminjamDocument();
+        $this->pCommon = new PCommonModel();
         $this->userID = session()->get('user_id');
         $this->title = "Document";
         $this->route = "document";
@@ -48,11 +51,10 @@ class Document extends BaseController
   }
 
     public function create()
-    {
-      $categories = $this->tDocument->distinct('td_category')->where('td_divisi', $this->department)->findAll();       
+    {    
       $data = [
-          'title' => $this->title,
-          'document' => $categories,
+        'title' => $this->title,        
+        'category' => $this->pCommon->getAllCategoryDokumen()
       ];
       return view('pages/master/document/create', $data);
     }
@@ -137,7 +139,7 @@ class Document extends BaseController
                 "td_file_4" => isset($fileRandomNames[3]) ? $fileRandomNames[3] : null,
                 "td_file_5" => isset($fileRandomNames[4]) ? $fileRandomNames[4] : null,
                 "td_description" => $this->request->getVar('desc'),
-                "td_category" => $this->request->getVar('new-category') ?: $this->request->getVar('existing-category'),
+                "td_category" => $this->request->getVar('category'),
                 "td_referensi" => $this->request->getVar('new-ref') ?: $this->request->getVar('existing-ref'),
                 "td_user_id" => $this->userID,
                 "td_divisi" => $department,
@@ -263,6 +265,7 @@ class Document extends BaseController
             'title' => $this->title,
             'room' => $this->tDocument->find($id),
             'document' => $this->tDocument->findAll(),
+            'category' => $this->pCommon->getAllCategoryDokumen()
         ];
         return view('pages/master/document/edit', $data);
     }
@@ -390,7 +393,7 @@ class Document extends BaseController
                 "td_category" => $this->request->getVar('category'),
                 "td_referensi" => $this->request->getVar('ref'),
                 "td_user_update" => $this->userID,
-                "td_updated_at" => date('Y-m-d'),
+                "td_updated_at" => date('Y-m-d H:i'),
             ];
             $document = $this->tDocument->update($id, $data);
             if (!$document) {
