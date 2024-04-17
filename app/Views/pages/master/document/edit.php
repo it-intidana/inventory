@@ -62,7 +62,7 @@
                     <div class="row">
                       <div class="col-lg-8 input-group">
                         <input type="file" class="form-control" id="file_<?= $item['tf_id'] ?>"
-                          name="file_<?= $item['tf_id'] ?>">
+                          name="file_<?= $item['tf_id'] ?>" accept=".pdf,.doc,.docx,.csv,.xlsx,.xls,.ppt,.pptx">
                         <a href="<?= base_url('document/viewFile/' . $room['td_id'] . '/' . $item['tf_id']) ?>"
                           class="btn btn-primary"><i class="fas fa-download"></i></a>
                         <a href="<?= base_url('document/deleteFile/' . $room['td_id'] . '/' . $item['tf_id']) ?>"

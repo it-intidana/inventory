@@ -555,6 +555,32 @@ class Document extends BaseController
     }
   }
 
+  public function allFind()
+  {
+    try {      
+      $category = $this->request->getVar('category');
+      $divisi = $this->request->getVar('divisi');      
+
+      $bookings = $this->tDocument->dokumenAll($category, $divisi, $this->department);
+
+      if (!$bookings) {
+        session()->setFlashdata('error', 'Dokumen tidak ditemukan');
+        return redirect()->back();
+      }
+
+      $data = [
+        'title' => $this->title,                
+        'rooms' => $bookings,
+        'used' => $this->tPeminjamDocument->getCurrentDipakai(),
+      ];
+      session()->setFlashdata('message', 'Berhasil dokumen telah ditemukan');
+      return view('pages/booking/document/index', $data);
+    } catch (\Exception $e) {
+      session()->setFlashdata('error', $e->getMessage());
+      return redirect()->back();
+    }
+  }
+
   public function view($fileName)
   {
     $filePath = ROOTPATH . 'public/files/' . $fileName;

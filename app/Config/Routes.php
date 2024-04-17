@@ -243,6 +243,7 @@ $routes->group('document', ['filter' => 'auth'], function ($routes) {
 	$routes->post('laporan-peminjaman', 'Booking\Document::riwayatFind');
 	$routes->get('management-dokumen', 'Booking\Document::managementDokumen');
 	$routes->post('management-dokumen', 'Booking\Document::docFind');
+	$routes->post('all', 'Booking\Document::allFind');
 	$routes->get('downloadZip/(:segment)', 'Booking\Document::downloadZip/$1');
 });
 
