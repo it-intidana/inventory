@@ -5,6 +5,7 @@ namespace App\Controllers\Master;
 use App\Controllers\BaseController;
 use App\Models\PCommonModel;
 use App\Models\TDocument;
+use App\Models\TFiles;
 use App\Models\TpeminjamDocument;
 use App\Models\TUserModel;
 
@@ -18,12 +19,14 @@ class Document extends BaseController
     protected $department;
     protected $tPeminjamDocument;
     protected $pCommon;
+    protected $tFile;
 
     public function __construct()
     {
         $this->tDocument = new TDocument();
         $this->tPeminjamDocument = new TpeminjamDocument();
         $this->pCommon = new PCommonModel();
+        $this->tFile = new TFiles();
         $this->userID = session()->get('user_id');
         $this->title = "Document";
         $this->route = "document";
@@ -38,25 +41,25 @@ class Document extends BaseController
     }
 
     public function index()
-  {    
-    $user = $this->tUser->find($this->userID);
-    if (!in_array($user['tu_department_id'], ['0000', '0018'])) {
-        throw \CodeIgniter\Exceptions\PageNotFoundException::forPageNotFound();
+    {
+        $user = $this->tUser->find($this->userID);
+        if (!in_array($user['tu_department_id'], ['0000', '0018'])) {
+            throw \CodeIgniter\Exceptions\PageNotFoundException::forPageNotFound();
+        }
+        $data = [
+            'title' => $this->title,
+            'rooms' => $this->tDocument->getAllSertifikat($this->department),
+        ];
+        return view('pages/booking/document/sertifikat/index', $data);
     }
-    $data = [
-        'title' => $this->title,      
-        'rooms' => $this->tDocument->getAllSertifikat($this->department),      
-      ];      
-    return view('pages/booking/document/sertifikat/index', $data);
-  }
 
     public function create()
-    {    
-      $data = [
-        'title' => $this->title,        
-        'category' => $this->pCommon->getAllCategoryDokumen()
-      ];
-      return view('pages/master/document/create', $data);
+    {
+        $data = [
+            'title' => $this->title,
+            'category' => $this->pCommon->getAllCategoryDokumen()
+        ];
+        return view('pages/master/document/create', $data);
     }
 
     public function createSertif()
@@ -107,13 +110,10 @@ class Document extends BaseController
             return view('pages/master/document/create', $data);
         }
         try {
+            // Upload and move files
             $files = $this->request->getFiles();
-            $department = session()->get('user_department');
             $fileNames = [];
-            if (count($files['file']) > 5) {
-                session()->setFlashdata('error', 'Maaf, Anda hanya dapat mengunggah maksimal 5 file.');
-                return redirect()->back();
-            }
+            $fileRandomNames = [];
             foreach ($files['file'] as $index => $file) {
                 if ($file->isValid() && !$file->hasMoved()) {
                     $originalName = $file->getName();
@@ -121,33 +121,35 @@ class Document extends BaseController
                     $file->move(ROOTPATH . 'public/files', $randomName);
                     $fileNames[] = $originalName;
                     $fileRandomNames[] = $randomName;
-
-                    if ($index === 4)
-                        break;
                 }
             }
-            $data = [
+
+            // Store data in TDocument
+            $department = session()->get('user_department');
+            $dataDocument = [
                 "td_name" => $this->request->getVar('name'),
-                "td_file_name_1" => isset($fileNames[0]) ? $fileNames[0] : null,
-                "td_file_name_2" => isset($fileNames[1]) ? $fileNames[1] : null,
-                "td_file_name_3" => isset($fileNames[2]) ? $fileNames[2] : null,
-                "td_file_name_4" => isset($fileNames[3]) ? $fileNames[3] : null,
-                "td_file_name_5" => isset($fileNames[4]) ? $fileNames[4] : null,
-                "td_file_1" => isset($fileRandomNames[0]) ? $fileRandomNames[0] : null,
-                "td_file_2" => isset($fileRandomNames[1]) ? $fileRandomNames[1] : null,
-                "td_file_3" => isset($fileRandomNames[2]) ? $fileRandomNames[2] : null,
-                "td_file_4" => isset($fileRandomNames[3]) ? $fileRandomNames[3] : null,
-                "td_file_5" => isset($fileRandomNames[4]) ? $fileRandomNames[4] : null,
                 "td_description" => $this->request->getVar('desc'),
                 "td_category" => $this->request->getVar('category'),
                 "td_referensi" => $this->request->getVar('new-ref') ?: $this->request->getVar('existing-ref'),
                 "td_user_id" => $this->userID,
                 "td_divisi" => $department,
             ];
-            $document = $this->tDocument->insert($data);
+            $document = $this->tDocument->insert($dataDocument);
             if (!$document) {
                 throw new \Exception('Gagal menambahkan dokumen baru.');
             }
+
+            // Store data in TFiles
+            $dataFiles = [];
+            foreach ($fileNames as $index => $fileName) {
+                $dataFiles[] = [
+                    "tf_td_id" => $document,
+                    "tf_filename" => $fileName,
+                    "tf_url" => $fileRandomNames[$index],
+                ];
+            }
+            $this->tFile->insertBatch($dataFiles);
+
             session()->setFlashdata('message', 'Berhasil menambahkan dokumen.');
             return redirect()->to(base_url('document/management-dokumen'));
         } catch (\Exception $e) {
@@ -172,7 +174,7 @@ class Document extends BaseController
                 'errors' => [
                     'required' => 'Deskripsi dokumen harus diisi.'
                 ]
-            ],            
+            ],
             'file' => [
                 'rules' => 'uploaded[file]|max_size[file,30240]|mime_in[file,application/pdf]',
                 'errors' => [
@@ -191,7 +193,7 @@ class Document extends BaseController
             session()->setFlashdata('error', 'Gagal melakukan penambahan dokumen.');
             return view('pages/master/document/createSertif', $data);
         }
-        try {            
+        try {
             $files = $this->request->getFiles();
             $department = session()->get('user_department');
             $fileNames = [];
@@ -229,11 +231,11 @@ class Document extends BaseController
                 "td_referensi" => $this->request->getVar('ref'),
                 "td_user_id" => $this->userID,
                 "td_divisi" => $department,
-            ];            
+            ];
             $document = $this->tDocument->insert($data);
             if (!$document) {
                 throw new \Exception('Gagal menambahkan dokumen baru.');
-            }            
+            }
             session()->setFlashdata('message', 'Berhasil menambahkan dokumen.');
             return redirect()->to(base_url('sertifikat'));
         } catch (\Exception $e) {
@@ -241,7 +243,7 @@ class Document extends BaseController
             session()->setFlashdata('error', 'Gagal menambahkan dokumen.');
             return redirect()->back();
         }
-    }    
+    }
 
     private function convertFileType($mimeType)
     {
@@ -261,10 +263,12 @@ class Document extends BaseController
 
     public function edit($id)
     {
+        $room = $this->tDocument->find($id);
+        $files = $this->tFile->where('tf_td_id', $id)->findAll();
         $data = [
             'title' => $this->title,
-            'room' => $this->tDocument->find($id),
-            'document' => $this->tDocument->findAll(),
+            'room' => $room,
+            'files' => $files,
             'category' => $this->pCommon->getAllCategoryDokumen()
         ];
         return view('pages/master/document/edit', $data);
@@ -321,28 +325,28 @@ class Document extends BaseController
             ],
             'file_2' => [
                 'rules' => 'max_size[file_2,10240]|mime_in[file_2,application/pdf,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/csv,application/vnd.ms-powerpoint,application/vnd.openxmlformats-officedocument.presentationml.presentation]',
-                'errors' => [                    
+                'errors' => [
                     'max_size' => 'Ukuran file 2 tidak boleh lebih dari 10MB.',
                     'mime_in' => 'Tipe file ke-2 harus PDF, Excel, Word, CSV, PowerPoint.'
                 ]
             ],
             'file_3' => [
                 'rules' => 'max_size[file_3,10240]|mime_in[file_3,application/pdf,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/csv,application/vnd.ms-powerpoint,application/vnd.openxmlformats-officedocument.presentationml.presentation]',
-                'errors' => [                    
+                'errors' => [
                     'max_size' => 'Ukuran file 3 tidak boleh lebih dari 10MB.',
                     'mime_in' => 'Tipe file ke-3 harus PDF, Excel, Word, CSV, PowerPoint.'
                 ]
             ],
             'file_4' => [
                 'rules' => 'max_size[file_4,10240]|mime_in[file_4,application/pdf,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/csv,application/vnd.ms-powerpoint,application/vnd.openxmlformats-officedocument.presentationml.presentation]',
-                'errors' => [                    
+                'errors' => [
                     'max_size' => 'Ukuran file 4 tidak boleh lebih dari 10MB.',
                     'mime_in' => 'Tipe file ke-4 harus PDF, Excel, Word, CSV, PowerPoint.'
                 ]
             ],
             'file_5' => [
                 'rules' => 'max_size[file_5,10240]|mime_in[file_5,application/pdf,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/csv,application/vnd.ms-powerpoint,application/vnd.openxmlformats-officedocument.presentationml.presentation]',
-                'errors' => [                    
+                'errors' => [
                     'max_size' => 'Ukuran file 5 tidak boleh lebih dari 10MB.',
                     'mime_in' => 'Tipe file ke-5 harus PDF, Excel, Word, CSV, PowerPoint.'
                 ]
@@ -369,7 +373,7 @@ class Document extends BaseController
             $originalName2 = $file2->getName();
             $originalName3 = $file3->getName();
             $originalName4 = $file4->getName();
-            $originalName5 = $file5->getName();            
+            $originalName5 = $file5->getName();
 
             $file1Name = $this->moveAndUpdateFile($file1, 'td_file_1', $id);
             $file2Name = $this->moveAndUpdateFile($file2, 'td_file_2', $id);
@@ -399,7 +403,7 @@ class Document extends BaseController
             if (!$document) {
                 throw new \Exception('Gagal mengupdate dokumen.');
             }
-            session()->setFlashdata('message', 'Berhasil mengupdate dokumen.');            
+            session()->setFlashdata('message', 'Berhasil mengupdate dokumen.');
             return redirect()->to(base_url('document/edit/' . $id));
         } catch (\Exception $e) {
             log_message('error', $e->getMessage());
@@ -446,28 +450,28 @@ class Document extends BaseController
             ],
             'file_2' => [
                 'rules' => 'max_size[file_2,30240]|mime_in[file_2,application/pdf]',
-                'errors' => [                    
+                'errors' => [
                     'max_size' => 'Ukuran file ke-2 tidak boleh lebih dari 30MB.',
                     'mime_in' => 'Tipe file harus PDF.'
                 ]
             ],
             'file_3' => [
                 'rules' => 'max_size[file_3,30240]|mime_in[file_3,application/pdf]',
-                'errors' => [                    
+                'errors' => [
                     'max_size' => 'Ukuran file ke-3 tidak boleh lebih dari 30MB.',
                     'mime_in' => 'Tipe file harus PDF.'
                 ]
             ],
             'file_4' => [
                 'rules' => 'max_size[file_4,30240]|mime_in[file_4,application/pdf]',
-                'errors' => [                    
+                'errors' => [
                     'max_size' => 'Ukuran file ke-4 tidak boleh lebih dari 30MB.',
                     'mime_in' => 'Tipe file harus PDF.'
                 ]
             ],
             'file_5' => [
                 'rules' => 'max_size[file_5,30240]|mime_in[file_5,application/pdf]',
-                'errors' => [                    
+                'errors' => [
                     'max_size' => 'Ukuran file ke-5 tidak boleh lebih dari 30MB.',
                     'mime_in' => 'Tipe file harus PDF.'
                 ]
@@ -494,7 +498,7 @@ class Document extends BaseController
             $originalName2 = $file2->getName();
             $originalName3 = $file3->getName();
             $originalName4 = $file4->getName();
-            $originalName5 = $file5->getName();            
+            $originalName5 = $file5->getName();
 
             $file1Name = $this->moveAndUpdateFile($file1, 'td_file_1', $id);
             $file2Name = $this->moveAndUpdateFile($file2, 'td_file_2', $id);
@@ -525,7 +529,7 @@ class Document extends BaseController
             if (!$document) {
                 throw new \Exception('Gagal mengupdate dokumen.');
             }
-            session()->setFlashdata('message', 'Berhasil mengupdate dokumen.');            
+            session()->setFlashdata('message', 'Berhasil mengupdate dokumen.');
             return redirect()->to(base_url('sertifikat/edit/' . $id));
         } catch (\Exception $e) {
             log_message('error', $e->getMessage());
@@ -549,27 +553,27 @@ class Document extends BaseController
 
     public function delete($id)
     {
-    $document = $this->tDocument->find($id);
-    if (!$document) {
-        session()->setFlashdata('error', 'Data tidak ditemukan');
-        return redirect()->to(base_url('document/management-dokumen'));
-    }
-    // Check and delete associated files
-    for ($i = 1; $i <= 5; $i++) {
-        $fieldName = 'td_file_name_' . $i;
-        $filePath = ROOTPATH . 'public/files/' . $document[$fieldName];
-        if (!empty($document[$fieldName]) && file_exists($filePath)) {
-            unlink($filePath);
+        $document = $this->tDocument->find($id);
+        if (!$document) {
+            session()->setFlashdata('error', 'Data tidak ditemukan');
+            return redirect()->to(base_url('document/management-dokumen'));
         }
-    }
-    
-    $deletedDate = date('Y-m-d');
-    $this->tDocument->update($id, ['td_deleted_at' => $deletedDate]);
-    
-    // $this->tDocument->delete($id);
+        // Check and delete associated files
+        for ($i = 1; $i <= 5; $i++) {
+            $fieldName = 'td_file_name_' . $i;
+            $filePath = ROOTPATH . 'public/files/' . $document[$fieldName];
+            if (!empty($document[$fieldName]) && file_exists($filePath)) {
+                unlink($filePath);
+            }
+        }
 
-    session()->setFlashdata('message', 'Data dan file berhasil dihapus');
-    return redirect()->to(base_url('document/management-dokumen'));
+        $deletedDate = date('Y-m-d');
+        $this->tDocument->update($id, ['td_deleted_at' => $deletedDate]);
+
+        // $this->tDocument->delete($id);
+
+        session()->setFlashdata('message', 'Data dan file berhasil dihapus');
+        return redirect()->to(base_url('document/management-dokumen'));
     }
 
     public function deleteFile($td_id, $file_number)
@@ -578,44 +582,43 @@ class Document extends BaseController
         if (!$document) {
             return redirect()->back()->with('error', 'Dokumen tidak ditemukan.');
         }
-        $fileField = 'td_file_' . $file_number;
-        $filePath = ROOTPATH . 'public/files/' . $document[$fileField];
+        $file = $this->tFile->where('tf_td_id', $td_id)->where('tf_id', $file_number)->first();
+        if (!$file) {
+            return redirect()->back()->with('error', 'File tidak ditemukan.');
+        }
+        $filePath = ROOTPATH . 'public/files/' . $file['tf_url'];
         if (unlink($filePath)) {
-            $this->tDocument->set($fileField, null)->set('td_file_name_' . $file_number, null)->where('td_id', $td_id)->update();
-            session()->setFlashdata('message', 'Data dan file berhasil dihapus');
+            $this->tFile->delete($file['tf_id']);
+            session()->setFlashdata('message', 'File berhasil dihapus');
             return redirect()->back()->with('success', 'File berhasil dihapus.');
         } else {
-            session()->setFlashdata('error', 'Gagal melakukan update dokumen.');
+            session()->setFlashdata('error', 'Gagal menghapus file.');
             return redirect()->back()->with('error', 'Gagal menghapus file.');
         }
     }
 
     public function viewFile($td_id, $file_number)
-{
-    $document = $this->tDocument->find($td_id);
-    if (!$document) {
-        return redirect()->back()->with('error', 'Dokumen tidak ditemukan.');
-    }
-
-    $fileField = 'td_file_' . $file_number;
-    $fileNameField = 'td_file_name_' . $file_number;
-    
-    if ($document[$fileField]) {
-        $filePath = ROOTPATH . 'public/files/' . $document[$fileField];
-
+    {
+        $document = $this->tDocument->find($td_id);
+        if (!$document) {
+            return redirect()->back()->with('error', 'Dokumen tidak ditemukan.');
+        }
+        // Ambil informasi file terkait dari model TFiles berdasarkan tf_td_id dan nomor file
+        $fileField = 'tf_url';
+        $fileNameField = 'tf_filename';
+        $file = $this->tFile->where('tf_td_id', $td_id)->where('tf_id', $file_number)->first();
+        if (!$file) {
+            return redirect()->back()->with('error', 'File tidak ditemukan.');
+        }
+        $filePath = ROOTPATH . 'public/files/' . $file[$fileField];
         if (!is_readable($filePath)) {
             return redirect()->back()->with('error', 'File tidak dapat diakses.');
         }
-
         header('Content-Type: ' . mime_content_type($filePath));
-        header('Content-Disposition: inline; filename="' . $document[$fileNameField] . '"');
+        header('Content-Disposition: inline; filename="' . $file[$fileNameField] . '"');
         header('Content-Length: ' . filesize($filePath));
         readfile($filePath);
-        exit(); // Prevent further code execution
-    } else {
-        return redirect()->back()->with('error', 'File tidak ditemukan.');
+        exit();
     }
-}
-
 
 }

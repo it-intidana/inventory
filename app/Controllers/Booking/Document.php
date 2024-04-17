@@ -4,6 +4,7 @@ namespace App\Controllers\Booking;
 
 use App\Controllers\BaseController;
 use App\Models\PCommonModel;
+use App\Models\TFiles;
 use App\Models\TLogPeminjamDocument;
 use App\Models\tDocument;
 use App\Models\TpeminjamDocument;
@@ -19,6 +20,7 @@ class Document extends BaseController
   protected $tDocument;
   protected $tPeminjamDocument;
   protected $tLogPeminjamDocument;
+  protected $tFile;
 
   public function __construct()
   {
@@ -26,6 +28,7 @@ class Document extends BaseController
     $this->tDocument = new TDocument();
     $this->tPeminjamDocument = new TpeminjamDocument();
     $this->tLogPeminjamDocument = new TLogPeminjamDocument();
+    $this->tFile = new TFiles();
     $this->tUser = new TUserModel();
     $this->userID = session()->get('user_id');
     $this->title = "Dokumen";
@@ -571,4 +574,36 @@ class Document extends BaseController
       throw \CodeIgniter\Exceptions\PageNotFoundException::forPageNotFound();
     }
   }
+
+  public function downloadZip($tdId)
+{
+    $files = $this->tFile->where('tf_td_id', $tdId)->findAll();
+
+    if (empty($files)) {
+        return redirect()->back()->with('error', 'No files available for download.');
+    }
+
+    $zip = new \ZipArchive();
+    $zipFileName = 'Download_Files_' . $tdId . '.zip';
+    $zipPath = ROOTPATH . 'public/files/' . $zipFileName;
+
+    if ($zip->open($zipPath, \ZipArchive::CREATE | \ZipArchive::OVERWRITE) === TRUE) {
+        foreach ($files as $file) {
+            $zip->addFile(ROOTPATH . 'public/files/' . $file['tf_url'], $file['tf_filename']);
+        }
+        $zip->close();
+
+        return $this->response->download($zipPath, null);
+    } else {
+        return redirect()->back()->with('error', 'Failed to create ZIP file.');
+    }
+}
+
+public function getDocumentsByTdId($tdId)
+{
+    $documents = $this->tFile->where('tf_td_id', $tdId)->findAll();
+    return $this->response->setJSON($documents);
+}
+
+
 }

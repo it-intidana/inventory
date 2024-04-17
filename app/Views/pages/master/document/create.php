@@ -49,7 +49,7 @@
                   </div>
                   <small class="text-danger mt-2">* Notes :</small><small class="text-muted mt-2"> Input file bisa multiple dokumen</small>
                 </div>
-              </div>   
+              </div>
               <div class="mb-3 row">
                 <label class="col-sm-3 col-form-label text-end">Deskripsi Dokumen</label>
                 <div class="col-sm-9">

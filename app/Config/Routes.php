@@ -221,6 +221,7 @@ $routes->group('sertifikat', ['filter' => 'auth'], function ($routes) {
 	$routes->get('viewFile/(:num)/(:num)', 'Master\Document::viewFile/$1/$2');
 });
 
+$routes->get('get-documents/(:num)', 'Booking\Document::getDocumentsByTdId/$1');
 $routes->get('public/files/(:segment)', 'Booking\Document::view/$1');
 
 $routes->get('document/all', 'Booking\Document::index', ['filter' => 'auth']);
@@ -242,6 +243,7 @@ $routes->group('document', ['filter' => 'auth'], function ($routes) {
 	$routes->post('laporan-peminjaman', 'Booking\Document::riwayatFind');
 	$routes->get('management-dokumen', 'Booking\Document::managementDokumen');
 	$routes->post('management-dokumen', 'Booking\Document::docFind');
+	$routes->get('downloadZip/(:segment)', 'Booking\Document::downloadZip/$1');
 });
 
 $routes->get('room/meeting', 'Booking\MeetingRoom::index', ['filter' => 'auth']);
