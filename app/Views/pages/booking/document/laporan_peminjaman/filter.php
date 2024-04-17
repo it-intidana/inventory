@@ -24,7 +24,7 @@
                 </div>
               </div>
               <div class="mb-3 row">
-                <label for="divisi" class="col-sm-3 col-form-label text-end">divisi</label>
+                <label for="divisi" class="col-sm-3 col-form-label text-end">Divisi</label>
                 <div class="col-sm-9">
                   <select class="form-select" name="divisi" id="divisi">
                     <option selected disabled>Pilih</option>

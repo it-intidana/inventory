@@ -44,7 +44,7 @@
               </div>
               <?php if (session()->get('user_department') == '0000' || session()->get('user_department') == '0018') { ?>
               <div class="mb-3 row">
-                <label for="divisi" class="col-sm-3 col-form-label text-end">divisi</label>
+                <label for="divisi" class="col-sm-3 col-form-label text-end">Divisi</label>
                 <div class="col-sm-9">
                   <select class="form-select" name="divisi" id="divisi">
                     <option selected disabled>Pilih</option>
