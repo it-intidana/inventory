@@ -46,56 +46,7 @@ class TDocumentTable extends Migration
             'td_user_update' => [
                 'type' => 'INT',
                 'constraint' => 11,
-            ],
-            'td_file_name_1' => [
-                'type' => 'varchar',
-                'constraint' => 255,
-            ],
-            'td_file_1' => [
-                'type' => 'varchar',
-                'constraint' => 255,
-                'null' => true,
-            ],
-            'td_file_name_2' => [
-                'type' => 'varchar',
-                'constraint' => 255,
-                'null' => true,
-            ],
-            'td_file_2' => [
-                'type' => 'varchar',
-                'constraint' => 255,
-                'null' => true,
-            ],
-            'td_file_name_3' => [
-                'type' => 'varchar',
-                'constraint' => 255,
-                'null' => true,
-            ],
-            'td_file_3' => [
-                'type' => 'varchar',
-                'constraint' => 255,
-                'null' => true,
-            ],
-            'td_file_name_4' => [
-                'type' => 'varchar',
-                'constraint' => 255,
-                'null' => true,
-            ],
-            'td_file_4' => [
-                'type' => 'varchar',
-                'constraint' => 255,
-                'null' => true,
-            ],
-            'td_file_name_5' => [
-                'type' => 'varchar',
-                'constraint' => 255,
-                'null' => true,
-            ],
-            'td_file_5' => [
-                'type' => 'varchar',
-                'constraint' => 255,
-                'null' => true,
-            ],
+            ],            
             'td_is_booked' => [
                 'type' => 'INT',
                 'constraint' => 2,
