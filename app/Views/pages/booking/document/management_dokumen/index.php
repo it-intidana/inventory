@@ -22,7 +22,7 @@
           <table class="table" id="list_booking">
             <thead class="thead-light">
               <tr>
-                <th>No</th>                
+                <th>No</th>
                 <th>Nama Dokumen</th>
                 <th>Category Dokumen</th>
                 <th>Deskripsi Dokumen</th>
@@ -41,7 +41,7 @@
                 <tr>
                   <td>
                     <?= $no++; ?>
-                  </td>                  
+                  </td>
                   <td>
                     <?= $item['td_name']; ?>
                   </td>
@@ -61,38 +61,13 @@
                     <?= $item['td_user'] . ' - ' . $item['td_created_at']; ?>
                   </td>
                   <td>
-                    <?= $item['td_user_update'] !== null ? $item['td_user_update'] : '-'; ?> - <?= $item['td_updated_at']; ?>
+                    <?= $item['td_user_update'] !== null ? $item['td_user_update'] : '-'; ?> -
+                    <?= $item['td_updated_at']; ?>
                   </td>
                   <td class="btn btn-soft-primary">
                     <?php
-                    $filePaths = [];
-                    $zipFileName = 'Download Files';
                     $tdId = $item['td_id'];
-                    for ($i = 1; $i <= 5; $i++) {
-                      $fileField = 'td_file_' . $i;
-                      if (!empty($item[$fileField])) {
-                        $filePaths[] = ROOTPATH . 'public/files/' . $item[$fileField];
-                      }
-                    }
-                    if (count($filePaths) > 1) {
-                      $zip = new ZipArchive();
-                      $zipPath = ROOTPATH . 'public/files/' . $zipFileName . '_' . $tdId . '.zip';
-
-                      if ($zip->open($zipPath, ZipArchive::CREATE | ZipArchive::OVERWRITE) === TRUE) {
-                        foreach ($filePaths as $filePath) {
-                          $zip->addFile($filePath, basename($filePath));
-                        }
-                        $zip->close();
-                        echo '<a class="dropdown-item" href="' . base_url('public/files/' . $zipFileName . '_' . $tdId . '.zip') . '" target="_blank">Download Files</a>';
-                      } else {
-                        echo 'Failed to create ZIP file.';
-                      }
-                    } elseif (count($filePaths) === 1) {
-                      $fileName = 'Download File';
-                      echo '<a class="dropdown-item" href="' . base_url('public/files/' . basename($filePaths[0])) . '" target="_blank">' . $fileName . '</a>';
-                    } else {
-                      echo 'No files available for download.';
-                    }
+                    echo '<a class="dropdown-item" href="' . base_url('document/downloadZip/' . $tdId) . '">Download Files</a>';
                     ?>
                   </td>
 
