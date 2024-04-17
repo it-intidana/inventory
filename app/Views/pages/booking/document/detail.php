@@ -27,13 +27,7 @@
               <h6><b>Kelurahan Sertifikat Dokumen :</b> <?= $room['td_kelurahan'] ?></h6>
               <?php endif ?>
               <h6><b>Dokumen dari Divisi :</b> <?= $doc['td_descrip'] ?></h6>
-              <h6><b>Dibuat oleh :</b> <?= $doc['td_user'] ?></h6>       
-              <?php if (!empty($doc['td_user_update'])): ?> 
-              <h6><b>Dokumen diupdate oleh :</b> <?= $doc['td_user_update'] ?></h6>
-              <?php endif ?>
-              <?php if (!empty($doc['td_updated_at'])): ?> 
-              <h6><b>Tanggal dokumen diupdate :</b> <?= $doc['td_updated_at'] ?></h6>
-              <?php endif ?>
+              <h6><b>Dibuat oleh :</b> <?= $doc['td_user'] ?></h6>                     
             </div>
           </div>
         </div>
@@ -89,13 +83,7 @@
               <h6><b>Kelurahan Sertifikat Dokumen :</b> <?= $room['td_kelurahan'] ?></h6>
               <?php endif ?>
               <h6><b>Dokumen dari Divisi :</b> <?= $doc['td_descrip'] ?></h6>
-              <h6><b>Dibuat oleh :</b> <?= $doc['td_user'] ?></h6>       
-              <?php if (!empty($doc['td_user_update'])): ?> 
-              <h6><b>Dokumen diupdate oleh :</b> <?= $doc['td_user_update'] ?></h6>
-              <?php endif ?>
-              <?php if (!empty($doc['td_updated_at'])): ?> 
-              <h6><b>Tanggal dokumen diupdate :</b> <?= $doc['td_updated_at'] ?></h6>
-              <?php endif ?>
+              <h6><b>Dibuat oleh :</b> <?= $doc['td_user'] ?></h6>                     
             </div>
           </div>
         </div>
@@ -157,8 +145,8 @@
           <?= csrf_field() ?>
           <div class="row">
             <div class="col-md-6 mb-3">
-              <label class="form-label">Dari</label>
-              <input class="form-control" value="<?= $peminjam['tpd_start_date'] ?>" name="start_date" type="datetime-local" id="start_date" required>
+              <label class="form-label">Tanggal Request Dokumen</label>
+              <input class="form-control" value="<?= $peminjam['tpd_start_date'] ?>" min="<?= date('Y-m-d') ?>" name="start_date" type="date" id="start_date" required>
             </div>
             <div class="col-md-6 mb-3">
               <label class="form-label">Nama Peminjam</label>

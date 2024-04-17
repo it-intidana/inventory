@@ -57,7 +57,7 @@
                     <?= $item['pc_descrip']; ?>
                   </td>
                   <td>
-                    <?= date('d/m/Y H:i', strtotime($item['tpd_start_date'])) ?>
+                    <?= date('d/m/Y', strtotime($item['tpd_start_date'])) ?>
                   </td>
                   <td>
                     <?php

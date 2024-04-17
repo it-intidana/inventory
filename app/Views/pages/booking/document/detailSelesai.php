@@ -26,13 +26,7 @@
               <h6><b>Kelurahan Sertifikat Dokumen :</b> <?= $room['td_kelurahan'] ?></h6>
               <?php endif ?>
               <h6><b>Dokument dari Divisi :</b> <?= $doc['td_descrip'] ?></h6>
-              <h6><b>Dibuat oleh :</b> <?= $doc['td_user'] ?></h6>    
-              <?php if (!empty($doc['td_user_update'])): ?> 
-              <h6><b>Dokumen diupdate oleh :</b> <?= $doc['td_user_update'] ?></h6>
-              <?php endif ?>
-              <?php if (!empty($doc['td_updated_at'])): ?> 
-              <h6><b>Tanggal dokumen diupdate :</b> <?= $doc['td_updated_at'] ?></h6>
-              <?php endif ?>   
+              <h6><b>Dibuat oleh :</b> <?= $doc['td_user'] ?></h6>                  
             </div>
           </div>
         </div>
@@ -84,17 +78,17 @@
           <div class="row">
             <div class="col-md-6 mb-3">
               <label class="form-label">Tanggal Request</label>
-              <input class="form-control" value="<?= $peminjam['tpd_start_date'] ?>" name="start_date" type="datetime-local" id="start_date" required>
+              <input class="form-control" value="<?= $peminjam['tpd_start_date'] ?>" name="start_date" type="date" id="start_date" required>
             </div>
             <div class="col-md-6 mb-3">
               <label class="form-label">Tanggal Selesai</label>
-              <input class="form-control" name="end_date" type="datetime-local" value="<?= $peminjam['tpd_actual_end'] ?>" id="end_date" required>
+              <input class="form-control" name="end_date" type="date" value="<?= $peminjam['tpd_actual_end'] ?>" id="end_date" required>
             </div>
             <div class="col-md-6 mb-3">
               <label class="form-label">Nama Peminjam</label>
               <input class="form-control" type="text" name="nama_peminjam" value="<?= $peminjam['tpd_nama'] ?>" required>
             </div>
-            <div class="col-md-6 mb-3">
+            <!-- <div class="col-md-6 mb-3">
               <label class="form-label">Divisi</label>
               <select class="form-select" name="divisi" required>
                 <option value="">-Pilih-</option>
@@ -102,7 +96,7 @@
                   <option value="<?= $item['pc_fieldcd'] ?>" <?= $peminjam['tpd_divisi'] == $item['pc_fieldcd'] ? 'selected' : '' ?>><?= $item['pc_descrip'] ?></option>
                 <?php  } ?>
               </select>
-            </div>
+            </div> -->
             <div class="col-md-6 mb-3">
               <label class="form-label">Jabatan</label>
               <input class="form-control" type="text" name="posisi" value="<?= $peminjam['tpd_posisi'] ?>" required>

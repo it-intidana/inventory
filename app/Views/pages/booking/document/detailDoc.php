@@ -26,13 +26,7 @@
               <h6><b>Kelurahan Sertifikat Dokumen :</b> <?= $room['td_kelurahan'] ?></h6>
               <?php endif ?>
               <h6><b>Dokumen dari Divisi :</b> <?= $room['td_descrip'] ?></h6>
-              <h6><b>Dibuat oleh :</b> <?= $room['td_user'] ?></h6>       
-              <?php if (!empty($room['td_user_update'])): ?> 
-              <h6><b>Dokumen diupdate oleh :</b> <?= $room['td_user_update'] ?></h6>
-              <?php endif ?>
-              <?php if (!empty($room['td_updated_at'])): ?> 
-              <h6><b>Tanggal dokumen diupdate :</b> <?= $room['td_updated_at'] ?></h6>
-              <?php endif ?>
+              <h6><b>Dibuat oleh :</b> <?= $room['td_user'] ?></h6>                     
             </div>
           </div>
         </div>
@@ -96,10 +90,10 @@
                 <tr>
                   <td><?= $no++; ?></td>
                   <td><?= $item['tpd_nama']; ?></td>
-                  <td><?= date('d/m/Y H:i', strtotime($item['tpd_start_date'])) ?></td>
+                  <td><?= date('d/m/Y', strtotime($item['tpd_start_date'])) ?></td>
                   <td><?= $item['pc_descrip']; ?></td>
                   <td><?= $item['tpd_keperluan']; ?></td>
-                  <td><?= !empty($item['tpd_actual_end']) ? date('d/m/Y H:i', strtotime($item['tpd_actual_end'])) : '-' ?></td>
+                  <td><?= !empty($item['tpd_actual_end']) ? date('d/m/Y', strtotime($item['tpd_actual_end'])) : '-' ?></td>
                   <td>
                     <?php
                     $status = $item['tpd_status'];

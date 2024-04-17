@@ -22,14 +22,14 @@
           <table class="table" id="list_booking">
             <thead class="thead-light">
               <tr>
-                <th>No</th>
-                <th>User Entry</th>
-                <th>User Update</th>
+                <th>No</th>                
                 <th>Nama Dokumen</th>
                 <th>Category Dokumen</th>
                 <th>Deskripsi Dokumen</th>
                 <th>No Dokumen</th>
                 <th>Dari Divisi</th>
+                <th>User Entry</th>
+                <th>User Update</th>
                 <th>Lihat Dokumen</th>
                 <th>Aksi</th>
               </tr>
@@ -41,13 +41,7 @@
                 <tr>
                   <td>
                     <?= $no++; ?>
-                  </td>
-                  <td>
-                    <?= $item['td_user'] . ' - ' . $item['td_created_at']; ?>
-                  </td>
-                  <td>
-                    <?= $item['td_user_update'] !== null ? $item['td_user_update'] : '-'; ?> - <?= $item['td_updated_at']; ?>
-                  </td>
+                  </td>                  
                   <td>
                     <?= $item['td_name']; ?>
                   </td>
@@ -62,6 +56,12 @@
                   </td>
                   <td>
                     <?= $item['td_descrip']; ?>
+                  </td>
+                  <td>
+                    <?= $item['td_user'] . ' - ' . $item['td_created_at']; ?>
+                  </td>
+                  <td>
+                    <?= $item['td_user_update'] !== null ? $item['td_user_update'] : '-'; ?> - <?= $item['td_updated_at']; ?>
                   </td>
                   <td class="btn btn-soft-primary">
                     <?php

@@ -26,13 +26,8 @@
               <h6><b>Kelurahan Sertifikat Dokumen :</b> <?= $room['td_kelurahan'] ?></h6>
               <?php endif ?>
               <h6><b>Dokumen dari Divisi :</b> <?= $room['td_descrip'] ?></h6>
-              <h6><b>Dibuat oleh :</b> <?= $room['td_user'] ?></h6>
-              <?php if (!empty($room['td_user_update'])): ?> 
-              <h6><b>Dokumen diupdate oleh :</b> <?= $room['td_user_update'] ?></h6>
-              <?php endif ?>
-              <?php if (!empty($room['td_updated_at'])): ?> 
-              <h6><b>Tanggal dokumen diupdate :</b> <?= $room['td_updated_at'] ?></h6>
-              <?php endif ?>
+              <h6><b>Dibuat oleh :</b> <?= $room['td_user'] ?></h6>                            
+              <h6><b>Detail dokumen : </b><a class="text-warning" href="">Lihat</a></h6>
             </div>
           </div>
         </div>
@@ -84,7 +79,7 @@
           <div class="row">
             <div class="col-md-6 mb-3">
               <label class="form-label">Tanggal Request Dokumen</label>
-              <input class="form-control" name="start_date" type="datetime-local" id="start_date" value="<?= date('Y-m-d H:i') ?>" min="<?= date('Y-m-d H:i') ?>" required>
+              <input class="form-control" name="start_date" type="date" id="start_date" value="<?= date('Y-m-d') ?>" min="<?= date('Y-m-d') ?>" required>
             </div>
             <div class="col-md-6 mb-3">
               <label class="form-label">Nama Peminjam</label>
@@ -130,7 +125,7 @@
               foreach ($peminjams as $item) { ?>
                 <tr>
                   <td><?= $no++; ?></td>
-                  <td><?= date('d/m/Y H:i', strtotime($item['tpd_start_date'])) ?></td>
+                  <td><?= date('d/m/Y', strtotime($item['tpd_start_date'])) ?></td>
                   <td><?= $item['tpd_nama']; ?></td>
                   <td>
                     <?php
