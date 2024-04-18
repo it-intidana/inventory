@@ -58,11 +58,9 @@
                 <div class="mb-3 row">                  
                   <label class="col-sm-3 col-form-label text-end">Dokumen <?= $fileNumber ?></label>
                   <div class="col-sm-9">
-                    <input type="text" class="form-control" value="<?= $item['tf_filename'] ?>" readonly>
                     <div class="row">
                       <div class="col-lg-8 input-group">
-                        <input type="file" class="form-control" id="file_<?= $item['tf_id'] ?>"
-                          name="file_<?= $item['tf_id'] ?>" accept=".pdf,.doc,.docx,.csv,.xlsx,.xls,.ppt,.pptx">
+                      <input type="text" class="form-control" value="<?= $item['tf_filename'] ?>" readonly>
                         <a href="<?= base_url('document/viewFile/' . $room['td_id'] . '/' . $item['tf_id']) ?>"
                           class="btn btn-primary"><i class="fas fa-download"></i></a>
                         <a href="<?= base_url('document/deleteFile/' . $room['td_id'] . '/' . $item['tf_id']) ?>"
@@ -75,6 +73,17 @@
                 $fileNumber++;
               endforeach;
               ?>
+              <div class="mb-3 row">                  
+                  <label class="col-sm-3 col-form-label text-end">Tambah Dokumen Baru</label>
+                  <div class="col-sm-9">                    
+                    <div class="row">
+                      <div class="col-lg-8 input-group">                        
+                      <input type="file" class="form-control" id="file_<?= $item['tf_id'] ?>"
+                            name="file_<?= $item['tf_id'] ?>" accept=".pdf,.doc,.docx,.csv,.xlsx,.xls,.ppt,.pptx">
+                      </div>
+                    </div>
+                  </div>
+                </div>              
             </div>
           </div>
           <div class="col-sm-12 text-end">
