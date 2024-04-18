@@ -339,7 +339,7 @@ class Document extends BaseController
                 "td_description" => $this->request->getVar('desc'),
                 "td_category" => $this->request->getVar('category'),
                 "td_referensi" => $this->request->getVar('ref'),
-                "td_uer_update" => $this->userID,
+                "td_user_update" => $this->userID,
                 "td_divisi" => $department,
                 "td_updated_at" => date('Y-m-d H:i:s'),
             ];
