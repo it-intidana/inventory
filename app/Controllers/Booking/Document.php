@@ -64,7 +64,13 @@ class Document extends BaseController
       'start_date' => [
         'rules' => 'required',
         'errors' => [
-          'required' => 'Tanggal harus diisi.'
+          'required' => 'Tanggal request harus diisi.'
+        ]
+      ],
+      'end_date' => [
+        'rules' => 'required',
+        'errors' => [
+          'required' => 'Tanggal selesai harus diisi.'
         ]
       ],
       'nama' => [
@@ -88,6 +94,7 @@ class Document extends BaseController
     ]);
 
     $start_date = date("Y-m-d ", strtotime(str_replace('/', '-', $this->request->getVar('start_date'))));
+    $end_date = date("Y-m-d ", strtotime(str_replace('/', '-', $this->request->getVar('end_date'))));
 
     $room = $this->tDocument->find($id);
 
@@ -113,6 +120,7 @@ class Document extends BaseController
       $data = [
         "td_id" => $room['td_id'],
         "tpd_start_date" => $start_date,
+        "tpd_end_date" => $end_date,
         'tpd_nama' => $this->request->getVar('nama'),
         'tpd_divisi' => $this->department,
         "tpd_posisi" => $this->request->getVar('posisi'),
@@ -225,7 +233,13 @@ class Document extends BaseController
       'start_date' => [
         'rules' => 'required',
         'errors' => [
-          'required' => 'Dari Tanggal harus diisi.'
+          'required' => 'Tanggal Request harus diisi.'
+        ]
+      ],
+      'end_date' => [
+        'rules' => 'required',
+        'errors' => [
+          'required' => 'Tanggal selesai harus diisi.'
         ]
       ],
       'nama_peminjam' => [
@@ -272,6 +286,7 @@ class Document extends BaseController
         $end_date = date("Y-m-d ", strtotime(str_replace('/', '-', $this->request->getVar('end_date'))));
         $data = [
           "tpd_start_date" => $start_date,
+          "tpd_end_date" => $end_date,
           'tpd_nama' => $this->request->getVar('nama_peminjam'),
           "tpd_posisi" => $this->request->getVar('posisi'),
           "tpd_keperluan" => $this->request->getVar('keperluan'),

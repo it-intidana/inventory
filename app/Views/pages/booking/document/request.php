@@ -55,6 +55,10 @@
               <input class="form-control" name="start_date" type="date" id="start_date" value="<?= date('Y-m-d') ?>" min="<?= date('Y-m-d') ?>" required>
             </div>
             <div class="col-md-6 mb-3">
+              <label class="form-label">Tanggal Selesai Dokumen</label>
+              <input class="form-control" name="end_date" type="date" id="end_date" value="<?= date('Y-m-d') ?>" min="<?= date('Y-m-d') ?>" required>
+            </div>
+            <div class="col-md-6 mb-3">
               <label class="form-label">Nama Peminjam</label>
               <input class="form-control" type="text" name="nama" value="<?= session()->get('user_name') ?>" required>
             </div>            
@@ -62,7 +66,7 @@
               <label class="form-label">Jabatan</label>
               <input class="form-control" type="text" name="posisi" required>
             </div>
-            <div class="col-md-6 mb-3">
+            <div class="col-md-12 mb-3">
               <label class="form-label">Keperluan</label>
               <textarea class="form-control" type="text" name="keperluan" rows="3" required></textarea>
             </div>

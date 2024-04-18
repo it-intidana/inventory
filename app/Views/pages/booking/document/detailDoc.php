@@ -49,9 +49,9 @@
               <tr>
                 <th>No</th>
                 <th>Nama Peminjam</th>
-                <th>Tanggal Request</th>
                 <th>Dari Divisi</th>
                 <th>Keperluan</th>
+                <th>Tanggal Request</th>
                 <th>Tanggal Selesai</th>
                 <th>Status</th>
               </tr>
@@ -63,9 +63,9 @@
                 <tr>
                   <td><?= $no++; ?></td>
                   <td><?= $item['tpd_nama']; ?></td>
-                  <td><?= date('d/m/Y', strtotime($item['tpd_start_date'])) ?></td>
                   <td><?= $item['pc_descrip']; ?></td>
                   <td><?= $item['tpd_keperluan']; ?></td>
+                  <td><?= date('d/m/Y', strtotime($item['tpd_start_date'])) ?></td>
                   <td><?= !empty($item['tpd_actual_end']) ? date('d/m/Y', strtotime($item['tpd_actual_end'])) : '-' ?></td>
                   <td>
                     <?php

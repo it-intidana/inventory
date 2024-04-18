@@ -26,6 +26,7 @@
                 <th>No Referensi Dokumen</th>
                 <th>Dari Divisi</th>
                 <th>Tanggal Request</th>
+                <th>Tanggal Selesai</th>
                 <th>Status</th>
                 <th>Aksi</th>
               </tr>
@@ -58,6 +59,9 @@
                   </td>
                   <td>
                     <?= date('d/m/Y', strtotime($item['tpd_start_date'])) ?>
+                  </td>
+                  <td>
+                    <?= date('d/m/Y', strtotime($item['tpd_end_date'])) ?>
                   </td>
                   <td>
                     <?php

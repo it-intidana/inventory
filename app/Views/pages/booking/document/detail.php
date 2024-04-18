@@ -137,6 +137,11 @@
                 name="start_date" type="date" id="start_date" required>
             </div>
             <div class="col-md-6 mb-3">
+              <label class="form-label">Tanggal Selesai Dokumen</label>
+              <input class="form-control" value="<?= $peminjam['tpd_end_date'] ?>" min="<?= date('Y-m-d') ?>"
+                name="end_date" type="date" id="end_date" required>
+            </div>
+            <div class="col-md-6 mb-3">
               <label class="form-label">Nama Peminjam</label>
               <input class="form-control" type="text" name="nama_peminjam" value="<?= $peminjam['tpd_nama'] ?>"
                 required>
@@ -145,7 +150,7 @@
               <label class="form-label">Jabatan</label>
               <input class="form-control" type="text" name="posisi" value="<?= $peminjam['tpd_posisi'] ?>" required>
             </div>
-            <div class="col-md-6 mb-3">
+            <div class="col-md-12 mb-3">
               <label class="form-label">Keperluan</label>
               <textarea class="form-control" type="text" name="keperluan" rows="3"
                 required><?= $peminjam['tpd_keperluan'] ?></textarea>
