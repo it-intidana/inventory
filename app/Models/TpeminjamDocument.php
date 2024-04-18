@@ -54,7 +54,7 @@ class TpeminjamDocument extends Model
         }
 
         if (!empty($endDate)) {
-            $query->where('tpd_actual_end <=', $endDate);
+            $query->where('tpd_end_date <=', $endDate);
         }
 
         if (!empty($status)) {
@@ -87,7 +87,7 @@ class TpeminjamDocument extends Model
         }
 
         if (!empty($endDate)) {
-            $query->where('tpd_actual_end <=', $endDate);
+            $query->where('tpd_end_date <=', $endDate);
         }
 
         if (!empty($status)) {

@@ -310,6 +310,7 @@ class Document extends BaseController
         $end_date = date("Y-m-d ");
         $data = [
           "tpd_actual_end" => $end_date,
+          "tpd_end_date" => $end_date,
           "tpd_is_active" => 0,
           "tpd_progress" => 2,
           'tpd_status' => 'Selesai'
@@ -338,6 +339,7 @@ class Document extends BaseController
         $end_date = date("Y-m-d ");
         $data = [
           "tpd_actual_end" => $end_date,
+          "tpd_end_date" => $end_date,
           "tpd_is_active" => 0,
           "tpd_progress" => 0,
           'tpd_status' => 'Dibatalkan'
@@ -455,6 +457,7 @@ class Document extends BaseController
         $end_date = date("Y-m-d ");
         $data = [
           "tpd_actual_end" => $end_date,
+          "tpd_end_date" => $end_date,
           "tpd_progress" => 1,
           "tpd_status" => 'Reject',
           "tpd_is_active" => 0,

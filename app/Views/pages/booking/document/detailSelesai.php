@@ -56,7 +56,7 @@
             </div>
             <div class="col-md-6 mb-3">
               <label class="form-label">Tanggal Selesai Dokumen</label>
-              <input class="form-control" name="end_date" type="date" value="<?= $peminjam['tpd_actual_end'] ?>" id="end_date" required>
+              <input class="form-control" name="end_date" type="date" value="<?= $peminjam['tpd_end_date'] ?>" id="end_date" required>
             </div>
             <div class="col-md-6 mb-3">
               <label class="form-label">Nama Peminjam</label>

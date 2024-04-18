@@ -66,7 +66,7 @@
                   <td><?= $item['pc_descrip']; ?></td>
                   <td><?= $item['tpd_keperluan']; ?></td>
                   <td><?= date('d/m/Y', strtotime($item['tpd_start_date'])) ?></td>
-                  <td><?= !empty($item['tpd_actual_end']) ? date('d/m/Y', strtotime($item['tpd_actual_end'])) : '-' ?></td>
+                  <td><?= !empty($item['tpd_end_date']) ? date('d/m/Y', strtotime($item['tpd_end_date'])) : '-' ?></td>
                   <td>
                     <?php
                     $status = $item['tpd_status'];
