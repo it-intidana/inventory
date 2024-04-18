@@ -45,22 +45,22 @@
               <div class="mb-3 row">
                 <label class="col-sm-3 col-form-label text-end">Deskripsi Dokumen</label>
                 <div class="col-sm-9">
-                  <textarea class="form-control" type="text" for="desc" id="desc"
-                    name="desc" rows="3" required><?= $room['td_description'] ?></textarea>
+                  <textarea class="form-control" type="text" for="desc" id="desc" name="desc" rows="3"
+                    required><?= $room['td_description'] ?></textarea>
                 </div>
               </div>
             </div>
             <div class="col-lg-6 mt-4">
-              <?php              
+              <?php
               $fileNumber = 1;
               foreach ($files as $item):
                 ?>
-                <div class="mb-3 row">                  
+                <div class="mb-3 row">
                   <label class="col-sm-3 col-form-label text-end">Dokumen <?= $fileNumber ?></label>
                   <div class="col-sm-9">
                     <div class="row">
                       <div class="col-lg-8 input-group">
-                      <input type="text" class="form-control" value="<?= $item['tf_filename'] ?>" readonly>
+                        <input type="text" class="form-control" value="<?= $item['tf_filename'] ?>" readonly>
                         <a href="<?= base_url('document/viewFile/' . $room['td_id'] . '/' . $item['tf_id']) ?>"
                           class="btn btn-primary"><i class="fas fa-download"></i></a>
                         <a href="<?= base_url('document/deleteFile/' . $room['td_id'] . '/' . $item['tf_id']) ?>"
@@ -69,21 +69,32 @@
                     </div>
                   </div>
                 </div>
-                <?php                
+                <?php
                 $fileNumber++;
               endforeach;
               ?>
-              <div class="mb-3 row">                  
+              <!-- <div class="mb-3 row">                  
                   <label class="col-sm-3 col-form-label text-end">Tambah Dokumen Baru</label>
                   <div class="col-sm-9">                    
                     <div class="row">
                       <div class="col-lg-8 input-group">                        
                       <input type="file" class="form-control" id="file_<?= $item['tf_id'] ?>"
-                            name="file_<?= $item['tf_id'] ?>" accept=".pdf,.doc,.docx,.csv,.xlsx,.xls,.ppt,.pptx">
+                            name="file_<?= $item['tf_id'] ?>" accept=".pdf,.doc,.docx,.csv,.xlsx,.xls,.ppt,.pptx" multiple>
                       </div>
                     </div>
                   </div>
-                </div>              
+              </div> -->
+              <div class="mb-3 row">
+                <label class="col-sm-3 col-form-label text-end">Tambah Dokumen Baru</label>
+                <div class="col-sm-9">
+                  <div id="dropAreaEdit" class="drop-area">
+                    <input type="file" id="fileInputEdit" class="form-control" name="file[]" multiple
+                      accept=".pdf,.doc,.docx,.csv,.xlsx,.xls,.ppt,.pptx">
+                  </div>
+                  <small class="text-danger mt-2">* Notes :</small>
+                  <small class="text-muted mt-2"> Input file bisa multiple dokumen</small>
+                </div>
+              </div>
             </div>
           </div>
           <div class="col-sm-12 text-end">
@@ -125,25 +136,29 @@
 
 <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 <script>
-  $(document).ready(function () {
-    $('#existing-category').change(function () {
-      if ($(this).val() === '') {
-        $('#new-category').show();
-      } else {
-        $('#new-category').hide();
-      }
-    });
+  const dropArea = document.getElementById('dropArea');
+  const fileInput = document.getElementById('fileInput');
+
+  dropArea.addEventListener('dragover', (event) => {
+    event.preventDefault();
+    dropArea.classList.add('dragover');
   });
-</script>
-<script>
-  $(document).ready(function () {
-    $('#existing-ref').change(function () {
-      if ($(this).val() === '') {
-        $('#new-ref').show();
-      } else {
-        $('#new-ref').hide();
-      }
-    });
+
+  dropArea.addEventListener('dragleave', () => {
+    dropArea.classList.remove('dragover');
+  });
+
+  dropArea.addEventListener('drop', (event) => {
+    event.preventDefault();
+    dropArea.classList.remove('dragover');
+    const files = event.dataTransfer.files;
+    if (files.length > 0) {
+      fileInput.files = files;
+    }
+  });
+
+  fileInput.addEventListener('change', () => {
+    dropArea.classList.remove('dragover');
   });
 </script>
 

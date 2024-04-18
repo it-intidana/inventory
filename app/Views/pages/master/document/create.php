@@ -96,27 +96,5 @@
   });
 </script>
 <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-<script>
-  $(document).ready(function () {
-    $('#existing-category').change(function () {
-      if ($(this).val() === '') {
-        $('#new-category').show();
-      } else {
-        $('#new-category').hide();
-      }
-    });
-  });
-</script>
-<script>
-  $(document).ready(function () {
-    $('#existing-ref').change(function () {
-      if ($(this).val() === '') {
-        $('#new-ref').show();
-      } else {
-        $('#new-ref').hide();
-      }
-    });
-  });
-</script>
 
 <?= $this->endSection() ?>

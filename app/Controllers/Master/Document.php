@@ -317,6 +317,14 @@ class Document extends BaseController
                     'required' => 'Deskripsi dokumen harus diisi.'
                 ]
             ],
+            'file' => [
+                'rules' => 'uploaded[file]|max_size[file,30240]|mime_in[file,application/pdf,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/csv,application/vnd.ms-powerpoint,application/vnd.openxmlformats-officedocument.presentationml.presentation]',
+                'errors' => [
+                    'uploaded' => 'File dokumen harus diupload.',
+                    'max_size' => 'Ukuran file tidak boleh lebih dari 30MB.',
+                    'mime_in' => 'Tipe file harus PDF, Excel, Word, CSV, PowerPoint.'
+                ]
+            ],
         ]);
         if (!$validation) {
             $room = $this->tDocument->find($id);
@@ -346,7 +354,7 @@ class Document extends BaseController
             $this->tDocument->update($id, $dataDocument);
             // Handle file updates in TFiles
             $files = $this->request->getFiles();
-            foreach ($files as $index => $file) {
+            foreach ($files['file'] as $index => $file) {
                 if ($file->isValid() && !$file->hasMoved()) {
                     $originalName = $file->getName();
                     $randomName = $file->getRandomName();
@@ -356,16 +364,11 @@ class Document extends BaseController
                         "tf_filename" => $originalName,
                         "tf_url" => $randomName,
                     ];
-                    // Check if the file already exists
-                    $existingFile = $this->tFile->where('tf_td_id', $id)->where('tf_filename', $originalName)->first();
-                    if ($existingFile) {
-                        // Update existing file record
-                        $this->tFile->update($existingFile['tf_id'], $dataFile);
-                    } else {                        
-                        $this->tFile->insert($dataFile);
-                    }
+                    // Simpan file baru ke database
+                    $this->tFile->insert($dataFile);
                 }
             }
+    
             session()->setFlashdata('message', 'Berhasil memperbarui dokumen.');
             return redirect()->to(base_url('document/edit/' . $id));
         } catch (\Exception $e) {
