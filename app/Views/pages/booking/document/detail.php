@@ -285,6 +285,7 @@
           downloadLink.setAttribute('href', `/document/viewFile/${doc.tf_td_id}/${doc.tf_id}`);
           downloadLink.setAttribute('class', 'btn btn-primary btn-sm');          
           downloadLink.innerHTML = '<i class="fas fa-download"></i>';
+          downloadLink.style.marginLeft = '10px';
           
           // Append document name and download link to documentList
           docName.appendChild(downloadLink);
