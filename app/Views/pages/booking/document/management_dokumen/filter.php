@@ -42,7 +42,7 @@
                   </select>
                 </div>
               </div>
-              <?php if (session()->get('user_department') == '0000' || session()->get('user_department') == '0018') { ?>
+              <?php if ($akses) { ?>
               <div class="mb-3 row">
                 <label for="divisi" class="col-sm-3 col-form-label text-end">Divisi</label>
                 <div class="col-sm-9">

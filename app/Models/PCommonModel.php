@@ -15,6 +15,15 @@ class PCommonModel extends Model
     protected $createdField = 'pc_update_dte';
     protected $updatedField = 'pc_update_dte';
 
+    public function checkUserAccess($userDepartment)
+    {
+        return $this->db->table('p_common')
+            ->select('pc_descrip')
+            ->where('pc_fieldnm', 'AKSESDOC')
+            ->where('pc_descrip', $userDepartment)
+            ->countAllResults() > 0;
+    }
+
     public function getAllDepartment()
     {
         return $this->db->table('p_common')

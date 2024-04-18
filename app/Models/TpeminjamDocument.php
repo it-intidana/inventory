@@ -41,7 +41,8 @@ class TpeminjamDocument extends Model
 
     public function riwayatRuangan($startDate, $endDate, $divisi, $category, $status, $id, $department)
     {
-        if (in_array($department, ['0000','0018'])) {
+        $pCommon = new PCommonModel();
+        if ($pCommon->checkUserAccess($department)) {
         $query = $this->db->table('t_peminjam_document')
         ->join('t_document', 't_document.td_id = t_peminjam_document.td_id')        
         ->join('p_common', 'p_common.pc_fieldcd = t_document.td_divisi')
@@ -111,7 +112,8 @@ class TpeminjamDocument extends Model
 
     public function getLaporanPeminjamRoom($status, $id, $department)
     {
-        if (in_array($department, ['0000','0018'])) {
+        $pCommon = new PCommonModel();
+        if ($pCommon->checkUserAccess($department)) {
             return $this->db->table('t_peminjam_document')                
                 ->join('t_document', 't_document.td_id = t_peminjam_document.td_id')
                 ->join('p_common', 'p_common.pc_fieldcd = t_document.td_divisi')                
@@ -152,7 +154,8 @@ class TpeminjamDocument extends Model
 
     public function getAllPeminjamRoom($id, $department)
     {
-        if (in_array($department, ['0000', '0018'])) {
+        $pCommon = new PCommonModel();
+        if ($pCommon->checkUserAccess($department)) {
             return $this->db->table('t_peminjam_document')
                 ->orderBy('tpd_id', 'DESC')
                 ->join('p_common', 'p_common.pc_fieldcd = t_peminjam_document.tpd_divisi')
@@ -176,7 +179,6 @@ class TpeminjamDocument extends Model
     {
         return $this->db->table('t_peminjam_document')
             ->select('t_peminjam_document.td_id, tpd_id')
-
             ->orderBy('tpd_id', 'DESC')
             ->join('t_document', 't_document.td_id = t_peminjam_document.td_id')
             ->where('DATE_FORMAT(tpd_start_date, "%Y-%m-%d")', date('Y-m-d'))
@@ -199,7 +201,8 @@ class TpeminjamDocument extends Model
 
     public function list_approve($progress, $department)
     {
-        if (in_array($department, ['0000', '0018'])) {
+        $pCommon = new PCommonModel();
+        if ($pCommon->checkUserAccess($department)) {
             return $this->db->table('t_peminjam_document')
                 ->join('t_document', 't_document.td_id = t_peminjam_document.td_id')
                 ->join('p_common', 'p_common.pc_fieldcd = t_peminjam_document.tpd_divisi')

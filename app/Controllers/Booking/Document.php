@@ -514,7 +514,8 @@ class Document extends BaseController
   {
     $data = [
       'title' => $this->title,      
-      'rooms' => $this->tDocument->getDocumentDepart($this->department),      
+      'rooms' => $this->tDocument->getDocumentDepart($this->department),  
+      'akses' => $this->pCommon->checkUserAccess($this->department),
     ];
     return view('pages/booking/document/management_dokumen/index', $data);
   }
