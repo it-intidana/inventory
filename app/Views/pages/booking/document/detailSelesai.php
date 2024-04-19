@@ -26,9 +26,9 @@
               </div>
               <div class="col-md-6">
                 <h6><b>Dokument dari Divisi :</b> <?= $doc['td_descrip'] ?></h6>
-                <h6><b>Dibuat oleh :</b> <?= $doc['td_user'] ?></h6>                  
+                <h6><b>Dibuat oleh :</b> <?= $doc['td_user'] ?></h6>
                 <h6><b>Detail dokumen : </b><a class="text-warning" href="">Lihat</a></h6>
-              </div>              
+              </div>
             </div>
           </div>
         </div>
@@ -47,20 +47,24 @@
         </div>
       </div>
       <div class="card-body">
-        <form action="<?= base_url('document/update-request/'.$peminjam['tpd_id']) ?>" id="form" class="mb-4" method="POST">
+        <form action="<?= base_url('document/update-request/' . $peminjam['tpd_id']) ?>" id="form" class="mb-4"
+          method="POST">
           <?= csrf_field() ?>
           <div class="row">
             <div class="col-md-6 mb-3">
               <label class="form-label">Tanggal Request Dokumen</label>
-              <input class="form-control" value="<?= $peminjam['tpd_start_date'] ?>" name="start_date" type="date" id="start_date" required>
+              <input class="form-control" value="<?= date('d/m/Y', strtotime($peminjam['tpd_start_date'])) ?>"
+                name="start_date" type="text" id="start_date" required>
             </div>
             <div class="col-md-6 mb-3">
               <label class="form-label">Tanggal Selesai Dokumen</label>
-              <input class="form-control" name="end_date" type="date" value="<?= $peminjam['tpd_end_date'] ?>" id="end_date" required>
+              <input class="form-control" name="end_date" type="text"
+                value="<?= date('d/m/Y', strtotime($peminjam['tpd_end_date'])) ?>" id="end_date" required>
             </div>
             <div class="col-md-6 mb-3">
               <label class="form-label">Nama Peminjam</label>
-              <input class="form-control" type="text" name="nama_peminjam" value="<?= $peminjam['tpd_nama'] ?>" required>
+              <input class="form-control" type="text" name="nama_peminjam" value="<?= $peminjam['tpd_nama'] ?>"
+                required>
             </div>
             <!-- <div class="col-md-6 mb-3">
               <label class="form-label">Divisi</label>
@@ -68,7 +72,7 @@
                 <option value="">-Pilih-</option>
                 <?php foreach ($divisi as $item) { ?>
                   <option value="<?= $item['pc_fieldcd'] ?>" <?= $peminjam['tpd_divisi'] == $item['pc_fieldcd'] ? 'selected' : '' ?>><?= $item['pc_descrip'] ?></option>
-                <?php  } ?>
+                <?php } ?>
               </select>
             </div> -->
             <div class="col-md-6 mb-3">
@@ -77,7 +81,8 @@
             </div>
             <div class="col-md-12 mb-3">
               <label class="form-label">Keperluan</label>
-              <textarea class="form-control" type="text" name="keperluan" rows="3" required><?= $peminjam['tpd_keperluan'] ?></textarea>
+              <textarea class="form-control" type="text" name="keperluan" rows="3"
+                required><?= $peminjam['tpd_keperluan'] ?></textarea>
             </div>
             <div class="col-sm-12 mt-2 text-end">
               <div class="col-sm-12 text-end">
@@ -108,10 +113,12 @@
             <tbody>
               <?php
               $no = 1;
-              foreach ($histories as $item) { ?>
+              foreach ($histories as $item) {
+                $useride = ($item['tlpd_type'] == 2) ? 'System' : $item['tlpd_useride'];
+                ?>
                 <tr>
                   <td><?= $no++ ?></td>
-                  <td><?= $item['tlpd_useride'] ?></td>
+                  <td><?= $useride ?></td>
                   <td><?= $item['tlpd_keterangan'] ?></td>
                   <td><?= date('d/m/Y H:i', strtotime($item['tlpd_created_at'])) ?></td>
                 </tr>
@@ -124,29 +131,28 @@
   </div>
 </div>
 <!-- Modal -->
-<div class="modal fade" id="documentModal" tabindex="-1" aria-labelledby="documentModalLabel"
-            aria-hidden="true">
-            <div class="modal-dialog modal-lg">
-              <div class="modal-content">
-                <div class="modal-header">
-                  <h5 class="modal-title" id="documentModalLabel">Detail Dokumen</h5>
-                  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-                <div class="modal-body">
-                  <!-- Isi File Dokumen Card -->
-                  <div class="card">
-                    <div class="card-header">
-                      <h4 class="card-title">Isi File Dokumen</h4>
-                    </div>
-                    <div class="card-body">
-                      <div class="row" id="documentList">
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
+<div class="modal fade" id="documentModal" tabindex="-1" aria-labelledby="documentModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="documentModalLabel">Detail Dokumen</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <!-- Isi File Dokumen Card -->
+        <div class="card">
+          <div class="card-header">
+            <h4 class="card-title">Isi File Dokumen</h4>
+          </div>
+          <div class="card-body">
+            <div class="row" id="documentList">
             </div>
           </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
 <?= $this->endSection() ?>
 <?= $this->section('script') ?>
 <script src="<?= base_url(''); ?>/assets/plugins/datatables/simple-datatables.js"></script>

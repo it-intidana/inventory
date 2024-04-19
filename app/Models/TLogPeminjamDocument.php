@@ -14,7 +14,7 @@ class TLogPeminjamDocument extends Model
     protected $returnType       = 'array';
     protected $useSoftDeletes   = false;
     protected $protectFields    = true;
-    protected $allowedFields    = ['tlpd_id', 'tpd_id', 'tlpd_useride', 'tlpd_keterangan', 'tlpd_created_at'];    
+    protected $allowedFields    = ['tlpd_id', 'tpd_id', 'tlpd_useride', 'tlpd_keterangan', 'tlpd_type', 'tlpd_created_at'];    
 
     public function getAllLog($id)
     {

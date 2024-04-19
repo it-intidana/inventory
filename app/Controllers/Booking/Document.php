@@ -140,7 +140,8 @@ class Document extends BaseController
       $log = [
         'tpd_id' => $tpd_id,
         'tlpd_useride' => session()->get('user_name'),
-        'tlpd_keterangan' => 'Request Pemakaian Dokumen'
+        'tlpd_keterangan' => 'Request Pemakaian Dokumen',
+        'tlpd_type' => 1,
       ];
 
       $logIns = $this->tLogPeminjamDocument->insert($log);
@@ -298,7 +299,8 @@ class Document extends BaseController
         $log = [
           'tpd_id' => $id,
           'tlpd_useride' => session()->get('user_name'),
-          'tlpd_keterangan' => 'Update Pemakaian Dokumen'
+          'tlpd_keterangan' => 'Update Pemakaian Dokumen',
+          'tlpd_type' => 1,
         ];
 
         $this->tLogPeminjamDocument->insert($log);
@@ -321,7 +323,8 @@ class Document extends BaseController
         $log = [
           'tpd_id' => $id,
           'tlpd_useride' => session()->get('user_name'),
-          'tlpd_keterangan' => 'Selesai Pemakaian Dokumen'
+          'tlpd_keterangan' => 'Selesai Pemakaian Dokumen',
+          'tlpd_type' => 1,
         ];
 
         $dataRoom = [
@@ -350,7 +353,8 @@ class Document extends BaseController
         $log = [
           'tpd_id' => $id,
           'tlpd_useride' => session()->get('user_name'),
-          'tlpd_keterangan' => 'Batal Pemakaian Dokumen'
+          'tlpd_keterangan' => 'Batal Pemakaian Dokumen',
+          'tlpd_type' => 1,
         ];
 
         $dataRoom = [
@@ -467,7 +471,8 @@ class Document extends BaseController
       $log = [
         'tpd_id' => $id,
         'tlpd_useride' => session()->get('user_name'),
-        'tlpd_keterangan' => $message . ' Peminjaman Dokumen'
+        'tlpd_keterangan' => $message . ' Peminjaman Dokumen',
+        'tlpd_type' => 1,
       ];
       $this->tLogPeminjamDocument->insert($log);
       $db->transCommit(); // Commit transaction
