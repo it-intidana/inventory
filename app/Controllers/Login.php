@@ -98,10 +98,8 @@ class Login extends BaseController
             $this->tPeminjamDocument->update($peminjam['tpd_id'], $updateData);
             $log = [
                 'tpd_id' => $peminjam['tpd_id'],
-                'tlpd_useride' => session()->get('user_name'),
+                'tlpd_useride' => "System",
                 'tlpd_keterangan' => 'Peminjaman Dokumen Telah Berakhir/Expired',                
-                'tlpd_type' => 2,           
-                'tlpd_created_at' => date('Y-m-d 00:00:00', strtotime($peminjam['tpd_end_date'] . ' +1 day'))
             ];
             $dataRoom = [
                 'td_is_booked' => 0,

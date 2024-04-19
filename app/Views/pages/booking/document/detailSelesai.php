@@ -114,11 +114,10 @@
               <?php
               $no = 1;
               foreach ($histories as $item) {
-                $useride = ($item['tlpd_type'] == 2) ? 'System' : $item['tlpd_useride'];
                 ?>
                 <tr>
                   <td><?= $no++ ?></td>
-                  <td><?= $useride ?></td>
+                  <td><?= $item['tlpd_useride'] ?></td>
                   <td><?= $item['tlpd_keterangan'] ?></td>
                   <td><?= date('d/m/Y H:i', strtotime($item['tlpd_created_at'])) ?></td>
                 </tr>
