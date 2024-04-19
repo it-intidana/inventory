@@ -318,9 +318,8 @@ class Document extends BaseController
                 ]
             ],
             'file' => [
-                'rules' => 'uploaded[file]|max_size[file,30240]|mime_in[file,application/pdf,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/csv,application/vnd.ms-powerpoint,application/vnd.openxmlformats-officedocument.presentationml.presentation]',
-                'errors' => [
-                    'uploaded' => 'File dokumen harus diupload.',
+                'rules' => 'max_size[file,30240]|mime_in[file,application/pdf,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/csv,application/vnd.ms-powerpoint,application/vnd.openxmlformats-officedocument.presentationml.presentation]',
+                'errors' => [                    
                     'max_size' => 'Ukuran file tidak boleh lebih dari 30MB.',
                     'mime_in' => 'Tipe file harus PDF, Excel, Word, CSV, PowerPoint.'
                 ]
@@ -339,16 +338,13 @@ class Document extends BaseController
             session()->setFlashdata('error', 'Gagal melakukan pembaruan dokumen.');
             return view('pages/master/document/edit', $data);
         }
-        try {
-            // Update data in TDocument
-            $department = session()->get('user_department');
+        try {                        
             $dataDocument = [
                 "td_name" => $this->request->getVar('name'),
                 "td_description" => $this->request->getVar('desc'),
                 "td_category" => $this->request->getVar('category'),
                 "td_referensi" => $this->request->getVar('ref'),
-                "td_user_update" => $this->userID,
-                "td_divisi" => $department,
+                "td_user_update" => $this->userID,                
                 "td_updated_at" => date('Y-m-d H:i:s'),
             ];
             $this->tDocument->update($id, $dataDocument);
