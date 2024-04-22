@@ -64,7 +64,7 @@ class Login extends BaseController
                     'logged_in' => TRUE
                 ];
                 $session->set($ses_data);
-                $this->updateWaitingDocuments($data['tu_department_id']);
+                // $this->updateWaitingDocuments($data['tu_department_id']);
                 $this->completeOverdueDocuments($data['tu_department_id']);
                 $update_data = [
                     'tu_last_login' => date('Y/m/d H:i:s'),
@@ -85,10 +85,10 @@ class Login extends BaseController
     {
         $overdueDocuments = $this->tPeminjamDocument
             ->where('tpd_end_date <', date('Y-m-d'))
-            ->where('tpd_divisi', $userDepartmentId)
-            ->where('tpd_is_active', 1)
-            ->where('tpd_progress', 1)
-            ->where('tpd_status', 'Dipakai')
+            // ->where('tpd_divisi', $userDepartmentId)
+            // ->where('tpd_is_active', 1)
+            // ->where('tpd_progress', 1)
+            // ->where('tpd_status', 'Dipakai')
             ->findAll();
 
         foreach ($overdueDocuments as $peminjam) {
@@ -113,35 +113,35 @@ class Login extends BaseController
         }
     }
 
-    private function updateWaitingDocuments($userDepartmentId)
-    {
-        $overwaitdocument = $this->tPeminjamDocument
-            ->where('tpd_end_date <', date('Y-m-d'))
-            ->where('tpd_divisi', $userDepartmentId)
-            ->where('tpd_is_active', 1)
-            ->where('tpd_progress', 0)
-            ->where('tpd_status', 'Menunggu')
-            ->findAll();
+    // private function updateWaitingDocuments($userDepartmentId)
+    // {
+    //     $overwaitdocument = $this->tPeminjamDocument
+    //         ->where('tpd_end_date <', date('Y-m-d'))
+    //         ->where('tpd_divisi', $userDepartmentId)
+    //         ->where('tpd_is_active', 1)
+    //         ->where('tpd_progress', 0)
+    //         ->where('tpd_status', 'Menunggu')
+    //         ->findAll();
 
-        foreach ($overwaitdocument as $peminjam) {
-            $end_date = date("Y-m-d ");
-            $updateData = [
-                "tpd_start_date" => $end_date,
-                "tpd_end_date" => $end_date,                
-            ];
-            $this->tPeminjamDocument->update($peminjam['tpd_id'], $updateData);
-            $log = [
-                'tpd_id' => $peminjam['tpd_id'],
-                'tlpd_useride' => "System",
-                'tlpd_keterangan' => 'Tanggal Peminjaman Otomatis Terupdate',
-            ];
-            $dataRoom = [
-                'td_is_booked' => 0,
-            ];
-            $this->tDocument->update($peminjam['td_id'], $dataRoom);
-            $this->tLogPeminjamDocument->insert($log);
-        }
-    }
+    //     foreach ($overwaitdocument as $peminjam) {
+    //         $end_date = date("Y-m-d ");
+    //         $updateData = [
+    //             "tpd_start_date" => $end_date,
+    //             "tpd_end_date" => $end_date,                
+    //         ];
+    //         $this->tPeminjamDocument->update($peminjam['tpd_id'], $updateData);
+    //         $log = [
+    //             'tpd_id' => $peminjam['tpd_id'],
+    //             'tlpd_useride' => "System",
+    //             'tlpd_keterangan' => 'Tanggal Peminjaman Otomatis Terupdate',
+    //         ];
+    //         $dataRoom = [
+    //             'td_is_booked' => 0,
+    //         ];
+    //         $this->tDocument->update($peminjam['td_id'], $dataRoom);
+    //         $this->tLogPeminjamDocument->insert($log);
+    //     }
+    // }
 
     public function logout()
     {
