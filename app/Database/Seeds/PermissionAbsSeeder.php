@@ -49,13 +49,13 @@ class PermissionAbsSeeder extends Seeder
                 'tp_department_id' => $ga[$i],                
                 // 'tp_level_id' => 8, 
                 'tp_menu_id' => 11,
-                'tp_submenu_id' => 30,
+                'tp_submenu_id' => 29,
             ];
             $data[] = [
                 'tp_department_id' => $ga[$i],                
                 // 'tp_level_id' => 8, 
                 'tp_menu_id' => 12,
-                'tp_submenu_id' => 30,
+                'tp_submenu_id' => 29,
             ];
         }
 
@@ -91,7 +91,7 @@ class PermissionAbsSeeder extends Seeder
                 'tp_department_id' => $tp_department_ids[$i],
                 'tp_menu_id' => 1,
                 // 'tp_level_id' => 8,
-                'tp_submenu_id' => 30,
+                'tp_submenu_id' => 29,
             ];
             $data[] = [
                 'tp_department_id' => $tp_department_ids[$i],                
@@ -163,6 +163,12 @@ class PermissionAbsSeeder extends Seeder
                 'tp_department_id' => $tp_department_ids[$i],                
                 'tp_menu_id' => 7,
                 // 'tp_level_id' => 8,
+                'tp_submenu_id' => 22,
+            ];
+            $data[] = [
+                'tp_department_id' => $tp_department_ids[$i],                
+                'tp_menu_id' => 7,
+                // 'tp_level_id' => 8,
                 'tp_submenu_id' => 23,
             ];
             $data[] = [
@@ -185,32 +191,17 @@ class PermissionAbsSeeder extends Seeder
             ];
             $data[] = [
                 'tp_department_id' => $tp_department_ids[$i],                
-                'tp_menu_id' => 7,
-                // 'tp_level_id' => 8,
-                'tp_submenu_id' => 27,
-            ];
-            $data[] = [
-                'tp_department_id' => $tp_department_ids[$i],                
                 'tp_menu_id' => 13,
                 // 'tp_level_id' => 8,
-                'tp_submenu_id' => 30,
+                'tp_submenu_id' => 29,
             ];
             $data[] = [
                 'tp_department_id' => $tp_department_ids[$i],                
                 'tp_menu_id' => 14,
                 // 'tp_level_id' => 8,
-                'tp_submenu_id' => 30,
+                'tp_submenu_id' => 29,
             ];
-        }
-
-        for ($i = 0; $i < count($legal); $i++) {
-            $data[] = [
-                'tp_department_id' => $legal[$i],                
-                'tp_menu_id' => 6,
-                // 'tp_level_id' => 8,
-                'tp_submenu_id' => 22,
-            ];            
-        }
+        }        
 
         $this->db->table('t_permission')->insertBatch($data);
 
