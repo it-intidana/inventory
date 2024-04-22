@@ -77,10 +77,34 @@
         </div>
         <div class="card-body">
           <div class="row">
-            <div class="col-md-6 mb-3">
-              <label class="form-label">Pemakaian Dokumen</label>
+            <div class="col-md-12 mb-3">
+              <label class="form-label">Approval Pemakaian Dokumen</label>
               <input class="form-control" name="actual_start" type="date" value="<?= date('Y-m-d') ?>"
                 min="<?= date('Y-m-d') ?>">
+            </div>
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Tanggal Request Dokumen</label>
+              <input class="form-control" value="<?= date('d/m/Y', strtotime($peminjam['tpd_start_date'])) ?>"
+                name="start_date" type="text" id="start_date" required readOnly>
+            </div>
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Tanggal Selesai Dokumen</label>
+              <input class="form-control" name="end_date" type="text"
+                value="<?= date('d/m/Y', strtotime($peminjam['tpd_end_date'])) ?>" id="end_date" required readOnly>
+            </div>
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Nama Peminjam</label>
+              <input class="form-control" type="text" name="nama_peminjam" value="<?= $peminjam['tpd_nama'] ?>"readOnly
+                required>
+            </div>            
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Jabatan</label>
+              <input class="form-control" type="text" name="posisi" value="<?= $peminjam['tpd_posisi'] ?>" required readOnly>
+            </div>
+            <div class="col-md-12 mb-3">
+              <label class="form-label">Keterangan</label>
+              <textarea class="form-control" type="text" name="keperluan" rows="3" readonly
+                required><?= $peminjam['tpd_keperluan'] ?></textarea>
             </div>
           </div>
           <div class="col-sm-12 mb-3 mt-5  text-end">
