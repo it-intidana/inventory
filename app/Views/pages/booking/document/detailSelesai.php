@@ -65,22 +65,13 @@
               <label class="form-label">Nama Peminjam</label>
               <input class="form-control" type="text" name="nama_peminjam" value="<?= $peminjam['tpd_nama'] ?>"
                 required>
-            </div>
-            <!-- <div class="col-md-6 mb-3">
-              <label class="form-label">Divisi</label>
-              <select class="form-select" name="divisi" required>
-                <option value="">-Pilih-</option>
-                <?php foreach ($divisi as $item) { ?>
-                  <option value="<?= $item['pc_fieldcd'] ?>" <?= $peminjam['tpd_divisi'] == $item['pc_fieldcd'] ? 'selected' : '' ?>><?= $item['pc_descrip'] ?></option>
-                <?php } ?>
-              </select>
-            </div> -->
+            </div>            
             <div class="col-md-6 mb-3">
               <label class="form-label">Jabatan</label>
               <input class="form-control" type="text" name="posisi" value="<?= $peminjam['tpd_posisi'] ?>" required>
             </div>
             <div class="col-md-12 mb-3">
-              <label class="form-label">Keperluan</label>
+              <label class="form-label">Keterangan</label>
               <textarea class="form-control" type="text" name="keperluan" rows="3"
                 required><?= $peminjam['tpd_keperluan'] ?></textarea>
             </div>

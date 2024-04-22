@@ -67,7 +67,7 @@
               <input class="form-control" type="text" name="posisi" required>
             </div>
             <div class="col-md-12 mb-3">
-              <label class="form-label">Keperluan</label>
+              <label class="form-label">Keterangan</label>
               <textarea class="form-control" type="text" name="keperluan" rows="3" required></textarea>
             </div>
             <div class="col-sm-12 mt-2 text-end">

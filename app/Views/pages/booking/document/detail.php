@@ -151,7 +151,7 @@
               <input class="form-control" type="text" name="posisi" value="<?= $peminjam['tpd_posisi'] ?>" required>
             </div>
             <div class="col-md-12 mb-3">
-              <label class="form-label">Keperluan</label>
+              <label class="form-label">Keterangan</label>
               <textarea class="form-control" type="text" name="keperluan" rows="3"
                 required><?= $peminjam['tpd_keperluan'] ?></textarea>
             </div>

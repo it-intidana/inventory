@@ -50,7 +50,7 @@
                 <th>No</th>
                 <th>Nama Peminjam</th>
                 <th>Dari Divisi</th>
-                <th>Keperluan</th>
+                <th>Keterangan</th>
                 <th>Tanggal Request</th>
                 <th>Tanggal Selesai</th>
                 <th>Status</th>
