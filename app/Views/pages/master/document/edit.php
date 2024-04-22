@@ -27,7 +27,7 @@
                     <?php } ?>
                   </select>
                 </div>
-              </div>              
+              </div>
               <div class="mb-3 row">
                 <label class="col-sm-3 col-form-label text-end">Deskripsi Dokumen</label>
                 <div class="col-sm-9">
@@ -37,7 +37,7 @@
               </div>
             </div>
             <div class="col-lg-6 mt-4">
-            <div class="mb-3 row">
+              <div class="mb-3 row">
                 <label class="col-sm-3 col-form-label text-end">No Referensi Dokumen</label>
                 <div class="col-sm-9">
                   <input class="form-control" type="text" value="<?= $room['td_referensi'] ?>" for="ref" id="ref"
@@ -64,41 +64,38 @@
               </div>
             </div>
             <div class="mt-4">
-            <hr style="opacity: 0.25; border-top: 1px solid">
-            <h5>File Dokumen</h5>
+              <hr style="opacity: 0.25; border-top: 1px solid">
+              <h5>File Dokumen</h5>
             </div>
-            <div class="row mt-4">
-              <?php
-              $fileNumber = 1;
-              foreach ($files as $item):
-                ?>
-                <div class="col-lg-3 mb-3 border">
-                  <div class="mb-3 row">
-                    <label class="col-sm-12 col-form-label text-center">Dokumen <?= $fileNumber ?></label>
-                  </div>
-                  <div class="mb-3 row">
-                    <div class="col-sm-12 text-center">
-                      <input type="text" class="form-control" value="<?= $item['tf_filename'] ?>" readonly>
-                    </div>
-                  </div>
-                  <div class="mb-3 row">
-                    <div class="col-sm-6 text-start">
-                      <a href="<?= base_url('document/viewFile/' . $room['td_id'] . '/' . $item['tf_id']) ?>"
-                        class="btn btn-primary text-start"><i class="fas fa-download"></i></a>
-                        </div>
-                        <div class="col-sm-6 text-end">
-                      <a href="<?= base_url('document/deleteFile/' . $room['td_id'] . '/' . $item['tf_id']) ?>"
-                        class="btn btn-danger text-end"><i class="fas fa-trash"></i></a>
-                    </div>
-                  </div>
-                </div>
+            <table class="table table-bordered">
+              <thead>
+                <tr>
+                  <th>No.</th>
+                  <th>Nama Dokumen</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody>
                 <?php
-                if ($fileNumber % 4 == 0)
-                  echo '</div><div class="row">';
-                $fileNumber++;
-              endforeach;
-              ?>
-            </div>
+                $fileNumber = 1;
+                foreach ($files as $item):
+                  ?>
+                  <tr>
+                    <th scope="row"><?= $fileNumber ?></th>
+                    <td><?= $item['tf_filename'] ?></td>
+                    <td>
+                      <a href="<?= base_url('document/viewFile/' . $room['td_id'] . '/' . $item['tf_id']) ?>"
+                        class="btn btn-sm btn-primary"><i class="fas fa-download"></i> Download</a>
+                      <a href="<?= base_url('document/deleteFile/' . $room['td_id'] . '/' . $item['tf_id']) ?>"
+                        class="btn btn-sm btn-danger"><i class="fas fa-trash"></i> Hapus</a>
+                    </td>
+                  </tr>
+                  <?php
+                  $fileNumber++;
+                endforeach;
+                ?>
+              </tbody>
+            </table>
           </div>
           <div class="col-sm-12 text-end">
             <button type="submit" class="btn btn-primary px-4 me-2">Simpan</button>
