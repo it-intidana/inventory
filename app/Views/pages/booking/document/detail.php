@@ -285,7 +285,7 @@
                         row.innerHTML = `
                             <td>${index + 1}</td>
                             <td>${doc.tf_filename}</td>
-                            <td>
+                            <td class="text-center">
                                 <a href="/document/viewFile/${doc.tf_td_id}/${doc.tf_id}" class="btn btn-primary btn-sm" download>
                                     <i class="fas fa-download"></i>
                                 </a>
