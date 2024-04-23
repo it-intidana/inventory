@@ -13,15 +13,24 @@ class PCommonModel extends Model
     protected $allowedFields = ['pc_fieldnm', 'pc_fieldcd', 'pc_descrip', 'pc_useride', 'pc_updatedte'];
     protected $useTimestamps = true;
     protected $createdField = 'pc_update_dte';
-    protected $updatedField = 'pc_update_dte';
+    protected $updatedField = 'pc_update_dte';    
 
     public function checkUserAccess($userDepartment)
     {
-        return $this->db->table('p_common')
+        $accessList = $this->db->table('p_common')
             ->select('pc_descrip')
             ->where('pc_fieldnm', 'AKSESDOC')
-            ->where('pc_descrip', $userDepartment)
-            ->countAllResults() > 0;
+            ->get()
+            ->getRowArray();
+
+        if ($accessList) {
+            $accessArray = json_decode($accessList['pc_descrip'], true);
+            if (in_array($userDepartment, $accessArray)) {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     public function getAllDepartment()
