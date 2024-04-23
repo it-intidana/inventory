@@ -88,29 +88,33 @@
             </div>
           </div>
           <!-- Modal -->
-          <div class="modal fade" id="documentModal" tabindex="-1" aria-labelledby="documentModalLabel"
-            aria-hidden="true">
-            <div class="modal-dialog modal-lg">
-              <div class="modal-content">
-                <div class="modal-header">
-                  <h5 class="modal-title" id="documentModalLabel">Detail Dokumen</h5>
-                  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-                <div class="modal-body">
-                  <!-- Isi File Dokumen Card -->
-                  <div class="card">
-                    <div class="card-header">
-                      <h4 class="card-title">Isi File Dokumen</h4>
-                    </div>
-                    <div class="card-body">
-                      <div class="row" id="documentList">
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
+          <div class="modal fade" id="documentModal" tabindex="-1" aria-labelledby="documentModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="documentModalLabel">Detail Dokumen</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
-          </div>
+            <div class="modal-body">
+                <!-- Isi File Dokumen Table -->
+                <div class="table-responsive">
+                    <table class="table table-bordered">
+                        <thead>
+                            <tr>
+                                <th>No</th>
+                                <th>Nama Dokumen</th>
+                                <th>Download</th>
+                            </tr>
+                        </thead>
+                        <tbody id="documentList">
+                            <!-- Data Dokumen akan dirender disini -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
         </div>
       </div>
     </div>
@@ -267,35 +271,32 @@
   });
 </script>
 <script>
-  document.addEventListener("DOMContentLoaded", function () {
-  const linkDetail = document.querySelector('.text-info');
-  linkDetail.addEventListener('click', function (e) {
-    e.preventDefault();
-    fetch(`/get-documents/${<?= $doc['tf_td_id'] ?>}`)
-      .then(response => response.json())
-      .then(data => {
-        const documentList = document.getElementById('documentList');
-        documentList.innerHTML = '';
-        data.forEach((doc, index) => {
-          const docName = document.createElement('div');
-          docName.innerHTML = `<b>Dokumen ${index + 1} :</b> <span>${doc.tf_filename}</span>`;
-          
-          // Create download link
-          const downloadLink = document.createElement('a');
-          downloadLink.setAttribute('href', `/document/viewFile/${doc.tf_td_id}/${doc.tf_id}`);
-          downloadLink.setAttribute('class', 'btn btn-primary btn-sm');          
-          downloadLink.innerHTML = '<i class="fas fa-download"></i>';
-          downloadLink.style.marginLeft = '10px';
-          
-          // Append document name and download link to documentList
-          docName.appendChild(downloadLink);
-          documentList.appendChild(docName);
+    document.addEventListener("DOMContentLoaded", function () {
+        const linkDetail = document.querySelector('.text-info');
+        linkDetail.addEventListener('click', function (e) {
+            e.preventDefault();
+            fetch(`/get-documents/${<?= $doc['tf_td_id'] ?>}`)
+                .then(response => response.json())
+                .then(data => {
+                    const documentList = document.getElementById('documentList');
+                    documentList.innerHTML = '';
+                    data.forEach((doc, index) => {
+                        const row = document.createElement('tr');
+                        row.innerHTML = `
+                            <td>${index + 1}</td>
+                            <td>${doc.tf_filename}</td>
+                            <td>
+                                <a href="/document/viewFile/${doc.tf_td_id}/${doc.tf_id}" class="btn btn-primary btn-sm" download>
+                                    <i class="fas fa-download"></i>
+                                </a>
+                            </td>
+                        `;
+                        documentList.appendChild(row);
+                    });
+                });
+            var documentModal = new bootstrap.Modal(document.getElementById('documentModal'));
+            documentModal.show();
         });
-      });
-    var documentModal = new bootstrap.Modal(document.getElementById('documentModal'));
-    documentModal.show();
-  });
-});
-
+    });
 </script>
 <?= $this->endSection() ?>
