@@ -69,6 +69,10 @@
                       <div class="dropdown-menu dropdown-menu-end" aria-labelledby="dLabel11">
                         <a class="dropdown-item" href="<?= base_url('room/detail/' . $item['tpr_id']) ?>">Detail</a>
                       </div>
+
+                      <div class="dropdown-menu dropdown-menu-end" aria-labelledby="dLabel11">
+                        <a class="dropdown-item" href="<?= base_url('room/detail/' . $item['tpr_id']) ?>">Approve</a>
+                      </div>
                     </div>
                   </td>
                 <?php } ?>

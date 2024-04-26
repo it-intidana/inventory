@@ -277,6 +277,43 @@ class MeetingRoom extends BaseController
     return view('pages/booking/meeting_room/detail', $data);
   }
 
+
+  // approve($id){
+  //   try {
+  //     $tprUpdate = [ //ini di update
+  //       tpr_progress => 1,
+  //       tpr_statsus => 'Disetujui'
+  //     ]
+
+  //     $tprLog = [ //ini di insert
+  //       'tpr_id' => $id,
+  //       'tpr' => user_name login
+  //       'keterangan' => Approve peminjman Ruangan meeting
+
+  //     ]
+  //   } catch (\Throwable $th) {
+  //     //throw $th;
+  //   }
+  // }
+
+  // reject($id){
+  //   try {
+  //     $tprUpdate = [ //ini di update
+  //       tpr_progress => 1,
+  //       tpr_statsus => 'Reject'
+  //     ]
+
+  //     $tprLog = [ //ini di insert
+  //       'tpr_id' => $id,
+  //       'tpr' => user_name login
+  //       'keterangan' => Reject peminjman Ruangan meeting
+
+  //     ]
+  //   } catch (\Throwable $th) {
+  //     //throw $th;
+  //   }
+  // }
+
   public function updateRequest($id)
   {
     helper(['form', 'url']);
@@ -414,7 +451,7 @@ class MeetingRoom extends BaseController
     }
     $data = [
       'title' => $this->title,
-      'peminjams' => $this->tPeminjamRoom->list_process(0),
+      'peminjams' => $this->tPeminjamRoom->list_process(0),  //get data progress 1 dan is_active 1 ke t_peminjam
     ];
     return view('pages/booking/meeting_room/approval/index', $data);
   }
@@ -475,8 +512,8 @@ class MeetingRoom extends BaseController
       if ($action == 'A') {
         $data = [
           "tpr_actual_start" => $actual_start,
-          "tpr_progress" => 1,
-          "tpr_status" => 'Dipakai',
+          "tpr_progress" => 1, // tpr progress 2
+          "tpr_status" => 'Dipakai', 
         ];
 
         $data_room = [
@@ -484,7 +521,7 @@ class MeetingRoom extends BaseController
         ];
 
         $this->tMeetingRoom->update($peminjam_room['tmr_id'], $data_room);
-      } else {
+      } else { // reject tidak pakai
         $data = [
           "tpr_progress" => 1,
           "tpr_status" => 'Reject',
@@ -497,7 +534,7 @@ class MeetingRoom extends BaseController
       $log = [
         'tpr_id' => $id,
         'tlpr_useride' => session()->get('user_name'),
-        'tlpr_keterangan' => $message . ' Peminjaman Ruangan'
+        'tlpr_keterangan' => $message . ' Peminjaman Ruangan' //message konfirmasi ruangan dipakai
       ];
 
       $this->tLogPeminjamRoom->insert($log);
@@ -573,9 +610,9 @@ class MeetingRoom extends BaseController
 
       $data = [
         "tpr_actual_end" => $actual_end,
-        "tpr_progress" => 2,
+        "tpr_progress" => 2, // ubah ke 3 tanda selesai pakai ruangan
         "tpr_status" => 'Selesai',
-        "tpr_is_active" => 0,
+        "tpr_is_active" => 0, 
       ];
 
       $data_room = [
@@ -588,7 +625,7 @@ class MeetingRoom extends BaseController
       $log = [
         'tpr_id' => $id,
         'tlpr_useride' => session()->get('user_name'),
-        'tlpr_keterangan' => 'Approval Selesai Pemakaian Ruangan'
+        'tlpr_keterangan' => 'Approval Selesai Pemakaian Ruangan' // diubah mnjadi konfirmasi selesai
       ];
 
       $this->tLogPeminjamRoom->insert($log);
