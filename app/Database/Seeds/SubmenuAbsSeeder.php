@@ -50,8 +50,13 @@ class SubmenuAbsSeeder extends Seeder
                 'ms_menu_id' => 4,                       
             ],  
             [
-                'ms_name' => 'Approval Peminjaman',
+                'ms_name' => 'Setujui Peminjaman',
                 'ms_url' => 'approval-mobil',
+                'ms_menu_id' => 4,                       
+            ],  
+            [
+                'ms_name' => 'Pengambilan Kunci',
+                'ms_url' => 'ambil-mobil',
                 'ms_menu_id' => 4,                       
             ],  
             [
@@ -75,7 +80,7 @@ class SubmenuAbsSeeder extends Seeder
                 'ms_menu_id' => 5,                       
             ],            
             [
-                'ms_name' => 'Approval Peminjaman',
+                'ms_name' => 'Setujui Peminjaman',
                 'ms_url' => 'room/approval',
                 'ms_menu_id' => 5,                       
             ],            
