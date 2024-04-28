@@ -31,16 +31,6 @@
                     placeholder="Masukkan Menu Url">
                 </div>
               </div>
-              <div class="mb-3 row">
-                <label for="m_url" class="col-sm-3 col-form-label text-end">Tambah Submenu?</label>
-                <div class="col-sm-8">
-                  <select class="form-select" name="cabang" id="cabang">
-                    <option disabled selected>-PILIH-</option>
-                      <option value="iya">IYA</option>                    
-                      <option value="tidak">TIDAK</option>
-                  </select> 
-                </div>
-              </div>     
             </div>
             <div class="col-lg-6 mt-4">
               <div class="mb-3 row">
@@ -50,7 +40,18 @@
                     placeholder="Masukkan Menu Icon">
                 </div>
               </div>
-
+              <div class="mb-3 row">
+              <label class="col-sm-3 col-form-label text-end">Menu Module</label>
+              <div class="col-sm-9">
+              <select class="form-select" name="module" required>
+                <option value="<?= $menu['m_module_id'] ?>"><?= $menu['m_module_id'] ?></option>       
+                <option value="MD1">MD1</option>
+                <option value="MD2">MD2</option>
+                <option value="MD3">MD3</option>
+                <option value="MD4">MD4</option>
+              </select>
+              </div>              
+            </div>     
             </div>
           </div>
         </div>
@@ -58,10 +59,10 @@
       <div class="col-sm-12 text-end">
         <button class="btn btn-primary px-4">Simpan</button>
       </div>
-  </form>
 </div>
 </div>
-
+<button class="btn btn-info mb-3" value="iya" name="cabang">Tambah Submenu?</button>
+</form>
 <div class="row">
   <div class="col-12">
     <div class="card">
