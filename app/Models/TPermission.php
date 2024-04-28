@@ -76,6 +76,7 @@ class TPermission extends Model
             ->where([
                 't_permission.tp_department_id' => $department_id
             ])
+            ->orderBy('submenu.ms_order', 'ASC')
             ->get()->getResultArray();
     }
 
