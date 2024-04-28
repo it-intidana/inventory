@@ -31,9 +31,9 @@ class PengembalianMobil extends BaseController
 
     $user = $this->tUser->find($this->userID);
 
-    if (!in_array($user['tu_department_id'], ['0000', '0029', '0030'])) {
-      throw \CodeIgniter\Exceptions\PageNotFoundException::forPageNotFound();
-    }
+    // if (!in_array($user['tu_department_id'], ['0000', '0029', '0030'])) {
+    //   throw \CodeIgniter\Exceptions\PageNotFoundException::forPageNotFound();
+    // }
   }
 
   public function index()
@@ -41,7 +41,7 @@ class PengembalianMobil extends BaseController
 
     $data = [
       'title' => $this->title,
-      'peminjams' => $this->tPeminjamMobil->list_process(1),
+      'peminjams' => $this->tPeminjamMobil->list_dipakai(),
     ];
 
     return view('pages/booking/mobil/pengembalian_mobil/index', $data);
@@ -115,7 +115,7 @@ class PengembalianMobil extends BaseController
           "tpm_end_km" => $this->request->getVar('odometer'),
           "tpm_end_bbm" => $this->request->getVar('bensin'),
           "tpm_end_bbm_path" => $indikator,
-          "tpm_progress" => 2,
+          "tpm_progress" => 3,
           "tpm_status" => 'Selesai',
           "tpm_is_active" => 0,
         ];

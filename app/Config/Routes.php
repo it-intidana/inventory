@@ -140,8 +140,14 @@ $routes->group('booking-mobil', ['filter' => 'auth'], function ($routes) {
 	$routes->put('update/(:segment)', 'Booking\Mobil\BookingMobil::update/$1');
 });
 
-$routes->get('approval-mobil', 'Booking\Mobil\ApprovalBookingMobil::index', ['filter' => 'auth']);
+$routes->get('approval-mobil', 'Booking\Mobil\ApprovalBookingMobil::listSetuju', ['filter' => 'auth']);
 $routes->group('approval-mobil', ['filter' => 'auth'], function ($routes) {
+	$routes->get('form/(:segment)', 'Booking\Mobil\ApprovalBookingMobil::createSetuju/$1');
+	$routes->post('save/(:segment)', 'Booking\Mobil\ApprovalBookingMobil::setuju/$1');
+});
+
+$routes->get('ambil-mobil', 'Booking\Mobil\ApprovalBookingMobil::index', ['filter' => 'auth']);
+$routes->group('ambil-mobil', ['filter' => 'auth'], function ($routes) {
 	$routes->get('form/(:segment)', 'Booking\Mobil\ApprovalBookingMobil::create/$1');
 	$routes->post('save/(:segment)', 'Booking\Mobil\ApprovalBookingMobil::approval_booking/$1');
 });

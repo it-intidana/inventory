@@ -19,6 +19,7 @@ class TLogPeminjamMobilModel extends Model
     {
         return $this->db->table('t_log_peminjam_mobil')
             ->where('tpm_id', $id)
+            ->orderBy('tlpm_id', 'DESC')
             ->get()
             ->getResultArray();
     }
