@@ -104,7 +104,29 @@
                         <td><?= date('d/m/Y H:i', strtotime($request['tpm_start_date'])) ?></td>
                         <td><?= date('d/m/Y H:i', strtotime($request['tpm_end_date'])) ?></td>
                         <td><?= $request['tpm_nama'] ?></td>
-                        <td class=><?= $request['tpm_status'] ?></td>
+                        <td 
+                        <?php
+                $status = $request['tpm_status'];
+                $color = '';
+
+                switch ($status) {
+                  case 'Menunggu':
+                    $color = 'warning';
+                    break;
+                  case 'Dipakai':
+                    $color = 'danger';
+                    break;
+                  case 'Reject':
+                    $color = 'danger';
+                    break;
+                  case 'Dibatalkan':
+                    $color = 'danger';
+                    break;
+                  default:
+                    $color = 'success';
+                }
+                ?>
+                > <span class="badge rounded-pill badge-soft-<?= $color ?>"><?= $status ?></span></td>
                       </tr>
                     <?php    } ?>
                   </tbody>

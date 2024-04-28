@@ -2,15 +2,26 @@
 
 namespace App\Controllers;
 
+use App\Models\TLogPeminjamMobilModel;
+use App\Models\TMobilModel;
+use App\Models\TPeminjamMobilModel;
 use App\Models\TUserModel;
 
 class Login extends BaseController
 {
     protected $tUser;    
+    protected $tMobil;
+    protected $tPeminjamMobil;
+    protected $tLogPeminjamMobil;
 
     public function __construct()
-    {
-        $this->tUser = new TUserModel();        
+    {        
+        $this->tMobil = new TMobilModel();
+        $this->tPeminjamMobil = new TPeminjamMobilModel();
+        $this->tLogPeminjamMobil = new TLogPeminjamMobilModel();    
+        $this->tUser = new TUserModel();
+        $this->userID = session()->get('user_id');        
+        $this->department = session()->get('user_department'); 
     }
 
 
@@ -44,6 +55,7 @@ class Login extends BaseController
                 'tu_level'      => $data['tu_level'],
                 'logged_in'     => TRUE
             ];
+            $this->overDueCar();
             $update_data = [
                 'tu_last_login' => date('Y/m/d H:i:s'),
             ];
@@ -60,7 +72,33 @@ class Login extends BaseController
     }
 }
 
-    
+    private function overDueCar()
+    {
+        $overwaitcar = $this->tPeminjamMobil
+            ->where('tpm_end_date <', date('Y-m-d H:i:s'))            
+            ->where('tpm_is_active', 1)
+            ->where('tpm_progress', 0)            
+            ->findAll();
+
+        foreach ($overwaitcar as $peminjam) {            
+            $updateData = [
+                "tpm_is_active" => 0,
+                "tpm_progress" => 3,
+                'tpm_status' => 'Selesai'
+            ];
+            $this->tPeminjamMobil->update($peminjam['tpm_id'], $updateData);
+            $log = [
+                'tpm_id' => $peminjam['tpm_id'],
+                'tlpm_useride' => "System",
+                'tlpm_message' => 'Tanggal peminjaman telah berakhir/expired',
+            ];
+            $dataRoom = [
+                'tm_is_booked' => 0,
+            ];
+            $this->tMobil->update($peminjam['tm_id'], $dataRoom);
+            $this->tLogPeminjamMobil->insert($log);
+        }
+    }
 
     public function logout()
     {
