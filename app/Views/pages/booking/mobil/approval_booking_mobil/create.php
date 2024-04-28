@@ -9,7 +9,7 @@
 </div>
 <?= $this->include('layout/listErrors') ?>
 <div class="row">
-  <form action="<?= base_url('approval-mobil/save/' . $peminjam['tpm_id']) ?>" class="mb-4" id="approval" method="POST" enctype="multipart/form-data">
+  <form action="<?= base_url('ambil-mobil/save/' . $peminjam['tpm_id']) ?>" class="mb-4" id="approval" method="POST" enctype="multipart/form-data">
     <?= csrf_field() ?>
     <div class="col-md-12">
       <div class="card">
@@ -49,9 +49,12 @@
                 </div>
               </div>
             </div>
+            <div class="col-md-6 mb-3">
+                <label class="form-label">Keterangan</label>
+                <textarea type="text" class="form-control" name="keterangan" rows="2" required></textarea>
+              </div>
             <div class="col-sm-12 mb-3 mt-5  text-end">
-              <button type="submit" name="action" onclick="setRequired()" value="A" class="btn btn-primary px-4 me-2">Approve</button>
-              <button type="submit" name="action" onclick="unsetRequired()" value="R" class="btn btn-danger px-4 me-2">Reject</button>
+              <button type="submit" name="action" onclick="setRequired()" value="A" class="btn btn-primary px-4 me-2">Approve</button>              
               <a href="javascript:window.history.go(-1);" class="btn btn-secondary px-4">Kembali</a>
             </div>
           </div>
