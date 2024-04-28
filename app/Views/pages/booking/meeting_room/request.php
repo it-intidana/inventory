@@ -9,7 +9,7 @@
 </div>
 <?= $this->include('layout/listErrors') ?>
 <div class="row">
-  <div class="col-lg-4">
+  <div class="col-lg-6">
     <div class="card">
       <div class="card-header">
         <h4 class="card-title">Informasi Ruangan</h4>

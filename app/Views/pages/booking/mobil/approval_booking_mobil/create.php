@@ -68,6 +68,68 @@
 <script src="<?= base_url(''); ?>/assets/plugins/ui-slider/nouislider.min.js"></script>
 <script src="<?= base_url(''); ?>/assets/plugins/ui-slider/wNumb.js"></script>
 <script>
+  $('#cancel-btn').click(function(event) {
+    event.preventDefault();
+
+    var form = $(this).closest('form');
+    var url = form.attr('action');
+    var actionValue = $(this).val();
+
+    Swal.fire({
+      title: 'Yakin ingin membatalkan pemakaian?',
+      text: "Anda tidak akan dapat mengembalikan data yang di batalkan!",
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonColor: '#3085d6',
+      cancelButtonColor: '#d33',
+      confirmButtonText: 'Ya',
+      cancelButtonText: 'Tidak',
+    }).then((result) => {
+      if (result.isConfirmed) {
+        // Append the action value to the form data
+        $('<input>').attr({
+          type: 'hidden',
+          name: 'action',
+          value: actionValue
+        }).appendTo(form);
+
+        form.submit();
+      }
+    });
+  });
+</script>
+<script>
+  $('#confirm-btn').click(function(event) {
+    event.preventDefault();
+
+    var form = $(this).closest('form');
+    var url = form.attr('action');
+    var actionValue = $(this).val();
+
+    Swal.fire({
+      title: 'Yakin ingin menyelesaikan pemakaian?',
+      text: "Anda akan menyelesaikan pemakaian ruangan ini!",
+      icon: 'info',
+      showCancelButton: true,
+      confirmButtonColor: '#3085d6',
+      cancelButtonColor: '#d33',
+      confirmButtonText: 'Ya',
+      cancelButtonText: 'Tidak',
+    }).then((result) => {
+      if (result.isConfirmed) {
+        // Append the action value to the form data
+        $('<input>').attr({
+          type: 'hidden',
+          name: 'action',
+          value: actionValue
+        }).appendTo(form);
+
+        form.submit();
+      }
+    });
+  });
+</script>
+<script>
   function setRequired() {
     var form = document.getElementById('approval');
     var inputs = form.getElementsByTagName('input');
