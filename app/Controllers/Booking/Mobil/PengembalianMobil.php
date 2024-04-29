@@ -73,6 +73,12 @@ class PengembalianMobil extends BaseController
           'required' => 'Pengembalian kunci harus diisi.'
         ]
       ],
+      'keterangan' => [
+        'rules' => 'required',
+        'errors' => [
+          'required' => 'Keterangan harus diisi.'
+        ]
+      ],
       'odometer' => [
         'rules'  => 'required',
         'errors' => [
@@ -128,7 +134,7 @@ class PengembalianMobil extends BaseController
         $log = [
           'tpm_id' => $id,
           'tlpm_useride' => session()->get('user_name'),
-          'tlpm_message' => 'Approval Pengembalian Mobil'
+          'tlpm_message' => $this->request->getVar('keterangan'),
         ];
 
         $this->tLogPeminjamMobil->insert($log);

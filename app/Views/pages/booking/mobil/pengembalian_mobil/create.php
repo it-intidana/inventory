@@ -102,6 +102,10 @@
                 </div>
               </div>
             </div>
+            <div class="col-md-6 mb-3">
+                <label class="form-label">Keterangan</label>
+                <textarea type="text" class="form-control" name="keterangan" rows="2" required></textarea>
+              </div>
             <div class="col-sm-12 mb-3 mt-5  text-end">
               <button type="submit" class="btn btn-primary px-4 me-2">Simpan</button>
               <a href="javascript:window.history.go(-1);" class="btn btn-secondary px-4">Kembali</a>

@@ -30,7 +30,7 @@ class ApprovalBookingMobil extends BaseController
     $this->tUser = new TUserModel();
     $this->pCommon = new PCommonModel();
     $this->title = "Pengambilan Kunci Mobil";
-    $this->titles = "Penyutujuan Peminjaman Mobil";
+    $this->titles = "Konfirmasi Peminjaman Mobil";
     $this->route = "approval-mobil";
     $this->routes = "ambil-mobil";
     $this->userID = session('user_id');
@@ -173,7 +173,7 @@ class ApprovalBookingMobil extends BaseController
       $log = [
         'tpm_id' => $id,
         'tlpm_useride' => session()->get('user_name'),
-        'tlpm_message' => $message . ' Peminjaman Mobil'
+        'tlpm_message' => $this->request->getVar('keterangan'),
       ];
 
       $this->tLogPeminjamMobil->insert($log);
@@ -222,44 +222,35 @@ class ApprovalBookingMobil extends BaseController
     try {      
       $this->tPeminjamMobil->db->transBegin(); // init 
       $action = $this->request->getVar('action');
-
-      if ($action == 'A') {
-        $validation = $this->validate([
-          'actual_start' => [
-            'rules' => 'required',
-            'errors' => [
-              'required' => 'Tanggal penyutujuan harus diisi.'
-            ]
-          ],
-          'keterangan' => [
-            'rules' => 'required',
-            'errors' => [
-              'required' => 'Keterangan harus diisi.'
-            ]
-          ],
-        ]);    
-    
-        if (!$peminjam) {
-          session()->setFlashdata('error', 'Peminjam mobil tidak di temukan');
-          return redirect()->back();
-        }
-    
-        if (!$validation) {
-          $peminjam = $this->tPeminjamMobil->find_peminjam_mobil($id);
-          $data = [
-            'title' => $this->titles,
-            'peminjam' => $peminjam,
-            'requests' => $this->tPeminjamMobil->user_request($peminjam['tm_id']),
-            'divisi' => $this->pCommon->getAllDepartment(),
-            'histories' => $this->tLogPeminjamMobil->get_all_log_peminjam($id),
-          ];
-          session()->setFlashdata('error', 'Gagal melakukan penyutujuan mobil');
-          return view('pages/booking/mobil/persetujuan_mobil/create', $data);
-        }
-        $start_date = date("Y-m-d H:i:s", strtotime(str_replace('/', '-', $this->request->getVar('actual_start'))));
-
+      $validation = $this->validate([        
+        'keterangan' => [
+          'rules' => 'required',
+          'errors' => [
+            'required' => 'Keterangan harus diisi.'
+          ]
+        ],
+      ]);    
+  
+      if (!$peminjam) {
+        session()->setFlashdata('error', 'Peminjam mobil tidak di temukan');
+        return redirect()->back();
+      }
+  
+      if (!$validation) {
+        $peminjam = $this->tPeminjamMobil->find_peminjam_mobil($id);
         $data = [
-          "tpm_actual_start" => $start_date,
+          'title' => $this->titles,
+          'peminjam' => $peminjam,
+          'requests' => $this->tPeminjamMobil->user_request($peminjam['tm_id']),
+          'divisi' => $this->pCommon->getAllDepartment(),
+          'histories' => $this->tLogPeminjamMobil->get_all_log_peminjam($id),
+        ];
+        session()->setFlashdata('error', 'Gagal melakukan penyutujuan mobil');
+        return view('pages/booking/mobil/persetujuan_mobil/create', $data);
+      }
+
+      if ($action == 'A') {              
+        $data = [          
           "tpm_status" => 'Disetujui',
           "tpm_progress" => 1,
           "tpm_is_active" => 1,
@@ -297,7 +288,7 @@ class ApprovalBookingMobil extends BaseController
       $log = [
         'tpm_id' => $id,
         'tlpm_useride' => session()->get('user_name'),
-        'tlpm_message' => 'Reject Peminjaman Mobil'
+        'tlpm_message' => $this->request->getVar('keterangan'),
       ];
 
       $this->tLogPeminjamMobil->insert($log);

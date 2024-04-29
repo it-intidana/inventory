@@ -580,7 +580,7 @@ class MeetingRoom extends BaseController
       $log = [
         'tpr_id' => $id,
         'tlpr_useride' => session()->get('user_name'),
-        'tlpr_keterangan' => $message . ' Peminjaman Ruangan' //message konfirmasi ruangan dipakai
+        'tlpr_keterangan' => $this->request->getVar('keperluan')
       ];
 
       $this->tLogPeminjamRoom->insert($log);
@@ -638,6 +638,12 @@ class MeetingRoom extends BaseController
             'required' => 'Selesai Pemakaian harus diisi.'
           ]
         ],
+        "keperluan" => [
+          "rules" => 'required',
+          "errors" => [
+            "required" => "Keperluan harus diisi."
+          ]
+        ]
       ]);
 
 
@@ -676,7 +682,7 @@ class MeetingRoom extends BaseController
       $log = [
         'tpr_id' => $id,
         'tlpr_useride' => session()->get('user_name'),
-        'tlpr_keterangan' => 'Approval Selesai Pemakaian Ruangan' // diubah mnjadi konfirmasi selesai
+        'tlpr_keterangan' => $this->request->getVar('keperluan')
       ];
 
       $this->tLogPeminjamRoom->insert($log);
