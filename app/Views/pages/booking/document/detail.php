@@ -151,7 +151,7 @@
                 required>
             </div>
             <div class="col-md-6 mb-3">
-              <label class="form-label">Jabatan</label>
+              <label class="form-label">Posisi</label>
               <input class="form-control" type="text" name="posisi" value="<?= $peminjam['tpd_posisi'] ?>" required>
             </div>
             <div class="col-md-12 mb-3">

@@ -56,7 +56,7 @@
                 <div class="col-sm-9">
                   <div id="dropAreaEdit" class="drop-area">
                     <input type="file" id="fileInputEdit" class="form-control" name="file[]" multiple
-                      accept=".pdf,.doc,.docx,.csv,.xlsx,.xls,.ppt,.pptx">
+                      accept=".pdf,.doc,.docx,.csv,.xlsx,.xls,.ppt,.pptx, .jpg, .jpeg, .png">
                   </div>
                   <small class="text-danger mt-2">* Notes :</small>
                   <small class="text-muted mt-2"> Input file bisa multiple dokumen</small>

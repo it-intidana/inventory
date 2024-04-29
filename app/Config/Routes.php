@@ -211,16 +211,6 @@ $routes->group('document', ['filter' => 'auth'], function ($routes) {
 	$routes->get('viewFile/(:num)/(:num)', 'Master\Document::viewFile/$1/$2');
 });
 
-$routes->get('sertifikat', 'Master\Document::index', ['filter' => 'auth']);
-$routes->group('sertifikat', ['filter' => 'auth'], function ($routes) {
-	$routes->get('create', 'Master\Document::createSertif');	
-	$routes->post('save', 'Master\Document::saveSertif');
-	$routes->get('edit/(:segment)', 'Master\Document::editSertif/$1');	
-	$routes->post('update/(:segment)', 'Master\Document::updateSertif/$1');	
-	$routes->get('deleteFile/(:num)/(:num)', 'Master\Document::deleteFile/$1/$2');
-	$routes->get('viewFile/(:num)/(:num)', 'Master\Document::viewFile/$1/$2');
-});
-
 $routes->get('get-documents/(:num)', 'Booking\Document::getDocumentsByTdId/$1');
 $routes->get('public/files/(:segment)', 'Booking\Document::view/$1');
 

@@ -14,7 +14,7 @@ class TDocument extends Model
     protected $returnType = 'array';
     protected $useSoftDeletes = false;
     protected $protectFields = true;
-    protected $allowedFields = ['td_id', 'td_name', 'td_category', 'td_referensi', 'td_description', 'td_divisi', 'td_user_id', 'td_user_update', 'td_is_booked', 'td_created_at', 'td_updated_at', 'td_deleted_at'];
+    protected $allowedFields = ['td_id', 'td_name', 'td_category', 'td_referensi', 'td_description', 'td_divisi', 'td_user_id', 'td_user_update', 'td_is_booked', 'td_created   at', 'td_updated_at', 'td_deleted_at'];
 
     public function getDocumentInfo($userDepartment)
     {
