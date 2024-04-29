@@ -73,7 +73,7 @@
         <div class="card-body">
           <div class="row">
             <div class="col-md-4 mb-3">
-              <label class="form-label">Pengembalian Kunci</label>
+              <label class="form-label">Tanggal Pengembalian Kunci</label>
               <input class="form-control" name="actual_end" type="datetime-local" min="<?= date('Y-m-d 00:00') ?>"
                 value="<?= date('Y-m-d H:i') ?>" required>
             </div>

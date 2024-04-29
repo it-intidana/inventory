@@ -72,11 +72,7 @@
               </div>
             </div>
             <div class="card-body">
-              <div class="row">
-              <div class="col-md-12 mb-3">
-              <label class="form-label">Pengambilan Kunci</label>
-              <input class="form-control" name="actual_start" type="datetime-local" value="<?= date('Y-m-d H:i') ?>" min="<?= date('Y-m-d 00:00') ?>">
-            </div>
+              <div class="row">              
             <div class="col-md-12 mb-3">
                 <label class="form-label">Keterangan</label>
                 <textarea type="text" class="form-control" name="keterangan" rows="2" required></textarea>

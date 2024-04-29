@@ -37,7 +37,7 @@
                   <td><?= $item['tm_nomor_polisi'] ?></td>
                   <td><?= date('d/m/Y H:i', strtotime($item['tpm_start_date'])) ?></td>
                   <td><?= date('d/m/Y H:i', strtotime($item['tpm_end_date'])) ?></td>
-                  <td class="badge rounded badge-soft-success mt-2"><?= $item['tpm_status'] ?></td>
+                  <td class="badge rounded-pill badge-soft-success mt-2"><?= $item['tpm_status'] ?></td>
                   <td >
                     <a href="<?= base_url('ambil-mobil/form/' . $item['tpm_id']) ?>" class="btn btn-sm btn-primary">Konfirmasi</a>                    </td>
                 </tr>

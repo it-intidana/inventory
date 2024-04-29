@@ -69,12 +69,12 @@
           <form action="<?= base_url('room/approval-save/' . $peminjam['tpr_id']) ?>" class="mb-4" id="approval" method="POST">
           <?= csrf_field() ?>
             <div class="col-md-12 mb-3">
-              <label class="form-label">Pemakaian Ruangan</label>
+              <label class="form-label">Tanggal Pemakaian Ruangan</label>
               <input class="form-control" name="actual_start" type="datetime-local" value="<?= date('Y-m-d H:i') ?>"
                 min="<?= date('Y-m-d 00:00') ?>">
             </div>
             <div class="col-md-12 mb-3">
-              <label class="form-label">Keperluan</label>
+              <label class="form-label">Keterangan</label>
               <textarea class="form-control" type="text" name="keperluan" rows="2" required></textarea>
             </div>            
           </div>
