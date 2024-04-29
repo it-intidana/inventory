@@ -36,7 +36,7 @@
           </div>
           <div class="col-md-6 mb-3">
             <label class="form-label">Divisi</label>
-            <select class="form-select" name="divisi" readonly>
+            <select class="form-select" name="divisi" disabled>
               <option value="">-Pilih-</option>
               <?php foreach ($divisi as $item) { ?>
                 <option value="<?= $item['pc_fieldcd'] ?>" <?= $peminjam['tpr_divisi'] == $item['pc_fieldcd'] ? 'selected' : '' ?>><?= $item['pc_descrip'] ?></option>

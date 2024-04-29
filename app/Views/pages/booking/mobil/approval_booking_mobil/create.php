@@ -11,12 +11,68 @@
 <div class="row">
   <form action="<?= base_url('ambil-mobil/save/' . $peminjam['tpm_id']) ?>" class="mb-4" id="approval" method="POST" enctype="multipart/form-data">
     <?= csrf_field() ?>
+    <div class="col-12">
+        <div class="card">
+          <div class="card-header">
+            <div class="row align-items-center">
+              <div class="col">
+                <h4 class="card-title">Informasi Form Peminjaman Mobil</h4>
+              </div>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="row mb-3">
+              <div class="col-md-4 mb-3">
+                <label class="form-label">Nomor Polisi</label>
+                <input class="form-control" value="<?= $peminjam['tm_nomor_polisi'] ?>" readonly>
+              </div>
+              <div class="col-md-4 mb-3">
+                <label class="form-label">Mobil</label>
+                <input class="form-control" value="<?= $peminjam['tm_merk'] . ' ' . $peminjam['tm_model'] ?>" readonly>
+              </div>
+              <div class="col-md-4 mb-3">
+                <label class="form-label">Dari</label>
+                <input class="form-control" name="start_date" type="datetime-local" id="start_date"
+                  value="<?= $peminjam['tpm_start_date'] ?>" min="<?= date('Y-m-d 00:00') ?>" readonly>
+              </div>
+              <div class="col-md-4 mb-3">
+                <label class="form-label">Sampai</label>
+                <input class="form-control" name="end_date" type="datetime-local" id="end_date"
+                  value="<?= $peminjam['tpm_end_date'] ?>" min="<?= date('Y-m-d 00:00') ?>" readonly>
+              </div>
+              <div class="col-md-4 mb-3">
+                <label class="form-label">Nama Peminjam</label>
+                <input class="form-control" name="nama_peminjam" value="<?= $peminjam['tpm_nama'] ?>" type="text"
+                  readOnly>
+              </div>
+              <div class="col-md-4 mb-3">
+                <label class="form-label">Divisi</label>
+                <select class="form-select" name="divisi" disabled>
+                  <option value="">-Pilih-</option>
+                  <?php foreach ($divisi as $item) { ?>
+                    <option value="<?= $item['pc_fieldcd'] ?>" <?= $peminjam['tpm_divisi'] == $item['pc_fieldcd'] ? 'selected' : '' ?>><?= $item['pc_descrip'] ?></option>
+                  <?php } ?>
+                </select>
+              </div>
+              <div class="col-md-4 mb-3">
+                <label class="form-label">Posisi</label>
+                <input type="text" class="form-control" value="<?= $peminjam['tpm_posisi'] ?>" name="posisi" readonly>
+              </div>
+              <div class="col-md-8 mb-4">
+                <label class="form-label">Keperluan</label>
+                <textarea type="text" class="form-control" name="keperluan" value="<?= $peminjam['tpm_keperluan'] ?>"
+                  readonly rows="2"><?= $peminjam['tpm_keperluan'] ?></textarea>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
     <div class="col-md-12">
       <div class="card">
         <div class="card-header">
           <div class="row align-items-center">
             <div class="col">
-              <h4 class="card-title">Form Approval Peminjaman Mobil</h4>
+              <h4 class="card-title">Form Pengambilan Kunci Mobil</h4>
             </div>
           </div>
         </div>

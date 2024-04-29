@@ -3,6 +3,7 @@
 namespace App\Controllers\Booking\Mobil;
 
 use App\Controllers\BaseController;
+use App\Models\PCommonModel;
 use App\Models\TLogPeminjamMobilModel;
 use App\Models\TMobilModel;
 use App\Models\TPeminjamMobilModel;
@@ -14,6 +15,7 @@ class PengembalianMobil extends BaseController
   protected $tPeminjamMobil;
   protected $tLogPeminjamMobil;
   protected $tUser;
+  protected $pCommon;
   protected $userID;
   protected $title;
   protected $route;
@@ -24,6 +26,7 @@ class PengembalianMobil extends BaseController
     $this->tPeminjamMobil = new TPeminjamMobilModel();
     $this->tLogPeminjamMobil = new TLogPeminjamMobilModel();
     $this->tUser = new TUserModel();
+    $this->pCommon = new PCommonModel();
     $this->title = "Pengembalian Mobil";
     $this->route = "pengembalian-mobil";
 
@@ -52,6 +55,7 @@ class PengembalianMobil extends BaseController
     $data = [
       'title' => $this->title,
       'validation' => $this->validator,
+      'divisi' => $this->pCommon->getAllDepartment(),
       'peminjam' => $this->tPeminjamMobil->find_peminjam_mobil($id)
     ];
 

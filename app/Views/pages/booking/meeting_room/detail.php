@@ -78,7 +78,7 @@
                   <button type="submit" name="action" value="A" class="btn btn-primary px-4 me-2">Perbarui</button>
                   <button type="submit" name="action" value="B" class="btn btn-danger px-4 me-2" id="cancel-btn">Batalkan</button>
                 <?php } ?>
-                <?php if ($peminjam['tpr_is_active'] == 1) { ?>
+                <?php if ($peminjam['tpr_progress'] == 1 && $peminjam['tpr_is_active'] == 1) { ?>
                 <button type="submit" name="action" value="C" class="btn btn-success px-4 me-2" id="confirm-btn">Selesai</button>
                 <?php } ?>
                 <a href="javascript:window.history.go(-1);" class="btn btn-secondary px-4">Kembali</a>

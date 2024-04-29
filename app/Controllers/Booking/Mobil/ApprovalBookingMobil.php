@@ -29,7 +29,7 @@ class ApprovalBookingMobil extends BaseController
     $this->tLogPeminjamMobil = new TLogPeminjamMobilModel();
     $this->tUser = new TUserModel();
     $this->pCommon = new PCommonModel();
-    $this->title = "Approval Peminjaman Mobil";
+    $this->title = "Pengambilan Kunci Mobil";
     $this->titles = "Penyutujuan Peminjaman Mobil";
     $this->route = "approval-mobil";
     $this->routes = "ambil-mobil";
@@ -57,6 +57,7 @@ class ApprovalBookingMobil extends BaseController
     $data = [
       'title' => $this->title,
       'validation' => $this->validator,
+      'divisi' => $this->pCommon->getAllDepartment(),
       'peminjam' => $this->tPeminjamMobil->find_peminjam_mobil($id)
     ];
 

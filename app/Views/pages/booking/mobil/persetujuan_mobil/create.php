@@ -15,7 +15,7 @@
           <div class="card-header">
             <div class="row align-items-center">
               <div class="col">
-                <h4 class="card-title">Form Peminjaman Mobil</h4>
+                <h4 class="card-title">Informasi Form Peminjaman Mobil</h4>
               </div>
             </div>
           </div>
@@ -165,7 +165,7 @@
   var form = document.getElementById('form');
   var progress_peminjam = <?= json_encode($peminjam['tpm_progress']) ?>;
   var is_active = <?= json_encode($peminjam['tpm_is_active']) ?>;
-  if (progress_peminjam != 0 || is_active != 1) {
+  if (progress_peminjam == 0 || is_active == 1) {
     var seleted = form.getElementsByTagName('select');
     for (var i = 0; i < seleted.length; i++) {
       seleted[i].disabled = true;
