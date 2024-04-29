@@ -45,7 +45,7 @@
                 <label class="col-sm-3 col-form-label text-end">Input Dokumen</label>
                 <div class="col-sm-9">
                   <div id="dropArea" class="drop-area">
-                    <input type="file" id="fileInput" class="form-control" name="file[]" required multiple accept=".pdf,.doc,.docx,.csv,.xlsx,.xls,.ppt,.pptx, .jpg, .jpeg, .png">
+                    <input type="file" id="fileInput" class="form-control" name="file[]" required multiple accept=".pdf,.doc,.docx,.csv,.xlsx,.xls,.ppt,.pptx,">
                   </div>
                   <small class="text-danger mt-2">* Notes :</small><small class="text-muted mt-2"> Input file bisa multiple dokumen</small>
                 </div>

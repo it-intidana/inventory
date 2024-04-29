@@ -72,7 +72,7 @@ class Document extends BaseController
                 ]
             ],
             'file' => [
-                'rules' => 'uploaded[file]|max_size[file,30240]|mime_in[file,application/pdf,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/csv,application/vnd.ms-powerpoint,application/vnd.openxmlformats-officedocument.presentationml.presentation,image/png,image/jpeg,image/jpg]',
+                'rules' => 'uploaded[file]|max_size[file,30240]|mime_in[file,application/pdf,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/csv,application/vnd.ms-powerpoint,application/vnd.openxmlformats-officedocument.presentationml.presentation]',
                 'errors' => [
                     'uploaded' => 'File dokumen harus diupload.',
                     'max_size' => 'Ukuran file tidak boleh lebih dari 30MB.',
@@ -192,7 +192,7 @@ class Document extends BaseController
                 ]
             ],
             'file' => [
-                'rules' => 'uploaded[file]|max_size[file,30240]|mime_in[file,application/pdf,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/csv,application/vnd.ms-powerpoint,application/vnd.openxmlformats-officedocument.presentationml.presentation,image/png,image/jpeg,image/jpg]',
+                'rules' => 'uploaded[file]|max_size[file,30240]|mime_in[file,application/pdf,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/csv,application/vnd.ms-powerpoint,application/vnd.openxmlformats-officedocument.presentationml.presentation]',
                 'errors' => [                    
                     'max_size' => 'Ukuran file tidak boleh lebih dari 30MB.',
                     'mime_in' => 'Tipe file harus PDF, Excel, Word, CSV, PowerPoint, JPG, JPEG, PNG.'
