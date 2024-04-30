@@ -42,10 +42,10 @@
         </div>
       </div>
       <div class="col-sm-12 text-end">
-        <input type="hidden" id="m_id" name="m_id" value="">
-        <button class="btn btn-primary px-4">Simpan</button>
+      <button class="btn btn-primary px-4">Simpan</button>      
+      </form>
+      <a href="<?= base_url('menu') ?>" class="btn btn-secondary px-4">Kembali</a>
       </div>
-  </form>
 </div>
 
 
