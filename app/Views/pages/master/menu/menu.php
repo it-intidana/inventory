@@ -43,7 +43,10 @@
                   <td><?= $item['m_icon'] ?></td>                  
                   <td>
                     <a href="<?= base_url('update/' . $item['m_id']) ?>" class="btn btn-sm btn-info">Update Menu</a>
-                    <a href="<?= base_url('delete/' . $item['m_id']) ?>" class="btn btn-sm btn-danger">Delete Menu</a>
+                    <button type="button" class="btn btn-sm btn-danger" onclick="konfirmasiHapus(<?= $item['m_id'] ?>)">Delete Menu</button>
+                    <form id="formDelete<?= $item['m_id'] ?>" action="<?= base_url('delete/' . $item['m_id']) ?>" method="GET" method="POST">
+  <input type="hidden" name="_method" value="DELETE">
+</form>
                 </td>
                 </tr>
               <?php } ?>
@@ -54,8 +57,25 @@
     </div>
   </div>
 </div>
-<?= $this->endSection() ?>
 <?= $this->section('script') ?>
 <script src="<?= base_url(''); ?>/assets/plugins/datatables/simple-datatables.js"></script>
 <script src="<?= base_url(''); ?>/assets/pages/datatable.init.js"></script>
+<script>
+    function konfirmasiHapus(id) {
+      Swal.fire({
+        title: 'Apakah anda yakin?',
+        text: "Data ini akan dihapus",
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonColor: '#3085d6',
+        cancelButtonColor: '#d33',
+        confirmButtonText: 'Ya, dihapus'
+      }).then((result) => {
+        if (result.isConfirmed) {
+          $('#formDelete' + id).submit();
+        }
+      });
+    }
+  </script>
+<?= $this->endSection() ?>
 <?= $this->endSection() ?>

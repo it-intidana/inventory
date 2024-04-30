@@ -63,11 +63,11 @@
 
               <?php if (in_array($menu['m_id'], array_column($subMenus, 'ms_menu_id'))) {  ?>
                 <li class="nav-item">
-                  <a class="nav-link" href="#<?= $menu['m_url'] ?>" data-bs-toggle="collapse" role="button" aria-expanded="false" aria-controls="<?= trim($menu['m_url']) ?>">
+                  <a class="nav-link" href="#<?= $menu['m_name'] ?>" data-bs-toggle="collapse" role="button" aria-expanded="false" aria-controls="<?= $menu['m_name'] ?>">
                     <i class="<?= $menu['m_icon'] ?> menu-icon"></i>
                     <span><?= $menu['m_name']; ?></span>
                   </a>
-                  <div class="collapse" id="<?= $menu['m_url'] ?>">
+                  <div class="collapse" id="<?= $menu['m_name'] ?>">
                     <ul class="nav flex-column">
                       <?php foreach ($subMenus as $subMenu) { ?>
                         <?php if ($menu['m_id'] == $subMenu['ms_menu_id']) { ?>
@@ -87,7 +87,7 @@
             <?php } ?>
           <?php } else {
             $menus = $tPermission->getUserMenu($user_department);
-            $subMenus = $tPermission->getsubsub($user_department);
+            $subMenus = $tPermission->getSubmenu($user_department);
           ?>
             <?php
             // Define the desired order of module IDs
@@ -107,7 +107,7 @@
                 <li class="menu-label mt-0 text-primary font-12 fw-semibold">B<span>ooking</span><br><span class="font-10 text-secondary fw-normal"></span></li>
                 <?php $bookingLabelDisplayed = true; ?>
               <?php } elseif ($uMenu['m_module_id'] == 'MD4' && !$suratLabelDisplayed) { ?>
-                <li class="menu-label mt-0 text-primary font-12 fw-semibold">S<span>urat</span><br><span class="font-10 text-secondary fw-normal"></span></li>
+                <li class="menu-label mt-0 text-primary font-12 fw-semibold">P<span>enomoran Surat</span><br><span class="font-10 text-secondary fw-normal"></span></li>
                 <?php $suratLabelDisplayed = true; ?>
               <?php } elseif ($uMenu['m_module_id'] == 'MD2' && !$masterLabelDisplayed) { ?>
                 <li class="menu-label mt-0 text-primary font-12 fw-semibold">M<span>aster</span><br><span class="font-10 text-secondary fw-normal"></span></li>
@@ -116,11 +116,11 @@
 
               <?php if (in_array($uMenu['m_id'], array_column($subMenus, 'ms_menu_id'))) {  ?>
                 <li class="nav-item">
-                  <a class="nav-link" href="#<?= $uMenu['m_url'] ?>" data-bs-toggle="collapse" role="button" aria-expanded="false" aria-controls="<?= $uMenu['m_url'] ?>">
+                  <a class="nav-link" href="#<?= $uMenu['m_name'] ?>" data-bs-toggle="collapse" role="button" aria-expanded="false" aria-controls="<?= $uMenu['m_name'] ?>">
                     <i class="<?= $uMenu['m_icon'] ?> menu-icon"></i>
                     <span><?= $uMenu['m_name']; ?></span>
                   </a>
-                  <div class="collapse" id="<?= $uMenu['m_url'] ?>">
+                  <div class="collapse" id="<?= $uMenu['m_name'] ?>">
                     <ul class="nav flex-column">
                       <?php foreach ($subMenus as $uSubMenu) { ?>
                         <?php if ($uMenu['m_id'] == $uSubMenu['ms_menu_id']) { ?>

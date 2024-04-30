@@ -12,7 +12,7 @@ class TPeminjamMobilModel extends Model
   protected $allowedFields = [
     'tpm_nama', 'tm_id', 'tpm_divisi', 'tpm_posisi', 'tpm_start_bbm_path', 'tpm_end_bbm_path', 'tpm_keperluan', 'tpm_start_date', 'tpm_end_date', 'tpm_start_km', 'tpm_end_km',
     'tpm_actual_start', 'tpm_actual_end', 'tpm_start_bbm', 'tpm_end_bbm', 'tpm_status', 'tpm_user_id', 'tpm_progress',
-    'tpm_is_active'
+    'tpm_is_active', 'tpm_updated_at'
   ];
   protected $updatedField  = 'tpm_updated_at';
 

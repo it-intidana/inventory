@@ -13,7 +13,25 @@ class PCommonModel extends Model
     protected $allowedFields = ['pc_fieldnm', 'pc_fieldcd', 'pc_descrip', 'pc_useride', 'pc_updatedte'];
     protected $useTimestamps = true;
     protected $createdField = 'pc_update_dte';
-    protected $updatedField = 'pc_update_dte';
+    protected $updatedField = 'pc_update_dte';    
+
+    public function checkUserAccess($userDepartment)
+    {
+        $accessList = $this->db->table('p_common')
+            ->select('pc_descrip')
+            ->where('pc_fieldnm', 'AKSESDOC')
+            ->get()
+            ->getRowArray();
+
+        if ($accessList) {
+            $accessArray = json_decode($accessList['pc_descrip'], true);
+            if (in_array($userDepartment, $accessArray)) {
+                return true;
+            }
+        }
+
+        return false;
+    }
 
     public function checkUserBooking($userDepartment)
     {
@@ -38,6 +56,14 @@ class PCommonModel extends Model
         return $this->db->table('p_common')
             ->select('pc_descrip, pc_fieldcd')
             ->where('pc_fieldnm', 'DEPARTMENT')
+            ->get()->getResultArray();
+    }
+
+    public function getAllCategoryDokumen()
+    {
+        return $this->db->table('p_common')
+            ->select('pc_descrip, pc_fieldcd')
+            ->where('pc_fieldnm', 'CATEGORYDOC')
             ->get()->getResultArray();
     }
 

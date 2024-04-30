@@ -112,48 +112,74 @@ class SubmenuAbsSeeder extends Seeder
                 'ms_order' => 5,
             ],         
             [
+                'ms_name' => 'List Dokumen',
+                'ms_url' => 'document/all',
+                'ms_menu_id' => 6,                       
+            ],            
+            [
+                'ms_name' => 'List Peminjaman',
+                'ms_url' => 'document/list',
+                'ms_menu_id' => 6,                       
+            ],            
+            [
+                'ms_name' => 'Approval Peminjaman',
+                'ms_url' => 'document/approval',
+                'ms_menu_id' => 6,                       
+            ],                                  
+            [
+                'ms_name' => 'Laporan Peminjaman',
+                'ms_url' => 'document/laporan-peminjaman',
+                'ms_menu_id' => 6,                       
+            ],         
+            [
+                'ms_name' => 'Managemen Dokumen',
+                'ms_url' => 'document/management-dokumen',
+                'ms_menu_id' => 6,                       
+            ],            
+            [
                 'ms_name' => 'Request Nomor Surat',
                 'ms_url' => 'surat/request',
-                'ms_menu_id' => 6,                       
+                'ms_menu_id' => 7,                       
                 'ms_order' => 1,
             ],
             [
                 'ms_name' => 'List Request Internal',
                 'ms_url' => 'surat/internal',
-                'ms_menu_id' => 6,                       
+                'ms_menu_id' => 7,                       
                 'ms_order' => 2,
             ],
             [
                 'ms_name' => 'List Request Eksternal',
                 'ms_url' => 'surat/eksternal',
-                'ms_menu_id' => 6,                       
+                'ms_menu_id' => 7,                       
                 'ms_order' => 3,
             ],
             [
                 'ms_name' => 'Laporan Surat Internal',
                 'ms_url' => 'surat/laporanInternal',
-                'ms_menu_id' => 6,                       
+                'ms_menu_id' => 7,                       
                 'ms_order' => 4,
             ],
             [
                 'ms_name' => 'Laporan Surat Eksternal',
                 'ms_url' => 'surat/laporanEksternal',
-                'ms_menu_id' => 6,                       
+                'ms_menu_id' => 7,                       
                 'ms_order' => 5,
             ],
             //    
             [
                 'ms_name' => 'List User',
                 'ms_url' => 'user',
-                'ms_menu_id' => 9,                       
+                'ms_menu_id' => 10,                       
                 'ms_order' => 1,
             ],
             [
                 'ms_name' => 'Register User',
                 'ms_url' => 'user/register',
-                'ms_menu_id' => 9,                       
-                'ms_order' => 1,
+                'ms_menu_id' => 10,
+                'ms_order' => 2,           
             ],
+
         ];
         
         $this->db->table('m_sub_menu')->insertBatch($data);
