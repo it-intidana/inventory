@@ -2,7 +2,9 @@
 <?= $this->section('content') ?>
 <div class="row">
   <div class="page-title-box">
-    <h4 class="page-title"><?= $akses ?></h4>
+    <h4 class="page-title">
+      <?= $akses ?>
+    </h4>
   </div>
 </div>
 <div class="row">
@@ -15,47 +17,75 @@
   </div>
 </div>
 <div class="row">
-<div class="row">
-  <div class="col-12">
-    <div class="card">
-      <div class="card-header">
-        <h4 class="card-title">List <?= $akses ?></h4>
-      </div>
-      <div class="card-body">
-        <div class="table-responsive">
-          <table class="table" id="datatable_1">
-            <thead class="thead-light">
-              <tr>
-                <th>No</th>                
-                <th>Divisi</th>
-                <!-- <th>Level</th>                 -->
-                <th>Aksi</th>
-              </tr>
-            </thead>
-            <tbody>
-    <?php $no = 1;
-    foreach ($permission as $item) { ?>
-        <tr>
-            <td><?= $no++ ?></td>
-            <td><?= $item['department'] ?></td>            
-            <td>
-                <a href="<?= base_url('user/akses/' . $item['tp_id']) ?>" class="btn btn-sm btn-warning">Beri Akses</a>
-                <!-- <a href="<?= base_url('updateDepartment/' . $item['tp_id']) ?>" class="btn btn-sm btn-primary">Update Department</a> -->
-                <a href="<?= base_url('deleteDepart/' . $item['tp_id']) ?>" class="btn btn-sm btn-danger">Delete Department</a>
-            </td>
-        </tr>
-    <?php } ?>
-</tbody>
+  <div class="row">
+    <div class="col-12">
+      <div class="card">
+        <div class="card-header">
+          <h4 class="card-title">List
+            <?= $akses ?>
+          </h4>
+        </div>
+        <div class="card-body">
+          <div class="table-responsive">
+            <table class="table" id="datatable_1">
+              <thead class="thead-light">
+                <tr>
+                  <th>No</th>
+                  <th>Divisi</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody>
+                <?php $no = 1;
+                foreach ($permission as $item) { ?>
+                  <tr>
+                    <td>
+                      <?= $no++ ?>
+                    </td>
+                    <td>
+                      <?= $item['department'] ?>
+                    </td>
+                    <td>
+                      <a href="<?= base_url('user/akses/' . $item['tp_id']) ?>" class="btn btn-sm btn-warning">Beri
+                        Akses Department</a>
+                      <!-- <a href="<?= base_url('updateDepartment/' . $item['tp_id']) ?>" class="btn btn-sm btn-primary">Update Department</a> -->
+                      <button class="btn btn-sm btn-danger" onclick="konfirmasiHapus(<?= $item['tp_id'] ?>)">Delete
+                        Department</button>
+                      <form id="formDelete<?= $item['tp_id'] ?>"
+                        action="<?= base_url('deleteDepart/' . $item['tp_id']) ?>" method="GET" method="POST">
+                        <input type="hidden" name="_method" value="DELETE">
+                      </form>
+                    </td>
+                  </tr>
+                <?php } ?>
+              </tbody>
 
 
-          </table>
+            </table>
+          </div>
         </div>
       </div>
     </div>
   </div>
-</div>
-<?= $this->endSection() ?>
-<?= $this->section('script') ?>
-<script src="<?= base_url(''); ?>/assets/plugins/datatables/simple-datatables.js"></script>
-<script src="<?= base_url(''); ?>/assets/pages/datatable.init.js"></script>
-<?= $this->endSection() ?>
+  <?= $this->endSection() ?>
+  <?= $this->section('script') ?>
+  <script src="<?= base_url(''); ?>/assets/plugins/datatables/simple-datatables.js"></script>
+  <script src="<?= base_url(''); ?>/assets/pages/datatable.init.js"></script>
+  <script>
+    function konfirmasiHapus(id) {
+      Swal.fire({
+        title: 'Apakah anda yakin?',
+        text: "Data ini akan dihapus",
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonColor: '#3085d6',
+        cancelButtonColor: '#d33',
+        confirmButtonText: 'Ya, dihapus'
+      }).then((result) => {
+        if (result.isConfirmed) {
+          $('#formDelete' + id).submit();
+        }
+      });
+    }
+  </script>
+  <?= $this->endSection() ?>

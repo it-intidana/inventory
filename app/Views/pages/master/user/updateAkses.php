@@ -31,7 +31,7 @@
                     <?php } ?>
                   </select>
                 </div>
-              </div>
+              </div>             
             </div>
             <div class="col-lg-6 mt-4">
               <div class="mb-3 row">
@@ -89,4 +89,5 @@ document.getElementById('menu').addEventListener('change', function () {
     });
 });
 </script>
+
 <?= $this->endSection() ?>

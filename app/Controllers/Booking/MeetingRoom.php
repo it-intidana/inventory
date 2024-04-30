@@ -31,7 +31,7 @@ class MeetingRoom extends BaseController
     $this->userID = session()->get('user_id');
     $this->title = "Ruangan Meeting";
     $this->route = "room/meeting";
-    $this->department = session()->get('user_department');;
+    $this->department = session()->get('user_department');
   }
 
   public function index()
@@ -438,21 +438,49 @@ class MeetingRoom extends BaseController
           "tpr_actual_end" => $actual_end,
         ];
 
-        $this->tPeminjamRoom->update($id, $data);       
+        $this->tPeminjamRoom->update($id, $data);
 
         $log = [
           'tpr_id' => $id,
           'tlpr_useride' => session()->get('user_name'),
-          'tlpr_keterangan' => 'Selesai Pemakaian Ruangan Secara Manual' 
+          'tlpr_keterangan' => 'Selesai Pemakaian Ruangan Secara Manual'
         ];
-  
+
         $this->tLogPeminjamRoom->insert($log);
 
         $dataRoom = [
           'tmr_is_booked' => 0,
         ];
 
-        $this->tMeetingRoom->update($peminjam['tmr_id'], $dataRoom);        
+        $this->tMeetingRoom->update($peminjam['tmr_id'], $dataRoom);
+
+        $db->transCommit(); // Commit transaction
+        session()->setFlashdata('message', 'Berhasil melakukan perubahan booking ruangan');
+        return redirect()->to(base_url('room/list'));
+      } else if ($action == 'C') {
+        $actual_end = date("Y-m-d H:i:s");
+        $data = [
+          "tpr_is_active" => 0,
+          "tpr_progress" => 2,
+          'tpr_status' => 'Selesai',
+          "tpr_actual_end" => $actual_end,
+        ];
+
+        $this->tPeminjamRoom->update($id, $data);
+
+        $log = [
+          'tpr_id' => $id,
+          'tlpr_useride' => session()->get('user_name'),
+          'tlpr_keterangan' => 'Selesai Pemakaian Ruangan Secara Manual'
+        ];
+
+        $this->tLogPeminjamRoom->insert($log);
+
+        $dataRoom = [
+          'tmr_is_booked' => 0,
+        ];
+
+        $this->tMeetingRoom->update($peminjam['tmr_id'], $dataRoom);
 
         $db->transCommit(); // Commit transaction
         session()->setFlashdata('message', 'Berhasil melakukan perubahan booking ruangan');
@@ -551,7 +579,7 @@ class MeetingRoom extends BaseController
         $data = [
           "tpr_actual_start" => $actual_start,
           "tpr_progress" => 1, // tpr progress 2
-          "tpr_status" => 'Dipakai', 
+          "tpr_status" => 'Dipakai',
         ];
 
         $data_room = [
@@ -562,13 +590,13 @@ class MeetingRoom extends BaseController
 
         $this->tPeminjamRoom->update($id, $data);
 
-      $log = [
-        'tpr_id' => $id,
-        'tlpr_useride' => session()->get('user_name'),
-        'tlpr_keterangan' => $this->request->getVar('keperluan')
-      ];
+        $log = [
+          'tpr_id' => $id,
+          'tlpr_useride' => session()->get('user_name'),
+          'tlpr_keterangan' => $this->request->getVar('keperluan')
+        ];
 
-      $this->tLogPeminjamRoom->insert($log);
+        $this->tLogPeminjamRoom->insert($log);
       } else { // reject tidak pakai
         $data = [
           "tpr_progress" => 1,
@@ -577,14 +605,14 @@ class MeetingRoom extends BaseController
         ];
         $this->tPeminjamRoom->update($id, $data);
 
-      $log = [
-        'tpr_id' => $id,
-        'tlpr_useride' => session()->get('user_name'),
-        'tlpr_keterangan' => $this->request->getVar('keperluan')
-      ];
+        $log = [
+          'tpr_id' => $id,
+          'tlpr_useride' => session()->get('user_name'),
+          'tlpr_keterangan' => $this->request->getVar('keperluan')
+        ];
 
-      $this->tLogPeminjamRoom->insert($log);
-      }      
+        $this->tLogPeminjamRoom->insert($log);
+      }
 
       $db->transCommit(); // Commit transaction
       session()->setFlashdata('message', 'Berhasil melakukan ' . $message . ' peminjaman ruangan meeting');
@@ -669,7 +697,7 @@ class MeetingRoom extends BaseController
         "tpr_actual_end" => $actual_end,
         "tpr_progress" => 2, // ubah ke 3 tanda selesai pakai ruangan
         "tpr_status" => 'Selesai',
-        "tpr_is_active" => 0, 
+        "tpr_is_active" => 0,
       ];
 
       $data_room = [

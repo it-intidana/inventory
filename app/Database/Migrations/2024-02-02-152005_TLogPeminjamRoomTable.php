@@ -28,7 +28,7 @@ class TLogPeminjamRoomTable extends Migration
                 'constraint' => 255
             ],
             'tlpr_created_at' => [
-                'type' => 'datetime',
+                'type' => 'timestamp',
                 'default' => new RawSql('CURRENT_TIMESTAMP'),
             ]
         ]);

@@ -9,6 +9,11 @@ use App\Models\TMobilModel;
 use App\Models\TPeminjamMobilModel;
 use App\Models\TPeminjamRoomModel;
 use App\Models\TUserModel;
+use App\Models\PCommonModel;
+use App\Models\TFiles;
+use App\Models\TLogPeminjamDocument;
+use App\Models\tDocument;
+use App\Models\TpeminjamDocument;
 
 class Login extends BaseController
 {
@@ -19,6 +24,14 @@ class Login extends BaseController
     protected $tRoom;
     protected $tPeminjamRoom;
     protected $tLogPeminjamRoom;
+    protected $pCommon;
+    protected $userID;
+    protected $title;
+    protected $department;
+    protected $tDocument;
+    protected $tPeminjamDocument;
+    protected $tLogPeminjamDocument;
+    protected $tFile;
 
     public function __construct()
     {
@@ -29,8 +42,16 @@ class Login extends BaseController
         $this->tPeminjamRoom = new TPeminjamRoomModel();
         $this->tLogPeminjamRoom = new TLogPeminjamRoomModel();
         $this->tUser = new TUserModel();
+        $this->pCommon = new PCommonModel();
+        $this->tDocument = new TDocument();
+        $this->tPeminjamDocument = new TpeminjamDocument();
+        $this->tLogPeminjamDocument = new TLogPeminjamDocument();
+        $this->tFile = new TFiles();
+        $this->tUser = new TUserModel();
+        $this->userID = session()->get('user_id');
+        $this->title = "Dokumen";
+        $this->department = session()->get('user_department');
     }
-
 
     public function index()
     {
@@ -53,17 +74,18 @@ class Login extends BaseController
                 $id = $data['tu_id'];
 
                 $ses_data = [
-                    'user_id' => $id,
+                    'user_id'  => $id,
                     'employee_id' => $data['tu_employee_id'],
-                    'user_name' => $data['tu_nama'],
-                    'user_email' => $data['tu_email'],
-                    'user_cabang' => $data['tu_kode_cabang'],
-                    'user_department' => $data['tu_department_id'],
-                    'tu_level' => $data['tu_level'],
-                    'logged_in' => TRUE
+                    'user_name'     => $data['tu_nama'],
+                    'user_email'    => $data['tu_email'],
+                    'user_cabang'    => $data['tu_kode_cabang'],
+                    'user_department'    => $data['tu_department_id'],
+                    'tu_level'      => $data['tu_level'],
+                    'logged_in'     => TRUE
                 ];
                 $this->overDueCar();
                 $this->overDueRoom();
+                $this->completeOverdueDocuments($data['tu_department_id']);
                 $update_data = [
                     'tu_last_login' => date('Y/m/d H:i:s'),
                 ];
@@ -79,6 +101,8 @@ class Login extends BaseController
             return redirect()->to('');
         }
     }
+
+
 
     private function overDueCar()
     {
@@ -113,7 +137,7 @@ class Login extends BaseController
             ->where('tpr_end_date <', date('Y-m-d H:i:s'))
             ->where('tpr_is_active', 1)
             ->where('tpr_progress', 0)
-            ->orWhere('tpr_progress', 1)   
+            ->orWhere('tpr_progress', 1)
             ->findAll();
 
         foreach ($overwaitroom as $peminjam) {
@@ -134,6 +158,38 @@ class Login extends BaseController
             ];
             $this->tRoom->update($peminjam['tmr_id'], $dataRoom);
             $this->tLogPeminjamRoom->insert($log);
+        }
+    }
+
+    private function completeOverdueDocuments($userDepartmentId)
+    {
+        $overdueDocuments = $this->tPeminjamDocument
+            ->where('tpd_end_date <', date('Y-m-d'))
+            // ->where('tpd_divisi', $userDepartmentId)
+            // ->where('tpd_is_active', 1)
+            // ->where('tpd_progress', 1)
+            // ->where('tpd_status', 'Dipakai')
+            ->findAll();
+
+        foreach ($overdueDocuments as $peminjam) {
+            $end_date = date("Y-m-d ");
+            $updateData = [
+                "tpd_actual_end" => $end_date,
+                "tpd_is_active" => 0,
+                "tpd_progress" => 2,
+                'tpd_status' => 'Selesai'
+            ];
+            $this->tPeminjamDocument->update($peminjam['tpd_id'], $updateData);
+            $log = [
+                'tpd_id' => $peminjam['tpd_id'],
+                'tlpd_useride' => "System",
+                'tlpd_keterangan' => 'Peminjaman Dokumen Telah Berakhir/Expired',
+            ];
+            $dataRoom = [
+                'td_is_booked' => 0,
+            ];
+            $this->tDocument->update($peminjam['td_id'], $dataRoom);
+            $this->tLogPeminjamDocument->insert($log);
         }
     }
 

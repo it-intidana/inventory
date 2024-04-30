@@ -16,6 +16,7 @@ class PermissionAbsSeeder extends Seeder
                   
         $ga = ['0029'];
         $security = ['0030'];
+        $legal = ['0018'];
 
         $data = [];        
 
@@ -125,12 +126,12 @@ class PermissionAbsSeeder extends Seeder
                 'tp_department_id' => $tp_department_ids[$i],                
                 'tp_menu_id' => 6,                
                 'tp_submenu_id' => 18,
-            ];
+            ];        
             $data[] = [
                 'tp_department_id' => $tp_department_ids[$i],                
                 'tp_menu_id' => 6,                
                 'tp_submenu_id' => 19,
-            ];
+            ];      
             $data[] = [
                 'tp_department_id' => $tp_department_ids[$i],                
                 'tp_menu_id' => 6,                
@@ -153,10 +154,22 @@ class PermissionAbsSeeder extends Seeder
             ];
             $data[] = [
                 'tp_department_id' => $tp_department_ids[$i],                
+                'tp_menu_id' => 7,
+                // 'tp_level_id' => 8,
+                'tp_submenu_id' => 25,
+            ];
+            $data[] = [
+                'tp_department_id' => $tp_department_ids[$i],                
+                'tp_menu_id' => 7,
+                // 'tp_level_id' => 8,
+                'tp_submenu_id' => 26,
+            ];
+            $data[] = [
+                'tp_department_id' => $tp_department_ids[$i],                
                 'tp_menu_id' => 13,                
                 'tp_submenu_id' => 25,
             ];
-        }
+        }        
 
         $this->db->table('t_permission')->insertBatch($data);
 
