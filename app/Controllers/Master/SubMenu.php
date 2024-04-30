@@ -72,6 +72,7 @@ class SubMenu extends BaseController
       ];
   
       $this->msMenu->insert($data);
+      session()->setFlashdata('message', 'Berhasil menambahkan submenu');
       return redirect()->to('update/' . $id);      
   }
 
@@ -102,6 +103,7 @@ class SubMenu extends BaseController
       'ms_url' => $ms_url,      
     );
     $this->msMenu->update($id, $data);
+    session()->setFlashdata('message', 'Berhasil mengubah submenu');
     return redirect()->to('menu');    
   }
 

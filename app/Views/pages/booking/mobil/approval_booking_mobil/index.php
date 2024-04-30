@@ -37,10 +37,9 @@
                   <td><?= $item['tm_nomor_polisi'] ?></td>
                   <td><?= date('d/m/Y H:i', strtotime($item['tpm_start_date'])) ?></td>
                   <td><?= date('d/m/Y H:i', strtotime($item['tpm_end_date'])) ?></td>
-                  <td><?= $item['tpm_progress'] == 0 ? '<span class="badge rounded-pill badge-soft-warning">Menunggu</span>' : ($item['tpm_progress'] == 1 ? '<span class="badge rounded-pill badge-soft-danger">Dipakai</span>' : '<span class="badge rounded-pill badge-soft-success">Selesai</span>') ?></td>
-                  <td ><?php if ($item['tpm_progress'] == '0') { ?>
-                    <a href="<?= base_url('approval-mobil/form/' . $item['tpm_id']) ?>" class="btn btn-sm btn-primary">Konfirmasi</a>
-                    <?php } ?></td>
+                  <td class="badge rounded-pill badge-soft-success mt-2"><?= $item['tpm_status'] ?></td>
+                  <td >
+                    <a href="<?= base_url('ambil-mobil/form/' . $item['tpm_id']) ?>" class="btn btn-sm btn-primary">Konfirmasi</a>                    </td>
                 </tr>
               <?php  } ?>
             </tbody>

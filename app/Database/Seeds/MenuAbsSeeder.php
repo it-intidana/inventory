@@ -17,31 +17,31 @@ class MenuAbsSeeder extends Seeder
             ],           
             [
                 'm_name' => 'Rekonsiliasi',
-                'm_url' => '#rekonsiliasi',
+                'm_url' => 'rekonsiliasi',
                 'm_icon' => 'ti ti-scale',  
                 'm_module_id' => 'MD1'                                         
             ],
             [
                 'm_name' => 'FDS',
-                'm_url' => '#fds',
+                'm_url' => 'fds',
                 'm_icon' => 'ti ti-shield-check',                                           
                 'm_module_id' => 'MD1'
             ],
             [
                 'm_name' => 'Mobil',
-                'm_url' => '#Mobil',
+                'm_url' => 'Mobil',
                 'm_icon' => 'ti ti-calendar-time',                                           
                 'm_module_id' => 'MD3'
             ],
             [
-                'm_name' => 'RuanganMeeting',
-                'm_url' => '#raungan',
+                'm_name' => 'Ruangan Meeting',
+                'm_url' => 'ruangan',
                 'm_icon' => 'ti ti-calendar-time',                                           
                 'm_module_id' => 'MD3'
             ],
             [
-                'm_name' => 'PenomoranSurat',
-                'm_url' => '#surat',
+                'm_name' => 'Penomoran Surat',
+                'm_url' => 'surat',
                 'm_icon' => 'ti ti-clipboard-list',                                           
                 'm_module_id' => 'MD4'
             ],
@@ -59,12 +59,12 @@ class MenuAbsSeeder extends Seeder
             ],
             [
                 'm_name' => 'User',
-                'm_url' => '#user',
+                'm_url' => 'user',
                 'm_icon' => 'ti ti-scale',                                           
                 'm_module_id' => 'MD2'
             ],
             [
-                'm_name' => 'Mobils',
+                'm_name' => 'Mobil',
                 'm_url' => 'mobil',
                 'm_icon' => 'ti ti-car',                                           
                 'm_module_id' => 'MD2'
@@ -85,12 +85,6 @@ class MenuAbsSeeder extends Seeder
                 'm_name' => 'Logout',
                 'm_url' => 'logout',
                 'm_icon' => 'ti ti-logout',                                           
-                'm_module_id' => 'MD2'
-            ],
-            [
-                'm_name' => '-',
-                'm_url' => '#',
-                'm_icon' => '-',                                           
                 'm_module_id' => 'MD2'
             ],
         ];

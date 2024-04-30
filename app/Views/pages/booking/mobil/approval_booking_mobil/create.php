@@ -9,21 +9,77 @@
 </div>
 <?= $this->include('layout/listErrors') ?>
 <div class="row">
-  <form action="<?= base_url('approval-mobil/save/' . $peminjam['tpm_id']) ?>" class="mb-4" id="approval" method="POST" enctype="multipart/form-data">
+  <form action="<?= base_url('ambil-mobil/save/' . $peminjam['tpm_id']) ?>" class="mb-4" id="approval" method="POST" enctype="multipart/form-data">
     <?= csrf_field() ?>
+    <div class="col-12">
+        <div class="card">
+          <div class="card-header">
+            <div class="row align-items-center">
+              <div class="col">
+                <h4 class="card-title">Informasi Form Peminjaman Mobil</h4>
+              </div>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="row mb-3">
+              <div class="col-md-4 mb-3">
+                <label class="form-label">Nomor Polisi</label>
+                <input class="form-control" value="<?= $peminjam['tm_nomor_polisi'] ?>" readonly>
+              </div>
+              <div class="col-md-4 mb-3">
+                <label class="form-label">Mobil</label>
+                <input class="form-control" value="<?= $peminjam['tm_merk'] . ' ' . $peminjam['tm_model'] ?>" readonly>
+              </div>
+              <div class="col-md-4 mb-3">
+                <label class="form-label">Dari</label>
+                <input class="form-control" name="start_date" type="datetime-local" id="start_date"
+                  value="<?= $peminjam['tpm_start_date'] ?>" min="<?= date('Y-m-d 00:00') ?>" readonly>
+              </div>
+              <div class="col-md-4 mb-3">
+                <label class="form-label">Sampai</label>
+                <input class="form-control" name="end_date" type="datetime-local" id="end_date"
+                  value="<?= $peminjam['tpm_end_date'] ?>" min="<?= date('Y-m-d 00:00') ?>" readonly>
+              </div>
+              <div class="col-md-4 mb-3">
+                <label class="form-label">Nama Peminjam</label>
+                <input class="form-control" name="nama_peminjam" value="<?= $peminjam['tpm_nama'] ?>" type="text"
+                  readOnly>
+              </div>
+              <div class="col-md-4 mb-3">
+                <label class="form-label">Divisi</label>
+                <select class="form-select" name="divisi" disabled>
+                  <option value="">-Pilih-</option>
+                  <?php foreach ($divisi as $item) { ?>
+                    <option value="<?= $item['pc_fieldcd'] ?>" <?= $peminjam['tpm_divisi'] == $item['pc_fieldcd'] ? 'selected' : '' ?>><?= $item['pc_descrip'] ?></option>
+                  <?php } ?>
+                </select>
+              </div>
+              <div class="col-md-4 mb-3">
+                <label class="form-label">Posisi</label>
+                <input type="text" class="form-control" value="<?= $peminjam['tpm_posisi'] ?>" name="posisi" readonly>
+              </div>
+              <div class="col-md-8 mb-4">
+                <label class="form-label">Keperluan</label>
+                <textarea type="text" class="form-control" name="keperluan" value="<?= $peminjam['tpm_keperluan'] ?>"
+                  readonly rows="2"><?= $peminjam['tpm_keperluan'] ?></textarea>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
     <div class="col-md-12">
       <div class="card">
         <div class="card-header">
           <div class="row align-items-center">
             <div class="col">
-              <h4 class="card-title">Form Approval Peminjaman Mobil</h4>
+              <h4 class="card-title">Form Pengambilan Kunci Mobil</h4>
             </div>
           </div>
         </div>
         <div class="card-body">
           <div class="row">
             <div class="col-md-4 mb-3">
-              <label class="form-label">Pengambilan Kunci</label>
+              <label class="form-label">Tanggal Pengambilan Kunci</label>
               <input class="form-control" name="actual_start" type="datetime-local" value="<?= date('Y-m-d H:i') ?>" min="<?= date('Y-m-d 00:00') ?>">
             </div>
             <div class="col-md-4 mb-3">
@@ -49,9 +105,12 @@
                 </div>
               </div>
             </div>
+            <div class="col-md-6 mb-3">
+                <label class="form-label">Keterangan</label>
+                <textarea type="text" class="form-control" name="keterangan" rows="2" required></textarea>
+              </div>
             <div class="col-sm-12 mb-3 mt-5  text-end">
-              <button type="submit" name="action" onclick="setRequired()" value="A" class="btn btn-primary px-4 me-2">Approve</button>
-              <button type="submit" name="action" onclick="unsetRequired()" value="R" class="btn btn-danger px-4 me-2">Reject</button>
+              <button type="submit" name="action" onclick="setRequired()" value="A" class="btn btn-primary px-4 me-2">Approve</button>              
               <a href="javascript:window.history.go(-1);" class="btn btn-secondary px-4">Kembali</a>
             </div>
           </div>
@@ -64,6 +123,68 @@
 <script src="<?= base_url(''); ?>/assets/plugins/datepicker/datepicker-full.min.js"></script>
 <script src="<?= base_url(''); ?>/assets/plugins/ui-slider/nouislider.min.js"></script>
 <script src="<?= base_url(''); ?>/assets/plugins/ui-slider/wNumb.js"></script>
+<script>
+  $('#cancel-btn').click(function(event) {
+    event.preventDefault();
+
+    var form = $(this).closest('form');
+    var url = form.attr('action');
+    var actionValue = $(this).val();
+
+    Swal.fire({
+      title: 'Yakin ingin membatalkan pemakaian?',
+      text: "Anda tidak akan dapat mengembalikan data yang di batalkan!",
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonColor: '#3085d6',
+      cancelButtonColor: '#d33',
+      confirmButtonText: 'Ya',
+      cancelButtonText: 'Tidak',
+    }).then((result) => {
+      if (result.isConfirmed) {
+        // Append the action value to the form data
+        $('<input>').attr({
+          type: 'hidden',
+          name: 'action',
+          value: actionValue
+        }).appendTo(form);
+
+        form.submit();
+      }
+    });
+  });
+</script>
+<script>
+  $('#confirm-btn').click(function(event) {
+    event.preventDefault();
+
+    var form = $(this).closest('form');
+    var url = form.attr('action');
+    var actionValue = $(this).val();
+
+    Swal.fire({
+      title: 'Yakin ingin menyelesaikan pemakaian?',
+      text: "Anda akan menyelesaikan pemakaian ruangan ini!",
+      icon: 'info',
+      showCancelButton: true,
+      confirmButtonColor: '#3085d6',
+      cancelButtonColor: '#d33',
+      confirmButtonText: 'Ya',
+      cancelButtonText: 'Tidak',
+    }).then((result) => {
+      if (result.isConfirmed) {
+        // Append the action value to the form data
+        $('<input>').attr({
+          type: 'hidden',
+          name: 'action',
+          value: actionValue
+        }).appendTo(form);
+
+        form.submit();
+      }
+    });
+  });
+</script>
 <script>
   function setRequired() {
     var form = document.getElementById('approval');

@@ -26,6 +26,11 @@ class MSubMenu extends Migration
                 'type' => 'int',
                 'constraint' => 11
             ],
+            'ms_order' => [
+                'type' => 'int',
+                'constraint' => 11,
+                'null' => true
+            ],
             'created_at' => [
                 'type' => 'datetime',
                 'default' => date('Y-m-d H:i:s')

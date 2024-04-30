@@ -31,9 +31,9 @@ class PermissionAbsSeeder extends Seeder
                 'tp_submenu_id' => 10,
             ];
             $data[] = [
-                'tp_department_id' => $ga[$i],                                 
-                'tp_menu_id' => 5,
-                'tp_submenu_id' => 14,
+                'tp_department_id' => $ga[$i],                
+                'tp_menu_id' => 4,                
+                'tp_submenu_id' => 11,
             ];
             $data[] = [
                 'tp_department_id' => $ga[$i],                                 
@@ -42,13 +42,18 @@ class PermissionAbsSeeder extends Seeder
             ];
             $data[] = [
                 'tp_department_id' => $ga[$i],                                 
+                'tp_menu_id' => 5,
+                'tp_submenu_id' => 16,
+            ];
+            $data[] = [
+                'tp_department_id' => $ga[$i],                                 
                 'tp_menu_id' => 10,
-                'tp_submenu_id' => 24,
+                'tp_submenu_id' => 25,
             ];
             $data[] = [
                 'tp_department_id' => $ga[$i],                                 
                 'tp_menu_id' => 11,
-                'tp_submenu_id' => 24,
+                'tp_submenu_id' => 25,
             ];
         }
 
@@ -65,13 +70,18 @@ class PermissionAbsSeeder extends Seeder
             ];
             $data[] = [
                 'tp_department_id' => $security[$i],                
-                'tp_menu_id' => 5,                
-                'tp_submenu_id' => 14,
+                'tp_menu_id' => 4,                
+                'tp_submenu_id' => 11,
             ];
             $data[] = [
                 'tp_department_id' => $security[$i],                
                 'tp_menu_id' => 5,                
                 'tp_submenu_id' => 15,
+            ];
+            $data[] = [
+                'tp_department_id' => $security[$i],                
+                'tp_menu_id' => 5,                
+                'tp_submenu_id' => 16,
             ];
         }
         
@@ -79,7 +89,7 @@ class PermissionAbsSeeder extends Seeder
             $data[] = [
                 'tp_department_id' => $tp_department_ids[$i],
                 'tp_menu_id' => 1,                
-                'tp_submenu_id' => 24,
+                'tp_submenu_id' => 25,
             ];
             $data[] = [
                 'tp_department_id' => $tp_department_ids[$i],                
@@ -94,11 +104,6 @@ class PermissionAbsSeeder extends Seeder
             $data[] = [
                 'tp_department_id' => $tp_department_ids[$i],                
                 'tp_menu_id' => 4,                
-                'tp_submenu_id' => 11,
-            ];
-            $data[] = [
-                'tp_department_id' => $tp_department_ids[$i],                
-                'tp_menu_id' => 5,                
                 'tp_submenu_id' => 12,
             ];
             $data[] = [
@@ -109,18 +114,13 @@ class PermissionAbsSeeder extends Seeder
             $data[] = [
                 'tp_department_id' => $tp_department_ids[$i],                
                 'tp_menu_id' => 5,                
-                'tp_submenu_id' => 15,
-            ];  
-            $data[] = [
-                'tp_department_id' => $tp_department_ids[$i],                
-                'tp_menu_id' => 5,                
-                'tp_submenu_id' => 16,
+                'tp_submenu_id' => 14,
             ];            
             $data[] = [
                 'tp_department_id' => $tp_department_ids[$i],                
-                'tp_menu_id' => 6,                
+                'tp_menu_id' => 5,                
                 'tp_submenu_id' => 17,
-            ];
+            ];            
             $data[] = [
                 'tp_department_id' => $tp_department_ids[$i],                
                 'tp_menu_id' => 6,                
@@ -143,13 +143,18 @@ class PermissionAbsSeeder extends Seeder
             ];
             $data[] = [
                 'tp_department_id' => $tp_department_ids[$i],                
+                'tp_menu_id' => 6,                
+                'tp_submenu_id' => 22,
+            ];
+            $data[] = [
+                'tp_department_id' => $tp_department_ids[$i],                
                 'tp_menu_id' => 12,                
-                'tp_submenu_id' => 24,
+                'tp_submenu_id' => 25,
             ];
             $data[] = [
                 'tp_department_id' => $tp_department_ids[$i],                
                 'tp_menu_id' => 13,                
-                'tp_submenu_id' => 24,
+                'tp_submenu_id' => 25,
             ];
         }
 

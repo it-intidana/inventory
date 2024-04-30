@@ -23,6 +23,10 @@ class TPeminjamMobilTable extends Migration
                 'type' => 'varchar',
                 'constraint' => 50,
             ],
+            'tpm_divisi' => [
+                'type' => 'varchar',
+                'constraint' => 30,
+            ],
             'tpm_posisi' => [
                 'type' => 'varchar',
                 'constraint' => 50,
