@@ -15,6 +15,24 @@ class PCommonModel extends Model
     protected $createdField = 'pc_update_dte';
     protected $updatedField = 'pc_update_dte';
 
+    public function checkUserBooking($userDepartment)
+    {
+        $accessList = $this->db->table('p_common')
+            ->select('pc_descrip')
+            ->where('pc_fieldnm', 'AKSESBOOK')
+            ->get()
+            ->getRowArray();
+
+        if ($accessList) {
+            $accessArray = json_decode($accessList['pc_descrip'], true);
+            if (in_array($userDepartment, $accessArray)) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
     public function getAllDepartment()
     {
         return $this->db->table('p_common')

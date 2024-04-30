@@ -287,9 +287,10 @@ class BookingMobil extends BaseController
     }
 
     try {
-      $this->tPeminjamMobil->db->transBegin(); // init 
+      $db = \Config\Database::connect();
+      $db->transBegin();
 
-      $mobil = $this->tMobil->find($id); // init 
+      $mobil = $this->tMobil->find($id);
 
       if (!$mobil) {
         session()->setFlashdata('error', 'Tanggal akhir harus lebih besar dari tanggal mulai');
@@ -312,6 +313,10 @@ class BookingMobil extends BaseController
 
       $tpm_id = $this->tPeminjamMobil->insert($data);
 
+      if (!$tpm_id) {
+        throw new \Exception('Gagal melakukan request peminjaman mobil.');
+      }
+
       $log = [
         'tpm_id' => $tpm_id,
         'tlpm_useride' => session()->get('user_name'),
@@ -320,14 +325,14 @@ class BookingMobil extends BaseController
 
       $this->tLogPeminjamMobil->insert($log);
 
-      $this->tPeminjamMobil->db->transCommit(); // Commit transaction
+      $db->transCommit(); // Commit transaction
       session()->setFlashdata('message', 'Berhasil melakukan request booking mobil');
       return redirect()->to(base_url('booking-mobil/list'));
     } catch (\Exception $e) {
-      $this->tMobil->db->transRollback(); // rollback data
+      $db->transRollback(); // rollback data
       log_message('error', $e->getMessage()); // Log the error
-      session()->setFlashdata('error', 'Gagal menambahkan mobil');
-      return redirect()->back();
+      session()->setFlashdata('error', 'Gagal melakukan request peminjaman mobil.');
+      return redirect()->to(base_url('booking-mobil/find-form'));
     }
   }
 

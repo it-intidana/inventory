@@ -32,11 +32,11 @@
               </div>
               <div class="col-md-4 mb-3">
                 <label class="form-label">Dari</label>
-                <input class="form-control" name="start_date" type="datetime-local" id="start_date" value="<?= $peminjam['tpm_start_date'] ?>" required>
+                <input class="form-control" name="start_date" type="datetime-local" id="start_date" value="<?= $peminjam['tpm_start_date'] ?>" min="<?= date('Y-m-d 00:00') ?>" required>
               </div>
               <div class="col-md-4 mb-3">
                 <label class="form-label">Sampai</label>
-                <input class="form-control" name="end_date" type="datetime-local" id="end_date" value="<?= $peminjam['tpm_end_date'] ?>" required>
+                <input class="form-control" name="end_date" type="datetime-local" id="end_date" value="<?= $peminjam['tpm_end_date'] ?>" min="<?= date('Y-m-d 00:00') ?>" required>
               </div>
               <div class="col-md-4 mb-3">
                 <label class="form-label">Nama Peminjam</label>
@@ -57,14 +57,15 @@
               </div>
               <div class="col-md-8 mb-4">
                 <label class="form-label">Keperluan</label>
-                <textarea type="text" class="form-control" name="keperluan" value="<?= $peminjam['tpm_keperluan'] ?>" required rows="1"><?= $peminjam['tpm_keperluan'] ?></textarea>
+                <textarea type="text" class="form-control" name="keperluan" value="<?= $peminjam['tpm_keperluan'] ?>" required rows="2"><?= $peminjam['tpm_keperluan'] ?></textarea>
               </div>
             </div>
             <div class="col-sm-12 text-end">
               <?php if ($peminjam['tpm_progress'] == 0 && $peminjam['tpm_is_active'] == 1) { ?>
                 <button type="submit" name="action" value="A" class="btn btn-primary px-4 me-2">Perbarui</button>
+                <button type="submit" name="action" value="B" class="btn btn-danger px-4 me-2" id="cancel-btn">Batalkan</button>
               <?php } ?>
-              <?php if ($peminjam['tpm_is_active'] == 1) { ?>
+              <?php if ($peminjam['tpm_is_active'] == 1 && $peminjam['tpm_progress'] == 1) { ?>
                 <button type="submit" name="action" value="B" class="btn btn-danger px-4 me-2" id="cancel-btn">Batalkan</button>
               <?php } ?>
               <a href="javascript:window.history.go(-1);" class="btn btn-secondary px-4">Kembali</a>
@@ -72,7 +73,7 @@
           </div>
         </div>
       </div>
-      <?php if ($peminjam['tpm_is_active'] == 1) { ?>
+      <?php if ($peminjam['tpm_is_active'] == 1 ) { ?>
         <div class="col-lg-6">
           <div class="card">
             <div class="card-header">
@@ -103,7 +104,29 @@
                         <td><?= date('d/m/Y H:i', strtotime($request['tpm_start_date'])) ?></td>
                         <td><?= date('d/m/Y H:i', strtotime($request['tpm_end_date'])) ?></td>
                         <td><?= $request['tpm_nama'] ?></td>
-                        <td><?= $request['tpm_progress'] == 0 ? 'Menunggu' : ($request['tpm_progress'] == 1 ? 'Dipakai' : 'Selesai') ?></td>
+                        <td 
+                        <?php
+                $status = $request['tpm_status'];
+                $color = '';
+
+                switch ($status) {
+                  case 'Menunggu':
+                    $color = 'warning';
+                    break;
+                  case 'Dipakai':
+                    $color = 'danger';
+                    break;
+                  case 'Reject':
+                    $color = 'danger';
+                    break;
+                  case 'Dibatalkan':
+                    $color = 'danger';
+                    break;
+                  default:
+                    $color = 'success';
+                }
+                ?>
+                > <span class="badge rounded-pill badge-soft-<?= $color ?>"><?= $status ?></span></td>
                       </tr>
                     <?php    } ?>
                   </tbody>
@@ -112,40 +135,75 @@
             </div>
           </div>
         </div>
-      <?php } ?>
-      <div class="col-6">
-        <div class="card">
-          <div class="card-header">
-            <h4 class="card-title">History User</h4>
-          </div>
-          <div class="card-body">
-            <div class="table-responsive">
-              <table class="table" id="history">
-                <thead class="thead-light">
-                  <tr>
-                    <th>No</th>
-                    <th>User</th>
-                    <th>Keterangan</th>
-                    <th>Data Entry</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <?php
-                  $no = 1;
-                  foreach ($histories as $item) { ?>
+        <div class="col-6">
+          <div class="card">
+            <div class="card-header">
+              <h4 class="card-title">History User</h4>
+            </div>
+            <div class="card-body">
+              <div class="table-responsive">
+                <table class="table" id="history">
+                  <thead class="thead-light">
                     <tr>
-                      <td><?= $no++ ?></td>
-                      <td><?= $item['tlpm_useride'] ?></td>
-                      <td><?= $item['tlpm_message'] ?></td>
-                      <td><?= date('d/m/Y H:i:s', strtotime($item['tlpm_created_at'])) ?></td>
+                      <th>No</th>
+                      <th>User</th>
+                      <th>Keterangan</th>
+                      <th>Data Entry</th>
                     </tr>
-                  <?php } ?>
-                </tbody>
-              </table>
+                  </thead>
+                  <tbody>
+                    <?php
+                    $no = 1;
+                    foreach ($histories as $item) { ?>
+                      <tr>
+                        <td><?= $no++ ?></td>
+                        <td><?= $item['tlpm_useride'] ?></td>
+                        <td><?= $item['tlpm_message'] ?></td>
+                        <td><?= date('d/m/Y H:i:s', strtotime($item['tlpm_created_at'])) ?></td>
+                      </tr>
+                    <?php } ?>
+                  </tbody>
+                </table>
+              </div>
             </div>
           </div>
         </div>
-      </div>
+      <?php } ?>
+      <?php if ($peminjam['tpm_is_active'] == 0 ) { ?>
+      <div class="col-12">
+          <div class="card">
+            <div class="card-header">
+              <h4 class="card-title">History User</h4>
+            </div>
+            <div class="card-body">
+              <div class="table-responsive">
+                <table class="table" id="history">
+                  <thead class="thead-light">
+                    <tr>
+                      <th>No</th>
+                      <th>User</th>
+                      <th>Keterangan</th>
+                      <th>Data Entry</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <?php
+                    $no = 1;
+                    foreach ($histories as $item) { ?>
+                      <tr>
+                        <td><?= $no++ ?></td>
+                        <td><?= $item['tlpm_useride'] ?></td>
+                        <td><?= $item['tlpm_message'] ?></td>
+                        <td><?= date('d/m/Y H:i:s', strtotime($item['tlpm_created_at'])) ?></td>
+                      </tr>
+                    <?php } ?>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+        <?php } ?>
     </div>
   </form>
 

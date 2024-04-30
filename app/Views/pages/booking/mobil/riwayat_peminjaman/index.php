@@ -46,8 +46,8 @@
                   <td><?= $item['tm_nomor_polisi'] ?></td>
                   <td><?= date('d/m/Y H:i', strtotime($item['tpm_start_date'])) ?></td>
                   <td><?= date('d/m/Y H:i', strtotime($item['tpm_end_date'])) ?></td>
-                  <td><?= date('d/m/Y H:i', strtotime($item['tpm_actual_start'])) ?></td>
-                  <td><?= date('d/m/Y H:i', strtotime($item['tpm_actual_end'])) ?></td>
+                  <td><?= $item['tpm_actual_start'] == null ? '-' : date('d/m/Y H:i', strtotime($item['tpm_actual_start'])) ?></td>
+                  <td><?= $item['tpm_actual_end'] == null ? '-' : date('d/m/Y H:i', strtotime($item['tpm_actual_end'])) ?></td>
                   <td><?= $item['tpm_start_km'] ?> km</td>
                   <td><?= $item['tpm_end_km'] ?> km</td>
                   <td><?= $item['tpm_start_bbm'] ?> %</td>

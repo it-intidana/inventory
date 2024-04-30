@@ -3,6 +3,7 @@
 namespace App\Controllers\Booking\Mobil;
 
 use App\Controllers\BaseController;
+use App\Models\PCommonModel;
 use App\Models\TLogPeminjamMobilModel;
 use App\Models\TMobilModel;
 use App\Models\TPeminjamMobilModel;
@@ -14,6 +15,7 @@ class PengembalianMobil extends BaseController
   protected $tPeminjamMobil;
   protected $tLogPeminjamMobil;
   protected $tUser;
+  protected $pCommon;
   protected $userID;
   protected $title;
   protected $route;
@@ -24,6 +26,7 @@ class PengembalianMobil extends BaseController
     $this->tPeminjamMobil = new TPeminjamMobilModel();
     $this->tLogPeminjamMobil = new TLogPeminjamMobilModel();
     $this->tUser = new TUserModel();
+    $this->pCommon = new PCommonModel();
     $this->title = "Pengembalian Mobil";
     $this->route = "pengembalian-mobil";
 
@@ -31,9 +34,9 @@ class PengembalianMobil extends BaseController
 
     $user = $this->tUser->find($this->userID);
 
-    if (!in_array($user['tu_department_id'], ['0000', '0029', '0030'])) {
-      throw \CodeIgniter\Exceptions\PageNotFoundException::forPageNotFound();
-    }
+    // if (!in_array($user['tu_department_id'], ['0000', '0029', '0030'])) {
+    //   throw \CodeIgniter\Exceptions\PageNotFoundException::forPageNotFound();
+    // }
   }
 
   public function index()
@@ -41,7 +44,7 @@ class PengembalianMobil extends BaseController
 
     $data = [
       'title' => $this->title,
-      'peminjams' => $this->tPeminjamMobil->list_process(1),
+      'peminjams' => $this->tPeminjamMobil->list_dipakai(),
     ];
 
     return view('pages/booking/mobil/pengembalian_mobil/index', $data);
@@ -52,6 +55,7 @@ class PengembalianMobil extends BaseController
     $data = [
       'title' => $this->title,
       'validation' => $this->validator,
+      'divisi' => $this->pCommon->getAllDepartment(),
       'peminjam' => $this->tPeminjamMobil->find_peminjam_mobil($id)
     ];
 
@@ -67,6 +71,12 @@ class PengembalianMobil extends BaseController
         'rules'  => 'required',
         'errors' => [
           'required' => 'Pengembalian kunci harus diisi.'
+        ]
+      ],
+      'keterangan' => [
+        'rules' => 'required',
+        'errors' => [
+          'required' => 'Keterangan harus diisi.'
         ]
       ],
       'odometer' => [
@@ -115,7 +125,7 @@ class PengembalianMobil extends BaseController
           "tpm_end_km" => $this->request->getVar('odometer'),
           "tpm_end_bbm" => $this->request->getVar('bensin'),
           "tpm_end_bbm_path" => $indikator,
-          "tpm_progress" => 2,
+          "tpm_progress" => 3,
           "tpm_status" => 'Selesai',
           "tpm_is_active" => 0,
         ];
@@ -124,7 +134,7 @@ class PengembalianMobil extends BaseController
         $log = [
           'tpm_id' => $id,
           'tlpm_useride' => session()->get('user_name'),
-          'tlpm_message' => 'Approval Pengembalian Mobil'
+          'tlpm_message' => $this->request->getVar('keterangan'),
         ];
 
         $this->tLogPeminjamMobil->insert($log);
