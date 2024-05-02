@@ -37,7 +37,7 @@ class TSuratEksternalTable extends Migration
                 'constraint' => 1,
             ],
             'tse_date' => [
-                'type' => 'datetime',
+                'type' => 'timestamp',
                 'default' => new RawSql('CURRENT_TIMESTAMP'),
             ],
             'tse_user_id' => [
@@ -45,11 +45,11 @@ class TSuratEksternalTable extends Migration
                 'constraint' => 20,
             ],
             'tse_created_at' => [
-                'type' => 'datetime',
+                'type' => 'timestamp',
                 'default' => new RawSql('CURRENT_TIMESTAMP'),
             ],
             'tse_updated_at' => [
-                'type' => 'datetime',
+                'type' => 'timestamp',
                 'default' => new RawSql('CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP'),
             ],
             'tse_deleted_at' => [

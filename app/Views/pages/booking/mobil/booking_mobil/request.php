@@ -42,7 +42,7 @@
                   </div>
                   <div class="col-md-4 mb-3">
                     <label class="form-label">Nama Peminjam</label>
-                    <input class="form-control" name="nama_peminjam" t ype="text">
+                    <input class="form-control" name="nama_peminjam" type="text">
                   </div>
                   <div class="col-md-4 mb-3">
                     <label class="form-label">Divisi</label>
@@ -54,7 +54,7 @@
                     </select>
                   </div>
                   <div class="col-md-4 mb-3">
-                    <label class="form-label">Posisi</label>
+                    <label class="form-label">Jabatan</label>
                     <input type="text" class="form-control" name="posisi" required>
                   </div>
                   <div class="col-md-8 mb-4">

@@ -12,7 +12,7 @@ class TPeminjamMobilModel extends Model
   protected $allowedFields = [
     'tpm_nama', 'tm_id', 'tpm_divisi', 'tpm_posisi', 'tpm_start_bbm_path', 'tpm_end_bbm_path', 'tpm_keperluan', 'tpm_start_date', 'tpm_end_date', 'tpm_start_km', 'tpm_end_km',
     'tpm_actual_start', 'tpm_actual_end', 'tpm_start_bbm', 'tpm_end_bbm', 'tpm_status', 'tpm_user_id', 'tpm_progress',
-    'tpm_is_active'
+    'tpm_is_active', 'tpm_updated_at'
   ];
   protected $updatedField  = 'tpm_updated_at';
 
@@ -47,7 +47,8 @@ class TPeminjamMobilModel extends Model
 
   public function my_booking($id, $department)
   {
-    if (in_array($department, ['0000', '0029', '0030'])) {
+    $pCommon = new PCommonModel();
+    if ($pCommon->checkUserBooking($department)) {
       return $this->db->table('t_peminjam_mobil')
         ->orderBy('tpm_id', 'DESC')
         ->whereNotIn('tpm_status', ['Dibatalkan', 'Selesai', 'Reject'])
@@ -67,10 +68,11 @@ class TPeminjamMobilModel extends Model
 
   public function riwayatPeminjamanMobil($id, $department)
   {
-    if (in_array($department, ['0000', '0029', '0030'])) {
+    $pCommon = new PCommonModel();
+    if ($pCommon->checkUserBooking($department)) {
       return $this->db->table('t_peminjam_mobil')
         ->orderBy('tpm_updated_at', 'DESC')
-        ->whereNotIn('tpm_status', ['Dipakai', 'Menunggu'])
+        ->whereNotIn('tpm_status', ['Dipakai', 'Menunggu', "Disetujui"])
         ->join('t_mobil', 't_mobil.tm_id = t_peminjam_mobil.tm_id')
         ->get()
         ->getResultArray();
@@ -92,7 +94,8 @@ class TPeminjamMobilModel extends Model
       ->whereNotIn('tpm_status', ['Dipakai', 'Menunggu'])
       ->join('t_mobil', 't_mobil.tm_id = t_peminjam_mobil.tm_id');
 
-    if (!in_array($department, ['0000', '0029', '0030'])) {
+      $pCommon = new PCommonModel();
+      if ($pCommon->checkUserBooking($department)) {
       $query->where('tpm_user_id', $id);
     }
 
@@ -136,7 +139,28 @@ class TPeminjamMobilModel extends Model
     return $this->db->table('t_peminjam_mobil')
       ->join('t_mobil', 't_mobil.tm_id = t_peminjam_mobil.tm_id')
       ->orderBy('tpm_id', 'DESC')
-      ->whereIn('tpm_progress', [$progress])
+      ->whereIn('tpm_progress', [$progress])      
+      ->get()
+      ->getResultArray();
+  }
+
+  public function list_setuju($progress)
+  {
+    return $this->db->table('t_peminjam_mobil')
+      ->join('t_mobil', 't_mobil.tm_id = t_peminjam_mobil.tm_id')
+      ->orderBy('tpm_id', 'DESC')
+      ->whereIn('tpm_progress', [$progress])    
+      ->where("tpm_is_active", 1)  
+      ->get()
+      ->getResultArray();
+  }
+
+  public function list_dipakai()
+  {
+    return $this->db->table('t_peminjam_mobil')
+      ->join('t_mobil', 't_mobil.tm_id = t_peminjam_mobil.tm_id')
+      ->orderBy('tpm_id', 'DESC')      
+      ->where('tpm_progress', 2)
       ->where('tpm_is_active', 1)
       ->get()
       ->getResultArray();

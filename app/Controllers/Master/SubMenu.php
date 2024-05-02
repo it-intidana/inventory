@@ -33,8 +33,7 @@ class SubMenu extends BaseController
     $this->title = "User";
     $this->submenu = "Submenu";
     $this->route = "user";
-    $this->role = session()->get('user_department');    
-    $this->tu_level = session()->get('tu_level');
+    $this->role = session()->get('user_department');        
   }
 
   public function index($id)
@@ -72,6 +71,7 @@ class SubMenu extends BaseController
       ];
   
       $this->msMenu->insert($data);
+      session()->setFlashdata('message', 'Berhasil menambahkan submenu');
       return redirect()->to('update/' . $id);      
   }
 
@@ -102,6 +102,7 @@ class SubMenu extends BaseController
       'ms_url' => $ms_url,      
     );
     $this->msMenu->update($id, $data);
+    session()->setFlashdata('message', 'Berhasil mengubah submenu');
     return redirect()->to('menu');    
   }
 
@@ -125,8 +126,12 @@ class SubMenu extends BaseController
 
   public function deleteSubMenu($id)
   {    
+    $menu = $this->msMenu->find($id);
+    if (!$menu) {          
+        return redirect()->back()->with('error', 'menu not found.');
+    }
     $this->msMenu->delete($id);
-    session()->setFlashdata('message', 'Berhasil menghapus menu');
-    return redirect()->to('menu');
+    session()->setFlashdata('message', 'Berhasil menghapus submenu');
+    return redirect()->to('update/' . $menu['ms_menu_id']);
   }
 }

@@ -19,6 +19,7 @@ class TLogPeminjamRoomModel extends Model
     {
         return $this->db->table('t_log_peminjam_room')
             ->where('tpr_id', $id)
+            ->orderBy('tlpr_id', 'DESC')
             ->get()
             ->getResultArray();
     }

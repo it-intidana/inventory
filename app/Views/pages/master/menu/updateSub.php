@@ -42,7 +42,6 @@
                 </div>
               </div>
             </div>
-
           </div>
         </div>
       </div>
@@ -50,11 +49,11 @@
         <div class="col-sm-12 text-end">
           <input type="hidden" id="ms_id" name="ms_id" value="">
           <button class="btn btn-primary px-4">Simpan</button>
+          </form>
+          <a href="<?= base_url('update/' . $menu['ms_menu_id']) ?>" class="btn btn-secondary px-4">Kembali</a>
         </div>
       </div>
     </div>
-
-  </form>
 </div>
 
 

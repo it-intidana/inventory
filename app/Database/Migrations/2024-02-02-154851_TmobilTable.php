@@ -3,6 +3,7 @@
 namespace App\Database\Migrations;
 
 use CodeIgniter\Database\Migration;
+use CodeIgniter\Database\RawSql;
 
 class TmobilTable extends Migration
 {
@@ -26,6 +27,10 @@ class TmobilTable extends Migration
                 'type' => 'VARCHAR',
                 'constraint' => 25
             ],
+            'tm_ganjil_genap' => [
+                'type' => 'int',
+                'constraint' => 2
+            ],
             'tm_bbm' => [
                 'type' => 'double',
                 'constraint' => '16,2',
@@ -41,13 +46,22 @@ class TmobilTable extends Migration
                 'constraint' => 1,
                 'null' => true,
             ],
+            'tm_ganjil_genap' => [
+                'type' => 'INT',
+                'constraint' => 2,
+                'null' => true,
+            ],
             'tm_is_booked' => [
                 'type' => 'INT',
                 'constraint' => 1,
                 'null' => true,
             ],
+            'tm_updated_at' => [
+                'type' => 'timestamp',
+                'default' => new RawSql('CURRENT_TIMESTAMP'),
+            ],
             'tm_deleted_at' => [
-                'type' => 'datetime',
+                'type' => 'timestamp',
                 'null' =>true,
             ],
         ]);

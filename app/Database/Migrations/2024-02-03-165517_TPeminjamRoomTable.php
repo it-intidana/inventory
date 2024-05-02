@@ -19,6 +19,10 @@ class TPeminjamRoomTable extends Migration
                 'type' => 'int',
                 'constraint' => 11,
             ],
+            'tpr_divisi' => [
+                'type' => 'varchar',
+                'constraint' => 30,
+            ],
             'tpr_nama' => [
                 'type' => 'varchar',
                 'constraint' => 50,
@@ -61,7 +65,7 @@ class TPeminjamRoomTable extends Migration
                 'constraint' => 25,
             ],
             'tpr_updated_at' => [
-                'type' => 'datetime',
+                'type' => 'timestamp',
                 'default' => new RawSql('CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP'),
             ],
         ]);
