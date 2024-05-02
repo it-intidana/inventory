@@ -35,7 +35,7 @@ class TAktivitasNasabahTable extends Migration
                 'default' => new RawSql('CURRENT_TIMESTAMP'),
             ],
             'tan_date' => [
-                'type' => 'timestamp',
+                'type' => 'datetime',
                 'null' => true,
             ],
         ]);

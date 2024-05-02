@@ -9,7 +9,7 @@
 </div>
 <?= $this->include('layout/listErrors') ?>
 <div class="row">
-  <div class="col-lg-4">
+  <div class="col-lg-6">
     <div class="card">
       <div class="card-header">
         <h4 class="card-title">Informasi Ruangan</h4>
@@ -66,7 +66,7 @@
               </select>
             </div>
             <div class="col-md-6 mb-3">
-              <label class="form-label">Posisi</label>
+              <label class="form-label">Jabatan</label>
               <input class="form-control" type="text" name="posisi" required>
             </div>
             <div class="col-md-6 mb-3">

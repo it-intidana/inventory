@@ -19,11 +19,9 @@ class User extends BaseController
 
   protected $tUser;
   protected $tDepartment;
-  protected $department;
-  protected $akses;
-  protected $tu_level;
   protected $pBranch;
-
+  protected $akses;
+  protected $department;
   protected $mMenu;
   protected $msMenu;
   protected $role;
@@ -146,7 +144,7 @@ class User extends BaseController
   {
     $validation = $this->validate([
       'password' => [
-        'rules' => 'required|min_length[6]|max_length[200]',
+        'rules' => 'required|min_length[8]|max_length[200]',
         'errors' => [
           'required' => 'Masukkan Password Baru.'
         ]
@@ -256,14 +254,9 @@ class User extends BaseController
     return view('pages/master/user/permission', $data);
   }
 
-  public function getDepartmentLevel(
-    $department_id
-    // $level_id
-  ) {
-    $data = $this->tPermission->getSubMenu(
-      $department_id
-      // $level_id
-    );
+  public function getDepartmentLevel($department_id)
+  {
+    $data = $this->tPermission->getsubsub($department_id);
     return $this->response->setJSON($data);
   }
 
@@ -280,7 +273,7 @@ class User extends BaseController
     $data = array(
       'department' => $this->department,
       'permission' => $this->tPermission->getMenuSub($id),
-      'item' => $this->tPermission->getSubMenu($department_id),
+      'item' => $this->tPermission->getsubsub($department_id),
     );
     return view('pages/master/user/akses', $data);
   }
@@ -291,15 +284,7 @@ class User extends BaseController
       return view('errors/html/error_404');
     }
 
-    if ($this->request->getMethod() === 'post') {
-      $tp_department_id = $this->request->getPost('department');
-      // $tp_level_id = $this->request->getPost('level');
-      return $this->addAkses(
-        $id,
-        $tp_department_id
-        // $tp_level_id
-      );
-    }
+    
 
     $data = [
       'akses' => $this->akses,
@@ -309,39 +294,39 @@ class User extends BaseController
       'menu' => $this->mMenu->getAllMenu(),
       'submenu' => $this->msMenu->getAllSubmenu(),
       'permission' => $this->tPermission->getMenuSub($id)
-    ];
+    ];    
     return view('pages/master/user/addAkses', $data);
   }
 
   public function addAkses($id)
   {
-    $perm = $this->tPermission->find($id);
-    if (!$perm) {
-      return redirect()->back()->with('error', 'Permission not found.');
-    }
-
-    if ($this->request->getMethod() === 'post') {
-      $tp_department_id = $perm['tp_department_id'];
-      // $tp_level_id = $perm['tp_level_id'];
-      $tp_menu_id = $this->request->getPost('menu');
-      $tp_submenu_id = $this->request->getPost('submenu');
-      $cabang = $this->request->getPost('cabang');
-
-      $formData = [
-        'tp_department_id' => $tp_department_id,
-        'tp_menu_id' => $tp_menu_id,
-        'tp_submenu_id' => $tp_submenu_id,
-        // 'tp_level_id' => $tp_level_id,
-      ];
-      session()->setFlashdata('message', 'Berhasil menambahkan akses');
-      $this->tPermission->insert($formData);
-
-      if ($cabang == 'iya') {
-        return redirect()->to(base_url('user/beriAkses/' . $id));
-      } else {
-        return redirect()->to(base_url('user/akses/' . $id));
+      $perm = $this->tPermission->find($id);
+      if (!$perm) {
+          return redirect()->back()->with('error', 'Permission not found.');
       }
-    }
+  
+      if ($this->request->getMethod() === 'post') {
+          $tp_department_id = $perm['tp_department_id'];
+          // $tp_level_id = $perm['tp_level_id'];
+          $tp_menu_id = $this->request->getPost('menu');
+          $tp_submenu_id = $this->request->getPost('submenu');
+          $cabang = $this->request->getPost('cabang');
+  
+          $formData = [
+              'tp_department_id' => $tp_department_id,
+              'tp_menu_id' => $tp_menu_id,
+              'tp_submenu_id' => $tp_submenu_id,
+              // 'tp_level_id' => $tp_level_id,
+          ];
+          session()->setFlashdata('message', 'Berhasil menambahkan akses');
+          $this->tPermission->insert($formData);
+  
+          if ($cabang == 'iya') {
+              return redirect()->to(base_url('user/beriAkses/' . $id));
+          } else {
+              return redirect()->to(base_url('user/akses/' . $id));
+          }
+      }
   }
 
   public function ubahAkses($id)
@@ -353,17 +338,7 @@ class User extends BaseController
 
     if ($this->request->getMethod() === 'post') {
       return $this->updateAkses($id);
-    }
-
-    if ($this->request->getMethod() === 'post') {
-      $tp_department_id = $this->request->getPost('department');
-      // $tp_level_id = $this->request->getPost('level');
-      return $this->addAkses(
-        $id,
-        $tp_department_id
-        //  $tp_level_id
-      );
-    }
+    }    
 
     $data = [
       'akses' => $this->akses,
@@ -380,7 +355,7 @@ class User extends BaseController
   }
 
   public function updateAkses($id)
-  {
+  { 
     $tp_menu_id = $this->request->getPost('menu');
     $tp_submenu_id = $this->request->getPost('submenu');
     $cabang = $this->request->getPost('cabang');
@@ -393,16 +368,16 @@ class User extends BaseController
     session()->setFlashdata('message', 'Berhasil mengubah akses');
     if ($cabang == 'iya') {
       return redirect()->to(base_url('user/beriAkses/' . $id));
-    } else {
+  } else {
       return redirect()->to(base_url('user/akses/' . $id));
-    }
+  }
   }
 
   public function deleteAkses($id)
-  {
+  {        
     $this->tPermission->delete($id);
-    $script = "<script>window.location.href = '" . base_url('user/permission') . "';</script>";
-    return $script;
+    session()->setFlashdata('message', 'Berhasil menghapus submenu');
+    return redirect()->to(base_url('user/akses/' . $id));
   }
 
   public function getSub($id)

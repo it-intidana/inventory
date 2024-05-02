@@ -23,6 +23,10 @@ class TPeminjamMobilTable extends Migration
                 'type' => 'varchar',
                 'constraint' => 50,
             ],
+            'tpm_divisi' => [
+                'type' => 'varchar',
+                'constraint' => 30,
+            ],
             'tpm_posisi' => [
                 'type' => 'varchar',
                 'constraint' => 50,
@@ -59,6 +63,16 @@ class TPeminjamMobilTable extends Migration
                 'constraint' => '16,2',
                 'null' => true,
             ],
+            'tpm_start_bbm_path' => [
+                'type' => 'varchar',
+                'constraint' => 255,
+                'null' => true
+            ],
+            'tpm_end_bbm_path' => [
+                'type' => 'varchar',
+                'constraint' => 255,
+                'null' => true
+            ],
             'tpm_end_bbm' => [
                 'type' => 'double',
                 'constraint' => '16,2',
@@ -84,8 +98,8 @@ class TPeminjamMobilTable extends Migration
                 'null' => true,
             ],
             'tpm_updated_at' => [
-                'type' => 'datetime',
-                'default' => new RawSql('CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP'),
+                'type' => 'timestamp',
+                'default' => new RawSql('CURRENT_TIMESTAMP'),
             ],
         ]);
         $this->forge->addPrimaryKey('tpm_id');

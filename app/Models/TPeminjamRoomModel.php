@@ -33,7 +33,8 @@ class TPeminjamRoomModel extends Model
             ->whereNotIn('tpr_status', ['Dipakai', 'Menunggu'])
             ->join('t_meeting_room', 't_meeting_room.tmr_id = t_peminjam_room.tmr_id');
 
-        if (!in_array($department, ['0000', '0029', '0030'])) {
+            $pCommon = new PCommonModel();
+            if ($pCommon->checkUserBooking($department)) {
             $query->where('tpr_user_id', $id);
         }
         // Filter berdasarkan start_date
@@ -83,7 +84,8 @@ class TPeminjamRoomModel extends Model
 
     public function getAllPeminjamRoom($id, $department)
     {
-        if (in_array($department, ['0000', '0029', '0030'])) {
+        $pCommon = new PCommonModel();
+    if ($pCommon->checkUserBooking($department)) {
             return $this->db->table('t_peminjam_room')
                 ->orderBy('tpr_id', 'DESC')
                 ->join('t_meeting_room', 't_meeting_room.tmr_id = t_peminjam_room.tmr_id')
@@ -116,7 +118,8 @@ class TPeminjamRoomModel extends Model
 
     public function getLaporanPeminjamRoom($id, $department)
     {
-        if (in_array($department, ['0000', '0029', '0030'])) {
+        $pCommon = new PCommonModel();
+    if ($pCommon->checkUserBooking($department)) {
             return $this->db->table('t_peminjam_room')
                 ->orderBy('tpr_updated_at', 'DESC')
                 ->join('t_meeting_room', 't_meeting_room.tmr_id = t_peminjam_room.tmr_id')

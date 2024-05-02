@@ -28,7 +28,7 @@ class TLogSuratInternal extends Migration
                 'constraint' => 255
             ],
             'tlsi_created_at' => [
-                'type' => 'datetime',
+                'type' => 'timestamp',
                 'default' => new RawSql('CURRENT_TIMESTAMP'),
             ]
         ]);
