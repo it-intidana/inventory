@@ -32,6 +32,7 @@
                 <tr>
                   <th>No</th>
                   <th>Divisi</th>
+                  <th>Level</th>
                   <th>Aksi</th>
                 </tr>
               </thead>
@@ -46,9 +47,11 @@
                       <?= $item['department'] ?>
                     </td>
                     <td>
+                      <?= $item['level'] ?>
+                    </td>                    
+                    <td>
                       <a href="<?= base_url('user/akses/' . $item['tp_id']) ?>" class="btn btn-sm btn-warning">Beri
                         Akses Department</a>
-                      <!-- <a href="<?= base_url('updateDepartment/' . $item['tp_id']) ?>" class="btn btn-sm btn-primary">Update Department</a> -->
                       <button class="btn btn-sm btn-danger" onclick="konfirmasiHapus(<?= $item['tp_id'] ?>)">Delete
                         Department</button>
                       <form id="formDelete<?= $item['tp_id'] ?>"
@@ -59,8 +62,6 @@
                   </tr>
                 <?php } ?>
               </tbody>
-
-
             </table>
           </div>
         </div>

@@ -72,6 +72,7 @@ class PCommonModel extends Model
         return $this->db->table('p_common')
             ->select('pc_descrip, pc_fieldcd')
             ->where('pc_fieldnm', 'LEVEL')
+            ->orderBy('pc_fieldcd', 'ASC')
             ->get()->getResultArray();
     }
 
@@ -122,19 +123,4 @@ class PCommonModel extends Model
             ->where('pc_fieldnm', 'PLAN')
             ->get()->getResultArray();
     }
-
-    public function getAllDepartmentWithLevels()
-    {
-        $departments = $this->db->table('p_common')
-            ->select('pc_descrip, pc_fieldcd')
-            ->where('pc_fieldnm', 'DEPARTMENT')
-            ->get()->getResultArray();
-
-        foreach ($departments as &$department) {
-            $department['levels'] = $this->getAllLevel();
-        }
-
-        return $departments;
-    }
-
 }
