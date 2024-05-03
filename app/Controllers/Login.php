@@ -85,7 +85,7 @@ class Login extends BaseController
                 ];
                 $this->overDueCar();
                 $this->overDueRoom();
-                $this->completeOverdueDocuments($data['tu_department_id']);
+                $this->completeOverdueDocuments();
                 $update_data = [
                     'tu_last_login' => date('Y/m/d H:i:s'),
                 ];
@@ -161,14 +161,10 @@ class Login extends BaseController
         }
     }
 
-    private function completeOverdueDocuments($userDepartmentId)
+    private function completeOverdueDocuments()
     {
         $overdueDocuments = $this->tPeminjamDocument
             ->where('tpd_end_date <', date('Y-m-d'))
-            // ->where('tpd_divisi', $userDepartmentId)
-            // ->where('tpd_is_active', 1)
-            // ->where('tpd_progress', 1)
-            // ->where('tpd_status', 'Dipakai')
             ->findAll();
 
         foreach ($overdueDocuments as $peminjam) {
