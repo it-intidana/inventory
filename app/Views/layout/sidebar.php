@@ -63,11 +63,11 @@
 
               <?php if (in_array($menu['m_id'], array_column($subMenus, 'ms_menu_id'))) {  ?>
                 <li class="nav-item">
-                  <a class="nav-link" href="#<?= $menu['m_name'] ?>" data-bs-toggle="collapse" role="button" aria-expanded="false" aria-controls="<?= $menu['m_name'] ?>">
+                  <a class="nav-link" href="#<?= $menu['m_url'] ?>" data-bs-toggle="collapse" role="button" aria-expanded="false" aria-controls="<?= $menu['m_url'] ?>">
                     <i class="<?= $menu['m_icon'] ?> menu-icon"></i>
                     <span><?= $menu['m_name']; ?></span>
                   </a>
-                  <div class="collapse" id="<?= $menu['m_name'] ?>">
+                  <div class="collapse" id="<?= $menu['m_url'] ?>">
                     <ul class="nav flex-column">
                       <?php foreach ($subMenus as $subMenu) { ?>
                         <?php if ($menu['m_id'] == $subMenu['ms_menu_id']) { ?>
@@ -116,11 +116,11 @@
 
               <?php if (in_array($uMenu['m_id'], array_column($subMenus, 'ms_menu_id'))) {  ?>
                 <li class="nav-item">
-                  <a class="nav-link" href="#<?= $uMenu['m_name'] ?>" data-bs-toggle="collapse" role="button" aria-expanded="false" aria-controls="<?= $uMenu['m_name'] ?>">
+                  <a class="nav-link" href="#<?= $uMenu['m_url'] ?>" data-bs-toggle="collapse" role="button" aria-expanded="false" aria-controls="<?= $uMenu['m_url'] ?>">
                     <i class="<?= $uMenu['m_icon'] ?> menu-icon"></i>
                     <span><?= $uMenu['m_name']; ?></span>
                   </a>
-                  <div class="collapse" id="<?= $uMenu['m_name'] ?>">
+                  <div class="collapse" id="<?= $uMenu['m_url'] ?>">
                     <ul class="nav flex-column">
                       <?php foreach ($subMenus as $uSubMenu) { ?>
                         <?php if ($uMenu['m_id'] == $uSubMenu['ms_menu_id']) { ?>

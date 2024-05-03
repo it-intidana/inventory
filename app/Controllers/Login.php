@@ -12,7 +12,7 @@ use App\Models\TUserModel;
 use App\Models\PCommonModel;
 use App\Models\TFiles;
 use App\Models\TLogPeminjamDocument;
-use App\Models\tDocument;
+use App\Models\TDocument;
 use App\Models\TpeminjamDocument;
 
 class Login extends BaseController
