@@ -19,6 +19,7 @@
           $user_department = session()->get('user_department');
           $user_akses = session()->get('user_akses');
           $userId = session()->get('user_id');
+          $user_level = session()->get('tu_level');
 
           $menuModel = new MMenuModel();
           $subMenuModel = new MSubMenuModel();
@@ -86,8 +87,8 @@
               <?php } ?>
             <?php } ?>
           <?php } else {
-            $menus = $tPermission->getUserMenu($user_department);
-            $subMenus = $tPermission->getSubmenu($user_department);
+            $menus = $tPermission->getUserMenu($user_department, $user_level);
+            $subMenus = $tPermission->getSubmenu($user_department, $user_level);
           ?>
             <?php
             // Define the desired order of module IDs
