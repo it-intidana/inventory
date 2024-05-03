@@ -43,7 +43,7 @@ class Menu extends BaseController
     $this->department = "Department";
     $this->submenu = "Submenu";
     $this->role = session()->get('user_department');
-    // $this->tu_level = session()->get('tu_level');
+    $this->tu_level = session()->get('tu_level');
   }
 
   public function index()
@@ -135,7 +135,7 @@ class Menu extends BaseController
   }
 
   public function deleteMenu($id)
-{
+  {
     // Hapus submenu terlebih dahulu
     $this->msMenu->deleteSubMenuByMenuId($id);
 
@@ -144,7 +144,7 @@ class Menu extends BaseController
 
     session()->setFlashdata('message', 'Berhasil menghapus menu');
     return redirect()->to('menu');
-}
+  }
 
   public function addDepartmentMenu()
   {
@@ -153,7 +153,9 @@ class Menu extends BaseController
       'submenu' => $this->submenu,
       'department' => $this->department,
       'divisi' => $this->pCommon->getAllDepartment(),
-      // 'level' => $this->pCommon->getAllLevel(),
+      'level' => $this->pCommon->getAllLevel(),
+      'menu' => $this->mMenu->getAllMenu(),
+      'submenus' => $this->msMenu->getAllSubMenu(),
     ];
     return view('pages/master/menu/addDepartment', $data);
   }
@@ -161,106 +163,33 @@ class Menu extends BaseController
   public function addDepartLevel()
   {
     $department_id = $this->request->getPost('department');
-    // $level_id = $this->request->getPost('level');    
+    $level_id = $this->request->getPost('level');
+    $menu_ids = $this->request->getPost('menu');
+    $submenu_ids = $this->request->getPost('submenu');
 
-    $this->tPermission->insert([
-      'tp_department_id' => $department_id,
-      // 'tp_level_id' => $level_id,
-      'tp_menu_id' => 1,
-      'tp_submenu_id' => 24
-    ]);
-
-    $this->tPermission->insert([
-      'tp_department_id' => $department_id,
-      // 'tp_level_id' => $level_id,
-      'tp_menu_id' => 4,
-      'tp_submenu_id' => 7
-    ]);
-
-    $this->tPermission->insert([
-      'tp_department_id' => $department_id,
-      // 'tp_level_id' => $level_id,
-      'tp_menu_id' => 4,
-      'tp_submenu_id' => 8
-    ]);
-
-    $this->tPermission->insert([
-      'tp_department_id' => $department_id,
-      // 'tp_level_id' => $level_id,
-      'tp_menu_id' => 4,
-      'tp_submenu_id' => 11
-    ]);
-
-    $this->tPermission->insert([
-      'tp_department_id' => $department_id,
-      // 'tp_level_id' => $level_id,
-      'tp_menu_id' => 5,
-      'tp_submenu_id' => 12
-    ]);
-
-
-    $this->tPermission->insert([
-      'tp_department_id' => $department_id,
-      // 'tp_level_id' => $level_id,
-      'tp_menu_id' => 5,
-      'tp_submenu_id' => 13
-    ]);
-
-    $this->tPermission->insert([
-      'tp_department_id' => $department_id,
-      // 'tp_level_id' => $level_id,
-      'tp_menu_id' => 5,
-      'tp_submenu_id' => 16
-    ]);
-
-    $this->tPermission->insert([
-      'tp_department_id' => $department_id,
-      // 'tp_level_id' => $level_id,
-      'tp_menu_id' => 6,
-      'tp_submenu_id' => 17
-    ]);
-
-    $this->tPermission->insert([
-      'tp_department_id' => $department_id,
-      // 'tp_level_id' => $level_id,
-      'tp_menu_id' => 6,
-      'tp_submenu_id' => 18
-    ]);
-
-    $this->tPermission->insert([
-      'tp_department_id' => $department_id,
-      // 'tp_level_id' => $level_id,
-      'tp_menu_id' => 6,
-      'tp_submenu_id' => 19
-    ]);
-
-    $this->tPermission->insert([
-      'tp_department_id' => $department_id,
-      // 'tp_level_id' => $level_id,
-      'tp_menu_id' => 6,
-      'tp_submenu_id' => 20
-    ]);
-
-    $this->tPermission->insert([
-      'tp_department_id' => $department_id,
-      // 'tp_level_id' => $level_id,
-      'tp_menu_id' => 6,
-      'tp_submenu_id' => 21
-    ]);
-
-    $this->tPermission->insert([
-      'tp_department_id' => $department_id,
-      // 'tp_level_id' => $level_id,
-      'tp_menu_id' => 12,
-      'tp_submenu_id' => 24
-    ]);
-
-    $this->tPermission->insert([
-      'tp_department_id' => $department_id,
-      // 'tp_level_id' => $level_id,
-      'tp_menu_id' => 13,
-      'tp_submenu_id' => 24
-    ]);
+    foreach ($menu_ids as $menu_id) {
+      $submenus = $this->msMenu->where('ms_menu_id', $menu_id)->findAll();
+      if (empty($submenus)) {
+        $this->tPermission->insert([
+          'tp_department_id' => $department_id,
+          'tp_level' => $level_id,
+          'tp_menu_id' => $menu_id,
+          'tp_submenu_id' => null
+        ]);
+      } else {
+        foreach ($submenu_ids as $submenu_id) {
+          $submenu = $this->msMenu->find($submenu_id);
+          if ($submenu && $submenu['ms_menu_id'] === $menu_id) {
+            $this->tPermission->insert([
+              'tp_department_id' => $department_id,
+              'tp_level' => $level_id,
+              'tp_menu_id' => $menu_id,
+              'tp_submenu_id' => $submenu_id
+            ]);
+          }
+        }
+      }
+    }
     session()->setFlashdata('message', 'Berhasil menambahkan divisi');
     return redirect()->to(base_url('user/permission'));
   }
@@ -279,11 +208,11 @@ class Menu extends BaseController
   public function updateDepartLevel($id)
   {
     $department_id = $this->request->getPost('department');
-    // $level_id = $this->request->getPost('level');    
+    $level_id = $this->request->getPost('level');
 
     $data = array(
       'tp_department_id' => $department_id,
-      // 'tp_level_id' => $level_id,      
+      'tp_level' => $level_id,
     );
     $this->tPermission->update($id, $data);
     session()->setFlashdata('message', 'Berhasil mengubah akses');
@@ -291,13 +220,13 @@ class Menu extends BaseController
   }
 
   public function deleteDepartLevel($id)
-{
-  $tp_department_id = $this->tPermission->where('tp_id', $id)->first()['tp_department_id'];
-  $this->tPermission->where('tp_department_id', $tp_department_id)->delete();
-
-  session()->setFlashdata('message', 'Berhasil menghapus akses department');
-  return redirect()->to('user/permission');
-}
-
-
+  {
+    $tp_department_id = $this->tPermission->where('tp_id', $id)->first()['tp_department_id'];
+    $level = $this->tPermission->where('tp_id', $id)->first()['tp_level'];
+    $this->tPermission->where('tp_department_id', $tp_department_id)
+      ->where('tp_level', $level)
+      ->delete();
+    session()->setFlashdata('message', 'Berhasil menghapus akses department');
+    return redirect()->to('user/permission');
+  }
 }
