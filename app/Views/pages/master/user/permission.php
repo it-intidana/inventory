@@ -50,9 +50,9 @@
                       <?= $item['level'] ?>
                     </td>                    
                     <td>
-                      <a href="<?= base_url('user/akses/' . $item['tp_id']) ?>" class="btn btn-sm btn-warning">Beri
+                      <a href="<?= base_url('user/akses/' . $item['tp_id']) ?>" class="btn btn-sm btn-info">Detail
                         Akses Department</a>
-                      <button class="btn btn-sm btn-danger" onclick="konfirmasiHapus(<?= $item['tp_id'] ?>)">Delete
+                      <button class="btn btn-sm btn-danger" onclick="konfirmasiHapus(<?= $item['tp_id'] ?>)">Delete Akses
                         Department</button>
                       <form id="formDelete<?= $item['tp_id'] ?>"
                         action="<?= base_url('deleteDepart/' . $item['tp_id']) ?>" method="GET" method="POST">
