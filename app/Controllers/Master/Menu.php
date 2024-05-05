@@ -128,12 +128,6 @@ class Menu extends BaseController
     return $this->response->setJSON($data);
   }
 
-  public function getMenu($id)
-  {
-    $data = $this->mMenu->find($id);
-    return $this->response->setJSON($data);
-  }
-
   public function deleteMenu($id)
   {
     // Hapus submenu terlebih dahulu
@@ -162,62 +156,81 @@ class Menu extends BaseController
 
   public function addDepartLevel()
   {
-    $department_id = $this->request->getPost('department');
-    $level_id = $this->request->getPost('level');
-    $menu_ids = $this->request->getPost('menu');
-    $submenu_ids = $this->request->getPost('submenu');
-
-    foreach ($menu_ids as $menu_id) {
-      $submenus = $this->msMenu->where('ms_menu_id', $menu_id)->findAll();
-      if (empty($submenus)) {
-        $this->tPermission->insert([
-          'tp_department_id' => $department_id,
-          'tp_level' => $level_id,
-          'tp_menu_id' => $menu_id,
-          'tp_submenu_id' => null
-        ]);
+      $department_id = $this->request->getPost('department');
+      $level_id = $this->request->getPost('level');
+      $menu_ids = $this->request->getPost('menu');
+      $submenu_ids = $this->request->getPost('submenu');
+      helper(['form', 'url']);
+      $validation = [
+          'menu' => [
+              'rules' => 'required',
+              'errors' => [
+                  'required' => 'Tambahkan setidaknya 1 menu'
+              ]
+          ],
+          'department' => [
+              'rules' => 'required',
+              'errors' => [
+                  'required' => 'Pilih department'
+              ]
+          ],
+          'submenu' => [
+              'rules' => 'required',
+              'errors' => [
+                  'required' => 'Tambahkan setidaknya 1 submenu'
+              ]
+          ],
+          'level' => [
+              'rules' => 'required',
+              'errors' => [
+                  'required' => 'Pilih level'
+              ]
+          ],
+      ];
+  
+      if (!$this->validate($validation)) {
+          $errors = $this->validator->getErrors(); // Ambil pesan kesalahan dari validasi
+          $data = [
+              'title' => $this->title,
+              'submenu' => $this->submenu,
+              'department' => $this->department,
+              'divisi' => $this->pCommon->getAllDepartment(),
+              'level' => $this->pCommon->getAllLevel(),
+              'menu' => $this->mMenu->getAllMenu(),
+              'submenus' => $this->msMenu->getAllSubMenu(),
+              'errors' => $errors, // Kirim pesan kesalahan ke view
+          ];
+          session()->setFlashdata('error', 'Tambahkan 1 menu dan 1 submenu');
+          return view('pages/master/menu/addDepartment', $data);
       } else {
-        foreach ($submenu_ids as $submenu_id) {
-          $submenu = $this->msMenu->find($submenu_id);
-          if ($submenu && $submenu['ms_menu_id'] === $menu_id) {
-            $this->tPermission->insert([
-              'tp_department_id' => $department_id,
-              'tp_level' => $level_id,
-              'tp_menu_id' => $menu_id,
-              'tp_submenu_id' => $submenu_id
-            ]);
+          // Lakukan operasi penambahan divisi
+          foreach ($menu_ids as $menu_id) {
+              $submenus = $this->msMenu->where('ms_menu_id', $menu_id)->findAll();
+              if (empty($submenus)) {
+                  $this->tPermission->insert([
+                      'tp_department_id' => $department_id,
+                      'tp_level' => $level_id,
+                      'tp_menu_id' => $menu_id,
+                      'tp_submenu_id' => null
+                  ]);
+              } else {
+                  foreach ($submenu_ids as $submenu_id) {
+                      $submenu = $this->msMenu->find($submenu_id);
+                      if ($submenu && $submenu['ms_menu_id'] === $menu_id) {
+                          $this->tPermission->insert([
+                              'tp_department_id' => $department_id,
+                              'tp_level' => $level_id,
+                              'tp_menu_id' => $menu_id,
+                              'tp_submenu_id' => $submenu_id
+                          ]);
+                      }
+                  }
+              }
           }
-        }
+          session()->setFlashdata('message', 'Berhasil menambahkan divisi');
+          return redirect()->to(base_url('user/permission'));
       }
-    }
-    session()->setFlashdata('message', 'Berhasil menambahkan divisi');
-    return redirect()->to(base_url('user/permission'));
-  }
-
-  public function updateDepartmentMenu($id)
-  {
-    $data = [
-      'title' => $this->title,
-      'divisi' => $this->pCommon->getAllDepartment(),
-      // 'level' => $this->pCommon->getAllLevel(),
-      'permission' => $this->tPermission->find($id),
-    ];
-    return view('pages/master/menu/updateDepartment', $data);
-  }
-
-  public function updateDepartLevel($id)
-  {
-    $department_id = $this->request->getPost('department');
-    $level_id = $this->request->getPost('level');
-
-    $data = array(
-      'tp_department_id' => $department_id,
-      'tp_level' => $level_id,
-    );
-    $this->tPermission->update($id, $data);
-    session()->setFlashdata('message', 'Berhasil mengubah akses');
-    return redirect()->to(base_url('user/permission'));
-  }
+  }  
 
   public function deleteDepartLevel($id)
   {
