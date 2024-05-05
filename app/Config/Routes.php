@@ -100,8 +100,6 @@ $routes->get('delete/(:segment)', 'Master\Menu::deleteMenu/$1');
 $routes->post('delete/(:segment)', 'Master\Menu::deleteMenu/$1');
 $routes->get('addDepartment', 'Master\Menu::addDepartmentMenu');
 $routes->post('addDepartLevel', 'Master\Menu::addDepartLevel');
-$routes->get('updateDepartment/(:segment)', 'Master\Menu::updateDepartmentMenu/$1');
-$routes->post('updateDepartLevel/(:segment)', 'Master\Menu::updateDepartLevel/$1');
 $routes->get('deleteDepart/(:segment)', 'Master\Menu::deleteDepartLevel/$1');
 $routes->post('deleteDepart/(:segment)', 'Master\Menu::deleteDepartLevel/$1');
 
@@ -111,7 +109,6 @@ $routes->get('submenu/(:segment)', 'Master\SubMenu::index/$1');
 $routes->get('updateSub/(:segment)', 'Master\SubMenu::updateSub/$1');
 $routes->get('allSubMenu', 'Master\SubMenu::getAllSubMenu');
 $routes->get('getSubMenu/(:segment)', 'Master\SubMenu::getSubMenu/$1');
-$routes->get('getMenuId/(:segment)', 'Master\SubMenu::getMenuId/$1');
 $routes->get('deleteSubMenu/(:segment)', 'Master\SubMenu::deleteSubMenu/$1');
 $routes->post('deleteSubMenu/(:segment)', 'Master\SubMenu::deleteSubMenu/$1');
 $routes->get('getDepartMenu/(:segment)/(:segment)', 'Master\User::getDepartmentLevel/$1/$2');

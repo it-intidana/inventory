@@ -106,12 +106,6 @@ class SubMenu extends BaseController
     return redirect()->to('menu');    
   }
 
-  public function getMenuId($id)
-  {
-    $data = $this->msMenu->find($id);
-    return $this->response->setJSON($data);
-  }
-
   public function getSubMenu($id)
   {
     $data = $this->msMenu->where('ms_menu_id', $id)->findAll();
