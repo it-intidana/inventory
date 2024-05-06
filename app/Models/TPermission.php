@@ -24,11 +24,9 @@ class TPermission extends Model
     public function getPermission()
     {
         return $this->db->table('t_permission')
-            ->join('m_menu AS menu', 'menu.m_id = t_permission.tp_menu_id')
-            ->join('m_sub_menu AS submenu', 'submenu.ms_id = t_permission.tp_submenu_id')
             ->join('p_common AS department', 'department.pc_fieldcd = t_permission.tp_department_id')
             ->join('p_common AS level', 'level.pc_fieldcd = t_permission.tp_level')
-            ->select('t_permission.tp_id, menu.m_name as menu_name, submenu.ms_name as submenu_name, department.pc_descrip as department, level.pc_descrip as level')            
+            ->select('t_permission.tp_id, department.pc_descrip as department, level.pc_descrip as level')            
             ->groupBy('tp_department_id')
             ->groupBy('tp_level')
             ->get()->getResultArray();

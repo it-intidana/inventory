@@ -304,17 +304,11 @@ class User extends BaseController
           'required' => 'Tambahkan setidaknya 1 menu'
         ]
       ],
-      'submenu' => [
-        'rules' => 'required',
-        'errors' => [
-          'required' => 'Tambahkan setidaknya 1 submenu'
-        ]
-      ],
     ];
 
     if (!$this->validate($validation)) {
       $errors = $this->validator->getErrors();
-      session()->setFlashdata('error', 'Tambahkan setidaknya 1 menu dan 1 submenu');
+      session()->setFlashdata('error', 'Tambahkan setidaknya 1 menu');
       return redirect()->back()->withInput()->with('errors', $errors);
     }
 

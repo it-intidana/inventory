@@ -174,12 +174,6 @@ class Menu extends BaseController
                   'required' => 'Pilih department'
               ]
           ],
-          'submenu' => [
-              'rules' => 'required',
-              'errors' => [
-                  'required' => 'Tambahkan setidaknya 1 submenu'
-              ]
-          ],
           'level' => [
               'rules' => 'required',
               'errors' => [
@@ -200,7 +194,7 @@ class Menu extends BaseController
               'submenus' => $this->msMenu->getAllSubMenu(),
               'errors' => $errors, // Kirim pesan kesalahan ke view
           ];
-          session()->setFlashdata('error', 'Tambahkan 1 menu dan 1 submenu');
+          session()->setFlashdata('error', 'Tambahkan setidaknya 1 menu');
           return view('pages/master/menu/addDepartment', $data);
       } else {
           // Lakukan operasi penambahan divisi
