@@ -19,7 +19,7 @@ class Tpermission extends Migration
                 'type' => 'varchar',
                 'constraint' => 100,
             ],
-            'tp_level_id_id' => [
+            'tp_level_id' => [
                 'type' => 'int',
                 'constraint' => 11,
             ],
@@ -30,6 +30,7 @@ class Tpermission extends Migration
             'tp_submenu_id' => [
                 'type' => 'int',
                 'constraint' => 11,
+                'null' => true
             ],
             'created_at' => [
                 'type' => 'timestamp',

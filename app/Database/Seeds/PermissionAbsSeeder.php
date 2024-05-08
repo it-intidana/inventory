@@ -154,14 +154,12 @@ class PermissionAbsSeeder extends Seeder
             ];
             $data[] = [
                 'tp_department_id' => $tp_department_ids[$i],                
-                'tp_menu_id' => 7,
-                // 'tp_level_id_id' => 8,
+                'tp_menu_id' => 7,                
                 'tp_submenu_id' => 25,
             ];
             $data[] = [
                 'tp_department_id' => $tp_department_ids[$i],                
-                'tp_menu_id' => 7,
-                // 'tp_level_id_id' => 8,
+                'tp_menu_id' => 7,                
                 'tp_submenu_id' => 26,
             ];
             $data[] = [
