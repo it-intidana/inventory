@@ -44,18 +44,43 @@
           <div class="row">            
             <div class="col-lg-6 mt-4">
               <div class="mb-3 row">
-                <label for="m_name" class="col-sm-3 col-form-label text-end">Menu</label>
-                <div class="col-sm-8">
-                  <?php foreach ($menu as $item): ?>
-                    <div class="form-check">
-                      <input class="form-check-input" type="checkbox" value="<?= $item['m_id'] ?>"
-                        id="menu<?= $item['m_id'] ?>" name="menu[]">
-                      <label class="form-check-label" for="menu<?= $item['m_id'] ?>">
-                        <?= $item['m_name'] ?>
-                      </label>
-                    </div>
-                  <?php endforeach; ?>
-                </div>
+              <label for="m_name" class="col-sm-3 col-form-label text-end">Menu</label>
+              <div class="col-sm-8">
+                <?php
+                $currentModule = '';
+                foreach ($menu as $item):
+                  if ($currentModule != $item['m_module_id']) {
+                    switch ($item['m_module_id']) {
+                      case 'MD1':
+                        $moduleLabel = '<h6>Main</h6>';
+                        break;
+                      case 'MD2':
+                        $moduleLabel = '<h6>Master</h6>';
+                        break;
+                      case 'MD3':
+                        $moduleLabel = '<h6>Booking</h6>';
+                        break;
+                      case 'MD4':
+                        $moduleLabel = '<h6>Surat</h6>';
+                        break;
+                      default:
+                        $moduleLabel = '<h6>Other</h6>';
+                        break;
+                    }
+                    echo '<div class="col-sm-12"><h5>' . $moduleLabel . '</h5></div>';
+                    $currentModule = $item['m_module_id'];
+                  }
+                  ?>
+                  <div class="submenu-group mb-3">
+                    <input class="form-check-input" type="checkbox" value="<?= $item['m_id'] ?>"
+                      id="menu<?= $item['m_id'] ?>" name="menu[]">
+                    <label class="form-check-label" for="menu<?= $item['m_id'] ?>">
+                      <?= $item['m_name'] ?>
+                    </label>
+                  </div>
+                <?php endforeach; ?>
+              </div>
+                
               </div>
             </div>            
             <div class="col-lg-6 mt-4">

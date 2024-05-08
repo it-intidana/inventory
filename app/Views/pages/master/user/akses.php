@@ -46,7 +46,31 @@
               <div class="mb-3 row">
                 <label for="m_name" class="col-sm-3 col-form-label text-end">Menu</label>
                 <div class="col-sm-9">
-                  <?php foreach ($menu as $menu_item): ?>
+                  <?php 
+                  $currentModule = '';
+                  foreach ($menu as $menu_item): 
+                    if ($currentModule != $menu_item['m_module_id']) {
+                      switch ($menu_item['m_module_id']) {
+                        case 'MD1':
+                          $moduleLabel = '<h6>Main</h6>';
+                          break;
+                        case 'MD2':
+                          $moduleLabel = '<h6>Master</h6>';
+                          break;
+                        case 'MD3':
+                          $moduleLabel = '<h6>Booking</h6>';
+                          break;
+                        case 'MD4':
+                          $moduleLabel = '<h6>Surat</h6>';
+                          break;
+                        default:
+                          $moduleLabel = '<h6>Other</h6>';
+                          break;
+                      }
+                      echo '<div class="col-sm-12"><h5>' . $moduleLabel . '</h5></div>';
+                      $currentModule = $menu_item['m_module_id'];
+                    }
+                  ?>
                     <div class="form-check mb-3">
                       <input class="form-check-input" type="checkbox" value="<?= $menu_item['m_id'] ?>"
                         id="menu<?= $menu_item['m_id'] ?>" name="menu[]" data-menu-id="menu<?= $menu_item['m_id'] ?>"
