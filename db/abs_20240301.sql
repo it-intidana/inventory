@@ -590,7 +590,7 @@ CREATE TABLE `t_peminjam_room` (
 CREATE TABLE `t_permission` (
   `tp_id` int(11) NOT NULL,
   `tp_department_id` varchar(255) NOT NULL,
-  `tp_level_id` varchar(255) NOT NULL,
+  `tp_level_id_id` varchar(255) NOT NULL,
   `tp_menu_id` varchar(255) NOT NULL,
   `tp_submenu_id` varchar(255) NOT NULL,
   `created_at` datetime NOT NULL DEFAULT '2024-02-29 19:43:50',
@@ -601,7 +601,7 @@ CREATE TABLE `t_permission` (
 -- Dumping data for table `t_permission`
 --
 
-INSERT INTO `t_permission` (`tp_id`, `tp_department_id`, `tp_level_id`, `tp_menu_id`, `tp_submenu_id`, `created_at`, `updated_at`) VALUES
+INSERT INTO `t_permission` (`tp_id`, `tp_department_id`, `tp_level_id_id`, `tp_menu_id`, `tp_submenu_id`, `created_at`, `updated_at`) VALUES
 (1, '0029', '8', '4', '9', '2024-03-01 08:51:41', '2024-03-01 08:51:41'),
 (2, '0029', '8', '4', '10', '2024-03-01 08:51:41', '2024-03-01 08:51:41'),
 (3, '0029', '8', '5', '14', '2024-03-01 08:51:41', '2024-03-01 08:51:41'),

@@ -203,7 +203,7 @@ class Menu extends BaseController
               if (empty($submenus)) {
                   $this->tPermission->insert([
                       'tp_department_id' => $department_id,
-                      'tp_level' => $level_id,
+                      'tp_level_id' => $level_id,
                       'tp_menu_id' => $menu_id,
                       'tp_submenu_id' => null
                   ]);
@@ -213,7 +213,7 @@ class Menu extends BaseController
                       if ($submenu && $submenu['ms_menu_id'] === $menu_id) {
                           $this->tPermission->insert([
                               'tp_department_id' => $department_id,
-                              'tp_level' => $level_id,
+                              'tp_level_id' => $level_id,
                               'tp_menu_id' => $menu_id,
                               'tp_submenu_id' => $submenu_id
                           ]);
@@ -229,9 +229,9 @@ class Menu extends BaseController
   public function deleteDepartLevel($id)
   {
     $tp_department_id = $this->tPermission->where('tp_id', $id)->first()['tp_department_id'];
-    $level = $this->tPermission->where('tp_id', $id)->first()['tp_level'];
+    $level = $this->tPermission->where('tp_id', $id)->first()['tp_level_id'];
     $this->tPermission->where('tp_department_id', $tp_department_id)
-      ->where('tp_level', $level)
+      ->where('tp_level_id', $level)
       ->delete();
     session()->setFlashdata('message', 'Berhasil menghapus akses department');
     return redirect()->to('user/permission');

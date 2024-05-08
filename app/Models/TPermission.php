@@ -12,7 +12,7 @@ class TPermission extends Model
     protected $useAutoIncrement = true;
     
     protected $useSoftDeletes = false;
-    protected $allowedFields = ['tp_menu_id', 'tp_submenu_id', 'tp_department_id', 'tp_level'];
+    protected $allowedFields = ['tp_menu_id', 'tp_submenu_id', 'tp_department_id', 'tp_level_id'];
 
     // Dates
     protected $useTimestamps = false;
@@ -25,10 +25,10 @@ class TPermission extends Model
     {
         return $this->db->table('t_permission')
             ->join('p_common AS department', 'department.pc_fieldcd = t_permission.tp_department_id')
-            ->join('p_common AS level', 'level.pc_fieldcd = t_permission.tp_level')
+            ->join('p_common AS level', 'level.pc_fieldcd = t_permission.tp_level_id')
             ->select('t_permission.tp_id, department.pc_descrip as department, level.pc_descrip as level')            
             ->groupBy('tp_department_id')
-            ->groupBy('tp_level')
+            ->groupBy('tp_level_id')
             ->get()->getResultArray();
    }
 
@@ -52,7 +52,7 @@ class TPermission extends Model
             ->where([
                 't_permission.tp_department_id' => $department_id
             ])
-            ->where('t_permission.tp_level', $level_id)
+            ->where('t_permission.tp_level_id', $level_id)
             ->orderBy('submenu.ms_order', 'ASC')
             ->get()->getResultArray();
     }    
@@ -62,7 +62,7 @@ class TPermission extends Model
         return $this->db->table('t_permission')
             ->join('m_menu', 'm_menu.m_id = t_permission.tp_menu_id')
             ->where('t_permission.tp_department_id', $department_id)
-            ->where('t_permission.tp_level', $level_id)
+            ->where('t_permission.tp_level_id', $level_id)
             ->groupBy('t_permission.tp_menu_id')
             ->get()->getResultArray();
     }

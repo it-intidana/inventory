@@ -19,7 +19,7 @@ class Tpermission extends Migration
                 'type' => 'varchar',
                 'constraint' => 100,
             ],
-            'tp_level_id' => [
+            'tp_level_id_id' => [
                 'type' => 'int',
                 'constraint' => 11,
             ],

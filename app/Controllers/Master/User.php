@@ -267,8 +267,8 @@ class User extends BaseController
       return redirect()->back()->with('error', 'Permission not found.');
     }
     $selectedDepartment = $perm['tp_department_id'];
-    $selectedLevel = $perm['tp_level'];
-    $perms = $this->tPermission->where('tp_level', $selectedLevel)
+    $selectedLevel = $perm['tp_level_id'];
+    $perms = $this->tPermission->where('tp_level_id', $selectedLevel)
       ->where('tp_department_id', $selectedDepartment)
       ->findAll();
     $selectedMenus = array_column($perms, 'tp_menu_id');
@@ -291,7 +291,7 @@ class User extends BaseController
   {
     $perm = $this->tPermission->find($id);
     $department = $perm['tp_department_id'];
-    $level_id = $perm['tp_level'];
+    $level_id = $perm['tp_level_id'];
     $menu_ids = $this->request->getPost('menu');
     $submenu_ids = $this->request->getPost('submenu');
     $department_id = $department;
@@ -313,7 +313,7 @@ class User extends BaseController
     }
 
     $this->tPermission->where('tp_department_id', $department_id)
-      ->where('tp_level', $level)
+      ->where('tp_level_id', $level)
       ->delete();
 
     foreach ($menu_ids as $menu_id) {
@@ -321,7 +321,7 @@ class User extends BaseController
       if (empty($submenus)) {
         $this->tPermission->insert([
           'tp_department_id' => $department_id,
-          'tp_level' => $level,
+          'tp_level_id' => $level,
           'tp_menu_id' => $menu_id,
           'tp_submenu_id' => null
         ]);
@@ -331,7 +331,7 @@ class User extends BaseController
           if ($submenu && $submenu['ms_menu_id'] === $menu_id) {
             $this->tPermission->insert([
               'tp_department_id' => $department_id,
-              'tp_level' => $level,
+              'tp_level_id' => $level,
               'tp_menu_id' => $menu_id,
               'tp_submenu_id' => $submenu_id
             ]);
