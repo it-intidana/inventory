@@ -5,6 +5,7 @@ namespace App\Controllers\Master;
 use App\Controllers\BaseController;
 
 use App\Models\MMenuModel;
+use App\Models\ModuleDepartLevel;
 use App\Models\MSubMenuModel;
 use App\Models\PBranchModel;
 use App\Models\PCommonModel;
@@ -24,6 +25,7 @@ class User extends BaseController
   protected $department;
   protected $mMenu;
   protected $msMenu;
+  protected $mDepartLevel;
   protected $role;
   protected $title;
   protected $route;
@@ -38,6 +40,7 @@ class User extends BaseController
     $this->tPermission = new TPermission();
     $this->mMenu = new MMenuModel();
     $this->msMenu = new MSubMenuModel();
+    $this->mDepartLevel = new ModuleDepartLevel();
     $this->title = "User";
     $this->department = "Department";
     $this->akses = "Akses";
@@ -249,7 +252,7 @@ class User extends BaseController
     }
     $data = [
       'akses' => $this->akses,
-      'permission' => $this->tPermission->getPermission(),
+      'permission' => $this->mDepartLevel->getPermission(),
     ];
     return view('pages/master/user/permission', $data);
   }
@@ -266,10 +269,19 @@ class User extends BaseController
     if (!$perm) {
       return redirect()->back()->with('error', 'Permission not found.');
     }
-    $selectedDepartment = $perm['tp_department_id'];
-    $selectedLevel = $perm['tp_level_id'];
-    $perms = $this->tPermission->where('tp_level_id', $selectedLevel)
-      ->where('tp_department_id', $selectedDepartment)
+
+    $departLevel = $this->mDepartLevel->find($perm['tp_mdl_id']);
+    if (!$departLevel) {
+      return redirect()->back()->with('error', 'Department Level not found.');
+    }
+
+    $selectedDepartment = $departLevel['mdl_depart_id'];
+    $selectedLevel = $departLevel['mdl_level_id'];
+
+    $perms = $this->tPermission
+      ->join('m_depart_level', 'm_depart_level.mdl_id = t_permission.tp_mdl_id')
+      ->where('m_depart_level.mdl_level_id', $selectedLevel)
+      ->where('m_depart_level.mdl_depart_id', $selectedDepartment)
       ->findAll();
     $selectedMenus = array_column($perms, 'tp_menu_id');
     $selectedSubmenus = array_column($perms, 'tp_submenu_id');
@@ -290,12 +302,8 @@ class User extends BaseController
   public function updateAkses($id)
   {
     $perm = $this->tPermission->find($id);
-    $department = $perm['tp_department_id'];
-    $level_id = $perm['tp_level_id'];
     $menu_ids = $this->request->getPost('menu');
     $submenu_ids = $this->request->getPost('submenu');
-    $department_id = $department;
-    $level = $level_id;
 
     $validation = [
       'menu' => [
@@ -312,16 +320,14 @@ class User extends BaseController
       return redirect()->back()->withInput()->with('errors', $errors);
     }
 
-    $this->tPermission->where('tp_department_id', $department_id)
-      ->where('tp_level_id', $level)
+    $this->tPermission->where('tp_mdl_id', $perm['tp_mdl_id'])
       ->delete();
 
     foreach ($menu_ids as $menu_id) {
       $submenus = $this->msMenu->where('ms_menu_id', $menu_id)->findAll();
       if (empty($submenus)) {
         $this->tPermission->insert([
-          'tp_department_id' => $department_id,
-          'tp_level_id' => $level,
+          'tp_mdl_id' => $perm['tp_mdl_id'],
           'tp_menu_id' => $menu_id,
           'tp_submenu_id' => null
         ]);
@@ -330,8 +336,7 @@ class User extends BaseController
           $submenu = $this->msMenu->find($submenu_id);
           if ($submenu && $submenu['ms_menu_id'] === $menu_id) {
             $this->tPermission->insert([
-              'tp_department_id' => $department_id,
-              'tp_level_id' => $level,
+              'tp_mdl_id' => $perm['tp_mdl_id'],
               'tp_menu_id' => $menu_id,
               'tp_submenu_id' => $submenu_id
             ]);
@@ -341,13 +346,6 @@ class User extends BaseController
     }
     session()->setFlashdata('message', 'Berhasil mengubah akses');
     return redirect()->to(base_url('user/permission'));
-  }
-
-  public function deleteAkses($id)
-  {
-    $this->tPermission->delete($id);
-    session()->setFlashdata('message', 'Berhasil menghapus submenu');
-    return redirect()->to(base_url('user/akses/' . $id));
   }
 
   public function getSub($id)

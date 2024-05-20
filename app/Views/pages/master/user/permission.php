@@ -29,17 +29,17 @@
           <div class="table-responsive">
             <table class="table" id="datatable_1">
               <thead class="thead-light">
-                <tr>
-                  <th>No</th>
-                  <th>Divisi</th>
-                  <th>Level</th>
-                  <th>Aksi</th>
+                <tr class="text-center">
+                  <th class="text-center">No</th>
+                  <th class="text-center">Divisi</th>
+                  <th class="text-center">Level</th>
+                  <th class="text-center">Aksi</th>
                 </tr>
               </thead>
               <tbody>
                 <?php $no = 1;
                 foreach ($permission as $item) { ?>
-                  <tr>
+                  <tr class="text-center">
                     <td>
                       <?= $no++ ?>
                     </td>
@@ -51,9 +51,8 @@
                     </td>                    
                     <td>
                       <a href="<?= base_url('user/akses/' . $item['tp_id']) ?>" class="btn btn-sm btn-info">Detail
-                        Akses Department</a>
-                      <button class="btn btn-sm btn-danger" onclick="konfirmasiHapus(<?= $item['tp_id'] ?>)">Delete Akses
-                        Department</button>
+                        </a>
+                      <button class="btn btn-sm btn-danger" onclick="konfirmasiHapus(<?= $item['tp_id'] ?>)">Delete</button>
                       <form id="formDelete<?= $item['tp_id'] ?>"
                         action="<?= base_url('deleteDepart/' . $item['tp_id']) ?>" method="GET" method="POST">
                         <input type="hidden" name="_method" value="DELETE">
