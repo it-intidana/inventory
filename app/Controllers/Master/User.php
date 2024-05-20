@@ -252,7 +252,7 @@ class User extends BaseController
     }
     $data = [
       'akses' => $this->akses,
-      'permission' => $this->mDepartLevel->getPermission(),
+      'permission' => $this->tPermission->getPermission(),
     ];
     return view('pages/master/user/permission', $data);
   }
@@ -305,41 +305,49 @@ class User extends BaseController
     $menu_ids = $this->request->getPost('menu');
     $submenu_ids = $this->request->getPost('submenu');
 
-    $validation = [
-      'menu' => [
-        'rules' => 'required',
-        'errors' => [
-          'required' => 'Tambahkan setidaknya 1 menu'
-        ]
-      ],
-    ];
+    // $validation = [
+    //   'menu' => [
+    //     'rules' => 'required',
+    //     'errors' => [
+    //       'required' => 'Tambahkan setidaknya 1 menu'
+    //     ]
+    //   ],
+    // ];
 
-    if (!$this->validate($validation)) {
-      $errors = $this->validator->getErrors();
-      session()->setFlashdata('error', 'Tambahkan setidaknya 1 menu');
-      return redirect()->back()->withInput()->with('errors', $errors);
-    }
+    // if (!$this->validate($validation)) {
+    //   $errors = $this->validator->getErrors();
+    //   session()->setFlashdata('error', 'Tambahkan setidaknya 1 menu');
+    //   return redirect()->back()->withInput()->with('errors', $errors);
+    // }
 
     $this->tPermission->where('tp_mdl_id', $perm['tp_mdl_id'])
       ->delete();
 
-    foreach ($menu_ids as $menu_id) {
-      $submenus = $this->msMenu->where('ms_menu_id', $menu_id)->findAll();
-      if (empty($submenus)) {
-        $this->tPermission->insert([
-          'tp_mdl_id' => $perm['tp_mdl_id'],
-          'tp_menu_id' => $menu_id,
-          'tp_submenu_id' => null
-        ]);
-      } else {
-        foreach ($submenu_ids as $submenu_id) {
-          $submenu = $this->msMenu->find($submenu_id);
-          if ($submenu && $submenu['ms_menu_id'] === $menu_id) {
-            $this->tPermission->insert([
-              'tp_mdl_id' => $perm['tp_mdl_id'],
-              'tp_menu_id' => $menu_id,
-              'tp_submenu_id' => $submenu_id
-            ]);
+    if (empty($menu_ids)) {
+      $this->tPermission->insert([
+        'tp_mdl_id' => $perm['tp_mdl_id'],
+        'tp_menu_id' => null,
+        'tp_submenu_id' => null,
+      ]);
+    } else {
+      foreach ($menu_ids as $menu_id) {
+        $submenus = $this->msMenu->where('ms_menu_id', $menu_id)->findAll();
+        if (empty($submenus)) {
+          $this->tPermission->insert([
+            'tp_mdl_id' => $perm['tp_mdl_id'],
+            'tp_menu_id' => $menu_id,
+            'tp_submenu_id' => null
+          ]);
+        } else {
+          foreach ($submenu_ids as $submenu_id) {
+            $submenu = $this->msMenu->find($submenu_id);
+            if ($submenu && $submenu['ms_menu_id'] === $menu_id) {
+              $this->tPermission->insert([
+                'tp_mdl_id' => $perm['tp_mdl_id'],
+                'tp_menu_id' => $menu_id,
+                'tp_submenu_id' => $submenu_id
+              ]);
+            }
           }
         }
       }

@@ -165,12 +165,6 @@ class Menu extends BaseController
     $submenu_ids = $this->request->getPost('submenu');
     helper(['form', 'url']);
     $validation = [
-      'menu' => [
-        'rules' => 'required',
-        'errors' => [
-          'required' => 'Tambahkan setidaknya 1 menu'
-        ]
-      ],
       'department' => [
         'rules' => 'required',
         'errors' => [
@@ -224,23 +218,31 @@ class Menu extends BaseController
         $depart_id = $this->mDepartLevel->insert($data);
       }
 
-      foreach ($menu_ids as $menu_id) {
-        $submenus = $this->msMenu->where('ms_menu_id', $menu_id)->findAll();
-        if (empty($submenus)) {
-          $this->tPermission->insert([
-            'tp_mdl_id' => $depart_id,
-            'tp_menu_id' => $menu_id,
-            'tp_submenu_id' => null,
-          ]);
-        } else {
-          foreach ($submenu_ids as $submenu_id) {
-            $submenu = $this->msMenu->find($submenu_id);
-            if ($submenu && $submenu['ms_menu_id'] === $menu_id) {
-              $this->tPermission->insert([
-                'tp_mdl_id' => $depart_id,
-                'tp_menu_id' => $menu_id,
-                'tp_submenu_id' => $submenu_id,
-              ]);
+      if (empty($menu_ids)) {
+        $this->tPermission->insert([
+          'tp_mdl_id' => $depart_id,
+          'tp_menu_id' => null,
+          'tp_submenu_id' => null,
+        ]);
+      } else {
+        foreach ($menu_ids as $menu_id) {
+          $submenus = $this->msMenu->where('ms_menu_id', $menu_id)->findAll();
+          if (empty($submenus)) {
+            $this->tPermission->insert([
+              'tp_mdl_id' => $depart_id,
+              'tp_menu_id' => $menu_id,
+              'tp_submenu_id' => null,
+            ]);
+          } else {
+            foreach ($submenu_ids as $submenu_id) {
+              $submenu = $this->msMenu->find($submenu_id);
+              if ($submenu && $submenu['ms_menu_id'] === $menu_id) {
+                $this->tPermission->insert([
+                  'tp_mdl_id' => $depart_id,
+                  'tp_menu_id' => $menu_id,
+                  'tp_submenu_id' => $submenu_id,
+                ]);
+              }
             }
           }
         }
@@ -250,6 +252,7 @@ class Menu extends BaseController
       return redirect()->to(base_url('user/permission'));
     }
   }
+
 
   public function deleteDepartLevel($id)
   {
