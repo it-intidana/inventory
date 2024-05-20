@@ -18,3 +18,13 @@
     });
   </script>
 <?php endif; ?>
+<?php if (session()->has('info')) : ?>
+  <script>
+    Swal.fire({
+      title: 'Information',
+      text: '<?= session()->getFlashdata("info"); ?>',
+      icon: 'info',
+      confirmButtonText: 'OK'
+    });
+  </script>
+<?php endif; ?>
