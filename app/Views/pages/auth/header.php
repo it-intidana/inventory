@@ -3,9 +3,9 @@
 
 <head>
     <meta charset="utf-8" />
-    <title>ABS - Advanced Banking System</title>
+    <title>IMS - Inventory Management System</title>
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <meta content="Advanced Banking System" name="description" />
+    <meta content="Inventory Management System" name="description" />
     <meta content="" name="ISM" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <link rel="shortcut icon" href="assets/images/favicon.ico">

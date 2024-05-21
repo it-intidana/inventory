@@ -18,7 +18,7 @@
       <a href="index.html" class="logo logo-admin">
         <img src="assets/images/logo-intidana.png" height="50" alt="logo" class="auth-logo">
       </a>
-      <p class="mt-3 mb-1 fw-semibold text-dark font-14">ABS (Advanced Banking System)</p>
+      <p class="mt-3 mb-1 fw-semibold text-dark font-14">IMS (Inventory Management System)</p>
     </div>
   </div>
   <div class="card-body pt-0">
