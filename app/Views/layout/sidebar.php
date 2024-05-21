@@ -28,9 +28,9 @@
 
           $mainLabelDisplayed = false;
           $masterLabelDisplayed = false;
-          $bookingLabelDisplayed = false;
-          $suratLabelDisplayed = false;
-
+          $incomingLabelDisplayed = false;
+          $outgoingLabelDisplayed = false;
+          $missingLabelDisplayed = false;
 
           if (session()->get('user_department') == "0000") {
             $menus = $menuModel->getAllMenu();
@@ -38,7 +38,7 @@
           ?>
             <?php
             // Define the desired order of module IDs
-            $moduleOrder = ['MD1', 'MD3', 'MD4', 'MD2'];
+            $moduleOrder = ['MD1', 'MD3', 'MD4', 'MD5', 'MD2'];
 
             // Sort $menus array based on the defined order
             usort($menus, function ($a, $b) use ($moduleOrder) {
@@ -51,12 +51,15 @@
               <?php if ($menu['m_module_id'] == 'MD1' && !$mainLabelDisplayed) { ?>
                 <li class="menu-label mt-0 text-primary font-12 fw-semibold">M<span>ain</span><br><span class="font-10 text-secondary fw-normal"></span></li>
                 <?php $mainLabelDisplayed = true; ?>
-              <?php } elseif ($menu['m_module_id'] == 'MD3' && !$bookingLabelDisplayed) { ?>
-                <li class="menu-label mt-0 text-primary font-12 fw-semibold">B<span>ooking</span><br><span class="font-10 text-secondary fw-normal"></span></li>
-                <?php $bookingLabelDisplayed = true; ?>
-              <?php } elseif ($menu['m_module_id'] == 'MD4' && !$suratLabelDisplayed) { ?>
-                <li class="menu-label mt-0 text-primary font-12 fw-semibold">S<span>urat</span><br><span class="font-10 text-secondary fw-normal"></span></li>
-                <?php $suratLabelDisplayed = true; ?>
+              <?php } elseif ($menu['m_module_id'] == 'MD3' && !$incomingLabelDisplayed) { ?>
+                <li class="menu-label mt-0 text-primary font-12 fw-semibold">Incoming Item</span><br><span class="font-10 text-secondary fw-normal"></span></li>
+                <?php $incomingLabelDisplayed = true; ?>
+              <?php } elseif ($menu['m_module_id'] == 'MD4' && !$outgoingLabelDisplayed) { ?>
+                <li class="menu-label mt-0 text-primary font-12 fw-semibold">Outgoing Item</span><br><span class="font-10 text-secondary fw-normal"></span></li>
+                <?php $outgoingLabelDisplayed = true; ?>
+                <?php } elseif ($menu['m_module_id'] == 'MD5' && !$missingLabelDisplayed) { ?>
+                <li class="menu-label mt-0 text-primary font-12 fw-semibold">Missing Item</span><br><span class="font-10 text-secondary fw-normal"></span></li>
+                <?php $missingLabelDisplayed = true; ?>
               <?php } elseif ($menu['m_module_id'] == 'MD2' && !$masterLabelDisplayed) { ?>
                 <li class="menu-label mt-0 text-primary font-12 fw-semibold">M<span>aster</span><br><span class="font-10 text-secondary fw-normal"></span></li>
                 <?php $masterLabelDisplayed = true; ?>
@@ -104,12 +107,15 @@
               <?php if ($uMenu['m_module_id'] == 'MD1' && !$mainLabelDisplayed) { ?>
                 <li class="menu-label mt-0 text-primary font-12 fw-semibold">M<span>ain</span><br><span class="font-10 text-secondary fw-normal"></span></li>
                 <?php $mainLabelDisplayed = true; ?>
-              <?php } elseif ($uMenu['m_module_id'] == 'MD3' && !$bookingLabelDisplayed) { ?>
-                <li class="menu-label mt-0 text-primary font-12 fw-semibold">B<span>ooking</span><br><span class="font-10 text-secondary fw-normal"></span></li>
-                <?php $bookingLabelDisplayed = true; ?>
-              <?php } elseif ($uMenu['m_module_id'] == 'MD4' && !$suratLabelDisplayed) { ?>
-                <li class="menu-label mt-0 text-primary font-12 fw-semibold">P<span>enomoran Surat</span><br><span class="font-10 text-secondary fw-normal"></span></li>
-                <?php $suratLabelDisplayed = true; ?>
+              <?php } elseif ($uMenu['m_module_id'] == 'MD3' && !$incomingLabelDisplayed) { ?>
+                <li class="menu-label mt-0 text-primary font-12 fw-semibold">Incoming Item</span><br><span class="font-10 text-secondary fw-normal"></span></li>
+                <?php $incomingLabelDisplayed = true; ?>
+              <?php } elseif ($uMenu['m_module_id'] == 'MD4' && !$outgoingLabelDisplayed) { ?>
+                <li class="menu-label mt-0 text-primary font-12 fw-semibold">Outgoing Item</span><br><span class="font-10 text-secondary fw-normal"></span></li>
+                <?php $outgoingLabelDisplayed = true; ?>
+                <?php } elseif ($menu['m_module_id'] == 'MD5' && !$missingLabelDisplayed) { ?>
+                <li class="menu-label mt-0 text-primary font-12 fw-semibold">Missing Item</span><br><span class="font-10 text-secondary fw-normal"></span></li>
+                <?php $missingLabelDisplayed = true; ?>
               <?php } elseif ($uMenu['m_module_id'] == 'MD2' && !$masterLabelDisplayed) { ?>
                 <li class="menu-label mt-0 text-primary font-12 fw-semibold">M<span>aster</span><br><span class="font-10 text-secondary fw-normal"></span></li>
                 <?php $masterLabelDisplayed = true; ?>

@@ -16,34 +16,34 @@ class MenuAbsSeeder extends Seeder
                 'm_module_id' => 'MD1'                                        
             ],           
             [
-                'm_name' => 'Rekonsiliasi',
-                'm_url' => 'rekonsiliasi',
-                'm_icon' => 'ti ti-scale',  
-                'm_module_id' => 'MD1'                                         
+                'm_name' => 'Permintaan Barang',
+                'm_url' => 'minta',
+                'm_icon' => 'ti ti-truck',  
+                'm_module_id' => 'MD3'                                         
             ],
             [
-                'm_name' => 'FDS',
-                'm_url' => 'fds',
-                'm_icon' => 'ti ti-shield-check',                                           
-                'm_module_id' => 'MD1'
-            ],
-            [
-                'm_name' => 'Mobil',
-                'm_url' => 'Mobil',
-                'm_icon' => 'ti ti-calendar-time',                                           
-                'm_module_id' => 'MD3'
-            ],
-            [
-                'm_name' => 'Ruangan Meeting',
-                'm_url' => 'ruangan',
-                'm_icon' => 'ti ti-calendar-time',                                           
-                'm_module_id' => 'MD3'
-            ],
-            [
-                'm_name' => 'Penomoran Surat',
-                'm_url' => 'surat',
-                'm_icon' => 'ti ti-clipboard-list',                                           
+                'm_name' => 'Peminjaman Barang',
+                'm_url' => 'pinjam',
+                'm_icon' => 'ti ti-package',                                           
                 'm_module_id' => 'MD4'
+            ],
+            [
+                'm_name' => 'Mutasi Barang',
+                'm_url' => 'mutasi',
+                'm_icon' => 'ti ti-package',                                           
+                'm_module_id' => 'MD4'
+            ],
+            [
+                'm_name' => 'Pemusnahan Barang',
+                'm_url' => 'musnah',
+                'm_icon' => 'ti ti-package',                                           
+                'm_module_id' => 'MD4'
+            ],
+            [
+                'm_name' => 'Kehilangan Barang',
+                'm_url' => 'hilang',
+                'm_icon' => 'ti ti-package',                                           
+                'm_module_id' => 'MD5'
             ],
             [
                 'm_name' => 'Menu',
@@ -52,7 +52,7 @@ class MenuAbsSeeder extends Seeder
                 'm_module_id' => 'MD2'
             ],
             [
-                'm_name' => 'Permission',
+                'm_name' => 'Akses',
                 'm_url' => 'user/permission',
                 'm_icon' => 'ti ti-license',                                           
                 'm_module_id' => 'MD2'
@@ -62,19 +62,7 @@ class MenuAbsSeeder extends Seeder
                 'm_url' => 'user',
                 'm_icon' => 'ti ti-scale',                                           
                 'm_module_id' => 'MD2'
-            ],
-            [
-                'm_name' => 'Mobil',
-                'm_url' => 'mobil',
-                'm_icon' => 'ti ti-car',                                           
-                'm_module_id' => 'MD2'
-            ],
-            [
-                'm_name' => 'Ruangan Meeting',
-                'm_url' => 'room',
-                'm_icon' => 'ti ti-home',                                           
-                'm_module_id' => 'MD2'
-            ],
+            ],            
             [
                 'm_name' => 'Ubah Password',
                 'm_url' => "'user/edit/' . session()->get('user_id')",
