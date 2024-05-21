@@ -47,7 +47,7 @@
               <input class="form-control" type="text" name="no">
             </div>
             <div class="col-md-6 mb-3">
-              <label class="form-label">Inventaris</label>
+              <label class="form-label">Nama Inventaris</label>
               <input class="form-control" type="text" name="inventaris">
             </div>
             <div class="col-md-6 mb-3">
