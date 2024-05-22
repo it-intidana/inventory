@@ -46,6 +46,24 @@ class MenuAbsSeeder extends Seeder
                 'm_module_id' => 'MD5'
             ],
             [
+                'm_name' => 'Managemen Barang',
+                'm_url' => 'barang',
+                'm_icon' => 'ti ti-package',                                           
+                'm_module_id' => 'MD2'
+            ],
+            [
+                'm_name' => 'Barang Masuk',
+                'm_url' => 'barangmasuk',
+                'm_icon' => 'ti ti-package',                                           
+                'm_module_id' => 'MD2'
+            ],
+            [
+                'm_name' => 'Barang Keluar',
+                'm_url' => 'barangkeluar',
+                'm_icon' => 'ti ti-package',                                           
+                'm_module_id' => 'MD2'
+            ],
+            [
                 'm_name' => 'Menu',
                 'm_url' => 'menu',
                 'm_icon' => 'ti ti-adjustments-horizontal',                                           

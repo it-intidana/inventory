@@ -9,7 +9,28 @@
 </div>
 <?= $this->include('layout/listErrors') ?>
 <div class="row">
-  <div class="col-lg-12">
+<div class="col-lg-12">
+        <div class="card">
+            <div class="card-header">
+                <h4 class="card-title">Informasi Request Peminjaman</h4>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-12 ">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <h6><b>Nama Barang :</b></h6>
+                                <h6><b>Category Barang :</b> </h6>
+                                <h6><b>Harga Barang Satuan :</b></h6>
+                                <h6><b>Deskripsi Barang :</b> </h6>
+                            </div>                            
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+  <div class="col-lg-6">
     <div class="card">
       <div class="card-header">
         <div class="row align-items-center">
@@ -41,32 +62,11 @@
             <div class="col-md-6 mb-3">
               <label class="form-label">NIP</label>
               <input class="form-control" type="text" name="nip">
-            </div>
-            <div class="col-md-6 mb-3">
-              <label class="form-label">No Inventaris</label>
-              <input class="form-control" type="text" name="no">
-            </div>
-            <div class="col-md-6 mb-3">
-              <label class="form-label">Nama Inventaris</label>
-              <input class="form-control" type="text" name="inventaris">
-            </div>
+            </div>            
             <div class="col-md-6 mb-3">
               <label class="form-label">Jumlah</label>
               <input class="form-control" type="text" name="jumlah">
-            </div>
-            <div class="col-md-6 mb-3">
-              <label class="form-label">Kondisi</label>
-              <select class="form-select" name="kondisi">
-                <option selected>Pilih Kondisi</option>              
-                <option value="1">Baru</option>
-                <option value="2">Bekas</option>
-              </option>
-              </select>                            
-            </div>
-            <div class="col-md-6 mb-3">
-              <label class="form-label">No Seri</label>
-              <input class="form-control" type="number" name="seri">
-            </div>
+            </div>            
             <div class="col-md-12 mb-3">
               <label class="form-label">Keperluan</label>
               <textarea class="form-control" type="text" name="keperluan" rows="3"></textarea>
@@ -74,14 +74,14 @@
             <div class="col-sm-12 mt-2 text-end">
               <!-- <button type="submit" class="btn btn-primary px-4 me-2">Simpan</button> -->
               <a href="<?= base_url('pinjam/list') ?>" class="btn btn-primary px-4 me-2">Perbarui</a>
-              <a href="<?= base_url('pinjam/list') ?>" class="btn btn-secondary px-4">Kembali</a>
+              <a href="javascript:window.history.go(-1);" class="btn btn-secondary px-4">Kembali</a>
             </div>
           </div>
         </form>
       </div>
     </div>
   </div>  
-  <div class="col-lg-12">
+  <div class="col-lg-6">
     <div class="card">
       <div class="card-header">
         <h4 class="card-title">History User</h4>

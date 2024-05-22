@@ -10,8 +10,8 @@ class SubmenuAbsSeeder extends Seeder
     {
         $data = [
             [
-                'ms_name' => 'Request Peminjaman Barang',
-                'ms_url' => 'pinjam/form',
+                'ms_name' => 'List Barang',
+                'ms_url' => 'pinjam/listBarang',
                 'ms_menu_id' => 3,                       
                 'ms_order' => 1,
             ],
@@ -29,7 +29,7 @@ class SubmenuAbsSeeder extends Seeder
             ],
             [
                 'ms_name' => 'Persetujuan GA',
-                'ms_url' => 'pinjam/setuju-ga',
+                'ms_url' => 'pinjam/setuju/ga',
                 'ms_menu_id' => 3,                       
                 'ms_order' => 4,
             ],            
@@ -147,17 +147,65 @@ class SubmenuAbsSeeder extends Seeder
                 'ms_menu_id' => 6,                       
                 'ms_order' => 6,
             ],
-            //    
+            //   
+            [
+                'ms_name' => 'List Barang',
+                'ms_url' => 'barang',
+                'ms_menu_id' => 7,                       
+                'ms_order' => 1,
+            ],
+            [
+                'ms_name' => 'Laporan Barang',
+                'ms_url' => 'barang/laporan',
+                'ms_menu_id' => 7,                       
+                'ms_order' => 2,
+            ],            
+            [
+                'ms_name' => 'List Barang Masuk',
+                'ms_url' => 'barang/masuk',
+                'ms_menu_id' => 8,                       
+                'ms_order' => 1,
+            ],
+            [
+                'ms_name' => 'Persetujuan Barang Masuk',
+                'ms_url' => 'barang/masuk/setuju',
+                'ms_menu_id' => 8,                       
+                'ms_order' => 2,
+            ],
+            [
+                'ms_name' => 'Laporan Barang Masuk',
+                'ms_url' => 'barang/masuk/laporan',
+                'ms_menu_id' => 8,
+                'ms_order' => 3,           
+            ],
+            [
+                'ms_name' => 'List Barang Keluar',
+                'ms_url' => 'barang/keluar',
+                'ms_menu_id' => 9,                       
+                'ms_order' => 1,
+            ],
+            [
+                'ms_name' => 'Persetujuan Barang Keluar',
+                'ms_url' => 'barang/keluar/setuju',
+                'ms_menu_id' => 9,                       
+                'ms_order' => 2,
+            ],
+            [
+                'ms_name' => 'Laporan Barang Keluar',
+                'ms_url' => 'barang/keluar/laporan',
+                'ms_menu_id' => 9,
+                'ms_order' => 3,           
+            ], 
             [
                 'ms_name' => 'List User',
                 'ms_url' => 'user',
-                'ms_menu_id' => 9,                       
+                'ms_menu_id' => 12,                       
                 'ms_order' => 1,
             ],
             [
                 'ms_name' => 'Register User',
                 'ms_url' => 'user/register',
-                'ms_menu_id' => 9,
+                'ms_menu_id' => 12,
                 'ms_order' => 2,           
             ],
 

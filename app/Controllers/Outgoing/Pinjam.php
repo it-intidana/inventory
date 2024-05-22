@@ -35,12 +35,29 @@ class Pinjam extends BaseController
     $this->department = session()->get('user_department');
   } 
 
+  public function listBarang()
+  {
+    $data = [
+      'title' => $this->title,            
+    ];
+
+    return view('pages/outgoing/pinjam/index', $data);
+  }  
+
   public function request()
   {
     $data = [
       'title' => $this->title,
     ];
     return view('pages/outgoing/pinjam/request', $data);
+  }
+
+  public function requestATK()
+  {
+    $data = [
+      'title' => $this->title,
+    ];
+    return view('pages/outgoing/pinjam/requestATK', $data);
   }
 
   public function formRequest($id)

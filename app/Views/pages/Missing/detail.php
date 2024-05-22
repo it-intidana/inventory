@@ -1,0 +1,120 @@
+<?= $this->extend('layout/main') ?>
+<?= $this->section('content') ?>
+<div class="row">
+  <div class="col-sm-12">
+    <div class="page-title-box">
+      <h4 class="page-title"><?= $title ?></h4>
+    </div>
+  </div>
+</div>
+<?= $this->include('layout/listErrors') ?>
+<div class="row">
+<div class="col-lg-12">
+    <div class="card">
+      <div class="card-header">
+        <div class="row align-items-center">
+          <div class="col">
+            <h4 class="card-title">Form Kehilangan Inventaris</h4>
+          </div>
+        </div>
+      </div>
+      <div class="card-body">
+        <form action="<?= base_url('') ?>" class="mb-4" method="POST">
+          <?= csrf_field() ?>
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Tanggal Kehilangan Barang</label>
+              <input class="form-control" name="start_date" type="date" id="start_date" value="<?= date('Y-m-d') ?>">
+            </div>
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Tanggal Pembuatan Form</label>
+              <input class="form-control" name="end_date" type="date" id="end_date" value="<?= date('Y-m-d') ?>" min="<?= date('Y-m-d') ?>">
+            </div>
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Nama Penghilang</label>
+              <input class="form-control" type="text" name="nama" value="<?= session()->get('user_name') ?>">
+            </div>            
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Posisi</label>
+              <input class="form-control" type="text" name="posisi">
+            </div>            
+            <div class="col-md-6 mb-3">
+              <label class="form-label">No Inventaris</label>
+              <input class="form-control" type="text" name="no">
+            </div>
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Nama Inventaris</label>
+              <input class="form-control" type="text" name="inventaris">
+            </div>            
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Opsi Tanggung Jawab</label>
+              <select class="form-select" name="kondisi">
+                <option selected>Pilih Opsi</option>              
+                <option value="1">Ganti Barang</option>
+                <option value="2">Potong Gaji</option>
+              </option>
+              </select>                            
+            </div>
+            <div class="col-md-6 mb-3">
+              <label class="form-label">No Memo</label>
+              <input class="form-control" type="text" name="memo">
+            </div>
+            <div class="col-md-12 mb-3">
+              <label class="form-label">Latar Belakang</label>
+              <textarea class="form-control" type="text" name="keperluan" rows="3"></textarea>
+            </div>
+            <div class="col-md-12 mb-3">
+              <label class="form-label">Deskripsi Barang Hilang</label>
+              <textarea class="form-control" type="text" name="keperluan" rows="3"></textarea>
+            </div>
+            <div class="col-sm-12 mt-2 text-end">
+              <!-- <button type="submit" class="btn btn-primary px-4 me-2">Simpan</button> -->
+              <a href="<?= base_url('hilang/list') ?>" class="btn btn-primary px-4 me-2">Perbarui</a>
+              <a href="<?= base_url('hilang/list') ?>" class="btn btn-secondary px-4">Kembali</a>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-12">
+    <div class="card">
+      <div class="card-header">
+        <h4 class="card-title">History User</h4>
+      </div>
+      <div class="card-body">
+        <div class="table-responsive">
+          <table class="table" id="list_booking">
+            <thead class="thead-light">
+              <tr>
+                <th>No</th>
+                <th>User</th>
+                <th>Keterangan</th>
+                <th>Data Entry</th>
+              </tr>
+            </thead>
+            
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<?= $this->endSection() ?>
+<?= $this->section('script') ?>
+<script src="<?= base_url(''); ?>/assets/plugins/datatables/simple-datatables.js"></script>
+<script>
+  function validateNumericInput(input) {
+    // Remove any non-numeric characters and the decimal point
+    input.value = input.value.replace(/[^0-9]/g, '');
+  }
+</script>
+<script>
+  const list_booking = new simpleDatatables.DataTable("#list_booking", {
+    searchable: true,
+    fixedWidth: true,
+    sortable: false,
+  })
+</script>
+<?= $this->endSection() ?>

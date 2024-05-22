@@ -79,32 +79,37 @@ $routes->get('getSub/(:segment)', 'Master\User::getSub/$1');;
 // Incoming
 
 
-// Ougoing
-// Barang Keluar
+// Outgoing
+// Peminjaman Barang
 $routes->group('pinjam', ['filter' => 'auth'], function ($routes) {
-	$routes->get('form', 'Outgoing\Pinjam::request');
-	// $routes->post('form/save', 'Outgoing\Pinjam::formRequest');
+	$routes->get('listBarang', 'Outgoing\Pinjam::listBarang');
+	$routes->get('form', 'Outgoing\Pinjam::request');		
 	$routes->get('list', 'Outgoing\Pinjam::listPeminjaman');
-	$routes->get('detail', 'Outgoing\Pinjam::details');	
-	// $routes->get('detail/(:segment)', 'Outgoing\Pinjam::detail/$1');	
-	// $routes->post('form/update/(:segment)', 'Outgoing\Pinjam::updateRequest/$1');
+	$routes->get('detail', 'Outgoing\Pinjam::details');		
 	$routes->get('setuju', 'Outgoing\Pinjam::listApproval');
 	$routes->get('setuju/kadiv/form', 'Outgoing\Pinjam::approvalKadiv');
-	// $routes->get('setuju/kadiv/form/(:segment)', 'Outgoing\Pinjam::approvalKadiv/$1');
-	// $routes->post('setuju/kadiv/save/(:segment)', 'Outgoing\Pinjam::approvalKadivSave/$1');
-	$routes->get('setuju-ga', 'Outgoing\Pinjam::listApprovalGA');
+	$routes->get('setuju/ga', 'Outgoing\Pinjam::listApprovalGA');
 	$routes->get('setuju/ga/form', 'Outgoing\Pinjam::approvalGA');
-	// $routes->get('setuju/ga/form/(:segment)', 'Outgoing\Pinjam::approvalGA/$1');
-	// $routes->post('setuju/ga/save/(:segment)', 'Outgoing\Pinjam::approvalGASave/$1');
 	$routes->get('terima', 'Outgoing\Pinjam::listTerima');
 	$routes->get('terima/form', 'Outgoing\Pinjam::formTerima');
-	// $routes->get('terima/form/(:segment)', 'Outgoing\Pinjam::formTerima/$1');
-	// $routes->post('terima/form/save/(:segment)', 'Outgoing\Pinjam::terimaSelesai/$1');
 	$routes->get('laporan', 'Outgoing\Pinjam::laporanPeminjamans');
 	$routes->get('detailLaporan', 'Outgoing\Pinjam::detailLaporans');	
+	$routes->post('laporan', 'Outgoing\Pinjam::riwayatFind');
+	$routes->get('formATK', 'Outgoing\Pinjam::requestATK');		
+	// $routes->post('form/save', 'Outgoing\Pinjam::formRequest');
+	// $routes->get('detail/(:segment)', 'Outgoing\Pinjam::detail/$1');	
+	// $routes->post('form/update/(:segment)', 'Outgoing\Pinjam::updateRequest/$1');
+	// $routes->post('form/save', 'Outgoing\Pinjam::formRequest');
+	// $routes->get('detail/(:segment)', 'Outgoing\Pinjam::detail/$1');	
+	// $routes->post('form/update/(:segment)', 'Outgoing\Pinjam::updateRequest/$1');
+	// $routes->get('setuju/kadiv/form/(:segment)', 'Outgoing\Pinjam::approvalKadiv/$1');
+	// $routes->post('setuju/kadiv/save/(:segment)', 'Outgoing\Pinjam::approvalKadivSave/$1');	
+	// $routes->get('setuju/ga/form/(:segment)', 'Outgoing\Pinjam::approvalGA/$1');
+	// $routes->post('setuju/ga/save/(:segment)', 'Outgoing\Pinjam::approvalGASave/$1');	
+	// $routes->get('terima/form/(:segment)', 'Outgoing\Pinjam::formTerima/$1');
+	// $routes->post('terima/form/save/(:segment)', 'Outgoing\Pinjam::terimaSelesai/$1');	
 	// $routes->get('laporan', 'Outgoing\Pinjam::laporanPeminjaman');
-	// $routes->get('detailLaporan/(:segment)', 'Outgoing\Pinjam::detailLaporan/$1');	
-	$routes->post('laporan', 'Outgoing\Pinjam::riwayatFind');	
+	// $routes->get('detailLaporan/(:segment)', 'Outgoing\Pinjam::detailLaporan/$1');		
 });
 
 // Barang Mutasi
@@ -150,23 +155,92 @@ $routes->group('musnah', ['filter' => 'auth'], function ($routes) {
 
 // Missing
 $routes->group('hilang', ['filter' => 'auth'], function ($routes) {
-	$routes->get('form', 'Outgoing\Hilang::form');
-	$routes->post('form/save', 'Outgoing\Hilang::formRequest');
-	$routes->get('list', 'Outgoing\Hilang::listPeminjaman');
-	$routes->get('detail/(:segment)', 'Outgoing\Hilang::detail/$1');	
-	$routes->post('form/update/(:segment)', 'Outgoing\Hilang::updateRequest/$1');	
-	$routes->get('memo', 'Outgoing\Hilang::listMemo');	
-	$routes->get('memo/form/(:segment)', 'Outgoing\Hilang::memoForm/$1');	
-	$routes->post('memo/form/save/(:segment)', 'Outgoing\Hilang::memoSave/$1');	
-	$routes->get('setuju', 'Outgoing\Hilang::listApproval');
-	$routes->get('setuju/form/(:segment)', 'Outgoing\Hilang::approval/$1');
-	$routes->post('setuju/save/(:segment)', 'Outgoing\Hilang::approvalSave/$1');
-	$routes->get('nilai-inventaris', 'Outgoing\Hilang::listInventaris');	
-	$routes->get('inventaris/form/(:segment)', 'Outgoing\Hilang::inventarisForm/$1');	
-	$routes->post('inventaris/form/save/(:segment)', 'Outgoing\Hilang::inventarisSave/$1');
-	$routes->get('laporan', 'Outgoing\Hilang::laporanHilang');
-	$routes->get('detailLaporan/(:segment)', 'Outgoing\Hilang::detailLaporan/$1');	
-	$routes->post('laporan', 'Outgoing\Hilang::riwayatFind');	
+	$routes->get('form', 'Missing\Hilang::request');
+	// $routes->post('form/save', 'Missing\Hilang::formRequest');
+	$routes->get('list', 'Missing\Hilang::listPeminjaman');
+	$routes->get('detail', 'Missing\Hilang::details');	
+	// $routes->get('detail/(:segment)', 'Missing\Hilang::detail/$1');
+	// $routes->post('form/update/(:segment)', 'Missing\Hilang::updateRequest/$1');	
+	$routes->get('memo', 'Missing\Hilang::listMemo');	
+	$routes->get('memo/form', 'Missing\Hilang::memoForm');	
+	// $routes->get('memo/form/(:segment)', 'Missing\Hilang::memoForm/$1');	
+	// $routes->post('memo/form/save/(:segment)', 'Missing\Hilang::memoSave/$1');	
+	$routes->get('setuju', 'Missing\Hilang::listApproval');
+	$routes->get('setuju/form', 'Missing\Hilang::approval');
+	// $routes->get('setuju/form/(:segment)', 'Missing\Hilang::approval/$1');
+	// $routes->post('setuju/save/(:segment)', 'Missing\Hilang::approvalSave/$1');
+	$routes->get('nilai-inventaris', 'Missing\Hilang::listInventaris');	
+	$routes->get('inventaris/form', 'Missing\Hilang::inventarisForm');
+	// $routes->get('inventaris/form/(:segment)', 'Missing\Hilang::inventarisForm/$1');
+	// $routes->post('inventaris/form/save/(:segment)', 'Missing\Hilang::inventarisSave/$1');
+	$routes->get('laporan', 'Missing\Hilang::laporanHilang');
+	$routes->get('detailLaporan', 'Missing\Hilang::detailLaporan');	
+	// $routes->get('detailLaporan/(:segment)', 'Missing\Hilang::detailLaporan/$1');	
+	$routes->post('laporan', 'Missing\Hilang::riwayatFind');	
+});
+
+// Master Barang 
+$routes->group('barang', ['filter' => 'auth'], function ($routes) {
+	$routes->get('', 'Master\Barang::index');	
+	$routes->get('create', 'Master\Barang::create');	
+	$routes->post('save', 'Master\Barang::save');
+	$routes->get('edit/(:segment)', 'Master\Barang::edit/$1');
+	$routes->post('update/(:segment)', 'Master\Barang::update/$1');
+	$routes->get('detail/(:segment)', 'Master\Barang::detail/$1');
+	$routes->delete('delete/(:num)', 'Master\Barang::delete/$1');
+	$routes->get('laporan', 'Master\Barang::laporan');
+	$routes->post('laporan', 'Master\Barang\Barang::riwayatFind');
+	$routes->get('detailLaporan', 'Master\Barang::detailLaporan');
+	// $routes->get('detailLaporan/(:segment)', 'Master\Barang::detailLaporan/$1');
+});
+
+// Master Barang Masuk
+$routes->group('barang/masuk', ['filter' => 'auth'], function ($routes) {
+	$routes->get('', 'Master\Barang\Masuk::index');	
+	$routes->get('atk/create', 'Master\Barang\Masuk::createATK');	
+	$routes->get('nonatk/create', 'Master\Barang\Masuk::createNonATK');	
+	$routes->get('setuju', 'Master\Barang\Masuk::listSetuju');
+	$routes->get('approval/(:segment)', 'Master\Barang\Masuk::approval/$1');
+	$routes->post('setuju/(:segment)', 'Master\Barang\Masuk::setuju/$1');
+	$routes->get('setuju/atk', 'Master\Barang\Masuk::formSetuju');
+	$routes->get('setuju/non', 'Master\Barang\Masuk::formSetujuNon');
+	$routes->get('laporan', 'Master\Barang\Masuk::laporan');	
+	$routes->get('detailLaporan', 'Master\Barang\Masuk::detailLaporan');
+	// $routes->post('laporan', 'Master\Barang\Masuk::riwayatFind');
+	// $routes->delete('delete/(:num)', 'Master\Barang\Masuk::delete/$1');	
+	// $routes->get('detail/(:segment)', 'Master\Barang\Masuk::detail/$1');
+	// $routes->post('save', 'Master\Barang\Masuk::save');
+	// $routes->get('edit/(:segment)', 'Master\Barang\Masuk::edit/$1');
+	// $routes->post('update/(:segment)', 'Master\Barang\Masuk::update/$1');
+});
+
+$routes->group('barang/keluar', ['filter' => 'auth'], function ($routes) {
+	$routes->get('list', 'Master\Barang\Keluar::index');	
+	$routes->get('create', 'Master\Barang\Keluar::create');	
+	$routes->get('detail/(:segment)', 'Master\Barang\Keluar::detail/$1');
+	$routes->post('save', 'Master\Barang\Keluar::save');
+	$routes->get('edit/(:segment)', 'Master\Barang\Keluar::edit/$1');
+	$routes->post('update/(:segment)', 'Master\Barang\Keluar::update/$1');
+	$routes->get('listApproval', 'Master\Barang\Keluar::listApprove');	
+	$routes->get('approval/(:segment)', 'Master\Barang\Keluar::approval/$1');
+	$routes->post('approve/(:segment)', 'Master\Barang\Keluar::setuju/$1');
+	$routes->get('laporan', 'Master\Barang\Keluar::laporan');	
+	$routes->post('laporan', 'Master\Barang\Keluar::riwayatFind');
+	$routes->delete('delete/(:num)', 'Master\Barang\Keluar::delete/$1');		
+});
+
+$routes->group('barang/nonatk', ['filter' => 'auth'], function ($routes) {
+	$routes->get('', 'Master\Barang::index');	
+	$routes->get('create', 'Master\Barang::create');	
+	$routes->post('save', 'Master\Barang::save');
+	$routes->get('edit/(:segment)', 'Master\Barang::edit/$1');
+	$routes->post('update/(:segment)', 'Master\Barang::update/$1');
+	$routes->get('detail/(:segment)', 'Master\Barang::detail/$1');
+	$routes->delete('delete/(:num)', 'Master\Barang::delete/$1');
+	$routes->get('laporan', 'Master\Barang::laporan');
+	$routes->post('laporan', 'Master\Barang\Barang::riwayatFind');
+	$routes->get('detailLaporan', 'Master\Barang::detailLaporan');
+	// $routes->get('detailLaporan/(:segment)', 'Master\Barang::detailLaporan/$1');
 });
 
 /*

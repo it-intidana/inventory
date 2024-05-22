@@ -9,7 +9,7 @@
 </div>
 <?= $this->include('layout/listErrors') ?>
 <div class="row">
-    <div class="col-lg-12">
+<div class="col-lg-12">
         <div class="card">
             <div class="card-header">
                 <h4 class="card-title">Informasi Request Peminjaman</h4>
@@ -21,16 +21,13 @@
                             <div class="col-md-6">
                                 <h6><b>Tanggal Peminjaman Barang :</b></h6>
                                 <h6><b>Tanggal Kembali Barang :</b> </h6>
+                                <h6><b>Barang Dipinjam :</b> </h6>
                                 <h6><b>Nama Peminjam :</b></h6>
-                                <h6><b>Posisi :</b></h6>
-                                <h6><b>NIP :</b></h6>
-                                <h6><b>No Inventaris :</b></h6>
                             </div>
-                            <div class="col-md-6">
-                                <h6><b>Nama Inventaris :</b></h6>
-                                <h6><b>Jumlah :</b></h6>
-                                <h6><b>Kondisi :</b></h6>
-                                <h6><b>No Seri :</b></h6>
+                            <div class="col-md-6">                               
+                                <h6><b>Posisi :</b></h6>
+                                <h6><b>NIP :</b></h6>                                
+                                <h6><b>Jumlah :</b></h6>                               
                                 <h6><b>Keperluan :</b></h6>
                             </div>
                         </div>

@@ -30,10 +30,8 @@
               <tr>
                 <th>No</th>
                 <th>Nama Peminjam</th>
-                <th>Dari Divisi</th>
-                <th>NIP</th>
-                <th>No Inventaris</th>
-                <th>Nama Inventaris</th>
+                <th>Barang Dipinjam</th>
+                <th>Dari Divisi</th>                
                 <th>Jumlah</th>
                 <th>Tanggal Peminjaman</th>
                 <th>Tanggal Pengembalian</th>

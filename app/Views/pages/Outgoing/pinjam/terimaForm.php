@@ -21,17 +21,39 @@
                             <div class="col-md-6">
                                 <h6><b>Tanggal Peminjaman Barang :</b></h6>
                                 <h6><b>Tanggal Kembali Barang :</b> </h6>
+                                <h6><b>Barang Dipinjam :</b></h6>
                                 <h6><b>Nama Peminjam :</b></h6>
                                 <h6><b>Posisi :</b></h6>
-                                <h6><b>NIP :</b></h6>
-                                <h6><b>No Inventaris :</b></h6>
                             </div>
                             <div class="col-md-6">
-                                <h6><b>Nama Inventaris :</b></h6>
+                                <h6><b>NIP :</b></h6>
                                 <h6><b>Jumlah :</b></h6>
-                                <h6><b>Kondisi :</b></h6>
-                                <h6><b>No Seri :</b></h6>
                                 <h6><b>Keperluan :</b></h6>
+                                <h6><b>Detail Inventaris : </b><a class="text-warning" href="">Lihat</a></h6>
+                                <div class="modal fade" id="documentModal" tabindex="-1"
+                                    aria-labelledby="documentModalLabel" aria-hidden="true">
+                                    <div class="modal-dialog modal-lg">
+                                        <div class="modal-content">
+                                            <div class="modal-header">
+                                                <h5 class="modal-title" id="documentModalLabel">Detail Inventaris</h5>
+                                                <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                                    aria-label="Close"></button>
+                                            </div>
+                                            <div class="modal-body">
+                                                <!-- Isi File Dokumen Card -->
+                                                <div class="card">
+                                                    <div class="card-header">
+                                                        <h4 class="card-title">Data Inventaris</h4>
+                                                    </div>
+                                                    <div class="card-body">
+                                                        <div class="row" id="documentList">
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -40,29 +62,30 @@
         </div>
     </div>
     <div class="col-lg-6">
-          <div class="card">
+        <div class="card">
             <div class="card-header">
-              <div class="row align-items-center">
-                <div class="col">
-                  <h4 class="card-title">Konfirmasi Peminjaman Inventaris</h4>
+                <div class="row align-items-center">
+                    <div class="col">
+                        <h4 class="card-title">Konfirmasi Penerimaan Inventaris</h4>
+                    </div>
                 </div>
-              </div>
             </div>
             <div class="card-body">
-              <div class="row">              
-            <div class="col-md-12 mb-3">
-                <label class="form-label">Keterangan</label>
-                <textarea type="text" class="form-control" name="keterangan" rows="2"></textarea>
-              </div>
-              <div class="col-sm-12 text-end">              
-                <button type="submit" name="action" value="A" class="btn btn-success px-4 me-2">Sesuai</button>
-                <button type="submit" name="action" value="B" class="btn btn-danger px-4 me-2" id="cancel-btn">Tidak Sesuai</button>                            
-              <a href="<?= base_url('pinjam/terima') ?>" class="btn btn-secondary px-4">Kembali</a>
+                <div class="row">
+                    <div class="col-md-12 mb-3">
+                        <label class="form-label">Keterangan</label>
+                        <textarea type="text" class="form-control" name="keterangan" rows="2"></textarea>
+                    </div>
+                    <div class="col-sm-12 text-end">
+                        <button type="submit" name="action" value="A" class="btn btn-success px-4 me-2">Sesuai</button>
+                        <button type="submit" name="action" value="B" class="btn btn-danger px-4 me-2"
+                            id="cancel-btn">Tidak Sesuai</button>
+                        <a href="<?= base_url('pinjam/terima') ?>" class="btn btn-secondary px-4">Kembali</a>
+                    </div>
+                </div>
             </div>
-              </div>
-            </div>
-          </div>
         </div>
+    </div>
     <div class="col-lg-6">
         <div class="card">
             <div class="card-header">
@@ -102,5 +125,15 @@
         fixedWidth: true,
         sortable: false,
     })
+</script>
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const linkDetail = document.querySelector('.text-warning');
+    linkDetail.addEventListener('click', function (e) {
+      e.preventDefault();      
+      var documentModal = new bootstrap.Modal(document.getElementById('documentModal'));
+      documentModal.show();
+    });
+  });
 </script>
 <?= $this->endSection() ?>
