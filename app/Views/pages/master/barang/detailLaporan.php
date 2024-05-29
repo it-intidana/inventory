@@ -3,7 +3,7 @@
 <div class="row">
   <div class="col-sm-12">
     <div class="page-title-box">
-      <h4 class="page-title">Request <?= $title ?></h4>
+      <h4 class="page-title">Managemen <?= $title ?></h4>
     </div>
   </div>
 </div>

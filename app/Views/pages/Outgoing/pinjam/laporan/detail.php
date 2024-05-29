@@ -59,6 +59,9 @@
                     </div>
                 </div>
             </div>
+            <div class="text-end">
+            <a href="<?= base_url('pinjam/laporan') ?>" class="btn mb-3 btn-secondary px-4">Kembali</a>
+            </div>
         </div>
     </div>
     <div class="col-lg-12">

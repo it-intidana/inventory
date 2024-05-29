@@ -44,11 +44,21 @@
                 <div class="col-sm-9">
                   <input class="form-control" type="number" value="<?= set_value('minstok') ?>" name="minstok" required>
                 </div>
-              </div>                            
+              </div>        
+              <div class="mb-3 row">
+              <label class="col-sm-3 col-form-label text-end">Pilih Barang</label>
+              <div class="col-sm-9">
+                <select class="form-select" name="category" required>
+                  <option value="">-Pilih-</option>
+                  <option value="1">ATK</option>
+                  <option value="2">NON - ATK</option>
+                </select>
+              </div>
+            </div>                    
               <div class="mb-3 row">
                 <label class="col-sm-3 col-form-label text-end">Deskripsi Barang</label>
                 <div class="col-sm-9">
-                  <textarea class="form-control" type="text" value="<?= set_value('desc') ?>" name="desc" rows="4" required></textarea>
+                  <textarea class="form-control" type="text" value="<?= set_value('desc') ?>" name="desc" rows="3" required></textarea>
                 </div>
               </div>           
             </div>
