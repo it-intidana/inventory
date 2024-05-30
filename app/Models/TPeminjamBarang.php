@@ -1,0 +1,181 @@
+<?php
+
+namespace App\Models;
+
+use CodeIgniter\Model;
+
+class TPeminjamBarang extends Model
+{
+    protected $DBGroup          = 'default';
+    protected $table            = 't_peminjam_barang';
+    protected $primaryKey       = 'tpb_id';
+    protected $useAutoIncrement = true;
+    protected $insertID         = 0;
+    protected $returnType       = 'array';
+    protected $useSoftDeletes   = false;
+    protected $protectFields    = true;
+    protected $allowedFields    = [
+    'tpb_id', 'tb_id', 'tpb_divisi', 'tpb_nama', 'tpb_posisi', 'tpb_unit', 'tpb_keperluan', 'tpb_start_date', 'tpb_useride', 'tpb_userupde',
+    'tpb_progress', 'tpb_active', 'tpb_status', 'tpb_created_at', 'tpb_updated_at'];
+
+    public function peminjamByRoom($id)
+    {
+        return $this->db->table('t_peminjam_barang')
+            ->join('p_common', 'p_common.pc_fieldcd = t_peminjam_barang.tpb_divisi')
+            ->where('tb_id', $id)
+            ->orderBy('tpb_id', 'DESC')
+            ->get()
+            ->getResultArray();
+    }
+
+    public function findPeminjamRoom($id)
+    {
+        return $this->db->table('t_peminjam_barang')
+            ->where('tpb_id', $id)
+            ->join('t_barang', 't_barang.tb_id = t_peminjam_barang.tb_id')
+            ->join('p_common', 'p_common.pc_fieldcd = t_peminjam_barang.tpb_divisi')
+            ->join('t_users', 't_users.tu_id = t_peminjam_barang.tpb_useride')
+            ->orderBy('tpb_id', 'DESC')
+            ->get()
+            ->getRowArray();
+    }
+
+    public function getAllPeminjamRoom($department)
+    {
+        $pCommon = new PCommonModel();
+        if ($pCommon->checkInvAccess($department)) {
+            return $this->db->table('t_peminjam_barang')
+                ->orderBy('tpb_id', 'DESC')
+                ->join('p_common', 'p_common.pc_fieldcd = t_peminjam_barang.tpb_divisi')
+                ->join('t_barang', 't_barang.tb_id = t_peminjam_barang.tb_id')                
+                ->where('tpb_progress IN (1, 2)')
+                ->where('tpb_active', 1)
+                ->get()
+                ->getResultArray();
+        } else {
+            return $this->db->table('t_peminjam_barang')
+                ->orderBy('tpb_id', 'DESC')
+                ->join('p_common', 'p_common.pc_fieldcd = t_peminjam_barang.tpb_divisi')
+                ->join('t_barang', 't_barang.tb_id = t_peminjam_barang.tb_id')                
+                ->where('tpb_progress', 1)
+                ->where('tpb_active', 1)
+                ->where('tpb_divisi', $department)
+                ->get()
+                ->getResultArray();
+        }
+    }
+
+    public function list_approve($progress, $department)
+    {
+        $pCommon = new PCommonModel();
+        if ($pCommon->checkInvAccess($department)) {
+            return $this->db->table('t_peminjam_barang')
+                ->join('t_barang', 't_barang.tb_id = t_peminjam_barang.tb_id')
+                ->join('p_common', 'p_common.pc_fieldcd = t_peminjam_barang.tpb_divisi')
+                ->orderBy('tpb_id', 'DESC')
+                ->whereIn('tpb_progress', [$progress])
+                ->where('tpb_active', 1)
+                ->get()
+                ->getResultArray();
+        } else {
+            return $this->db->table('t_peminjam_barang')
+                ->join('t_barang', 't_barang.tb_id = t_peminjam_barang.tb_id')
+                ->join('p_common', 'p_common.pc_fieldcd = t_peminjam_barang.tpb_divisi')
+                ->orderBy('tpb_id', 'DESC')
+                ->where('tb_divisi', $department)
+                ->whereIn('tpb_progress', [$progress])
+                ->where('tpb_active', 1)
+                ->get()
+                ->getResultArray();
+        }
+    }
+
+    public function getLaporanPeminjamRoom($status, $department)
+    {
+        $pCommon = new PCommonModel();
+        if ($pCommon->checkInvAccess($department)) {
+            return $this->db->table('t_peminjam_barang')                
+                ->join('t_barang', 't_barang.tb_id = t_peminjam_barang.tb_id')                              
+                ->join('p_common', 'p_common.pc_fieldcd = t_peminjam_barang.tpb_divisi')
+                ->whereIn('tpb_status', $status)
+                ->orderBy('tpb_updated_at', 'DESC')          
+                ->get()
+                ->getResultArray();
+        } else {
+            return $this->db->table('t_peminjam_barang')                
+                ->join('t_barang', 't_barang.tb_id = t_peminjam_barang.tb_id')
+                ->join('p_common', 'p_common.pc_fieldcd = t_peminjam_barang.tpb_divisi')                    
+                ->where('tpb_divisi', $department)
+                ->whereIn('tpb_status', $status)
+                ->orderBy('tpb_updated_at', 'DESC')                
+                ->get()
+                ->getResultArray();
+        }
+    }
+
+    public function riwayatRuangan($startDate, $endDate, $divisi, $category, $status, $id, $department)
+    {
+        $pCommon = new PCommonModel();
+        if ($pCommon->checkInvAccess($department)) {
+        $query = $this->db->table('t_peminjam_barang')
+        ->join('t_barang', 't_barang.tb_id = t_peminjam_barang.tb_id')        
+        ->join('p_common', 'p_common.pc_fieldcd = t_peminjam_barang.tpb_divisi')
+        ->whereNotIn('tpb_status', ['Dipakai', 'Menunggu']);
+
+        if (!empty($startDate)) {
+            $query->where('tpb_start_date >=', $startDate);
+        }
+
+        if (!empty($endDate)) {
+            $query->where('tpb_start_date <=', $endDate);
+        }
+
+        if (!empty($status)) {
+            if ($status === 'Semua') {
+                $query = $query->whereIn('tpb_status', ['Selesai', 'Dibatalkan', 'Reject']);
+            } else {
+                $query->where('tpb_status', $status);
+            }
+        }
+
+        if (!empty($category) && $category != '0') {
+            $query->where('t_barang.tb_category', $category);
+        }
+
+        if (!empty($divisi) && $divisi != '0') {
+            $query->where('t_peminjam_barang.tpb_divisi', $divisi);
+        }
+
+        $query->orderBy('t_peminjam_barang.tpb_updated_at', 'DESC');
+        return $query->get()->getResultArray();
+        } else {
+            $query = $this->db->table('t_peminjam_barang')
+        ->join('t_barang', 't_barang.tb_id = t_peminjam_barang.tb_id')                
+        ->where('tpb_divisi', $department)
+        ->whereNotIn('tpb_status', ['Dipakai', 'Menunggu']);
+
+        if (!empty($startDate)) {
+            $query->where('tpb_start_date >=', $startDate);
+        }
+
+        if (!empty($endDate)) {
+            $query->where('tpb_start_date <=', $endDate);
+        }
+
+        if (!empty($status)) {
+            if ($status === 'Semua') {
+                $query = $query->whereIn('tpb_status', ['Selesai', 'Dibatalkan', 'Reject']);
+            } else {
+                $query->where('tpb_status', $status);
+            }
+        }
+
+        if (!empty($category) && $category != '0') {
+            $query->where('t_barang.tb_category', $category);
+        }        
+
+        $query->orderBy('t_peminjam_barang.tpb_updated_at', 'DESC');
+        return $query->get()->getResultArray();
+        }
+    }
+}

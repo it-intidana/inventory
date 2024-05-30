@@ -9,7 +9,7 @@
 </div>
 <?= $this->include('layout/listErrors') ?>
 <div class="row">
-  <form action="<?= base_url('') ?>" class="mb-4" method="POST" enctype="multipart/form-data">
+  <form action="<?= base_url('barang/save') ?>" class="mb-4" method="POST" enctype="multipart/form-data">
     <?= csrf_field() ?>
     <div class="col-lg-12">
       <div class="card">
@@ -27,14 +27,16 @@
               <div class="col-sm-9">
                 <select class="form-select" name="category" required>
                   <option value="">-Pilih-</option>
-                  
+                  <?php foreach ($category as $item) { ?>
+                    <option value="<?= $item['pc_descrip'] ?>" <?= set_select('category', $item['pc_fieldcd']) ?>><?= $item['pc_descrip'] ?></option>
+                  <?php  } ?>
                 </select>
               </div>
             </div>
               <div class="mb-3 row">
                 <label class="col-sm-3 col-form-label text-end">Stok Barang</label>
                 <div class="col-sm-9">
-                  <input class="form-control" type="text" value="<?= set_value('stok') ?>" name="stok" required>
+                  <input class="form-control" type="number" value="0" name="stok" required>
                 </div>
               </div>                                         
             </div>
@@ -48,10 +50,10 @@
               <div class="mb-3 row">
               <label class="col-sm-3 col-form-label text-end">Pilih Barang</label>
               <div class="col-sm-9">
-                <select class="form-select" name="category" required>
+                <select class="form-select" name="jenis" for="jenis" required>
                   <option value="">-Pilih-</option>
-                  <option value="1">ATK</option>
-                  <option value="2">NON - ATK</option>
+                  <option <?= set_select('jenis', 'ATK') ?>>ATK</option>
+                  <option <?= set_select('jenis', 'NONATK') ?>>NON - ATK</option>
                 </select>
               </div>
             </div>                    

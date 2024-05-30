@@ -189,58 +189,37 @@ $routes->group('barang', ['filter' => 'auth'], function ($routes) {
 	$routes->get('detail/(:segment)', 'Master\Barang::detail/$1');
 	$routes->delete('delete/(:num)', 'Master\Barang::delete/$1');
 	$routes->get('laporan', 'Master\Barang::laporan');
-	$routes->post('laporan', 'Master\Barang\Barang::riwayatFind');
-	$routes->get('detailLaporan', 'Master\Barang::detailLaporan');
-	// $routes->get('detailLaporan/(:segment)', 'Master\Barang::detailLaporan/$1');
+	$routes->post('laporan', 'Master\Barang\Barang::riwayatFind');	
+	$routes->get('detailLaporan/(:segment)', 'Master\Barang::detailLaporan/$1');
 });
 
 // Master Barang Masuk
 $routes->group('barang/masuk', ['filter' => 'auth'], function ($routes) {
 	$routes->get('', 'Master\Barang\Masuk::index');	
-	$routes->get('atk/create', 'Master\Barang\Masuk::createATK');	
-	$routes->get('nonatk/create', 'Master\Barang\Masuk::createNonATK');	
-	$routes->get('setuju', 'Master\Barang\Masuk::listSetuju');
-	$routes->get('approval/(:segment)', 'Master\Barang\Masuk::approval/$1');
-	$routes->post('setuju/(:segment)', 'Master\Barang\Masuk::setuju/$1');
-	$routes->get('setuju/atk', 'Master\Barang\Masuk::formSetuju');
-	$routes->get('setuju/non', 'Master\Barang\Masuk::formSetujuNon');
-	$routes->get('laporan', 'Master\Barang\Masuk::laporan');	
-	$routes->get('detailLaporan', 'Master\Barang\Masuk::detailLaporan');
-	// $routes->post('laporan', 'Master\Barang\Masuk::riwayatFind');
-	// $routes->delete('delete/(:num)', 'Master\Barang\Masuk::delete/$1');	
-	// $routes->get('detail/(:segment)', 'Master\Barang\Masuk::detail/$1');
-	// $routes->post('save', 'Master\Barang\Masuk::save');
-	// $routes->get('edit/(:segment)', 'Master\Barang\Masuk::edit/$1');
-	// $routes->post('update/(:segment)', 'Master\Barang\Masuk::update/$1');
+	$routes->get('create', 'Master\Barang\Masuk::create');	
+	$routes->post('save', 'Master\Barang\Masuk::save');
+	$routes->get('edit/(:segment)', 'Master\Barang\Masuk::edit/$1');
+	$routes->post('update/(:segment)', 'Master\Barang\Masuk::update/$1');	
+	$routes->get('approval', 'Master\Barang\Masuk::approval');	
+	$routes->post('approve/(:segment)', 'Master\Barang\Masuk::approve/$1');	
+	$routes->delete('delete/(:num)', 'Master\Barang\Masuk::delete/$1');
+	$routes->get('laporan', 'Master\Barang\Masuk::laporan');
+	$routes->post('laporan', 'Master\Barang\Masuk\Barang\Masuk::riwayatFind');	
+	$routes->get('detailLaporan/(:segment)', 'Master\Barang\Masuk::detailLaporan/$1');
 });
 
 $routes->group('barang/keluar', ['filter' => 'auth'], function ($routes) {
-	$routes->get('list', 'Master\Barang\Keluar::index');	
-	$routes->get('create', 'Master\Barang\Keluar::create');	
-	$routes->get('detail/(:segment)', 'Master\Barang\Keluar::detail/$1');
-	$routes->post('save', 'Master\Barang\Keluar::save');
-	$routes->get('edit/(:segment)', 'Master\Barang\Keluar::edit/$1');
-	$routes->post('update/(:segment)', 'Master\Barang\Keluar::update/$1');
-	$routes->get('listApproval', 'Master\Barang\Keluar::listApprove');	
-	$routes->get('approval/(:segment)', 'Master\Barang\Keluar::approval/$1');
-	$routes->post('approve/(:segment)', 'Master\Barang\Keluar::setuju/$1');
-	$routes->get('laporan', 'Master\Barang\Keluar::laporan');	
-	$routes->post('laporan', 'Master\Barang\Keluar::riwayatFind');
-	$routes->delete('delete/(:num)', 'Master\Barang\Keluar::delete/$1');		
-});
-
-$routes->group('barang/nonatk', ['filter' => 'auth'], function ($routes) {
-	$routes->get('', 'Master\Barang::index');	
-	$routes->get('create', 'Master\Barang::create');	
-	$routes->post('save', 'Master\Barang::save');
-	$routes->get('edit/(:segment)', 'Master\Barang::edit/$1');
-	$routes->post('update/(:segment)', 'Master\Barang::update/$1');
-	$routes->get('detail/(:segment)', 'Master\Barang::detail/$1');
-	$routes->delete('delete/(:num)', 'Master\Barang::delete/$1');
-	$routes->get('laporan', 'Master\Barang::laporan');
-	$routes->post('laporan', 'Master\Barang\Barang::riwayatFind');
-	$routes->get('detailLaporan', 'Master\Barang::detailLaporan');
-	// $routes->get('detailLaporan/(:segment)', 'Master\Barang::detailLaporan/$1');
+	$routes->get('', 'Master\Barang\Masuk::index');	
+	$routes->get('create', 'Master\Barang\Masuk::create');	
+	$routes->post('save', 'Master\Barang\Masuk::save');
+	$routes->get('edit/(:segment)', 'Master\Barang\Masuk::edit/$1');
+	$routes->post('update/(:segment)', 'Master\Barang\Masuk::update/$1');	
+	$routes->get('approval', 'Master\Barang\Masuk::approval');	
+	$routes->post('approve/(:segment)', 'Master\Barang\Masuk::approve/$1');	
+	$routes->delete('delete/(:num)', 'Master\Barang\Masuk::delete/$1');
+	$routes->get('laporan', 'Master\Barang\Masuk::laporan');
+	$routes->post('laporan', 'Master\Barang\Masuk\Barang\Masuk::riwayatFind');	
+	$routes->get('detailLaporan/(:segment)', 'Master\Barang\Masuk::detailLaporan/$1');
 });
 
 /*

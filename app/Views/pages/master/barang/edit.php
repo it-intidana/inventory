@@ -3,54 +3,69 @@
 <div class="row">
   <div class="col-sm-12">
     <div class="page-title-box">
-      <h4 class="page-title">Tambah Data Barang</h4>
+      <h4 class="page-title">Edit Data Barang</h4>
     </div>
   </div>
 </div>
 <?= $this->include('layout/listErrors') ?>
 <div class="row">
-  <form action="<?= base_url('') ?>" class="mb-4" method="POST" enctype="multipart/form-data">
+  <form action="<?= base_url('barang/update/' . $room['tb_id']) ?>" class="mb-4" method="POST" enctype="multipart/form-data">
     <?= csrf_field() ?>
     <div class="col-lg-12">
       <div class="card">
         <div class="card-body">
           <div class="row">
-            <div class="col-lg-6 mt-4">  
-            <div class="mb-3 row">
+            <div class="col-lg-6 mt-4">
+              <div class="mb-3 row">
                 <label class="col-sm-3 col-form-label text-end">Nama Barang</label>
                 <div class="col-sm-9">
-                  <input class="form-control" type="text" value="<?= set_value('name') ?>" name="name" required>
+                  <input class="form-control" type="text" value="<?= $room['tb_name'] ?>" name="name" required>
                 </div>
-              </div>                        
-              <div class="mb-3 row">
-              <label class="col-sm-3 col-form-label text-end">Category Barang</label>
-              <div class="col-sm-9">
-                <select class="form-select" name="category" required>
-                  <option value="">-Pilih-</option>
-                  
-                </select>
               </div>
-            </div>
+              <div class="mb-3 row">
+                <label class="col-sm-3 col-form-label text-end">Category Barang</label>
+                <div class="col-sm-9">
+                  <select class="form-select" name="category" required>
+                    <option value="">-Pilih-</option>
+                    <?php foreach ($category as $item) { ?>
+                      <option value="<?= $item['pc_descrip'] ?>" <?= $room['tb_category'] == $item['pc_descrip'] ? 'selected' : '' ?>>
+                        <?= $item['pc_descrip'] ?>
+                      </option>
+                    <?php } ?>
+                  </select>
+                </div>
+              </div>
               <div class="mb-3 row">
                 <label class="col-sm-3 col-form-label text-end">Stok Barang</label>
                 <div class="col-sm-9">
-                  <input class="form-control" type="text" value="<?= set_value('stok') ?>" name="stok" required>
+                  <input class="form-control" type="number" value="<?= $room['tb_stok'] ?>" name="stok" disabled>
                 </div>
-              </div>                                         
+              </div>
             </div>
-            <div class="col-lg-6 mt-4">            
-            <div class="mb-3 row">
+            <div class="col-lg-6 mt-4">
+              <div class="mb-3 row">
                 <label class="col-sm-3 col-form-label text-end">Min Stock Barang</label>
                 <div class="col-sm-9">
-                  <input class="form-control" type="number" value="<?= set_value('minstok') ?>" name="minstok" required>
+                  <input class="form-control" type="number" value="<?= $room['tb_minstok'] ?>" name="minstok" required>
                 </div>
-              </div>                            
+              </div>
+              <div class="mb-3 row">
+                <label class="col-sm-3 col-form-label text-end">Pilih Barang</label>
+                <div class="col-sm-9">
+                  <select class="form-select" name="jenis" for="jenis" required>
+                    <option value="">-Pilih-</option>
+                    <option <?= set_select('jenis', 'ATK', $room['tb_jenis'] == 'ATK') ?>>ATK</option>
+                    <option <?= set_select('jenis', 'NONATK', $room['tb_jenis'] == 'NONATK') ?>>NON - ATK</option>                    
+                  </select>
+                </div>
+              </div>
               <div class="mb-3 row">
                 <label class="col-sm-3 col-form-label text-end">Deskripsi Barang</label>
                 <div class="col-sm-9">
-                  <textarea class="form-control" type="text" value="<?= set_value('desc') ?>" name="desc" rows="4" required></textarea>
+                  <textarea class="form-control" type="text" name="desc" rows="3"
+                    required><?= $room['tb_desc'] ?></textarea>
                 </div>
-              </div>           
+              </div>
             </div>
           </div>
           <div class="col-sm-12 text-end">
