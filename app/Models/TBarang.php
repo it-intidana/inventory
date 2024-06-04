@@ -43,8 +43,7 @@ class TBarang extends Model
     public function getAllBarang()
     {
         return $this->db->table('t_barang')
-            ->where('tb_deleted_at', null)
-            ->select('tb_id, tb_name')
+            ->where('tb_deleted_at', null)            
             ->get()->getResultArray();
     }
 
