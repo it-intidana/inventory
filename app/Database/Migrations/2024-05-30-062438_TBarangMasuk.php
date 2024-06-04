@@ -24,6 +24,11 @@ class TBarangMasuk extends Migration
                 'constraint' => 50,
                 'default' => null,
             ],
+            'tbm_noorder' => [
+                'type' => 'varchar',
+                'constraint' => 50,
+                'default' => null,
+            ],
             'tbm_date' => [
                 'type' => 'DATE',
             ],            
@@ -38,14 +43,10 @@ class TBarangMasuk extends Migration
             'tbm_jumlahmasuk' => [
                 'type' => 'INT',
                 'constraint' => 11,                
-            ],
-            'tbm_keadaan' => [
-                'type' => 'varchar',
-                'constraint' => 50,
-                'default' => null
-            ],
+            ],           
             'tbm_keterangan' => [
                 'type' => 'TEXT',
+                'default' => '-'
             ],            
             'tbm_progress' => [
                 'type' => 'INT',
