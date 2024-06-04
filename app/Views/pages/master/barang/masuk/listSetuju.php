@@ -3,7 +3,7 @@
 <div class="row">
     <div class="page-title-box">
         <h4 class="page-title">
-           Persetujuan <?= $title ?>
+            Persetujuan <?= $title ?>
         </h4>
     </div>
 </div>
@@ -11,74 +11,58 @@
     <div class="col-12">
         <div class="card">
             <div class="card-header">
-                <h4 class="card-title">List Barang ATK</h4>
+                <h4 class="card-title">List Barang</h4>
             </div>
-            <div class="card-body"> 
-            <div class="row">
-                    <div class="col-lg-12">
-                        <div class="d-flex justify-content-between mb-3">
-                            <div class="align-self-center">
-                                <a class="btn btn-md btn-primary" href="<?= base_url('barang/masuk/setuju/atk') ?>">Setujui
-                                    Barang ATK</a>
-                            </div>
-                        </div>
-                    </div>
-                </div>                
+            <div class="card-body">                
                 <div class="table-responsive">
-                    <table class="table" id="list_booking">
+                    <table class="table" id="datatable_1">
                         <thead class="thead-light">
                             <tr>
-                            <th>No</th>
+                                <th>No</th>
                                 <th>Nama Barang</th>
-                                <th>Jumlah Masuk</th>
-                                <th>No Order</th>
-                                <th>Note</th>
-                                <th>Tanggal Masuk Barang</th>
-                                <th>Entry Barang</th>
-                                <th>Update Barang</th>
-                                <th>Status</th>
+                                <th>Jenis Barang</th>
+                                <th>Jumlah Masuk Barang</th>
+                                <th>Harga Satuan Barang</th>
+                                <th>Jumlah Harga Barang</th>
+                                <th>Tanggal Masuk</th>
+                                <th>Data Entry</th>
+                                <th>Status Barang</th>
                                 <th>Aksi</th>
                             </tr>
                         </thead>
+                        <tbody>
+                            <?php
+                            $no = 1;
+                            foreach ($barang as $item) {
+                                ?>
+                                <tr class="text-center">
+                                    <td><?= $no++; ?></td>
+                                    <td><?= $item['tb_name']; ?></td>
+                                    <td><?= $item['tb_jenis']; ?></td>
+                                    <td><?= $item['tbm_jumlahmasuk']; ?></td>
+                                    <td><?= number_format($item['tbm_satuan'], 0, ',', '.'); ?></td>
+                                    <td><?= number_format($item['tbm_jumlahharga'], 0, ',', '.'); ?></td>
+                                    <td><?= $item['tbm_date']; ?></td>
+                                    <td><?= $item['tbm_user'] . ' - ' . $item['tbm_created_at']; ?></td>
+                                    <td>
+                                        <?php
+                                        $status = $item['tbm_status'];
+                                        $color = '';
 
-                    </table>
-                </div>
-            </div>
-        </div>
-    </div>
-    <div class="col-12">
-        <div class="card">
-            <div class="card-header">
-                <h4 class="card-title">List Barang NON - ATK</h4>
-            </div>
-            <div class="card-body">             
-            <div class="row">
-                    <div class="col-lg-12">
-                        <div class="d-flex justify-content-between mb-3">
-                            <div class="align-self-center">
-                                <a class="btn btn-md btn-primary" href="<?= base_url('barang/masuk/setuju/non') ?>">Setujui
-                                    Barang NON - ATK</a>
-                            </div>
-                        </div>
-                    </div>
-                </div>    
-                <div class="table-responsive">
-                    <table class="table" id="list_bookings">
-                        <thead class="thead-light">
-                            <tr>
-                            <th>No</th>
-                                <th>Nama Barang</th>
-                                <th>Jumlah Masuk</th>
-                                <th>No Order</th>
-                                <th>Note</th>
-                                <th>Tanggal Masuk Barang</th>
-                                <th>Entry Barang</th>
-                                <th>Update Barang</th>
-                                <th>Status</th>
-                                <th>Aksi</th>
-                            </tr>
-                        </thead>
-
+                                        switch ($status) {
+                                            case 'Menunggu':
+                                                $color = 'warning';
+                                                break;
+                                        }
+                                        ?>
+                                        <span class="badge rounded-pill badge-soft-<?= $color ?>"><?= $status ?></span>
+                                    </td>
+                                    <td>
+                                    <a href="<?= base_url('barang/masuk/setuju/' . $item['tbm_id']) ?>" class="btn btn-sm btn-primary">Setujui</a>
+                                    </td>
+                                </tr>
+                            <?php } ?>
+                        </tbody>
                     </table>
                 </div>
             </div>

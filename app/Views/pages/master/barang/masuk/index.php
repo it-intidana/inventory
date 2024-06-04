@@ -6,7 +6,7 @@
   </div>
 </div>
 <div class="align-self-center mb-3">
-  <a class="btn btn-md btn-primary" href="<?= base_url('master/barang/masuk/create') ?>">Tambah Barang Masuk</a>
+  <a class="btn btn-md btn-primary" href="<?= base_url('barang/masuk/create') ?>">Tambah Barang Masuk</a>
 </div>
 <div class="row">
   <div class="col-12">
@@ -20,36 +20,40 @@
             <thead class="thead-light">
               <tr>
                 <th>No</th>
-                <th>Nama Barang</th>                
+                <th>Nama Barang</th>
+                <th>Jenis Barang</th>
                 <th>Jumlah Masuk Barang</th>
-                <th>Jumlah Harga Barang</th>                
-                <th>Keadaan Barang</th>                
-                <th>Tanggal Masuk</th>                
-                <th>Status Barang</th>
+                <th>Harga Satuan Barang</th>
+                <th>Jumlah Harga Barang</th>
+                <th>Tanggal Masuk</th>  
+                <th>Data Entry</th>              
+                <th>Status Barang</th>                
                 <th>Aksi</th>
               </tr>
             </thead>
-            <tbmody>
+            <tbody>
               <?php
               $no = 1;
               foreach ($barang as $item) {
                 ?>
-                <tr>
+                <tr class="text-center">
                   <td><?= $no++; ?></td>
-                  <td><?= $item['tb_name']; ?></td>                  
+                  <td><?= $item['tb_name']; ?></td>
+                  <td><?= $item['tb_jenis']; ?></td>
                   <td><?= $item['tbm_jumlahmasuk']; ?></td>
-                  <td><?= $item['tbm_jumlahharga']; ?></td>
-                  <td><?= $item['tbm_keadaan']; ?></td>                                                      
-                  <td><?= $item['tbm_date']; ?></td>                  
+                  <td><?= number_format($item['tbm_satuan'], 0, ',', '.'); ?></td>
+                  <td><?= number_format($item['tbm_jumlahharga'], 0, ',', '.'); ?></td>
+                  <td><?= $item['tbm_date']; ?></td>
+                  <td><?= $item['tbm_user'] . ' - ' . $item['tbm_created_at']; ?></td>
                   <td>
                     <?php
                     $status = $item['tbm_status'];
                     $color = '';
 
-                    switch ($status) {                      
+                    switch ($status) {
                       case 'Menunggu':
                         $color = 'warning';
-                        break;                      
+                        break;
                     }
                     ?>
                     <span class="badge rounded-pill badge-soft-<?= $color ?>"><?= $status ?></span>
@@ -61,8 +65,9 @@
                         <i class="las la-ellipsis-v font-16 text-muted"></i>
                       </a>
                       <div class="dropdown-menu dropdown-menu-end" aria-labelledby="dLabel11">
-                        <a class="dropdown-item" href="<?= base_url('master/barang/masuk/edit/' . $item['tbm_id']) ?>">Edit</a>                        
-                        <form action="<?= base_url('master/barang/masuk/delete/' . $item['tbm_id']) ?>" method="POST"
+                        <a class="dropdown-item"
+                          href="<?= base_url('barang/masuk/edit/' . $item['tbm_id']) ?>">Edit</a>
+                        <form action="<?= base_url('barang/masuk/delete/' . $item['tbm_id']) ?>" method="POST"
                           id="formDelete<?= $item['tbm_id'] ?>">
                           <?= csrf_field() ?>
                           <input type="hidden" name="_method" value="DELETE">
@@ -75,10 +80,10 @@
                         </li>
                       </div>
                     </div>
-                  </td>                  
+                  </td>
                 </tr>
               <?php } ?>
-            </tbmody>
+            </tbody>
           </table>
         </div>
       </div>
