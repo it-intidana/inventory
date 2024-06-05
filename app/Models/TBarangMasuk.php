@@ -48,7 +48,7 @@ class TBarangMasuk extends Model
     {
         return $this->db->table('t_barang_masuk')
             ->join('t_users', 't_users.tu_id = t_barang_masuk.tbm_useride')            
-            ->join('t_barang', 't_barang.tb_id = t_barang_masuk.tb_id')            
+            ->join('t_barang', 't_barang.tb_id = t_barang_masuk.tb_id')
             ->where('tbm_id', $id)                        
             ->select('tbm_id, t_barang.tb_id, t_barang.tb_name, tbm_noorder, tbm_date, tbm_jumlahmasuk, tbm_satuan, tbm_jumlahharga, tbm_keterangan, tbm_progress, tbm_status, tbm_created_at, tbm_updated_at, t_users.tu_nama AS tbm_user')
             ->get()
@@ -89,5 +89,15 @@ class TBarangMasuk extends Model
 
         $query->orderBy('t_barang_masuk.tbm_updated_at', 'DESC');
         return $query->get()->getResultArray();
+    }
+
+    public function getBarangMasuk()
+    {
+        return $this->db->table('t_barang_masuk')            
+            ->join('t_barang', 't_barang.tb_id = t_barang_masuk.tb_id')
+            ->select('tbm_id, t_barang.tb_id as tb_masuk, t_barang.tb_jenis, tb_name, tbm_merek, tbm_date, tbm_jumlahmasuk, tbm_jumlahharga, tbm_satuan, tbm_keterangan, tbm_progress, tbm_status, tbm_created_at, tbm_updated_at')
+            ->where('tbm_progress', 2)                             
+            ->get()
+            ->getResultArray();
     }
 }
