@@ -1,0 +1,515 @@
+<?php
+
+namespace App\Controllers\Master\Barang;
+
+use App\Controllers\BaseController;
+use App\Models\PCommonModel;
+use App\Models\TBarangInventaris;
+use App\Models\TBarangKeluar;
+use App\Models\tBarang;
+use App\Models\TBarangMasuk;
+use App\Models\TLogBarang;
+use App\Models\TLogBarangKeluar;
+use App\Models\TUserModel;
+
+class Keluar extends BaseController
+{
+    protected $title;
+    protected $route;
+    protected $userName;
+    protected $userID;
+    protected $tUser;
+    protected $pCommon;
+    protected $tBarang;
+    protected $tBarangMasuk;
+    protected $tBarangKeluar;
+    protected $tLogBarang;
+    protected $tLogBarangKeluar;
+    protected $tBarangInv;
+
+    public function __construct()
+    {
+        $this->pCommon = new PCommonModel();
+        $this->tBarang = new TBarang();
+        $this->tBarangMasuk = new TBarangMasuk();
+        $this->tBarangKeluar = new TBarangKeluar();
+        $this->tLogBarang = new TLogBarang();
+        $this->tLogBarangKeluar = new TLogBarangKeluar();
+        $this->tBarangInv = new TBarangInventaris();
+        $this->userID = session()->get('user_id');
+        $this->userName = session()->get('user_name');
+        $this->title = "Barang Keluar";
+        $this->route = "barang";
+        $this->tUser = new TUserModel();
+        $this->userID = session('user_id');
+    }
+
+    public function index()
+    {
+        $data = [
+            'title' => $this->title,
+            'barang' => $this->tBarangKeluar->list_process(),
+        ];
+        return view('pages/master/barang/keluar/index', $data);
+    }
+
+    public function create()
+    {
+        $data = [
+            'title' => $this->title,
+            'merek' => $this->tBarangMasuk->getBarangMasuk(),
+            'category' => $this->tBarang->getAllBarang()
+        ];
+        return view('pages/master/barang/keluar/create', $data);
+    }
+
+    public function save()
+    {
+        helper(['form', 'url']);
+        $validation = $this->validate([
+            'nama' => [
+                'rules' => 'required',
+                'errors' => [
+                    'required' => 'Pemilihan barang harus diisi.'
+                ]
+            ],
+            'date' => [
+                'rules' => 'required',
+                'errors' => [
+                    'required' => 'Tanggal keluar barang harus diisi.'
+                ]
+            ],
+            'jumlah' => [
+                'rules' => 'required',
+                'errors' => [
+                    'required' => 'Jumlah barang keluar harus diisi.'
+                ]
+            ],
+            'desc' => [
+                'rules' => 'required',
+                'errors' => [
+                    'required' => 'Keperluan barang harus diisi.'
+                ]
+            ],
+        ]);
+        if (!$validation) {
+            $data = [
+                'title' => $this->title,
+                'merek' => $this->tBarangMasuk->getBarangMasuk(),
+                'category' => $this->tBarang->getAllBarang(),
+                'validation' => $this->validator,
+            ];
+            session()->setFlashdata('error', 'Gagal melakukan pengeluaran barang. Mohon mengisi form dengan penuh');
+            return view('pages/master/barang/keluar/create', $data);
+        }
+        try {
+            $tb_id = $this->request->getVar('nama');
+            $jumlah_keluar = $this->request->getVar('jumlah');            
+            $barang = $this->tBarang->find($tb_id);
+
+            if (!$barang) {
+                throw new \Exception('Barang tidak ditemukan.');
+            }
+            
+            if ($jumlah_keluar > $barang['tb_stok']) {
+                session()->setFlashdata('error', 'Maaf stok barang tidak tercukupi.');
+                return redirect()->back()->withInput();
+            }
+        
+            $dataDocument = [
+                "tb_id" => $tb_id,
+                "tbk_keperluan" => $this->request->getVar('desc'),
+                "tbk_merek" => $this->request->getVar('merek'),
+                "tbk_date" => $this->request->getVar('date'),
+                "tbk_jumlahkeluar" => $jumlah_keluar,
+                "tbk_useride" => $this->userID,
+                "tbk_status" => "Menunggu"
+            ];
+            $document = $this->tBarangKeluar->insert($dataDocument);
+            if (!$document) {
+                throw new \Exception('Gagal menambahkan request barang keluar.');
+            }
+
+            $all_noinv = $this->request->getVar();
+            $all_namainv = $this->request->getVar();
+            $all_kondisi = $this->request->getVar();
+            $all_noseri = $this->request->getVar();
+
+            if (!empty($all_noinv) && !empty($all_namainv) && !empty($all_kondisi) && !empty($all_noseri)) {
+                $noinv = [];
+                $namainv = [];
+                $kondisi = [];
+                $noseri = [];
+
+                foreach ($all_noinv as $key => $value) {
+                    if (strpos($key, 'noinv-') === 0) {
+                        $noinv[] = $value;
+                    }
+                    if (strpos($key, 'namainv-') === 0) {
+                        $namainv[] = $value;
+                    }
+                    if (strpos($key, 'kondisi-') === 0) {
+                        $kondisi[] = $value;
+                    }
+                    if (strpos($key, 'noseri-') === 0) {
+                        $noseri[] = $value;
+                    }
+                }
+
+                if (
+                    count($noinv) == count($namainv) && count($namainv) == count($kondisi) && count($kondisi) == count($noseri)
+                ) {
+                    foreach ($noinv as $index => $value) {
+                        $dataInventaris = [
+                            "tbi_tb_id" => $this->request->getVar('nama'),
+                            "tbi_tbk_id" => $document,
+                            "tbi_noinv" => $value,
+                            "tbi_namainv" => $namainv[$index],
+                            "tbi_kondisi" => $kondisi[$index],
+                            "tbi_noseri" => $noseri[$index],
+                        ];
+                        $this->tBarangInv->insert($dataInventaris);
+                    }
+                } else {
+                    session()->setFlashdata('error', 'Data inventaris tidak lengkap.');
+                    return redirect()->back();
+                }
+            } else {
+                session()->setFlashdata('error', 'Data inventaris tidak tersedia.');
+                return redirect()->back();
+            }
+
+            $data = [
+                'tbk_id' => $document,
+                'tlbk_username' => $this->userName,
+                'tlbk_keterangan' => 'Berhasil menambahkan request barang keluar',
+            ];
+            $log = $this->tLogBarangKeluar->insert($data);
+            if (!$log) {
+                throw new \Exception('Gagal menambahkan log barang baru.');
+            }
+            session()->setFlashdata('message', 'Berhasil menambahkan request barang keluar.');
+            return redirect()->to(base_url('barang/keluar'));
+        } catch (\Exception $e) {
+            log_message('error', $e->getMessage());
+            session()->setFlashdata('error', 'Error menambahkan request barang keluar.');
+            return redirect()->back();
+        }
+    }
+
+    public function edit($id)
+    {
+        $info = $this->tBarangKeluar->findBarangKeluar($id);
+        $inventaris = $this->tBarangInv->where('tbi_tbk_id', $id)->findAll();
+        $data = [
+            'title' => $this->title,
+            'barang' => $this->tBarang->getBarangInfoById($info['tb_id']),
+            'histories' => $this->tLogBarangKeluar->getAllLog($id),
+            'room' => $this->tBarangKeluar->find($id),
+            'merek' => $this->tBarangMasuk->getBarangMasuk(),
+            'category' => $this->tBarang->getAllBarang(),
+            'inventaris' => $inventaris,
+        ];
+        return view('pages/master/barang/keluar/edit', $data);
+    }
+
+    public function update($id)
+    {
+        helper(['form', 'url']);
+        $validation = $this->validate([            
+            'date' => [
+                'rules' => 'required',
+                'errors' => [
+                    'required' => 'Tanggal keluar barang harus diisi.'
+                ]
+            ],
+            'desc' => [
+                'rules' => 'required',
+                'errors' => [
+                    'required' => 'Notes barang harus diisi.'
+                ]
+            ],
+            'jumlah' => [
+                'rules' => 'required',
+                'errors' => [
+                    'required' => 'Jumlah keluar stok barang harus diisi.'
+                ]
+            ],
+        ]);
+        if (!$validation) {
+            $info = $this->tBarangKeluar->findBarangKeluar($id);
+            $inventaris = $this->tBarangInv->where('tbi_tbk_id', $id)->findAll();
+            $data = [
+                'title' => $this->title,
+                'barang' => $this->tBarang->getBarangInfoById($info['tb_id']),
+                'histories' => $this->tLogBarangKeluar->getAllLog($id),
+                'room' => $this->tBarangKeluar->find($id),
+                'merek' => $this->tBarangMasuk->getBarangMasuk(),
+                'category' => $this->tBarang->getAllBarang(),
+                'inventaris' => $inventaris,
+                'validation' => $this->validator,
+            ];
+            session()->setFlashdata('error', 'Gagal melakukan pembaruan barang.');
+            return view('pages/master/barang/keluar/edit', $data);
+        }
+        try {        
+            $tbkeluar = $this->tBarangKeluar->find($id);
+            $tb_id = $tbkeluar['tb_id'];
+            $jumlah_keluar = $this->request->getVar('jumlah');            
+            $barang = $this->tBarang->find($tb_id);
+
+            if (!$barang) {
+                throw new \Exception('Barang tidak ditemukan.');
+            }
+            
+            if ($jumlah_keluar > $barang['tb_stok']) {
+                session()->setFlashdata('error', 'Maaf stok barang tidak tercukupi.');
+                return redirect()->back()->withInput();
+            }
+            $dataDocument = [                
+                "tbk_keperluan" => $this->request->getVar('desc'),
+                "tbk_jumlahkeluar" => $jumlah_keluar,
+                "tbk_date" => $this->request->getVar('date'),                
+                "tbk_userupde" => $this->userID,
+                "tbk_updated_at" => date('Y-m-d H:i:s'),
+            ];
+            $document = $this->tBarangKeluar->update($id, $dataDocument);
+            if (!$document) {
+                throw new \Exception('Gagal memperbarui barang keluar.');
+            }
+            $all_noinv = $this->request->getVar();
+            $all_namainv = $this->request->getVar();
+            $all_kondisi = $this->request->getVar();
+            $all_noseri = $this->request->getVar();
+
+            if (!empty($all_noinv) && !empty($all_namainv) && !empty($all_kondisi) && !empty($all_noseri)) {
+                $noinv = [];
+                $namainv = [];
+                $kondisi = [];
+                $noseri = [];
+
+                foreach ($all_noinv as $key => $value) {
+                    if (strpos($key, 'noinv-') === 0) {
+                        $noinv[] = $value;
+                    }
+                    if (strpos($key, 'namainv-') === 0) {
+                        $namainv[] = $value;
+                    }
+                    if (strpos($key, 'kondisi-') === 0) {
+                        $kondisi[] = $value;
+                    }
+                    if (strpos($key, 'noseri-') === 0) {
+                        $noseri[] = $value;
+                    }
+                }
+
+                $existingInventaris = $this->tBarangInv->where('tbi_tbk_id', $id)->findAll();
+                $existingIds = array_column($existingInventaris, 'tbi_id');
+
+                $newIds = [];
+
+                foreach ($noinv as $index => $value) {
+                    $dataInventaris = [
+                        "tbi_tb_id" => $tb_id,
+                        "tbi_tbk_id" => $id,
+                        "tbi_noinv" => $value,
+                        "tbi_namainv" => $namainv[$index],
+                        "tbi_kondisi" => $kondisi[$index],
+                        "tbi_noseri" => $noseri[$index],
+                    ];
+
+                    if (isset($existingIds[$index])) {
+                        $this->tBarangInv->update($existingIds[$index], $dataInventaris);
+                        $newIds[] = $existingIds[$index];
+                    } else {
+                        $this->tBarangInv->insert($dataInventaris);
+                    }
+                }
+
+                foreach ($existingIds as $existingId) {
+                    if (!in_array($existingId, $newIds)) {
+                        $this->tBarangInv->delete($existingId);
+                    }
+                }
+            } else {
+                session()->setFlashdata('error', 'Data inventaris tidak lengkap.');
+                return redirect()->to(base_url('barang/keluar/edit/' . $id));
+            }
+            $data = [
+                'tbk_id' => $id,
+                'tlbk_username' => $this->userName,
+                'tlbk_keterangan' => 'Mengubah data request barang keluar',
+            ];
+            $log = $this->tLogBarangKeluar->insert($data);
+            if (!$log) {
+                throw new \Exception('Gagal menambahkan log barang baru.');
+            }
+            session()->setFlashdata('message', 'Berhasil memperbarui request barang keluar');
+            return redirect()->to(base_url('barang/keluar/edit/' . $id));
+        } catch (\Exception $e) {
+            log_message('error', $e->getMessage());
+            session()->setFlashdata('error', 'Gagal memperbarui barang.');
+            redirect()->to(base_url('barang/keluar/edit/' . $id));
+        }
+    }
+
+    public function listApprove()
+    {
+        $data = [
+            'title' => $this->title,
+            'barang' => $this->tBarangKeluar->list_process(),
+        ];
+        return view('pages/master/barang/keluar/listSetuju', $data);
+    }
+
+    public function approval($id)
+    {
+        $info = $this->tBarangKeluar->findBarangMasuk($id);
+        $inventaris = $this->tBarangInv->where('tbi_tbk_id', $id)->findAll();
+        $data = [
+            'title' => $this->title,
+            'barang' => $this->tBarang->getBarangInfoById($info['tb_id']),
+            'histories' => $this->tLogBarangKeluar->getAllLog($id),
+            'room' => $this->tBarangKeluar->findBarangMasuk($id),
+            'category' => $this->tBarang->getAllBarang(),
+            'inventaris' => $inventaris,
+        ];
+        return view('pages/master/barang/keluar/setuju', $data);
+    }
+
+    public function approve($id)
+    {
+        helper(['form', 'url']);
+        $room = $this->tBarangKeluar->findBarangMasuk($id);
+        try {
+            $this->tBarangKeluar->db->transBegin(); // init 
+            $action = $this->request->getVar('action');
+            $validation = $this->validate([
+                'keterangan' => [
+                    'rules' => 'required',
+                    'errors' => [
+                        'required' => 'Keterangan harus diisi.'
+                    ]
+                ],
+            ]);
+            if (!$room) {
+                session()->setFlashdata('error', 'Data barang keluar tidak ditemukan');
+                return redirect()->back();
+            }
+            if (!$validation) {
+                $info = $this->tBarangKeluar->findBarangMasuk($id);
+                $inventaris = $this->tBarangInv->where('tbi_tbk_id', $id)->findAll();
+                $data = [
+                    'title' => $this->title,
+                    'barang' => $this->tBarang->getBarangInfoById($info['tb_id']),
+                    'histories' => $this->tLogBarangKeluar->getAllLog($id),
+                    'room' => $this->tBarangKeluar->findBarangMasuk($id),
+                    'category' => $this->tBarang->getAllBarang(),
+                    'inventaris' => $inventaris,
+                    'validation' => $this->validator,
+                ];
+                session()->setFlashdata('error', 'Gagal melakukan penyutujuan barang keluar');
+                return view('pages/master/barang/keluar/setuju', $data);
+            }
+            if ($action == 'A') {
+                $barangMasuk = $this->tBarangKeluar->find($id);
+                $barangId = $barangMasuk['tb_id'];
+                $jumlahMasuk = $barangMasuk['tbk_jumlahkeluar'];
+                $stokSaatIni = $this->tBarang->find($barangId)['tb_stok'];
+                $stokBaru = $stokSaatIni + $jumlahMasuk;
+                $barang = [
+                    'tb_stok' => $stokBaru,
+                ];
+                $this->tBarang->update($barangId, $barang);
+                $data = [
+                    "tbk_status" => 'Disetujui',
+                    "tbk_progress" => 2,
+                ];
+                $this->tBarangKeluar->update($id, $data);
+                $log = [
+                    'tbk_id' => $id,
+                    'tlbk_username' => session()->get('user_name'),
+                    'tlbk_keterangan' => $this->request->getVar('keterangan'),
+                ];
+                $this->tLogBarangKeluar->insert($log);
+                $logBarang = [
+                    'tb_id' => $barangMasuk['tb_id'],
+                    'tlb_username' => session()->get('user_name'),
+                    'tlb_keterangan' => "Barang Berhasil dikeluarkan sejumlah " . $jumlahMasuk,
+                ];
+                $this->tLogBarang->insert($logBarang);
+                $this->tBarangInv->where('tbi_tbk_id', $id)->set('tbi_progress', 2)->update();
+                $this->tBarangKeluar->db->transCommit();
+                session()->setFlashdata('message', 'Berhasil melakukan penyutujuan data barang keluar');
+                return redirect()->to(base_url('barang/keluar/setuju'));
+            } else if ($action == 'B') {
+                $data = [
+                    "tbk_progress" => 1,
+                    "tbk_status" => 'Reject',
+                ];
+                $this->tBarangKeluar->update($id, $data);
+                $log = [
+                    'tbk_id' => $id,
+                    'tlbk_username' => session()->get('user_name'),
+                    'tlbk_keterangan' => $this->request->getVar('keterangan'),
+                ];
+                $this->tLogBarangKeluar->insert($log);
+                $this->tBarangInv->where('tbi_tbk_id', $id)->set('tbi_progress', 1)->update();
+                $this->tBarangKeluar->db->transCommit();
+                session()->setFlashdata('message', 'Berhasil mereject data barang keluar');
+                return redirect()->to(base_url('barang/keluar/setuju'));
+            } else {
+                session()->setFlashdata('error', 'Aksi tidak ditemukan');
+                return redirect()->back();
+            }
+        } catch (\Exception $e) {
+            $this->tBarangKeluar->db->transRollback(); // rollback data
+            log_message('error', $e->getMessage()); // Log the error
+            session()->setFlashdata('error', 'Gagal memperbarui data barang keluar');
+            return redirect()->back();
+        }
+    }
+
+    public function laporan()
+    {
+        $data = [
+            'title' => $this->title,
+            'barang' => $this->tBarangKeluar->list_laporan(),
+        ];
+        return view('pages/master/barang/keluar/laporan', $data);
+    }
+
+    public function detailLaporan($id)
+    {
+        $info = $this->tBarangKeluar->findBarangMasuk($id);
+        $inventaris = $this->tBarangInv->where('tbi_tbk_id', $id)->findAll();
+        $data = [
+            'title' => $this->title,
+            'barang' => $this->tBarang->getBarangInfoById($info['tb_id']),
+            'histories' => $this->tLogBarangKeluar->getAllLog($id),
+            'room' => $this->tBarangKeluar->findBarangMasuk($id),
+            'category' => $this->tBarang->getAllBarang(),
+            'inventaris' => $inventaris,
+        ];
+        return view('pages/master/barang/keluar/detailLaporan', $data);
+    }
+
+    public function delete($id)
+    {
+        $document = $this->tBarangKeluar->find($id);
+        if (!$document) {
+            session()->setFlashdata('error', 'Data tidak ditemukan');
+            return redirect()->to(base_url('barang/keluar'));
+        }
+        $this->tBarangKeluar->delete($id);
+        session()->setFlashdata('message', 'Request barang keluar berhasil dihapus');
+        return redirect()->to(base_url('barang/keluar'));
+    }
+
+    public function getInvetarisById($id)
+    {
+        $documents = $this->tBarangInv->where('tbi_tbk_id', $id)->findAll();
+        return $this->response->setJSON($documents);
+    }
+
+}

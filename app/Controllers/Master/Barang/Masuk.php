@@ -50,19 +50,6 @@ class Masuk extends BaseController
         return view('pages/master/barang/masuk/index', $data);
     }
 
-    public function detail($id)
-    {
-        $info = $this->tBarangMasuk->findBarangMasuk($id);
-        $data = [
-            'title' => $this->title,
-            'category' => $this->tBarang->getAllBarang(),
-            'barang' => $this->tBarang->getBarangInfoById($info['tb_id']),
-            'room' => $this->tBarangMasuk->findBarangMasuk($id),
-            'histories' => $this->tLogBarangMasuk->getAllLog($id),
-        ];
-        return view('pages/master/barang/masuk/detail', $data);
-    }
-
     public function create()
     {
         $data = [
@@ -80,12 +67,6 @@ class Masuk extends BaseController
                 'rules' => 'required',
                 'errors' => [
                     'required' => 'Pemilihan barang harus diisi.'
-                ]
-            ],
-            'merek' => [
-                'rules' => 'required',
-                'errors' => [
-                    'required' => 'Merek barang harus diisi.'
                 ]
             ],
             'ref' => [
@@ -174,6 +155,7 @@ class Masuk extends BaseController
                 ) {
                     foreach ($noinv as $index => $value) {
                         $dataInventaris = [
+                            "tbi_tb_id" => $this->request->getVar('nama'),
                             "tbi_tbm_id" => $document,
                             "tbi_noinv" => $value,
                             "tbi_namainv" => $namainv[$index],
@@ -327,6 +309,7 @@ class Masuk extends BaseController
 
                 foreach ($noinv as $index => $value) {
                     $dataInventaris = [
+                        "tbi_tb_id" => $this->request->getVar('nama'),
                         "tbi_tbm_id" => $id,
                         "tbi_noinv" => $value,
                         "tbi_namainv" => $namainv[$index],
@@ -455,7 +438,7 @@ class Masuk extends BaseController
                 ];
                 $this->tLogBarang->insert($logBarang);
                 $this->tBarangInv->where('tbi_tbm_id', $id)->set('tbi_progress', 2)->update();
-                $this->tBarangMasuk->db->transCommit(); 
+                $this->tBarangMasuk->db->transCommit();
                 session()->setFlashdata('message', 'Berhasil melakukan penyutujuan data barang masuk');
                 return redirect()->to(base_url('barang/masuk/setuju'));
             } else if ($action == 'B') {
@@ -469,7 +452,7 @@ class Masuk extends BaseController
                     'tlbm_username' => session()->get('user_name'),
                     'tlbm_keterangan' => $this->request->getVar('keterangan'),
                 ];
-                $this->tLogBarangMasuk->insert($log);                
+                $this->tLogBarangMasuk->insert($log);
                 $this->tBarangInv->where('tbi_tbm_id', $id)->set('tbi_progress', 1)->update();
                 $this->tBarangMasuk->db->transCommit();
                 session()->setFlashdata('message', 'Berhasil mereject data barang masuk');
@@ -517,7 +500,10 @@ class Masuk extends BaseController
             session()->setFlashdata('error', 'Data tidak ditemukan');
             return redirect()->to(base_url('barang/masuk'));
         }
+
+        $this->tBarangInv->where('tbi_tbm_id', $id)->delete();
         $this->tBarangMasuk->delete($id);
+
         session()->setFlashdata('message', 'Request barang masuk berhasil dihapus');
         return redirect()->to(base_url('barang/masuk'));
     }
