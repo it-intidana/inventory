@@ -375,7 +375,7 @@ class Masuk extends BaseController
             'title' => $this->title,
             'barang' => $this->tBarangMasuk->list_process(),
         ];
-        return view('pages/master/barang/masukSetuju', $data);
+        return view('pages/master/barang/masuk/listSetuju', $data);
     }
 
     public function approval($id)
@@ -393,7 +393,7 @@ class Masuk extends BaseController
         return view('pages/master/barang/masuk/setuju', $data);
     }
 
-    public function setuju($id)
+    public function approve($id)
     {
         helper(['form', 'url']);
         $room = $this->tBarangMasuk->findBarangMasuk($id);
@@ -425,7 +425,7 @@ class Masuk extends BaseController
                     'validation' => $this->validator,
                 ];
                 session()->setFlashdata('error', 'Gagal melakukan penyutujuan barang masuk');
-                return view('pages/master/barang/masuk/approval', $data);
+                return view('pages/master/barang/masuk/setuju', $data);
             }
             if ($action == 'A') {
                 $barangMasuk = $this->tBarangMasuk->find($id);
@@ -454,9 +454,10 @@ class Masuk extends BaseController
                     'tlb_keterangan' => "Barang Berhasil dimasukkan sejumlah " . $jumlahMasuk,
                 ];
                 $this->tLogBarang->insert($logBarang);
-                $this->tBarangMasuk->db->transCommit(); // Commit transaction
+                $this->tBarangInv->where('tbi_tbm_id', $id)->set('tbi_progress', 2)->update();
+                $this->tBarangMasuk->db->transCommit(); 
                 session()->setFlashdata('message', 'Berhasil melakukan penyutujuan data barang masuk');
-                return redirect()->to(base_url('barang/masukApproval'));
+                return redirect()->to(base_url('barang/masuk/setuju'));
             } else if ($action == 'B') {
                 $data = [
                     "tbm_progress" => 1,
@@ -468,10 +469,11 @@ class Masuk extends BaseController
                     'tlbm_username' => session()->get('user_name'),
                     'tlbm_keterangan' => $this->request->getVar('keterangan'),
                 ];
-                $this->tLogBarangMasuk->insert($log);
-                $this->tBarangMasuk->db->transCommit(); // Commit transaction
+                $this->tLogBarangMasuk->insert($log);                
+                $this->tBarangInv->where('tbi_tbm_id', $id)->set('tbi_progress', 1)->update();
+                $this->tBarangMasuk->db->transCommit();
                 session()->setFlashdata('message', 'Berhasil mereject data barang masuk');
-                return redirect()->to(base_url('barang/masukApproval'));
+                return redirect()->to(base_url('barang/masuk/setuju'));
             } else {
                 session()->setFlashdata('error', 'Aksi tidak ditemukan');
                 return redirect()->back();
@@ -489,46 +491,23 @@ class Masuk extends BaseController
         $data = [
             'title' => $this->title,
             'barang' => $this->tBarangMasuk->list_laporan(),
-            'category' => $this->tBarangMasuk->list_laporan(),
         ];
         return view('pages/master/barang/masuk/laporan', $data);
     }
 
-    public function riwayatFind()
+    public function detailLaporan($id)
     {
-        try {
-            $startDate = $this->request->getVar('start_date');
-            $endDate = $this->request->getVar('end_date');
-            $status = $this->request->getVar('status');
-            $category = $this->request->getVar('category');
-            $barang = $this->request->getVar('barang');
-
-            $convStart = date("Y-m-d", strtotime(str_replace('/', '-', $startDate)));
-            $convEnd = date("Y-m-d", strtotime(str_replace('/', '-', $endDate)));
-
-            if ($convStart >= $convEnd) {
-                session()->setFlashdata('error', 'Tanggal akhir harus lebih besar dari tanggal mulai');
-                return redirect()->back();
-            }
-
-            $bookings = $this->tBarangMasuk->riwayatRuangan($convStart, $convEnd, $barang, $category, $status);
-
-            if (!$bookings) {
-                session()->setFlashdata('error', 'Laporan tidak ditemukan');
-                return redirect()->back();
-            }
-
-            $data = [
-                'title' => $this->title,
-                'barang' => $bookings,
-                'category' => $bookings,
-            ];
-            session()->setFlashdata('message', 'Berhasil laporan barang telah ditemukan');
-            return view('pages/master/barang/masuk/laporan', $data);
-        } catch (\Exception $e) {
-            session()->setFlashdata('error', $e->getMessage());
-            return redirect()->back();
-        }
+        $info = $this->tBarangMasuk->findBarangMasuk($id);
+        $inventaris = $this->tBarangInv->where('tbi_tbm_id', $id)->findAll();
+        $data = [
+            'title' => $this->title,
+            'barang' => $this->tBarang->getBarangInfoById($info['tb_id']),
+            'histories' => $this->tLogBarangMasuk->getAllLog($id),
+            'room' => $this->tBarangMasuk->findBarangMasuk($id),
+            'category' => $this->tBarang->getAllBarang(),
+            'inventaris' => $inventaris,
+        ];
+        return view('pages/master/barang/masuk/detailLaporan', $data);
     }
 
     public function delete($id)

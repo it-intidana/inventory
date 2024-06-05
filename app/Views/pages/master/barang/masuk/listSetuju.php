@@ -13,7 +13,7 @@
             <div class="card-header">
                 <h4 class="card-title">List Barang</h4>
             </div>
-            <div class="card-body">                
+            <div class="card-body">
                 <div class="table-responsive">
                     <table class="table" id="datatable_1">
                         <thead class="thead-light">
@@ -40,10 +40,11 @@
                                     <td><?= $item['tb_name']; ?></td>
                                     <td><?= $item['tb_jenis']; ?></td>
                                     <td><?= $item['tbm_jumlahmasuk']; ?></td>
-                                    <td><?= number_format($item['tbm_satuan'], 0, ',', '.'); ?></td>
-                                    <td><?= number_format($item['tbm_jumlahharga'], 0, ',', '.'); ?></td>
-                                    <td><?= $item['tbm_date']; ?></td>
-                                    <td><?= $item['tbm_user'] . ' - ' . $item['tbm_created_at']; ?></td>
+                                    <td>Rp <?= number_format($item['tbm_satuan'], 0, ',', '.'); ?></td>
+                                    <td>Rp <?= number_format($item['tbm_jumlahharga'], 0, ',', '.'); ?></td>
+                                    <td><?= date('d/m/Y', strtotime($item['tbm_date'])) ?></td>
+                                    <td><?= $item['tbm_user'] . ' - ' ?><?= date('d/m/Y H:i:s', strtotime($item['tbm_created_at'])) ?>
+                                    </td>
                                     <td>
                                         <?php
                                         $status = $item['tbm_status'];
@@ -58,7 +59,8 @@
                                         <span class="badge rounded-pill badge-soft-<?= $color ?>"><?= $status ?></span>
                                     </td>
                                     <td>
-                                    <a href="<?= base_url('barang/masuk/setuju/' . $item['tbm_id']) ?>" class="btn btn-sm btn-primary">Setujui</a>
+                                        <a href="<?= base_url('barang/masuk/setuju/' . $item['tbm_id']) ?>"
+                                            class="btn btn-sm btn-primary">Setujui</a>
                                     </td>
                                 </tr>
                             <?php } ?>

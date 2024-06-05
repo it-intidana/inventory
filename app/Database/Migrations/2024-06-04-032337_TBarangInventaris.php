@@ -36,6 +36,11 @@ class TBarangInventaris extends Migration
                 'type' => 'varchar',
                 'constraint' => 50
             ],
+            'tbi_progress' => [
+                'type' => 'int',
+                'constraint' => 11,
+                'default' => 0
+            ],
             'tbi_created_at' => [
                 'type' => 'datetime',
                 'default' => new RawSql('CURRENT_TIMESTAMP')

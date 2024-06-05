@@ -41,10 +41,10 @@
                   <td><?= $item['tb_name']; ?></td>
                   <td><?= $item['tb_jenis']; ?></td>
                   <td><?= $item['tbm_jumlahmasuk']; ?></td>
-                  <td><?= number_format($item['tbm_satuan'], 0, ',', '.'); ?></td>
-                  <td><?= number_format($item['tbm_jumlahharga'], 0, ',', '.'); ?></td>
-                  <td><?= $item['tbm_date']; ?></td>
-                  <td><?= $item['tbm_user'] . ' - ' . $item['tbm_created_at']; ?></td>
+                  <td>Rp <?= number_format($item['tbm_satuan'], 0, ',', '.'); ?></td>
+                  <td>Rp <?= number_format($item['tbm_jumlahharga'], 0, ',', '.'); ?></td>                  
+                  <td><?= date('d/m/Y', strtotime($item['tbm_date'])) ?></td>
+                  <td><?= $item['tbm_user'] . ' - '  ?><?= date('d/m/Y H:i:s', strtotime($item['tbm_created_at'])) ?></td>
                   <td>
                     <?php
                     $status = $item['tbm_status'];

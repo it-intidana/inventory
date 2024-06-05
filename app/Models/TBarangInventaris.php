@@ -14,6 +14,6 @@ class TBarangInventaris extends Model
     protected $returnType       = 'array';
     protected $useSoftDeletes   = false;
     protected $protectFields    = true;
-    protected $allowedFields    = ['tbi_id', 'tbi_tbm_id', 'tbi_noinv', 'tbi_namainv', 'tbi_kondisi', 'tbi_noseri'];
+    protected $allowedFields    = ['tbi_id', 'tbi_tbm_id', 'tbi_noinv', 'tbi_namainv', 'tbi_kondisi', 'tbi_noseri', 'tbi_progress'];
 
 }

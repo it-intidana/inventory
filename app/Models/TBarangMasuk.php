@@ -28,7 +28,7 @@ class TBarangMasuk extends Model
             ->whereIn('tbm_progress', [0])
             ->get()
             ->getResultArray();
-    }
+    }    
 
     public function list_laporan()
     {
@@ -37,7 +37,7 @@ class TBarangMasuk extends Model
             ->join('t_users as t_users2', 't_users2.tu_id = t_barang_masuk.tbm_userupde', 'left')
             ->join('t_barang', 't_barang.tb_id = t_barang_masuk.tb_id')
             ->where('tb_deleted_at', null)
-            ->select('tbm_id, t_barang.tb_id as tb_masuk, tb_name, tbm_date, tb_category, tbm_jumlahmasuk, tbm_keterangan, tbm_progress, tbm_status, tbm_created_at, tbm_updated_at, t_users.tu_nama AS tbm_user, t_users2.tu_nama AS td_user_update')
+            ->select('tbm_id, t_barang.tb_id as tb_masuk, t_barang.tb_jenis, tb_name, tbm_date, tbm_jumlahmasuk, tbm_jumlahharga, tbm_satuan, tbm_keterangan, tbm_progress, tbm_status, tbm_created_at, tbm_updated_at, t_users.tu_nama AS tbm_user, t_users2.tu_nama AS td_user_update')
             ->orderBy('tbm_id', 'DESC')
             ->whereIn('tbm_progress', [1,2])
             ->get()
@@ -50,7 +50,7 @@ class TBarangMasuk extends Model
             ->join('t_users', 't_users.tu_id = t_barang_masuk.tbm_useride')            
             ->join('t_barang', 't_barang.tb_id = t_barang_masuk.tb_id')            
             ->where('tbm_id', $id)                        
-            ->select('tbm_id, t_barang.tb_id, t_barang.tb_name, tbm_noorder, tbm_date, tbm_jumlahmasuk, tbm_keterangan, tbm_progress, tbm_status, tbm_created_at, tbm_updated_at, t_users.tu_nama AS tbm_user')
+            ->select('tbm_id, t_barang.tb_id, t_barang.tb_name, tbm_noorder, tbm_date, tbm_jumlahmasuk, tbm_satuan, tbm_jumlahharga, tbm_keterangan, tbm_progress, tbm_status, tbm_created_at, tbm_updated_at, t_users.tu_nama AS tbm_user')
             ->get()
             ->getRowArray();
     }    
