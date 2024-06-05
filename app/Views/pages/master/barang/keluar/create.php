@@ -1,0 +1,206 @@
+<?= $this->extend('layout/main') ?>
+<?= $this->section('content') ?>
+<div class="row">
+  <div class="col-sm-12">
+    <div class="page-title-box">
+      <h4 class="page-title">Tambah Barang Keluar</h4>
+    </div>
+  </div>
+</div>
+<?= $this->include('layout/listErrors') ?>
+<div class="row">
+  <form action="<?= base_url('barang/keluar/save') ?>" class="mb-4" method="POST" enctype="multipart/form-data">
+    <?= csrf_field() ?>
+    <div class="col-lg-12">
+      <div class="card">
+        <div class="card-body">
+          <div class="row">
+            <div class="col-lg-6 mt-4">
+              <div class="mb-3 row">
+                <label class="col-sm-3 col-form-label text-end">Pilih Barang</label>
+                <div class="col-sm-9">
+                  <select class="form-select select2" name="nama" id="pilih-barang" required>
+                    <option selected disabled>-PILIH-</option>
+                    <?php
+                    $jenisBarang = [];
+                    foreach ($category as $item) {
+                      $jenisBarang[$item['tb_jenis']][] = $item;
+                    }
+                    foreach ($jenisBarang as $jenis => $items): ?>
+                      <optgroup label="<?= $jenis ?>">
+                        <?php foreach ($items as $item): ?>
+                          <option value="<?= $item['tb_id'] ?>"><?= $item['tb_name'] ?></option>
+                        <?php endforeach; ?>
+                      </optgroup>
+                    <?php endforeach; ?>
+                  </select>
+                </div>
+              </div>
+              <div class="mb-3 row">
+                <label class="col-sm-3 col-form-label text-end">Nama Merek Barang</label>
+                <div class="col-sm-9">
+                  <select class="form-select" name="merek" id="nama-merek">
+                    <option selected disabled>-PILIH-</option>
+                    <?php foreach ($merek as $item) { ?>
+                      <option value="<?= $item['tbm_merek'] ?>" data-tb_id="<?= $item['tb_masuk'] ?>" <?= set_select('merek', $item['tbm_merek']) ?>><?= $item['tbm_merek'] ?></option>
+                    <?php } ?>
+                  </select>
+                </div>
+              </div>
+              <div class="mb-3 row">
+                <label class="col-sm-3 col-form-label text-end">Tanggal Keluar Barang</label>
+                <div class="col-sm-9">
+                  <input class="form-control" name="date" type="date" id="date" value="<?= date('Y-m-d') ?>" min="<?= date('Y-m-d') ?>" required>
+                </div>
+              </div>
+            </div>
+            <div class="col-lg-6 mt-4">
+              <div class="mb-3 row">
+                <label class="col-sm-3 col-form-label text-end">Jumlah Keluar Barang</label>
+                <div class="col-sm-9">
+                  <input class="form-control" type="number" value="<?= set_value('jumlah') ?>" name="jumlah" required>
+                </div>
+              </div>
+              <div class="mb-3 row">
+                <label class="col-sm-3 col-form-label text-end">Keperluan Barang</label>
+                <div class="col-sm-9">
+                  <textarea class="form-control" type="text" value="<?= set_value('desc') ?>" name="desc"
+                    rows="3"></textarea>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+    <div class="container mt-5">
+      <a id="addFormButton" class="btn btn-primary mb-3">+</a>
+      <div id="formContainer">
+
+      </div>
+    </div>
+    <div class="col-sm-12 text-end">
+      <button type="submit" class="btn btn-primary px-4 me-2">Simpan</button>
+      <a href="<?= base_url('barang/masuk') ?>" class="btn btn-secondary px-4">Kembali</a>
+    </div>
+  </form>
+</div>
+
+<?= $this->endSection() ?>
+<?= $this->section('script') ?>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+<script>
+  $(document).ready(function() {
+    $('#pilih-barang').change(function() {
+        var selectedTbId = $(this).val();
+        
+        $('#nama-merek option').each(function() {
+            var option = $(this);
+            if (option.data('tb_id') == selectedTbId) {
+                option.show();
+            } else {
+                option.hide();
+            }
+        });        
+        $('#nama-merek').val('');
+    });
+});
+</script>
+<script>
+  $(document).ready(function () {
+    $('input[name="satuan"]').on('input', function () {
+      var num = $(this).val().replace(/\./g, '');
+      if (num != '' && !isNaN(num)) {
+        $(this).val(formatNumber(num));
+      }
+    });
+  });
+
+  function formatNumber(num) {
+    return num.toString().replace(/(\d)(?=(\d{3})+(?!\d))/g, '$1.');
+  }
+</script>
+<script>
+  $(document).ready(function () {
+    $('.select2').select2({
+      placeholder: '-Pilih-',
+      allowClear: true
+    });
+  });
+</script>
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    let formCount = 0;
+    let usedNumbers = [];
+
+    document.getElementById("addFormButton").addEventListener("click", function () {
+      let newFormNumber = 1;
+      while (usedNumbers.includes(newFormNumber)) {
+        newFormNumber++;
+      }
+      usedNumbers.push(newFormNumber);
+      formCount++;
+
+      const formContainer = document.getElementById("formContainer");
+
+      const formHtml = `
+                <div class="card mb-3" id="form-${newFormNumber}">
+                    <div class="card-header">
+                        <div class="row align-items-center">
+                            <div class="col">
+                                <h4 class="card-title">Input Data Inventaris ${newFormNumber}</h4>
+                            </div>
+                            <div class="col-auto">
+                                <a type="button" class="btn btn-danger btn-md removeFormButton" data-id="${newFormNumber}">-</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">No Inventaris</label>
+                                <input class="form-control" type="text" name="noinv-${newFormNumber}">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Nama Inventaris</label>
+                                <input class="form-control" type="text" name="namainv-${newFormNumber}">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Kondisi</label>
+                                <select class="form-select" name="kondisi-${newFormNumber}">
+                                    <option selected disabled>-PILIH-</option>
+                                    <option value="Baru">Baru</option>
+                                    <option value="Bekas">Bekas</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">No Seri</label>
+                                <input class="form-control" type="text" name="noseri-${newFormNumber}">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+      formContainer.insertAdjacentHTML('beforeend', formHtml);
+    });
+
+    document.getElementById("formContainer").addEventListener("click", function (event) {
+      if (event.target.classList.contains("removeFormButton")) {
+        const formId = event.target.getAttribute("data-id");
+        const formElement = document.getElementById(`form-${formId}`);
+        formElement.remove();
+        usedNumbers = usedNumbers.filter(number => number !== parseInt(formId));
+        formCount--;
+
+        if (formCount === 0) {
+          usedNumbers = [];
+        }
+      }
+    });
+  });
+</script>
+<?= $this->endSection() ?>

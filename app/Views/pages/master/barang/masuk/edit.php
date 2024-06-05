@@ -3,7 +3,7 @@
 <div class="row">
   <div class="col-sm-12">
     <div class="page-title-box">
-      <h4 class="page-title">Tambah Barang Masuk</h4>
+      <h4 class="page-title">Edit Request Barang Masuk</h4>
     </div>
   </div>
 </div>
@@ -19,7 +19,7 @@
               <div class="mb-3 row">
                 <label class="col-sm-3 col-form-label text-end">Pilih Barang</label>
                 <div class="col-sm-9">
-                  <select class="form-select select2" name="nama" required>
+                  <select class="form-select select2" name="nama" disabled>
                     <option selected disabled>-PILIH-</option>
                     <?php
                     $jenisBarang = [];
@@ -41,7 +41,7 @@
               <div class="mb-3 row">
                 <label class="col-sm-3 col-form-label text-end">Nama Merek Barang</label>
                 <div class="col-sm-9">
-                  <input class="form-control" type="text" value="<?= $room['tbm_merek'] ?>" name="merek" required>
+                  <input class="form-control" type="text" value="<?= $room['tbm_merek'] ?>" name="merek" disabled>
                 </div>
               </div>
               <div class="mb-3 row">
