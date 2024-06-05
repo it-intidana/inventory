@@ -18,7 +18,12 @@ class TBarangKeluar extends Migration
             'tb_id' => [
                 'type' => 'INT',
                 'constraint' => 11
-            ],            
+            ],
+            'tbk_merek' => [
+                'type' => 'varchar',
+                'constraint' => 50,
+                'default' => null,
+            ],
             'tbk_date' => [
                 'type' => 'DATE',
             ],
@@ -27,15 +32,16 @@ class TBarangKeluar extends Migration
                 'constraint' => 11,                
             ],
             'tbk_keperluan' => [
-                'type' => 'VARCHAR',
-                'constraint' => 50,
-            ],
-            'tbk_noso' => [
-                'type' => 'VARCHAR',
-                'constraint' => 50,                
-            ],
-            'tbk_note' => [
                 'type' => 'TEXT',
+                'default' => '-'
+            ],
+            'tbk_progress' => [
+                'type' => 'INT',
+                'default' => 0
+            ],
+            'tbk_status' => [
+                'type' => 'varchar',
+                'constraint' => 50
             ],
             'tbk_useride' => [
                 'type' => 'INT',

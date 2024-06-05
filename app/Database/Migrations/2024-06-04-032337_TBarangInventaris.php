@@ -17,7 +17,18 @@ class TBarangInventaris extends Migration
             ],
             'tbi_tb_id' => [
                 'type' => 'int',
-                'constraint' => 11
+                'constraint' => 11,
+                'default' => null
+            ],
+            'tbi_tbm_id' => [
+                'type' => 'int',
+                'constraint' => 11,
+                'default' => null
+            ],
+            'tbi_tbk_id' => [
+                'type' => 'int',
+                'constraint' => 11,
+                'default' => null
             ],
             'tbi_noinv' => [
                 'type' => 'varchar',
