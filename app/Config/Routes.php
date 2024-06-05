@@ -212,17 +212,18 @@ $routes->group('barang/masuk', ['filter' => 'auth'], function ($routes) {
 $routes->get('getBarangInv/(:segment)', 'Master\Barang\Masuk::getInvetarisById/$1');
 
 $routes->group('barang/keluar', ['filter' => 'auth'], function ($routes) {
-	$routes->get('', 'Master\Barang\Masuk::index');	
-	$routes->get('create', 'Master\Barang\Masuk::create');	
-	$routes->post('save', 'Master\Barang\Masuk::save');
-	$routes->get('edit/(:segment)', 'Master\Barang\Masuk::edit/$1');
-	$routes->post('update/(:segment)', 'Master\Barang\Masuk::update/$1');	
-	$routes->get('approval', 'Master\Barang\Masuk::approval');	
-	$routes->post('approve/(:segment)', 'Master\Barang\Masuk::approve/$1');	
-	$routes->delete('delete/(:num)', 'Master\Barang\Masuk::delete/$1');
-	$routes->get('laporan', 'Master\Barang\Masuk::laporan');
-	$routes->post('laporan', 'Master\Barang\Masuk\Barang\Masuk::riwayatFind');	
-	$routes->get('detailLaporan/(:segment)', 'Master\Barang\Masuk::detailLaporan/$1');
+	$routes->get('', 'Master\Barang\Keluar::index');	
+	$routes->get('create', 'Master\Barang\Keluar::create');	
+	$routes->post('save', 'Master\Barang\Keluar::save');
+	$routes->get('edit/(:segment)', 'Master\Barang\Keluar::edit/$1');
+	$routes->post('update/(:segment)', 'Master\Barang\Keluar::update/$1');	
+	$routes->get('setuju', 'Master\Barang\Keluar::listApprove');
+	$routes->get('setuju/(:segment)', 'Master\Barang\Keluar::approval/$1');
+	$routes->post('setujui/(:segment)', 'Master\Barang\Keluar::approve/$1');
+	$routes->delete('delete/(:num)', 'Master\Barang\Keluar::delete/$1');
+	$routes->get('laporan', 'Master\Barang\Keluar::laporan');
+	$routes->post('laporan', 'Master\Barang\Keluar\Barang\Keluar::riwayatFind');	
+	$routes->get('detailLaporan/(:segment)', 'Master\Barang\Keluar::detailLaporan/$1');
 });
 
 /*
