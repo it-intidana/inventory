@@ -58,7 +58,8 @@ class Keluar extends BaseController
         $data = [
             'title' => $this->title,
             'merek' => $this->tBarangMasuk->getBarangMasuk(),
-            'category' => $this->tBarang->getAllBarang()
+            'category' => $this->tBarang->getAllBarang(),
+            'user' => $this->tUser->getAllUser(),
         ];
         return view('pages/master/barang/keluar/create', $data);
     }
