@@ -161,6 +161,7 @@ class Masuk extends BaseController
                             "tbi_namainv" => $namainv[$index],
                             "tbi_kondisi" => $kondisi[$index],
                             "tbi_noseri" => $noseri[$index],
+                            "tbi_status" => "Tunggu Persetujuan"
                         ];
                         $this->tBarangInv->insert($dataInventaris);
                     }
@@ -437,7 +438,11 @@ class Masuk extends BaseController
                     'tlb_keterangan' => "Barang Berhasil dimasukkan sejumlah " . $jumlahMasuk,
                 ];
                 $this->tLogBarang->insert($logBarang);
-                $this->tBarangInv->where('tbi_tbm_id', $id)->set('tbi_progress', 2)->update();
+                $updateData = [
+                    'tbi_progress' => 2,
+                    'tbi_status' => 'Tersedia'
+                ];                
+                $this->tBarangInv->where('tbi_tbm_id', $id)->set($updateData)->update();
                 $this->tBarangMasuk->db->transCommit();
                 session()->setFlashdata('message', 'Berhasil melakukan penyutujuan data barang masuk');
                 return redirect()->to(base_url('barang/masuk/setuju'));
@@ -453,7 +458,11 @@ class Masuk extends BaseController
                     'tlbm_keterangan' => $this->request->getVar('keterangan'),
                 ];
                 $this->tLogBarangMasuk->insert($log);
-                $this->tBarangInv->where('tbi_tbm_id', $id)->set('tbi_progress', 1)->update();
+                $updateData = [
+                    'tbi_progress' => 1,
+                    'tbi_status' => 'Tertolak'
+                ];                
+                $this->tBarangInv->where('tbi_tbm_id', $id)->set($updateData)->update();
                 $this->tBarangMasuk->db->transCommit();
                 session()->setFlashdata('message', 'Berhasil mereject data barang masuk');
                 return redirect()->to(base_url('barang/masuk/setuju'));

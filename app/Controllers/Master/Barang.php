@@ -4,6 +4,7 @@ namespace App\Controllers\Master;
 
 use App\Controllers\BaseController;
 use App\Models\PCommonModel;
+use App\Models\TBarangInventaris;
 use App\Models\TBarangKeluar;
 use App\Models\TBarangMasuk;
 use App\Models\tBarang;
@@ -24,6 +25,7 @@ class Barang extends BaseController
     protected $tBarangKeluar;    
     protected $tLogBarang;
     protected $tPeminjamBarang;
+    protected $tBarangInv;
 
     public function __construct()
     {
@@ -33,6 +35,7 @@ class Barang extends BaseController
         $this->tBarangKeluar = new TBarangKeluar();        
         $this->tLogBarang = new TLogBarang();
         $this->tPeminjamBarang = new TPeminjamBarang();
+        $this->tBarangInv = new TBarangInventaris();
         $this->userID = session()->get('user_id');
         $this->userName = session()->get('user_name');
         $this->title = "Barang";
@@ -54,10 +57,12 @@ class Barang extends BaseController
 
     public function detail($id)
     {
+        $inventaris = $this->tBarangInv->where('tbi_tb_id', $id)->findAll();
         $data = [
             'title' => $this->title,
             'room' => $this->tBarang->getBarangInfoById($id),
             'histories' => $this->tLogBarang->getAllLog($id),
+            'inventaris' => $inventaris,
         ];
         return view('pages/master/barang/detail', $data);
     }
@@ -355,5 +360,11 @@ class Barang extends BaseController
             session()->setFlashdata('error', $e->getMessage());
             return redirect()->back();
         }
+    }
+
+    public function getInvetarisBarang($id)
+    {        
+        $documents = $this->tBarangInv->getInventarisBarang($id);
+        return $this->response->setJSON($documents);
     }
 }
