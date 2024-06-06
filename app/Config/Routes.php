@@ -210,6 +210,7 @@ $routes->group('barang/masuk', ['filter' => 'auth'], function ($routes) {
 });
 
 $routes->get('getBarangInv/(:segment)', 'Master\Barang\Masuk::getInvetarisById/$1');
+$routes->get('getBarang/(:segment)', 'Master\Barang::getInvetarisBarang/$1');
 
 $routes->group('barang/keluar', ['filter' => 'auth'], function ($routes) {
 	$routes->get('', 'Master\Barang\Keluar::index');	
