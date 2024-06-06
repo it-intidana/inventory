@@ -13,7 +13,7 @@
       </div>
       <div class="card-body">
         <div class="table-responsive">
-          <table class="table" id="datatable_1">
+        <table class="table" id="datatable_1">
             <thead class="thead-light">
               <tr>
                 <th>No</th>
@@ -22,7 +22,9 @@
                 <th>Category Barang</th>                                
                 <th>Jumlah Stok</th>
                 <th>Min Stok</th>
-                <th>Deskripsi Barang</th>                
+                <th>Deskripsi Barang</th>
+                <th>Entry Barang</th>
+                <th>Last Barang</th>
                 <th>Aksi</th>
               </tr>
             </thead>
@@ -35,12 +37,39 @@
                   <td><?= $no++; ?></td>
                   <td><?= $item['tb_name']; ?></td>
                   <td><?= $item['tb_jenis']; ?></td>  
-                  <td><?= $item['tb_category']; ?></td>                  
-                  <td><?= $item['tb_jenis']; ?></td>                  
+                  <td><?= $item['tb_category']; ?></td>                                    
                   <td><?= $item['tb_stok'] !== null ? $item['tb_stok'] : '-'; ?>
                   </td>
                   <td><?= $item['tb_minstok'] !== null ? $item['tb_minstok'] : '-'; ?></td>
-                  <td><?= $item['tb_desc']; ?></td>                  
+                  <td><?= $item['tb_desc']; ?></td>
+                  <td><?= $item['tb_user'] . ' - ' . $item['tb_created_at']; ?></td>
+                  <td><?= $item['td_user_update'] !== null ? $item['td_user_update'] : '-'; ?> -
+                    <?= $item['tb_updated_at']; ?>
+                  </td>
+                  <td>
+                    <div class="dropdown d-inline-block">
+                      <a class="dropdown-toggle arrow-none" id="dLabel11" data-bs-toggle="dropdown" href="#" role="button"
+                        aria-haspopup="false" aria-expanded="false">
+                        <i class="las la-ellipsis-v font-16 text-muted"></i>
+                      </a>
+                      <div class="dropdown-menu dropdown-menu-end" aria-labelledby="dLabel11">
+                        <a class="dropdown-item" href="<?= base_url('barang/edit/' . $item['tb_id']) ?>">Edit</a>
+                        <a class="dropdown-item"
+                          href="<?= base_url('barang/detail/' . $item['tb_id']) ?>">Detail</a>                        
+                        <form action="<?= base_url('barang/delete/' . $item['tb_id']) ?>" method="POST"
+                          id="formDelete<?= $item['tb_id'] ?>">
+                          <?= csrf_field() ?>
+                          <input type="hidden" name="_method" value="DELETE">
+                        </form>
+                        <li>
+                          <button type="button" onclick="konfirmasiHapus(<?= $item['tb_id'] ?>)" id="konfirmasiHapus"
+                            class="dropdown-item text-danger">
+                            Hapus Data
+                          </button>
+                        </li>
+                      </div>
+                    </div>
+                  </td>                  
                 </tr>
               <?php } ?>
             </tbody>

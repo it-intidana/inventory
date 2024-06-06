@@ -20,21 +20,21 @@
               <div class="col-md-6">
                 <h6><b>Stok Barang Yang Tersisa :</b> <?= $room['tb_stok'] ?></h6>
                 <h6><b>Minimum Stok :</b> <?= $room['tb_minstok'] ?></h6>
-                <h6><b>Detail Barang : </b><a class="text-warning" href="">Lihat</a></h6>
+                <h6><b>Detail Inventaris : </b><a class="text-warning" href="#">Lihat</a></h6>
+                <h6><b>Data Di input Oleh :</b> <?= $room['tb_user'] ?></h6>
                 <!-- Modal -->
                 <div class="modal fade" id="documentModal" tabindex="-1" aria-labelledby="documentModalLabel"
                   aria-hidden="true">
                   <div class="modal-dialog modal-lg">
                     <div class="modal-content">
                       <div class="modal-header">
-                        <h5 class="modal-title" id="documentModalLabel">Detail Barang</h5>
+                        <h5 class="modal-title" id="documentModalLabel">Detail Inventaris</h5>
                         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                       </div>
                       <div class="modal-body">
-                        <!-- Isi File Dokumen Card -->
                         <div class="card">
                           <div class="card-header">
-                            <h4 class="card-title">Isi Inventaris Barang</h4>
+                            <h4 class="card-title">Isi Data Inventaris</h4>
                           </div>
                           <div class="card-body">
                             <div class="row" id="documentList">
@@ -50,7 +50,7 @@
           </div>
         </div>
       </div>
-      <div class="col-sm-12 text-end mb-3 mr-3">        
+      <div class="col-sm-12 text-end mb-3 mr-3">
         <a href="<?= base_url('barang') ?>" class="btn btn-secondary px-4">Kembali</a>
       </div>
     </div>
@@ -109,13 +109,49 @@
   })
 </script>
 <script>
-  document.addEventListener("DOMContentLoaded", function () {
+    document.addEventListener("DOMContentLoaded", function () {
     const linkDetail = document.querySelector('.text-warning');
     linkDetail.addEventListener('click', function (e) {
-      e.preventDefault();
-      var documentModal = new bootstrap.Modal(document.getElementById('documentModal'));
-      documentModal.show();
+        e.preventDefault();
+        fetch(`/getBarang/${<?= $room['tb_id'] ?>}`)
+            .then(response => response.json())
+            .then(data => {
+                const documentList = document.getElementById('documentList');
+                documentList.innerHTML = '';
+                const tableElement = document.createElement('table');
+                tableElement.classList.add('table', 'table-striped', 'table-bordered');
+                tableElement.innerHTML = `
+                    <thead>
+                        <tr>
+                            <th>No</th>
+                            <th>No Inventaris</th>
+                            <th>Nama Inventaris</th>
+                            <th>Kondisi</th>
+                            <th>No Seri</th>
+                            <th>Status Barang</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    </tbody>
+                `;
+                const tbodyElement = tableElement.querySelector('tbody');
+                data.forEach((doc, index) => {
+                    const rowElement = document.createElement('tr');
+                    rowElement.innerHTML = `
+                        <td>${index + 1}</td>
+                        <td>${doc.tbi_noinv}</td>
+                        <td>${doc.tbi_namainv}</td>
+                        <td>${doc.tbi_kondisi}</td>
+                        <td>${doc.tbi_noseri}</td>
+                        <td>${doc.tbi_status}</td>
+                    `;
+                    tbodyElement.appendChild(rowElement);
+                });
+                documentList.appendChild(tableElement);
+            });
+        var documentModal = new bootstrap.Modal(document.getElementById('documentModal'));
+        documentModal.show();
     });
-  });
+});
 </script>
 <?= $this->endSection() ?>

@@ -40,8 +40,7 @@
                   <td><?= $no++; ?></td>
                   <td><?= $item['tb_name']; ?></td>
                   <td><?= $item['tb_jenis']; ?></td>  
-                  <td><?= $item['tb_category']; ?></td>                  
-                  <td><?= $item['tb_jenis']; ?></td>                  
+                  <td><?= $item['tb_category']; ?></td>                                    
                   <td><?= $item['tb_stok'] !== null ? $item['tb_stok'] : '-'; ?>
                   </td>
                   <td><?= $item['tb_minstok'] !== null ? $item['tb_minstok'] : '-'; ?></td>
