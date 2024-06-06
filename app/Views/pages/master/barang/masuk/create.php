@@ -19,7 +19,7 @@
               <div class="mb-3 row">
                 <label class="col-sm-3 col-form-label text-end">Pilih Barang</label>
                 <div class="col-sm-9">
-                  <select class="form-select select2" name="nama" required>
+                  <select class="form-select select2" id="pilihBarang" name="nama" required>
                     <option selected disabled>-PILIH-</option>
                     <?php
                     $jenisBarang = [];
@@ -29,7 +29,8 @@
                     foreach ($jenisBarang as $jenis => $items): ?>
                       <optgroup label="<?= $jenis ?>">
                         <?php foreach ($items as $item): ?>
-                          <option value="<?= $item['tb_id'] ?>"><?= $item['tb_name'] ?></option>
+                          <option value="<?= $item['tb_id'] ?>" data-jenis="<?= $item['tb_jenis'] ?>">
+                            <?= $item['tb_name'] ?></option>
                         <?php endforeach; ?>
                       </optgroup>
                     <?php endforeach; ?>
@@ -51,7 +52,8 @@
               <div class="mb-3 row">
                 <label class="col-sm-3 col-form-label text-end">Jumlah Masuk Barang</label>
                 <div class="col-sm-9">
-                  <input class="form-control" type="number" value="<?= set_value('jumlah') ?>" name="jumlah" required>
+                  <input class="form-control" type="number" id="jumlahBarangMasuk" value="<?= set_value('jumlah') ?>"
+                    name="jumlah" required>
                 </div>
               </div>
             </div>
@@ -66,14 +68,15 @@
                 <label class="col-sm-3 col-form-label text-end">Harga Satuan Barang</label>
                 <div class="col-sm-9">
                   <input class="form-control" type="text" value="<?= set_value('satuan') ?>" name="satuan" required>
-                  <small class="text-danger mt-2">* Notes :</small><small class="text-muted mt-2"> Masukkan harga barang hanya angka saja</small>
+                  <small class="text-danger mt-2">* Notes :</small><small class="text-muted mt-2"> Masukkan harga barang
+                    hanya angka saja</small>
                 </div>
               </div>
               <div class="mb-3 row">
                 <label class="col-sm-3 col-form-label text-end">Notes Barang</label>
                 <div class="col-sm-9">
-                  <textarea class="form-control" type="text" value="<?= set_value('desc') ?>" name="desc" rows="3"
-                    ></textarea>
+                  <textarea class="form-control" type="text" value="<?= set_value('desc') ?>" name="desc"
+                    rows="3"></textarea>
                 </div>
               </div>
             </div>
@@ -83,10 +86,7 @@
       </div>
     </div>
     <div class="container mt-5">
-      <a id="addFormButton" class="btn btn-primary mb-3">+</a>
-      <div id="formContainer">
-
-      </div>
+      <div id="formContainer"></div>
     </div>
     <div class="col-sm-12 text-end">
       <button type="submit" class="btn btn-primary px-4 me-2">Simpan</button>
@@ -101,18 +101,18 @@
 <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
 <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
 <script>
-$(document).ready(function() {
-    $('input[name="satuan"]').on('input', function() {
-        var num = $(this).val().replace(/\./g,'');
-        if(num != '' && !isNaN(num)) {
-            $(this).val(formatNumber(num));
-        }
+  $(document).ready(function () {
+    $('input[name="satuan"]').on('input', function () {
+      var num = $(this).val().replace(/\./g, '');
+      if (num != '' && !isNaN(num)) {
+        $(this).val(formatNumber(num));
+      }
     });
-});
+  });
 
-function formatNumber(num) {
+  function formatNumber(num) {
     return num.toString().replace(/(\d)(?=(\d{3})+(?!\d))/g, '$1.');
-}
+  }
 </script>
 <script>
   $(document).ready(function () {
@@ -123,75 +123,73 @@ function formatNumber(num) {
   });
 </script>
 <script>
-    document.addEventListener("DOMContentLoaded", function() {
-        let formCount = 0;
-        let usedNumbers = [];
-
-        document.getElementById("addFormButton").addEventListener("click", function() {            
-            let newFormNumber = 1;
-            while (usedNumbers.includes(newFormNumber)) {
-                newFormNumber++;
+  document.addEventListener("DOMContentLoaded", function () {
+    let formContainer = document.getElementById("formContainer");
+    let jumlahBarangMasuk = document.getElementById("jumlahBarangMasuk");
+    let pilihBarang = document.getElementById("pilihBarang");    
+    pilihBarang.addEventListener("change", function () {
+        let selectedOption = this.options[this.selectedIndex];
+        let jenisBarang = selectedOption.getAttribute('data-jenis');        
+        if (jenisBarang === "NON - ATK") {
+            formContainer.innerHTML = '';
+            let jumlah = parseInt(jumlahBarangMasuk.value) || 0;
+            for (let i = 1; i <= jumlah; i++) {
+                formContainer.insertAdjacentHTML('beforeend', createInventarisForm(i));
             }
-            usedNumbers.push(newFormNumber);
-            formCount++;
+        } else {            
+            formContainer.innerHTML = '';
+        }
+    });
 
-            const formContainer = document.getElementById("formContainer");
+    jumlahBarangMasuk.addEventListener("input", function () {
+        let jumlah = parseInt(this.value) || 0;
+        formContainer.innerHTML = '';        
+        let selectedOption = pilihBarang.options[pilihBarang.selectedIndex];
+        let jenisBarang = selectedOption.getAttribute('data-jenis');        
+        if (jenisBarang === "NON - ATK") {
+            for (let i = 1; i <= jumlah; i++) {
+                formContainer.insertAdjacentHTML('beforeend', createInventarisForm(i));
+            }
+        }
+    });
 
-            const formHtml = `
-                <div class="card mb-3" id="form-${newFormNumber}">
-                    <div class="card-header">
-                        <div class="row align-items-center">
-                            <div class="col">
-                                <h4 class="card-title">Input Data Inventaris ${newFormNumber}</h4>
-                            </div>
-                            <div class="col-auto">
-                                <a type="button" class="btn btn-danger btn-md removeFormButton" data-id="${newFormNumber}">-</a>
-                            </div>
-                        </div>
+    function createInventarisForm(number) {
+        return `
+            <div class="card mb-3" id="form-${number}">
+                <div class="card-header">
+                    <div class="row align-items-center">
+                        <div class="col">
+                            <h4 class="card-title">Input Data Inventaris ${number}</h4>
+                        </div>                        
                     </div>
-                    <div class="card-body">
-                        <div class="row">
-                            <div class="col-md-6 mb-3">
-                                <label class="form-label">No Inventaris</label>
-                                <input class="form-control" type="text" name="noinv-${newFormNumber}">
-                            </div>
-                            <div class="col-md-6 mb-3">
-                                <label class="form-label">Nama Inventaris</label>
-                                <input class="form-control" type="text" name="namainv-${newFormNumber}">
-                            </div>
-                            <div class="col-md-6 mb-3">
-                                <label class="form-label">Kondisi</label>
-                                <select class="form-select" name="kondisi-${newFormNumber}">
-                                    <option selected disabled>-PILIH-</option>
-                                    <option value="Baru">Baru</option>
-                                    <option value="Bekas">Bekas</option>
-                                </select>
-                            </div>
-                            <div class="col-md-6 mb-3">
-                                <label class="form-label">No Seri</label>
-                                <input class="form-control" type="text" name="noseri-${newFormNumber}">
-                            </div>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">No Inventaris</label>
+                            <input class="form-control" type="text" name="noinv-${number}">
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Nama Inventaris</label>
+                            <input class="form-control" type="text" name="namainv-${number}">
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Kondisi</label>
+                            <select class="form-select" name="kondisi-${number}">
+                                <option selected disabled>-PILIH-</option>
+                                <option value="Baru">Baru</option>
+                                <option value="Bekas">Bekas</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">No Seri</label>
+                            <input class="form-control" type="text" name="noseri-${number}">
                         </div>
                     </div>
                 </div>
-            `;
-
-            formContainer.insertAdjacentHTML('beforeend', formHtml);
-        });
-
-        document.getElementById("formContainer").addEventListener("click", function(event) {
-            if (event.target.classList.contains("removeFormButton")) {
-                const formId = event.target.getAttribute("data-id");
-                const formElement = document.getElementById(`form-${formId}`);
-                formElement.remove();
-                usedNumbers = usedNumbers.filter(number => number !== parseInt(formId));
-                formCount--;
-
-                if (formCount === 0) {
-                    usedNumbers = [];
-                }
-            }
-        });
-    });
+            </div>
+        `;
+    }
+});
 </script>
-<?= $this->endSection() ?>
+<?= $this->endSection() ?>c

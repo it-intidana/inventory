@@ -100,7 +100,7 @@
                         <h4 class="card-title">Input Data Inventaris <?= $index + 1 ?></h4>
                       </div>
                       <div class="col-auto">
-                        <a type="button" class="btn btn-danger btn-sm removeFormButton" data-id="<?= $index + 1 ?>">-</a>
+                        <a type="button" class="btn btn-danger btn-md removeFormButton" data-id="<?= $index + 1 ?>">-</a>
                       </div>
                     </div>
                   </div>
