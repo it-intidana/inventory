@@ -21,15 +21,13 @@
                             <div class="col-md-6">
                                 <h6><b>Nama Barang :</b> <?= $barang['tb_name'] ?></h6>
                                 <h6><b>Jenis Barang :</b> <?= $barang['tb_jenis'] ?></h6>
-                                <h6><b>Harga Satuan Barang :</b> Rp <?= number_format($room['tbm_satuan'], 0, ',', '.') ?> </h6>
-                                <h6><b>Harga Jumlah Barang :</b> Rp <?= number_format($room['tbm_jumlahharga'], 0, ',', '.') ?> </h6>
-                                <h6><b>Jumlah Masuk Barang :</b> <?= $room['tbm_jumlahmasuk'] ?> </h6>
-                                <h6><b>No Order :</b> <?= $room['tbm_noorder'] ?> </h6>
+                                <h6><b>Merek Barang :</b> <?= $room['tbk_merek'] ?></h6>
+                                <h6><b>Jumlah Keluar Barang :</b> <?= $room['tbk_jumlahkeluar'] ?> </h6>                                
                             </div>
                             <div class="col-md-6">
-                                <h6><b>Tanggal Masuk Barang :</b><?= $room['tbm_date'] ?></h6>
-                                <h6><b>Note :</b> <?= $room['tbm_keterangan'] ?></h6>
-                                <h6><b>Input Data Oleh :</b> <?= $room['tbm_user'] ?></h6>
+                                <h6><b>Tanggal Keluar Barang :</b><?= $room['tbk_date'] ?></h6>
+                                <h6><b>Keperluan Keluar :</b> <?= $room['tbk_keperluan'] ?></h6>
+                                <h6><b>Input Data Oleh :</b> <?= $room['tbk_user'] ?></h6>
                                 <h6><b>Detail Inventaris : </b><a class="text-warning" href="#">Lihat</a></h6>
                                 <!-- Modal -->
                                 <div class="modal fade" id="documentModal" tabindex="-1"
@@ -67,11 +65,11 @@
             <div class="card-header">
                 <div class="row align-items-center">
                     <div class="col">
-                        <h4 class="card-title">Konfirmasi Peminjaman Inventaris</h4>
+                        <h4 class="card-title">Konfirmasi Pengeluaran Inventaris</h4>
                     </div>
                 </div>
             </div>
-            <form action="<?= base_url('barang/masuk/setujui/' . $room['tbm_id']) ?>" class="mb-4" id="approval"
+            <form action="<?= base_url('barang/keluar/setujui/' . $room['tbk_id']) ?>" class="mb-4" id="approval"
                 method="POST">
                 <?= csrf_field() ?>
                 <div class="card-body">
@@ -84,7 +82,7 @@
                             <button type="submit" name="action" value="A"
                                 class="btn btn-success px-4 me-2">Setujui</button>
                             <button type="submit" name="action" value="B" class="btn btn-danger px-4 me-2"
-                                id="cancel-btn">Reject</button>
+                           id="konfirmasiHapus">Reject</button>
                             <a href="<?= base_url('barang/keluar/setuju') ?>" class="btn btn-secondary px-4">Kembali</a>
                         </div>
                     </div>
@@ -114,9 +112,9 @@
                             foreach ($histories as $item) { ?>
                                 <tr>
                                     <td><?= $no++ ?></td>
-                                    <td><?= $item['tlbm_username'] ?></td>
-                                    <td><?= $item['tlbm_keterangan'] ?></td>
-                                    <td><?= date('d/m/Y H:i', strtotime($item['tlbm_created_at'])) ?></td>
+                                    <td><?= $item['tlbk_username'] ?></td>
+                                    <td><?= $item['tlbk_keterangan'] ?></td>
+                                    <td><?= date('d/m/Y H:i', strtotime($item['tlbk_created_at'])) ?></td>
                                 </tr>
                             <?php } ?>
                         </tbody>
@@ -131,25 +129,7 @@
 <?= $this->section('script') ?>
 <script src="<?= base_url(''); ?>/assets/plugins/datatables/simple-datatables.js"></script>
 <script>
-  function konfirmasiHapus(id) {
-    Swal.fire({
-      title: 'Apakah anda yakin?',
-      text: "Data ini akan dihapus",
-      icon: 'warning',
-      showCancelButton: true,
-      confirmButtonColor: '#3085d6',
-      cancelButtonColor: '#d33',
-      confirmButtonText: 'Ya'
-    }).then((result) => {
-      if (result.isConfirmed) {
-        $('#formDelete' + id).submit();
-      }
-    });
-  }
-</script>
-<script>
-    function validateNumericInput(input) {
-        // Remove any non-numeric characters and the decimal point
+    function validateNumericInput(input) {        
         input.value = input.value.replace(/[^0-9]/g, '');
     }
 </script>
@@ -165,7 +145,7 @@
     const linkDetail = document.querySelector('.text-warning');
     linkDetail.addEventListener('click', function (e) {
         e.preventDefault();
-        fetch(`/getBarangInv/${<?= $room['tbm_id'] ?>}`)
+        fetch(`/getBarangInv/${<?= $room['tbk_id'] ?>}`)
             .then(response => response.json())
             .then(data => {
                 const documentList = document.getElementById('documentList');

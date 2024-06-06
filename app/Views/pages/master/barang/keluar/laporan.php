@@ -14,21 +14,20 @@
       <div class="card-body">
         <div class="table-responsive">
           <table class="table" id="datatable_1">
-            <thead class="thead-light text-center">
+            <thead class="thead-light">
               <tr>
                 <th>No</th>
                 <th>Nama Barang</th>
                 <th>Jenis Barang</th>
-                <th>Jumlah Masuk Barang</th>
-                <th>Harga Satuan Barang</th>
-                <th>Jumlah Harga Barang</th>
-                <th>Tanggal Masuk</th>  
-                <th>Data Entry</th>              
-                <th>Status Barang</th>                
+                <th>Jumlah Keluar Barang</th>
+                <th>Keperluan Barang</th>
+                <th>Tanggal Keluar</th>
+                <th>Data Entry</th>
+                <th>Status Barang</th>
                 <th>Aksi</th>
               </tr>
             </thead>
-            <tbody>
+            <tbody class="text-center">
               <?php
               $no = 1;
               foreach ($barang as $item) {
@@ -37,28 +36,29 @@
                   <td><?= $no++; ?></td>
                   <td><?= $item['tb_name']; ?></td>
                   <td><?= $item['tb_jenis']; ?></td>
-                  <td><?= $item['tbm_jumlahmasuk']; ?></td>
-                  <td>Rp <?= number_format($item['tbm_satuan'], 0, ',', '.'); ?></td>
-                  <td>Rp <?= number_format($item['tbm_jumlahharga'], 0, ',', '.'); ?></td>
-                  <td><?= date('d/m/Y', strtotime($item['tbm_date'])) ?></td>
-                  <td><?= $item['tbm_user'] . ' - '  ?><?= date('d/m/Y H:i:s', strtotime($item['tbm_created_at'])) ?></td>
+                  <td><?= $item['tbk_jumlahkeluar']; ?></td>
+                  <td><?= $item['tbk_keperluan']; ?></td>
+                  <td><?= date('d/m/Y', strtotime($item['tbk_date'])) ?></td>
+                  <td><?= $item['tbk_user'] . ' - ' ?><?= date('d/m/Y H:i:s', strtotime($item['tbk_created_at'])) ?>
+                  </td>
                   <td>
                     <?php
-                    $status = $item['tbm_status'];
+                    $status = $item['tbk_status'];
                     $color = '';
 
                     switch ($status) {
-                        case 'Reject':
-                          $color = 'danger';
-                          break;
-                        default:
-                          $color = 'success';
-                      }
+                      case 'Reject':
+                        $color = 'danger';
+                        break;
+                      default:
+                        $color = 'success';
+                    }
                     ?>
                     <span class="badge rounded-pill badge-soft-<?= $color ?>"><?= $status ?></span>
                   </td>
                   <td>
-                  <a href="<?= base_url('barang/masuk/detailLaporan/' . $item['tbm_id']) ?>" class="btn btn-sm btn-primary">Detail</a>
+                    <a href="<?= base_url('barang/keluar/detailLaporan/' . $item['tbk_id']) ?>"
+                      class="btn btn-sm btn-primary">Detail</a>
                   </td>
                 </tr>
               <?php } ?>

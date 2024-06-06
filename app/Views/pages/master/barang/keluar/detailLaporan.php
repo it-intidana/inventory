@@ -21,32 +21,13 @@
                             <div class="col-md-6">
                                 <h6><b>Nama Barang :</b> <?= $barang['tb_name'] ?></h6>
                                 <h6><b>Jenis Barang :</b> <?= $barang['tb_jenis'] ?></h6>
-                                <h6><b>Harga Satuan Barang :</b> Rp
-                                    <?= number_format($room['tbm_satuan'], 0, ',', '.') ?>
-                                </h6>
-                                <h6><b>Harga Jumlah Barang :</b> Rp
-                                    <?= number_format($room['tbm_jumlahharga'], 0, ',', '.') ?>
-                                </h6>
-                                <h6><b>Jumlah Masuk Barang :</b> <?= $room['tbm_jumlahmasuk'] ?> </h6>
-                                <h6><b>No Order :</b> <?= $room['tbm_noorder'] ?> </h6>
+                                <h6><b>Merek Barang :</b> <?= $room['tbk_merek'] ?></h6>
+                                <h6><b>Jumlah Keluar Barang :</b> <?= $room['tbk_jumlahkeluar'] ?> </h6>
                             </div>
                             <div class="col-md-6">
-                                <h6><b>Tanggal Masuk Barang :</b><?= $room['tbm_date'] ?></h6>
-                                <h6><b>Note :</b> <?= $room['tbm_keterangan'] ?></h6>
-                                <h6><b>Input Data Oleh :</b> <?= $room['tbm_user'] ?></h6>
-                                <?php
-                                $status = $room['tbm_status'];
-                                $color = '';
-
-                                switch ($status) {
-                                    case 'Reject':
-                                        $color = 'danger';
-                                        break;
-                                    default:
-                                        $color = 'success';
-                                }
-                                ?>
-                                <h6><b>Status Laporan : </b>  <span class="badge rounded badge-soft-<?= $color ?>"> <?= $status ?></span></h6>
+                                <h6><b>Tanggal Keluar Barang :</b><?= $room['tbk_date'] ?></h6>
+                                <h6><b>Keperluan Keluar :</b> <?= $room['tbk_keperluan'] ?></h6>
+                                <h6><b>Input Data Oleh :</b> <?= $room['tbk_user'] ?></h6>
                                 <h6><b>Detail Inventaris : </b><a class="text-warning" href="#">Lihat</a></h6>
                                 <!-- Modal -->
                                 <div class="modal fade" id="documentModal" tabindex="-1"
@@ -76,10 +57,9 @@
                         </div>
                     </div>
                 </div>
-                <div class="text-end col-lg-12">
-                    <a href="<?= base_url('barang/masuk/laporan') ?>"
-                        class="btn btn-secondary px-4 text-end">Kembali</a>
-                </div>
+            </div>
+            <div class="col-sm-12 text-end mb-3">
+                <a href="<?= base_url('barang/keluar/laporan') ?>" class="btn btn-secondary px-4">Kembali</a>
             </div>
         </div>
     </div>
@@ -105,9 +85,9 @@
                             foreach ($histories as $item) { ?>
                                 <tr>
                                     <td><?= $no++ ?></td>
-                                    <td><?= $item['tlbm_username'] ?></td>
-                                    <td><?= $item['tlbm_keterangan'] ?></td>
-                                    <td><?= date('d/m/Y H:i', strtotime($item['tlbm_created_at'])) ?></td>
+                                    <td><?= $item['tlbk_username'] ?></td>
+                                    <td><?= $item['tlbk_keterangan'] ?></td>
+                                    <td><?= date('d/m/Y H:i', strtotime($item['tlbk_created_at'])) ?></td>
                                 </tr>
                             <?php } ?>
                         </tbody>
@@ -121,9 +101,38 @@
 <?= $this->endSection() ?>
 <?= $this->section('script') ?>
 <script src="<?= base_url(''); ?>/assets/plugins/datatables/simple-datatables.js"></script>
+<!-- <script>
+  document.getElementById('konfirmasiHapus').addEventListener('click', function(event) {
+    event.preventDefault();
+
+    Swal.fire({
+      title: 'Apakah anda yakin?',
+      text: "Data ini akan dihapus",
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonColor: '#3085d6',
+      cancelButtonColor: '#d33',
+      confirmButtonText: 'Ya'
+    }).then((result) => {
+      if (result.isConfirmed) {        
+        const form = document.createElement('form');
+        form.method = 'post';
+        form.action = ''; 
+
+        const input = document.createElement('input');
+        input.type = 'hidden';
+        input.name = 'action';
+        input.value = 'B';
+
+        form.appendChild(input);
+        document.body.appendChild(form);
+        form.submit();
+      }
+    });
+  });
+</script> -->
 <script>
     function validateNumericInput(input) {
-        // Remove any non-numeric characters and the decimal point
         input.value = input.value.replace(/[^0-9]/g, '');
     }
 </script>
@@ -139,7 +148,7 @@
         const linkDetail = document.querySelector('.text-warning');
         linkDetail.addEventListener('click', function (e) {
             e.preventDefault();
-            fetch(`/getBarangInv/${<?= $room['tbm_id'] ?>}`)
+            fetch(`/getBarangInv/${<?= $room['tbk_id'] ?>}`)
                 .then(response => response.json())
                 .then(data => {
                     const documentList = document.getElementById('documentList');
