@@ -38,7 +38,7 @@ class TBarangKeluar extends Model
             ->join('t_users as t_users2', 't_users2.tu_id = t_barang_keluar.tbk_userupde', 'left')
             ->join('t_barang', 't_barang.tb_id = t_barang_keluar.tb_id')
             ->where('tb_deleted_at', null)
-            ->select('tbk_id, t_barang.tb_id as tb_masuk, tb_name, tbk_date, tb_category, tbk_jumlahkeluar, tbk_merek, tbk_keperluan, tbk_progress, tbk_status, tbk_created_at, tbk_updated_at, t_users.tu_nama AS tbk_user, t_users2.tu_nama AS td_user_update')
+            ->select('tbk_id, t_barang.tb_id as tb_masuk, tb_jenis, tb_name, tbk_date, tb_category, tbk_jumlahkeluar, tbk_merek, tbk_keperluan, tbk_progress, tbk_status, tbk_created_at, tbk_updated_at, t_users.tu_nama AS tbk_user, t_users2.tu_nama AS td_user_update')
             ->orderBy('tbk_id', 'DESC')
             ->whereIn('tbk_progress', [1,2])
             ->get()

@@ -364,13 +364,13 @@ class Keluar extends BaseController
 
     public function approval($id)
     {
-        $info = $this->tBarangKeluar->findBarangMasuk($id);
+        $info = $this->tBarangKeluar->findBarangKeluar($id);
         $inventaris = $this->tBarangInv->where('tbi_tbk_id', $id)->findAll();
         $data = [
             'title' => $this->title,
             'barang' => $this->tBarang->getBarangInfoById($info['tb_id']),
             'histories' => $this->tLogBarangKeluar->getAllLog($id),
-            'room' => $this->tBarangKeluar->findBarangMasuk($id),
+            'room' => $this->tBarangKeluar->findBarangKeluar($id),
             'category' => $this->tBarang->getAllBarang(),
             'inventaris' => $inventaris,
         ];
@@ -380,7 +380,7 @@ class Keluar extends BaseController
     public function approve($id)
     {
         helper(['form', 'url']);
-        $room = $this->tBarangKeluar->findBarangMasuk($id);
+        $room = $this->tBarangKeluar->findBarangKeluar($id);
         try {
             $this->tBarangKeluar->db->transBegin(); // init 
             $action = $this->request->getVar('action');
@@ -397,13 +397,13 @@ class Keluar extends BaseController
                 return redirect()->back();
             }
             if (!$validation) {
-                $info = $this->tBarangKeluar->findBarangMasuk($id);
+                $info = $this->tBarangKeluar->findBarangKeluar($id);
                 $inventaris = $this->tBarangInv->where('tbi_tbk_id', $id)->findAll();
                 $data = [
                     'title' => $this->title,
                     'barang' => $this->tBarang->getBarangInfoById($info['tb_id']),
                     'histories' => $this->tLogBarangKeluar->getAllLog($id),
-                    'room' => $this->tBarangKeluar->findBarangMasuk($id),
+                    'room' => $this->tBarangKeluar->findBarangKeluar($id),
                     'category' => $this->tBarang->getAllBarang(),
                     'inventaris' => $inventaris,
                     'validation' => $this->validator,
@@ -416,7 +416,7 @@ class Keluar extends BaseController
                 $barangId = $barangMasuk['tb_id'];
                 $jumlahMasuk = $barangMasuk['tbk_jumlahkeluar'];
                 $stokSaatIni = $this->tBarang->find($barangId)['tb_stok'];
-                $stokBaru = $stokSaatIni + $jumlahMasuk;
+                $stokBaru = $stokSaatIni - $jumlahMasuk;
                 $barang = [
                     'tb_stok' => $stokBaru,
                 ];
@@ -438,7 +438,11 @@ class Keluar extends BaseController
                     'tlb_keterangan' => "Barang Berhasil dikeluarkan sejumlah " . $jumlahMasuk,
                 ];
                 $this->tLogBarang->insert($logBarang);
-                $this->tBarangInv->where('tbi_tbk_id', $id)->set('tbi_progress', 2)->update();
+                $updateData = [
+                    'tbi_progress' => 3,
+                    'tbi_status' => 'Dipinjamkan'
+                ];                
+                $this->tBarangInv->where('tbi_tbk_id', $id)->set($updateData)->update();
                 $this->tBarangKeluar->db->transCommit();
                 session()->setFlashdata('message', 'Berhasil melakukan penyutujuan data barang keluar');
                 return redirect()->to(base_url('barang/keluar/setuju'));
@@ -453,8 +457,7 @@ class Keluar extends BaseController
                     'tlbk_username' => session()->get('user_name'),
                     'tlbk_keterangan' => $this->request->getVar('keterangan'),
                 ];
-                $this->tLogBarangKeluar->insert($log);
-                $this->tBarangInv->where('tbi_tbk_id', $id)->set('tbi_progress', 1)->update();
+                $this->tLogBarangKeluar->insert($log);                
                 $this->tBarangKeluar->db->transCommit();
                 session()->setFlashdata('message', 'Berhasil mereject data barang keluar');
                 return redirect()->to(base_url('barang/keluar/setuju'));
@@ -481,13 +484,13 @@ class Keluar extends BaseController
 
     public function detailLaporan($id)
     {
-        $info = $this->tBarangKeluar->findBarangMasuk($id);
+        $info = $this->tBarangKeluar->findBarangKeluar($id);
         $inventaris = $this->tBarangInv->where('tbi_tbk_id', $id)->findAll();
         $data = [
             'title' => $this->title,
             'barang' => $this->tBarang->getBarangInfoById($info['tb_id']),
             'histories' => $this->tLogBarangKeluar->getAllLog($id),
-            'room' => $this->tBarangKeluar->findBarangMasuk($id),
+            'room' => $this->tBarangKeluar->findBarangKeluar($id),
             'category' => $this->tBarang->getAllBarang(),
             'inventaris' => $inventaris,
         ];
