@@ -193,6 +193,13 @@ $routes->group('barang', ['filter' => 'auth'], function ($routes) {
 	$routes->get('detailLaporan/(:segment)', 'Master\Barang::detailLaporan/$1');
 });
 
+$routes->group('barang/inventaris', ['filter' => 'auth'], function ($routes) {
+	$routes->get('', 'Master\Barang::listBarang');
+	$routes->get('list/(:segment)', 'Master\Barang::listInventaris/$1');
+	$routes->get('editInventaris/(:segment)', 'Master\Barang::editInventaris/$1');
+	$routes->post('updateInventaris/(:segment)', 'Master\Barang::updateInventaris/$1');				
+});
+
 // Master Barang Masuk
 $routes->group('barang/masuk', ['filter' => 'auth'], function ($routes) {
 	$routes->get('', 'Master\Barang\Masuk::index');	
@@ -207,10 +214,15 @@ $routes->group('barang/masuk', ['filter' => 'auth'], function ($routes) {
 	$routes->get('laporan', 'Master\Barang\Masuk::laporan');
 	$routes->post('laporan', 'Master\Barang\Masuk\Barang\Masuk::riwayatFind');	
 	$routes->get('detailLaporan/(:segment)', 'Master\Barang\Masuk::detailLaporan/$1');
+	$routes->get('pengembalian', 'Master\Barang\Masuk::listPengembalian');
+	$routes->get('pengembalian/(:segment)', 'Master\Barang\Masuk::pengembalian/$1');
+	$routes->get('pengembalian/setuju/(:segment)', 'Master\Barang\Masuk::pengembalianSetuju/$1');
 });
 
 $routes->get('getBarangInv/(:segment)', 'Master\Barang\Masuk::getInvetarisById/$1');
 $routes->get('getBarang/(:segment)', 'Master\Barang::getInvetarisBarang/$1');
+$routes->post('getNoInventarisOptions', 'Master\Barang\Keluar::getNoInventarisOptions');
+$routes->get('getbarangInvKeluar/(:segment)', 'Master\Barang\Keluar::getInvetarisById/$1');
 
 $routes->group('barang/keluar', ['filter' => 'auth'], function ($routes) {
 	$routes->get('', 'Master\Barang\Keluar::index');	
