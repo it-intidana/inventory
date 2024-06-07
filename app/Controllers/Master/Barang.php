@@ -367,4 +367,14 @@ class Barang extends BaseController
         $documents = $this->tBarangInv->getInventarisBarang($id);
         return $this->response->setJSON($documents);
     }
+
+    public function listBarang()
+    {
+        $data = [
+            'title' => $this->title,
+            'barang' => $this->tBarang->listBarangInventaris(),
+        ];
+        return view('pages/master/barang/listInventaris', $data);
+    }
+    
 }

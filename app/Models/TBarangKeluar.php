@@ -14,8 +14,8 @@ class TBarangKeluar extends Model
     protected $returnType       = 'array';
     protected $useSoftDeletes   = false;
     protected $protectFields    = true;
-    protected $allowedFields    = ['tbk_id', 'tb_id', 'tbk_merek', 'tbk_date', 'tbk_jumlahkeluar', 'tbk_keperluan', 
-    'tbk_progress', 'tbk_status', 'tbk_useride', 'tbk_userupde', 'tbk_created_at', 'tbk_updated_at'];
+    protected $allowedFields    = ['tbk_id', 'tb_id', 'tbk_merek', 'tbk_date', 'tbk_selesai', 'tbk_jumlahkeluar', 'tbk_keperluan', 'tbk_user',
+    'tbi_id', 'tbk_progress', 'tbk_status', 'tbk_useride', 'tbk_userupde', 'tbk_created_at', 'tbk_updated_at'];
 
     public function list_process()
     {
@@ -48,47 +48,14 @@ class TBarangKeluar extends Model
     public function findBarangKeluar($id)
     {
         return $this->db->table('t_barang_keluar')
-            ->join('t_users', 't_users.tu_id = t_barang_keluar.tbk_useride')            
-            ->join('t_barang', 't_barang.tb_id = t_barang_keluar.tb_id')            
+            ->join('t_users', 't_users.tu_id = t_barang_keluar.tbk_user')
+            ->join('t_users as t_users2', 't_users2.tu_id = t_barang_keluar.tbk_useride', 'left')
+            ->join('t_barang_inventaris', 't_barang_inventaris.tbi_id = t_barang_keluar.tbi_id')
+            ->join('t_barang', 't_barang.tb_id = t_barang_keluar.tb_id')
             ->where('tbk_id', $id)                        
-            ->select('tbk_id, t_barang.tb_id, t_barang.tb_name, tbk_date, tbk_jumlahkeluar, tbk_merek, tbk_keperluan, tbk_progress, tbk_status, tbk_created_at, tbk_updated_at, t_users.tu_nama AS tbk_user')
+            ->select('tbk_id, t_barang.tb_id, t_barang.tb_name, tbk_date, tbk_jumlahkeluar, tbk_merek, tbk_keperluan, tbk_progress, tbk_status, tbk_created_at, tbk_updated_at, t_users.tu_nama, t_users2.tu_nama AS tbk_userentry, tbk_selesai')
             ->get()
             ->getRowArray();
     }
 
-    public function riwayatRuangan($startDate, $endDate, $barang, $category, $status)
-    {
-        $query = $this->db->table('t_barang_keluar')
-        ->join('t_barang', 't_barang.tb_id = t_barang_keluar.tb_id')
-        ->join('t_users', 't_users.tu_id = t_barang_keluar.tbk_useride')
-        ->join('t_users as t_users2', 't_users2.tu_id = t_barang_keluar.tbk_userupde', 'left')
-        ->select('tbk_id, t_barang.tb_id as tb_masuk, tb_name, tbk_date, tb_category, tbk_jumlahkeluar, tbk_keperluan, tbk_merek, tbk_progress, tbk_status, tbk_created_at, tbk_updated_at, t_users.tu_nama AS tbk_user, t_users2.tu_nama AS td_user_update');              
-
-        if (!empty($startDate)) {
-            $query->where('tbk_date >=', $startDate);
-        }
-
-        if (!empty($endDate)) {
-            $query->where('tbk_date <=', $endDate);
-        }
-
-        if (!empty($status)) {
-            if ($status === 'Semua') {
-                $query = $query->whereIn('tbk_status', ['Disetujui', 'Reject']);
-            } else {
-                $query->where('tbk_status', $status);
-            }
-        }
-
-        if (!empty($category) && $category != '0') {
-            $query->where('t_barang.tb_category', $category);
-        }
-
-        if (!empty($barang) && $barang != '0') {
-            $query->where('t_barang.tb_name', $barang);
-        }
-
-        $query->orderBy('t_barang_keluar.tbk_updated_at', 'DESC');
-        return $query->get()->getResultArray();
-    }
 }

@@ -100,4 +100,16 @@ class TBarang extends Model
         $query->orderBy('t_barang.tb_created_at', 'DESC');
         return $query->get()->getResultArray();
     }
+
+    public function listBarangInventaris()
+    {
+        return $this->db->table('t_barang')
+            ->join('t_users', 't_users.tu_id = t_barang.tb_useride')    
+            ->join('t_users as t_users2', 't_users2.tu_id = t_barang.tb_userupde', 'left')            
+            ->where('tb_deleted_at', null)
+            ->where('tb_jenis', 'NON - ATK')
+            ->select('tb_id, tb_name, tb_desc, tb_category, tb_jenis, tb_minstok, tb_stok, tb_created_at, tb_updated_at, t_users.tu_nama AS tb_user, t_users2.tu_nama AS td_user_update, tb_deleted_at')
+            ->orderBy('tb_id', 'DESC')
+            ->get()->getResultArray();
+    }
 }

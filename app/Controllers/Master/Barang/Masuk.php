@@ -523,4 +523,13 @@ class Masuk extends BaseController
         return $this->response->setJSON($documents);
     }
 
+    public function listPengembalian()
+    {
+        $data = [
+            'title' => $this->title,
+            'barang' => $this->tBarangMasuk->list_process(),
+        ];
+        return view('pages/master/barang/masuk/pengembalian', $data);
+    }
+
 }

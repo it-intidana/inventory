@@ -45,11 +45,22 @@
                     <option selected disabled>-PILIH-</option>
                     <?php foreach ($merek as $item) { ?>
                       <option value="<?= $item['tbm_merek'] ?>" data-tb_id="<?= $item['tb_masuk'] ?>"
-                        <?= set_select('merek', $item['tbm_merek']) ?>><?= $item['tbm_merek'] ?></option>
+                        data-tbm_id="<?= $item['tbm_id'] ?>" <?= set_select('merek', $item['tbm_merek']) ?>>
+                        <?= $item['tbm_merek'] ?>
+                      </option>
                     <?php } ?>
                   </select>
                 </div>
               </div>
+              <div class="mb-3 row">
+                <label class="col-sm-3 col-form-label text-end">Jumlah Keluar Barang</label>
+                <div class="col-sm-9">
+                  <input class="form-control" type="number" value="<?= set_value('jumlah') ?>" id="jumlahBarangMasuk"
+                    name="jumlah" required>
+                </div>
+              </div>
+            </div>
+            <div class="col-lg-6 mt-4">                         
               <div class="mb-3 row">
                 <label class="col-sm-3 col-form-label text-end">Tanggal Keluar Barang</label>
                 <div class="col-sm-9">
@@ -57,13 +68,11 @@
                     min="<?= date('Y-m-d') ?>" required>
                 </div>
               </div>
-            </div>
-            <div class="col-lg-6 mt-4">
               <div class="mb-3 row">
-                <label class="col-sm-3 col-form-label text-end">Jumlah Keluar Barang</label>
+                <label class="col-sm-3 col-form-label text-end">Sampai Tanggal</label>
                 <div class="col-sm-9">
-                  <input class="form-control" type="number" value="<?= set_value('jumlah') ?>" id="jumlahBarangMasuk"
-                    name="jumlah" required>
+                  <input class="form-control" name="dateselesai" type="date" id="dateselesai" value="<?= date('Y-m-d') ?>"
+                    min="<?= date('Y-m-d') ?>" required>
                 </div>
               </div>
               <div class="mb-3 row">
@@ -75,7 +84,6 @@
               </div>
             </div>
           </div>
-
         </div>
       </div>
     </div>
@@ -85,7 +93,7 @@
     </div>
     <div class="col-sm-12 text-end">
       <button type="submit" class="btn btn-primary px-4 me-2">Simpan</button>
-      <a href="<?= base_url('barang/masuk') ?>" class="btn btn-secondary px-4">Kembali</a>
+      <a href="<?= base_url('barang/keluar') ?>" class="btn btn-secondary px-4">Kembali</a>
     </div>
   </form>
 </div>
@@ -138,62 +146,77 @@
   document.addEventListener("DOMContentLoaded", function () {
     let formContainer = document.getElementById("formContainer");
     let jumlahBarangMasuk = document.getElementById("jumlahBarangMasuk");
-    let pilihBarang = document.getElementById("pilih-barang");
-    pilihBarang.addEventListener("change", function () {
-      let selectedOption = this.options[this.selectedIndex];
-      let jenisBarang = selectedOption.getAttribute('data-jenis');
-      if (jenisBarang === "NON - ATK") {
-        formContainer.innerHTML = '';
-        let jumlah = parseInt(jumlahBarangMasuk.value) || 0;
-        for (let i = 1; i <= jumlah; i++) {
-          formContainer.insertAdjacentHTML('beforeend', createInventarisForm(i));
-        }
-      } else {
-        formContainer.innerHTML = '';
-      }
+    let namaMerek = document.getElementById("nama-merek");
+    
+    namaMerek.addEventListener("change", function () {
+      updateForms();
     });
 
     jumlahBarangMasuk.addEventListener("input", function () {
-      let jumlah = parseInt(this.value) || 0;
-      formContainer.innerHTML = '';
-      let selectedOption = pilihBarang.options[pilihBarang.selectedIndex];
-      let jenisBarang = selectedOption.getAttribute('data-jenis');
-      if (jenisBarang === "NON - ATK") {
-        for (let i = 1; i <= jumlah; i++) {
-          formContainer.insertAdjacentHTML('beforeend', createInventarisForm(i));
-        }
-      }
+      updateForms();
     });
+
+    function updateForms() {
+      formContainer.innerHTML = '';
+      let selectedOption = namaMerek.options[namaMerek.selectedIndex];
+      let tb_id = selectedOption.getAttribute('data-tb_id');
+      let jumlah = parseInt(jumlahBarangMasuk.value) || 0;
+      
+      for (let i = 1; i <= jumlah; i++) {
+        formContainer.insertAdjacentHTML('beforeend', createInventarisForm(i));
+        fetchInventarisOptions(tb_id, i);
+      }
+    }
 
     function createInventarisForm(number) {
       return `
-            <div class="card mb-3" id="form-${number}">
-                <div class="card-header">
-                    <div class="row align-items-center">
-                        <div class="col">
-                            <h4 class="card-title">Input Data Inventaris ${number}</h4>
-                        </div>                        
-                    </div>
-                </div>
-                <div class="card-body">
-                    <div class="row">
-                        <div class="col-md-6 mb-3">
-                            <label class="form-label">No Inventaris</label>
-                            <input class="form-control" type="text" name="noinv-${number}">
-                        </div>                        
-                        <div class="col-md-6 mb-3">
-                <label class="form-label">User Penerima Barang</label>                
-                  <select class="form-select select2" name="user" id="user">
-                    <option selected disabled>-PILIH-</option>
-                    <?php foreach ($user as $item) { ?>
-                          <option value="<?= $item['tu_id'] ?>" <?= set_select('user', $item['tu_id']) ?>><?= $item['tu_nama'] ?></option>
-                    <?php } ?>
-                  </select>                
-              </div>
-                    </div>
-                </div>
+        <div class="card mb-3" id="form-${number}">
+          <div class="card-header">
+            <div class="row align-items-center">
+              <div class="col">
+                <h4 class="card-title">Input Data Inventaris ${number}</h4>
+              </div>                        
             </div>
-        `;
+          </div>
+          <div class="card-body">
+            <div class="row">                          
+              <div class="col-md-6 mb-3">
+                <label class="form-label">No Inventaris</label>
+                <select class="form-select no-inventaris" name="noinv[]" id="no-inventaris-${number}">
+                  <option selected disabled>-PILIH-</option>
+                </select>
+              </div>                    
+              <div class="col-md-6 mb-3">
+                <label class="form-label">User Penerima Barang</label>                
+                <select class="form-select select2" name="user[]" id="user-${number}">
+                  <option selected disabled>-PILIH-</option>
+                  <?php foreach ($user as $item) { ?>
+                    <option value="<?= $item['tu_id'] ?>" <?= set_select('user', $item['tu_id']) ?>><?= $item['tu_nama'] ?></option>
+                  <?php } ?>
+                </select>                
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function fetchInventarisOptions(tb_id, formNumber) {
+      $.ajax({
+        url: '<?= base_url('getNoInventarisOptions') ?>',
+        type: 'POST',
+        data: { tb_id: tb_id },
+        success: function (response) {
+          let options = '<option selected disabled>-PILIH-</option>';
+          response.forEach(function (item) {
+            options += `<option value="${item.tbi_id}">${item.tbi_noinv}</option>`;
+          });
+          document.getElementById(`no-inventaris-${formNumber}`).innerHTML = options;
+        },
+        error: function () {
+          document.getElementById(`no-inventaris-${formNumber}`).innerHTML = '<option selected disabled>Error loading options</option>';
+        }
+      });
     }
   });
 </script>

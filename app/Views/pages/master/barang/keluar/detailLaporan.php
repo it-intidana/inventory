@@ -26,8 +26,9 @@
                             </div>
                             <div class="col-md-6">
                                 <h6><b>Tanggal Keluar Barang :</b><?= $room['tbk_date'] ?></h6>
+                                <h6><b>Tanggal Kembali Barang :</b><?= $room['tbk_selesai'] ?></h6>
                                 <h6><b>Keperluan Keluar :</b> <?= $room['tbk_keperluan'] ?></h6>
-                                <h6><b>Input Data Oleh :</b> <?= $room['tbk_user'] ?></h6>
+                                <h6><b>Input Data Oleh :</b> <?= $room['tbk_userentry'] ?></h6>
                                 <h6><b>Detail Inventaris : </b><a class="text-warning" href="#">Lihat</a></h6>
                                 <!-- Modal -->
                                 <div class="modal fade" id="documentModal" tabindex="-1"
@@ -101,36 +102,6 @@
 <?= $this->endSection() ?>
 <?= $this->section('script') ?>
 <script src="<?= base_url(''); ?>/assets/plugins/datatables/simple-datatables.js"></script>
-<!-- <script>
-  document.getElementById('konfirmasiHapus').addEventListener('click', function(event) {
-    event.preventDefault();
-
-    Swal.fire({
-      title: 'Apakah anda yakin?',
-      text: "Data ini akan dihapus",
-      icon: 'warning',
-      showCancelButton: true,
-      confirmButtonColor: '#3085d6',
-      cancelButtonColor: '#d33',
-      confirmButtonText: 'Ya'
-    }).then((result) => {
-      if (result.isConfirmed) {        
-        const form = document.createElement('form');
-        form.method = 'post';
-        form.action = ''; 
-
-        const input = document.createElement('input');
-        input.type = 'hidden';
-        input.name = 'action';
-        input.value = 'B';
-
-        form.appendChild(input);
-        document.body.appendChild(form);
-        form.submit();
-      }
-    });
-  });
-</script> -->
 <script>
     function validateNumericInput(input) {
         input.value = input.value.replace(/[^0-9]/g, '');
@@ -148,7 +119,7 @@
         const linkDetail = document.querySelector('.text-warning');
         linkDetail.addEventListener('click', function (e) {
             e.preventDefault();
-            fetch(`/getBarangInv/${<?= $room['tbk_id'] ?>}`)
+            fetch(`/getbarangInvKeluar/${<?= $room['tbk_id'] ?>}`)
                 .then(response => response.json())
                 .then(data => {
                     const documentList = document.getElementById('documentList');
@@ -163,6 +134,7 @@
                             <th>Nama Inventaris</th>
                             <th>Kondisi</th>
                             <th>No Seri</th>
+                            <th>User Peminjam</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -177,6 +149,7 @@
                         <td>${doc.tbi_namainv}</td>
                         <td>${doc.tbi_kondisi}</td>
                         <td>${doc.tbi_noseri}</td>
+                        <td>${doc.tu_nama}</td>
                     `;
                         tbodyElement.appendChild(rowElement);
                     });

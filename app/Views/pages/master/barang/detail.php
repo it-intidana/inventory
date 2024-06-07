@@ -129,6 +129,7 @@
                             <th>Kondisi</th>
                             <th>No Seri</th>
                             <th>Status Barang</th>
+                            <th>User Peminjam</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -144,6 +145,7 @@
                         <td>${doc.tbi_kondisi}</td>
                         <td>${doc.tbi_noseri}</td>
                         <td>${doc.tbi_status}</td>
+                        <td>${doc.tu_nama ?? "-"}</td>
                     `;
                     tbodyElement.appendChild(rowElement);
                 });

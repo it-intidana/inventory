@@ -25,9 +25,10 @@
                                 <h6><b>Jumlah Keluar Barang :</b> <?= $room['tbk_jumlahkeluar'] ?> </h6>                                
                             </div>
                             <div class="col-md-6">
-                                <h6><b>Tanggal Keluar Barang :</b><?= $room['tbk_date'] ?></h6>
-                                <h6><b>Keperluan Keluar :</b> <?= $room['tbk_keperluan'] ?></h6>
-                                <h6><b>Input Data Oleh :</b> <?= $room['tbk_user'] ?></h6>
+                                <h6><b>Tanggal Keluar Barang : </b> <?= $room['tbk_date'] ?></h6>
+                                <h6><b>Tanggal Kembali Barang : </b> <?= $room['tbk_selesai'] ?></h6>
+                                <h6><b>Keperluan Keluar : </b> <?= $room['tbk_keperluan'] ?></h6>
+                                <h6><b>Input Data Oleh : </b> <?= $room['tbk_userentry'] ?></h6>
                                 <h6><b>Detail Inventaris : </b><a class="text-warning" href="#">Lihat</a></h6>
                                 <!-- Modal -->
                                 <div class="modal fade" id="documentModal" tabindex="-1"
@@ -145,7 +146,7 @@
     const linkDetail = document.querySelector('.text-warning');
     linkDetail.addEventListener('click', function (e) {
         e.preventDefault();
-        fetch(`/getBarangInv/${<?= $room['tbk_id'] ?>}`)
+        fetch(`/getbarangInvKeluar/${<?= $room['tbk_id'] ?>}`)
             .then(response => response.json())
             .then(data => {
                 const documentList = document.getElementById('documentList');
@@ -160,6 +161,7 @@
                             <th>Nama Inventaris</th>
                             <th>Kondisi</th>
                             <th>No Seri</th>
+                            <th>User Peminjam</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -174,6 +176,7 @@
                         <td>${doc.tbi_namainv}</td>
                         <td>${doc.tbi_kondisi}</td>
                         <td>${doc.tbi_noseri}</td>
+                        <td>${doc.tu_nama}</td>
                     `;
                     tbodyElement.appendChild(rowElement);
                 });
