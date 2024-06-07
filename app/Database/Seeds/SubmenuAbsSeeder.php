@@ -155,10 +155,16 @@ class SubmenuAbsSeeder extends Seeder
                 'ms_order' => 1,
             ],
             [
+                'ms_name' => 'Inventaris Barang',
+                'ms_url' => 'barang/inventaris',
+                'ms_menu_id' => 7,                       
+                'ms_order' => 2,
+            ],
+            [
                 'ms_name' => 'Laporan Barang',
                 'ms_url' => 'barang/laporan',
                 'ms_menu_id' => 7,                       
-                'ms_order' => 2,
+                'ms_order' => 3,
             ],            
             [
                 'ms_name' => 'List Barang Masuk',
@@ -173,10 +179,16 @@ class SubmenuAbsSeeder extends Seeder
                 'ms_order' => 2,
             ],
             [
+                'ms_name' => 'Pengembalian Barang',
+                'ms_url' => 'barang/masuk/pengembalian',
+                'ms_menu_id' => 8,                       
+                'ms_order' => 3,
+            ],
+            [
                 'ms_name' => 'Laporan Barang Masuk',
                 'ms_url' => 'barang/masuk/laporan',
                 'ms_menu_id' => 8,
-                'ms_order' => 3,           
+                'ms_order' => 4,           
             ],
             [
                 'ms_name' => 'List Barang Keluar',
