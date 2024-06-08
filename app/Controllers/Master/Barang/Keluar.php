@@ -131,8 +131,7 @@ class Keluar extends BaseController
             if (!$document) {
                 throw new \Exception('Gagal menambahkan request barang keluar.');
             }
-
-            $selectedNoInv = $this->request->getVar('noinv');            
+            
             $selectedNoInv = $this->request->getVar('noinv');
             $selectedUsers = $this->request->getVar('user');
     
