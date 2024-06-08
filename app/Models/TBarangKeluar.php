@@ -53,7 +53,7 @@ class TBarangKeluar extends Model
             ->join('t_barang_inventaris', 't_barang_inventaris.tbi_id = t_barang_keluar.tbi_id')
             ->join('t_barang', 't_barang.tb_id = t_barang_keluar.tb_id')
             ->where('tbk_id', $id)                        
-            ->select('tbk_id, t_barang.tb_id, t_barang.tb_name, tbk_date, tbk_jumlahkeluar, tbk_merek, tbk_keperluan, tbk_progress, tbk_status, tbk_created_at, tbk_updated_at, t_users.tu_nama, t_users2.tu_nama AS tbk_userentry, tbk_selesai')
+            ->select('tbk_id, t_barang.tb_id, t_barang.tb_name, tbk_date, tbk_jumlahkeluar, tbk_merek, tbk_keperluan, tbk_progress, tbk_status, tbk_created_at, tbk_updated_at, t_users.tu_nama, t_users2.tu_nama AS tbk_userentry, tbk_selesai, tb_jenis')
             ->get()
             ->getRowArray();
     }
