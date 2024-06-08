@@ -22,7 +22,7 @@ class Barang extends BaseController
     protected $pCommon;
     protected $tBarang;
     protected $tBarangMasuk;
-    protected $tBarangKeluar;    
+    protected $tBarangKeluar;
     protected $tLogBarang;
     protected $tPeminjamBarang;
     protected $tBarangInv;
@@ -32,7 +32,7 @@ class Barang extends BaseController
         $this->pCommon = new PCommonModel();
         $this->tBarang = new TBarang();
         $this->tBarangMasuk = new TBarangMasuk();
-        $this->tBarangKeluar = new TBarangKeluar();        
+        $this->tBarangKeluar = new TBarangKeluar();
         $this->tLogBarang = new TLogBarang();
         $this->tPeminjamBarang = new TPeminjamBarang();
         $this->tBarangInv = new TBarangInventaris();
@@ -43,7 +43,7 @@ class Barang extends BaseController
         $this->tUser = new TUserModel();
         $this->userID = session('user_id');
 
-        $user = $this->tUser->find($this->userID);        
+        $user = $this->tUser->find($this->userID);
     }
 
     public function index()
@@ -196,7 +196,7 @@ class Barang extends BaseController
                 'errors' => [
                     'required' => 'Deskripsi barang harus diisi.'
                 ]
-            ],            
+            ],
             'minstok' => [
                 'rules' => 'required',
                 'errors' => [
@@ -253,6 +253,7 @@ class Barang extends BaseController
             session()->setFlashdata('error', 'Data tidak ditemukan');
             return redirect()->to(base_url('barang'));
         }
+        $this->tBarangInv->where('tbi_tb_id', $id)->delete();
         $deletedDate = date('Y-m-d H:i:s');
         $this->tBarang->update($id, ['tb_deleted_at' => $deletedDate]);
 
@@ -363,8 +364,8 @@ class Barang extends BaseController
     }
 
     public function getInvetarisBarang($id)
-    {        
-        $documents = $this->tBarangInv->getInventarisBarang($id);
+    {
+        $documents = $this->tBarangInv->where('tbi_tb_id', $id)->findAll();
         return $this->response->setJSON($documents);
     }
 
@@ -376,5 +377,97 @@ class Barang extends BaseController
         ];
         return view('pages/master/barang/listInventaris', $data);
     }
-    
+
+    public function listInventaris($id)
+    {
+        $inventaris = $this->tBarangInv->where('tbi_tb_id', $id)->findAll();
+        $data = [
+            'title' => $this->title,
+            'room' => $this->tBarang->getBarangInfoById($id),
+            'histories' => $this->tLogBarang->getAllLog($id),
+            'inventaris' => $inventaris,
+        ];
+        return view('pages/master/barang/inventaris', $data);
+    }
+
+    public function editInventaris($id)
+    {
+        $barang = $this->tBarangInv->find($id);
+        $data = [
+            'title' => $this->title,
+            'room' => $barang,
+            'barang' => $this->tBarang->getBarangInfoById($barang['tbi_tb_id']),
+            'category' => $this->pCommon->getAllCategoryBarang()
+        ];
+        return view('pages/master/barang/editInventaris', $data);
+    }
+
+    public function updateInventaris($id)
+    {
+        helper(['form', 'url']);
+        $validation = $this->validate([
+            'name' => [
+                'rules' => 'required',
+                'errors' => [
+                    'required' => 'Nama inventaris harus diisi.'
+                ]
+            ],
+            'nomor' => [
+                'rules' => 'required',
+                'errors' => [
+                    'required' => 'Nomor inventaris harus diisi.'
+                ]
+            ],
+            'kondisi' => [
+                'rules' => 'required',
+                'errors' => [
+                    'required' => 'Kondisi barang harus diisi.'
+                ]
+            ],
+            'seri' => [
+                'rules' => 'required',
+                'errors' => [
+                    'required' => 'No Seri barang harus diisi.'
+                ]
+            ],
+        ]);
+        if (!$validation) {
+            $barang = $this->tBarangInv->find($id);
+            $data = [
+                'title' => $this->title,
+                'room' => $barang,
+                'barang' => $this->tBarang->getBarangInfoById($barang['tbi_tb_id']),
+                'category' => $this->pCommon->getAllCategoryBarang()
+            ];
+            session()->setFlashdata('error', 'Gagal melakukan pembaruan data inventaris barang.');
+            return view('pages/master/barang/editInventaris', $data);            
+        }
+        try {
+            $dataDocument = [
+                "tbi_namainv" => $this->request->getVar('name'),
+                "tbi_noinv" => $this->request->getVar('nomor'),
+                "tbi_kondisi" => $this->request->getVar('kondisi'),
+                "tbi_noseri" => $this->request->getVar('seri'),                
+                "tb_userupde" => $this->userID,
+                "tb_updated_at" => date('Y-m-d H:i:s'),
+            ];
+            $document = $this->tBarangInv->update($id, $dataDocument);            
+            $data = [
+                'tb_id' => $id,
+                'tlb_username' => $this->userName,
+                'tlb_keterangan' => 'Berhasil mengubah data inventaris barang ' . $this->request->getVar('name'),
+            ];
+            $log = $this->tLogBarang->insert($data);
+            if (!$log) {
+                throw new \Exception('Gagal mengubah log barang baru.');
+            }
+            session()->setFlashdata('message', 'Berhasil memperbarui barang.');
+            return redirect()->to(base_url('barang/inventaris/edit/' . $id));
+        } catch (\Exception $e) {
+            log_message('error', $e->getMessage());
+            session()->setFlashdata('error', 'Gagal memperbarui barang.');
+            return redirect()->back();
+        }
+    }
+
 }
