@@ -19,7 +19,7 @@
               <div class="mb-3 row">
                 <label class="col-sm-3 col-form-label text-end">Pilih Barang</label>
                 <div class="col-sm-9">
-                  <select class="form-select select2" name="nama" disabled>
+                  <select class="form-select select2" name="nama">
                     <option selected disabled>-PILIH-</option>
                     <?php
                     $jenisBarang = [];
@@ -41,7 +41,7 @@
               <div class="mb-3 row">
                 <label class="col-sm-3 col-form-label text-end">Nama Merek Barang</label>
                 <div class="col-sm-9">
-                  <input class="form-control" type="text" value="<?= $room['tbm_merek'] ?>" name="merek" disabled>
+                  <input class="form-control" type="text" value="<?= $room['tbm_merek'] ?>" name="merek" >
                 </div>
               </div>
               <div class="mb-3 row">
@@ -174,6 +174,7 @@ function formatNumber(num) {
   document.addEventListener("DOMContentLoaded", function () {
     let formCount = <?= count($inventaris) ?>;
     let usedNumbers = Array.from({ length: formCount }, (_, i) => i + 1);
+    let jumlahMasuk = <?= $room['tbm_jumlahmasuk'] ?>;
 
     document.getElementById("addFormButton").addEventListener("click", function () {
       let newFormNumber = 1;
@@ -225,6 +226,8 @@ function formatNumber(num) {
         `;
 
       formContainer.insertAdjacentHTML('beforeend', formHtml);
+      jumlahMasuk++;
+    document.querySelector('input[name="jumlah"]').value = jumlahMasuk;
     });
 
     document.getElementById("formContainer").addEventListener("click", function (event) {
@@ -238,6 +241,8 @@ function formatNumber(num) {
         if (formCount === 0) {
           usedNumbers = [];
         }
+        jumlahMasuk--;
+        document.querySelector('input[name="jumlah"]').value = jumlahMasuk;
       }
     });
   });
