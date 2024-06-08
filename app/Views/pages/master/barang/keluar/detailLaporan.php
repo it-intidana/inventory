@@ -23,13 +23,15 @@
                                 <h6><b>Jenis Barang :</b> <?= $barang['tb_jenis'] ?></h6>
                                 <h6><b>Merek Barang :</b> <?= $room['tbk_merek'] ?></h6>
                                 <h6><b>Jumlah Keluar Barang :</b> <?= $room['tbk_jumlahkeluar'] ?> </h6>
-                            </div>
-                            <div class="col-md-6">
                                 <h6><b>Tanggal Keluar Barang :</b><?= $room['tbk_date'] ?></h6>
-                                <h6><b>Tanggal Kembali Barang :</b><?= $room['tbk_selesai'] ?></h6>
+                            </div>
+                            <div class="col-md-6">                                
+                                <h6><b>Tanggal Janji Pengembalian Barang :</b><?= $room['tbk_selesai'] ?></h6>
                                 <h6><b>Keperluan Keluar :</b> <?= $room['tbk_keperluan'] ?></h6>
                                 <h6><b>Input Data Oleh :</b> <?= $room['tbk_userentry'] ?></h6>
-                                <h6><b>Detail Inventaris : </b><a class="text-warning" href="#">Lihat</a></h6>
+                                <?php if ($room['tb_jenis'] !== 'ATK'): ?>
+                                    <h6><b>Detail Inventaris : </b><a class="text-warning" href="#">Lihat</a></h6>
+                                <?php endif; ?>
                                 <!-- Modal -->
                                 <div class="modal fade" id="documentModal" tabindex="-1"
                                     aria-labelledby="documentModalLabel" aria-hidden="true">

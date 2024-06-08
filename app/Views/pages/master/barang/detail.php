@@ -20,7 +20,9 @@
               <div class="col-md-6">
                 <h6><b>Stok Barang Yang Tersisa :</b> <?= $room['tb_stok'] ?></h6>
                 <h6><b>Minimum Stok :</b> <?= $room['tb_minstok'] ?></h6>
-                <h6><b>Detail Inventaris : </b><a class="text-warning" href="#">Lihat</a></h6>
+                <?php if ($room['tb_jenis'] !== 'ATK'): ?>
+                  <h6><b>Detail Inventaris : </b><a class="text-warning" href="#">Lihat</a></h6>
+                <?php endif; ?>
                 <h6><b>Data Di input Oleh :</b> <?= $room['tb_user'] ?></h6>
                 <!-- Modal -->
                 <div class="modal fade" id="documentModal" tabindex="-1" aria-labelledby="documentModalLabel"
@@ -109,18 +111,18 @@
   })
 </script>
 <script>
-    document.addEventListener("DOMContentLoaded", function () {
+  document.addEventListener("DOMContentLoaded", function () {
     const linkDetail = document.querySelector('.text-warning');
     linkDetail.addEventListener('click', function (e) {
-        e.preventDefault();
-        fetch(`/getBarang/${<?= $room['tb_id'] ?>}`)
-            .then(response => response.json())
-            .then(data => {
-                const documentList = document.getElementById('documentList');
-                documentList.innerHTML = '';
-                const tableElement = document.createElement('table');
-                tableElement.classList.add('table', 'table-striped', 'table-bordered');
-                tableElement.innerHTML = `
+      e.preventDefault();
+      fetch(`/getBarang/${<?= $room['tb_id'] ?>}`)
+        .then(response => response.json())
+        .then(data => {
+          const documentList = document.getElementById('documentList');
+          documentList.innerHTML = '';
+          const tableElement = document.createElement('table');
+          tableElement.classList.add('table', 'table-striped', 'table-bordered');
+          tableElement.innerHTML = `
                     <thead>
                         <tr>
                             <th>No</th>
@@ -135,10 +137,10 @@
                     <tbody>
                     </tbody>
                 `;
-                const tbodyElement = tableElement.querySelector('tbody');
-                data.forEach((doc, index) => {
-                    const rowElement = document.createElement('tr');
-                    rowElement.innerHTML = `
+          const tbodyElement = tableElement.querySelector('tbody');
+          data.forEach((doc, index) => {
+            const rowElement = document.createElement('tr');
+            rowElement.innerHTML = `
                         <td>${index + 1}</td>
                         <td>${doc.tbi_noinv}</td>
                         <td>${doc.tbi_namainv}</td>
@@ -147,13 +149,13 @@
                         <td>${doc.tbi_status}</td>
                         <td>${doc.tu_nama ?? "-"}</td>
                     `;
-                    tbodyElement.appendChild(rowElement);
-                });
-                documentList.appendChild(tableElement);
-            });
-        var documentModal = new bootstrap.Modal(document.getElementById('documentModal'));
-        documentModal.show();
+            tbodyElement.appendChild(rowElement);
+          });
+          documentList.appendChild(tableElement);
+        });
+      var documentModal = new bootstrap.Modal(document.getElementById('documentModal'));
+      documentModal.show();
     });
-});
+  });
 </script>
 <?= $this->endSection() ?>

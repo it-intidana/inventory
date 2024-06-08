@@ -22,14 +22,16 @@
                                 <h6><b>Nama Barang :</b> <?= $barang['tb_name'] ?></h6>
                                 <h6><b>Jenis Barang :</b> <?= $barang['tb_jenis'] ?></h6>
                                 <h6><b>Merek Barang :</b> <?= $room['tbk_merek'] ?></h6>
-                                <h6><b>Jumlah Keluar Barang :</b> <?= $room['tbk_jumlahkeluar'] ?> </h6>                                
+                                <h6><b>Jumlah Keluar Barang :</b> <?= $room['tbk_jumlahkeluar'] ?> </h6>
+                                <h6><b>Tanggal Keluar Barang :</b><?= $room['tbk_date'] ?></h6>
                             </div>
-                            <div class="col-md-6">
-                                <h6><b>Tanggal Keluar Barang : </b> <?= $room['tbk_date'] ?></h6>
-                                <h6><b>Tanggal Kembali Barang : </b> <?= $room['tbk_selesai'] ?></h6>
+                            <div class="col-md-6">                                
+                                <h6><b>Tanggal Janji Pengembalian Barang :</b><?= $room['tbk_selesai'] ?></h6>
                                 <h6><b>Keperluan Keluar : </b> <?= $room['tbk_keperluan'] ?></h6>
                                 <h6><b>Input Data Oleh : </b> <?= $room['tbk_userentry'] ?></h6>
-                                <h6><b>Detail Inventaris : </b><a class="text-warning" href="#">Lihat</a></h6>
+                                <?php if ($room['tb_jenis'] !== 'ATK'): ?>
+                                    <h6><b>Detail Inventaris : </b><a class="text-warning" href="#">Lihat</a></h6>
+                                <?php endif; ?>
                                 <!-- Modal -->
                                 <div class="modal fade" id="documentModal" tabindex="-1"
                                     aria-labelledby="documentModalLabel" aria-hidden="true">
@@ -83,7 +85,7 @@
                             <button type="submit" name="action" value="A"
                                 class="btn btn-success px-4 me-2">Setujui</button>
                             <button type="submit" name="action" value="B" class="btn btn-danger px-4 me-2"
-                           id="konfirmasiHapus">Reject</button>
+                                id="konfirmasiHapus">Reject</button>
                             <a href="<?= base_url('barang/keluar/setuju') ?>" class="btn btn-secondary px-4">Kembali</a>
                         </div>
                     </div>
@@ -130,7 +132,7 @@
 <?= $this->section('script') ?>
 <script src="<?= base_url(''); ?>/assets/plugins/datatables/simple-datatables.js"></script>
 <script>
-    function validateNumericInput(input) {        
+    function validateNumericInput(input) {
         input.value = input.value.replace(/[^0-9]/g, '');
     }
 </script>
@@ -143,17 +145,17 @@
 </script>
 <script>
     document.addEventListener("DOMContentLoaded", function () {
-    const linkDetail = document.querySelector('.text-warning');
-    linkDetail.addEventListener('click', function (e) {
-        e.preventDefault();
-        fetch(`/getbarangInvKeluar/${<?= $room['tbk_id'] ?>}`)
-            .then(response => response.json())
-            .then(data => {
-                const documentList = document.getElementById('documentList');
-                documentList.innerHTML = '';
-                const tableElement = document.createElement('table');
-                tableElement.classList.add('table', 'table-striped', 'table-bordered');
-                tableElement.innerHTML = `
+        const linkDetail = document.querySelector('.text-warning');
+        linkDetail.addEventListener('click', function (e) {
+            e.preventDefault();
+            fetch(`/getbarangInvKeluar/${<?= $room['tbk_id'] ?>}`)
+                .then(response => response.json())
+                .then(data => {
+                    const documentList = document.getElementById('documentList');
+                    documentList.innerHTML = '';
+                    const tableElement = document.createElement('table');
+                    tableElement.classList.add('table', 'table-striped', 'table-bordered');
+                    tableElement.innerHTML = `
                     <thead>
                         <tr>
                             <th>No</th>
@@ -167,10 +169,10 @@
                     <tbody>
                     </tbody>
                 `;
-                const tbodyElement = tableElement.querySelector('tbody');
-                data.forEach((doc, index) => {
-                    const rowElement = document.createElement('tr');
-                    rowElement.innerHTML = `
+                    const tbodyElement = tableElement.querySelector('tbody');
+                    data.forEach((doc, index) => {
+                        const rowElement = document.createElement('tr');
+                        rowElement.innerHTML = `
                         <td>${index + 1}</td>
                         <td>${doc.tbi_noinv}</td>
                         <td>${doc.tbi_namainv}</td>
@@ -178,13 +180,13 @@
                         <td>${doc.tbi_noseri}</td>
                         <td>${doc.tu_nama}</td>
                     `;
-                    tbodyElement.appendChild(rowElement);
+                        tbodyElement.appendChild(rowElement);
+                    });
+                    documentList.appendChild(tableElement);
                 });
-                documentList.appendChild(tableElement);
-            });
-        var documentModal = new bootstrap.Modal(document.getElementById('documentModal'));
-        documentModal.show();
+            var documentModal = new bootstrap.Modal(document.getElementById('documentModal'));
+            documentModal.show();
+        });
     });
-});
 </script>
 <?= $this->endSection() ?>
