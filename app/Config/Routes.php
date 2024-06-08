@@ -195,9 +195,9 @@ $routes->group('barang', ['filter' => 'auth'], function ($routes) {
 
 $routes->group('barang/inventaris', ['filter' => 'auth'], function ($routes) {
 	$routes->get('', 'Master\Barang::listBarang');
-	$routes->get('list/(:segment)', 'Master\Barang::listInventaris/$1');
-	$routes->get('editInventaris/(:segment)', 'Master\Barang::editInventaris/$1');
-	$routes->post('updateInventaris/(:segment)', 'Master\Barang::updateInventaris/$1');				
+	$routes->get('list/(:segment)', 'Master\Barang::listInventaris/$1');	
+	$routes->get('edit/(:segment)', 'Master\Barang::editInventaris/$1');
+	$routes->post('update/(:segment)', 'Master\Barang::updateInventaris/$1');				
 });
 
 // Master Barang Masuk
