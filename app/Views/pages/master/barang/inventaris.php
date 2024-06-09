@@ -63,7 +63,7 @@
                   <td><?= $item['tbi_namainv'] ?></td>
                   <td><?= $item['tbi_kondisi'] ?></td>
                   <td><?= $item['tbi_noseri'] ?></td>
-                  <td><?= $item['tbi_user_at'] ?? '-' ?></td>
+                  <td><?= $item['tu_name'] ?? '-' ?></td>
                   <td>
                     <a href="<?= base_url('barang/inventaris/edit/' . $item['tbi_id']) ?>" class="btn btn-sm btn-primary">Edit</a>
                   </td>

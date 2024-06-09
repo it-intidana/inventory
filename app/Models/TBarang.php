@@ -75,31 +75,7 @@ class TBarang extends Model
             ->where('tb_id', $id)
             ->get()
             ->getRowArray();
-    }
-
-    public function riwayatRuangan($barang, $category)
-    {
-        $query = $this->db->table('t_barang');                
-
-        if (!empty($startDate)) {
-            $query->where('tb_created_at >=', $startDate);
-        }
-
-        if (!empty($endDate)) {
-            $query->where('tb_created_at <=', $endDate);
-        }
-
-        if (!empty($category) && $category != '0') {
-            $query->where('tb_category', $category);
-        }
-
-        if (!empty($barang) && $barang != '0') {
-            $query->where('tb_name', $barang);
-        }
-
-        $query->orderBy('t_barang.tb_created_at', 'DESC');
-        return $query->get()->getResultArray();
-    }
+    }    
 
     public function listBarangInventaris()
     {

@@ -383,8 +383,7 @@ class Barang extends BaseController
         $inventaris = $this->tBarangInv->where('tbi_tb_id', $id)->findAll();
         $data = [
             'title' => $this->title,
-            'room' => $this->tBarang->getBarangInfoById($id),
-            'histories' => $this->tLogBarang->getAllLog($id),
+            'room' => $this->tBarang->getBarangInfoById($id),            
             'inventaris' => $inventaris,
         ];
         return view('pages/master/barang/inventaris', $data);
