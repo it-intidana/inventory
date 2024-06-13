@@ -114,15 +114,15 @@
   document.addEventListener("DOMContentLoaded", function () {
     const linkDetail = document.querySelector('.text-warning');
     linkDetail.addEventListener('click', function (e) {
-      e.preventDefault();
-      fetch(`/getBarang/${<?= $room['tb_id'] ?>}`)
-        .then(response => response.json())
-        .then(data => {
-          const documentList = document.getElementById('documentList');
-          documentList.innerHTML = '';
-          const tableElement = document.createElement('table');
-          tableElement.classList.add('table', 'table-striped', 'table-bordered');
-          tableElement.innerHTML = `
+        e.preventDefault();
+        fetch(`/getBarang/${<?= $room['tb_id'] ?>}`)
+            .then(response => response.json())
+            .then(data => {
+                const documentList = document.getElementById('documentList');
+                documentList.innerHTML = '';
+                const tableElement = document.createElement('table');
+                tableElement.classList.add('table', 'table-striped', 'table-bordered');
+                tableElement.innerHTML = `
                     <thead>
                         <tr>
                             <th>No</th>
@@ -137,10 +137,10 @@
                     <tbody>
                     </tbody>
                 `;
-          const tbodyElement = tableElement.querySelector('tbody');
-          data.forEach((doc, index) => {
-            const rowElement = document.createElement('tr');
-            rowElement.innerHTML = `
+                const tbodyElement = tableElement.querySelector('tbody');
+                data.forEach((doc, index) => {
+                    const rowElement = document.createElement('tr');
+                    rowElement.innerHTML = `
                         <td>${index + 1}</td>
                         <td>${doc.tbi_noinv}</td>
                         <td>${doc.tbi_namainv}</td>
@@ -149,13 +149,13 @@
                         <td>${doc.tbi_status}</td>
                         <td>${doc.tu_nama ?? "-"}</td>
                     `;
-            tbodyElement.appendChild(rowElement);
-          });
-          documentList.appendChild(tableElement);
-        });
-      var documentModal = new bootstrap.Modal(document.getElementById('documentModal'));
-      documentModal.show();
+                    tbodyElement.appendChild(rowElement);
+                });
+                documentList.appendChild(tableElement);
+            });
+        var documentModal = new bootstrap.Modal(document.getElementById('documentModal'));
+        documentModal.show();
     });
-  });
+});
 </script>
 <?= $this->endSection() ?>

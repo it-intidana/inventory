@@ -18,7 +18,7 @@
             <div class="col-lg-6 mt-4">
               <div class="mb-3 row">
                 <label class="col-sm-3 col-form-label text-end">Pilih Barang</label>
-                <div class="col-sm-9">
+                <div class="col-sm-9">  
                   <select class="form-select select2" name="nama" id="pilih-barang" required>
                     <option selected disabled>-PILIH-</option>
                     <?php
@@ -60,7 +60,7 @@
                 </div>
               </div>
             </div>
-            <div class="col-lg-6 mt-4">                         
+            <div class="col-lg-6 mt-4">
               <div class="mb-3 row">
                 <label class="col-sm-3 col-form-label text-end">Tanggal Keluar Barang</label>
                 <div class="col-sm-9">
@@ -71,8 +71,8 @@
               <div class="mb-3 row">
                 <label class="col-sm-3 col-form-label text-end">Sampai Tanggal</label>
                 <div class="col-sm-9">
-                  <input class="form-control" name="dateselesai" type="date" id="dateselesai" value="<?= date('Y-m-d') ?>"
-                    min="<?= date('Y-m-d') ?>" required>
+                  <input class="form-control" name="dateselesai" type="date" id="dateselesai"
+                    value="<?= date('Y-m-d') ?>" min="<?= date('Y-m-d') ?>" required>
                 </div>
               </div>
               <div class="mb-3 row">
@@ -147,7 +147,7 @@
     let formContainer = document.getElementById("formContainer");
     let jumlahBarangMasuk = document.getElementById("jumlahBarangMasuk");
     let namaMerek = document.getElementById("nama-merek");
-    
+
     namaMerek.addEventListener("change", function () {
       updateForms();
     });
@@ -161,7 +161,7 @@
       let selectedOption = namaMerek.options[namaMerek.selectedIndex];
       let tb_id = selectedOption.getAttribute('data-tb_id');
       let jumlah = parseInt(jumlahBarangMasuk.value) || 0;
-      
+
       for (let i = 1; i <= jumlah; i++) {
         formContainer.insertAdjacentHTML('beforeend', createInventarisForm(i));
         fetchInventarisOptions(tb_id, i);
@@ -169,37 +169,38 @@
     }
 
     function createInventarisForm(number) {
-      return `
-        <div class="card mb-3" id="form-${number}">
-          <div class="card-header">
-            <div class="row align-items-center">
-              <div class="col">
-                <h4 class="card-title">Input Data Inventaris ${number}</h4>
-              </div>                        
-            </div>
-          </div>
-          <div class="card-body">
-            <div class="row">                          
-              <div class="col-md-6 mb-3">
-                <label class="form-label">No Inventaris</label>
-                <select class="form-select no-inventaris" name="noinv[]" id="no-inventaris-${number}">
-                  <option selected disabled>-PILIH-</option>
-                </select>
-              </div>                    
-              <div class="col-md-6 mb-3">
-                <label class="form-label">User Penerima Barang</label>                
-                <select class="form-select select2" name="user[]" id="user-${number}">
-                  <option selected disabled>-PILIH-</option>
-                  <?php foreach ($user as $item) { ?>
-                    <option value="<?= $item['tu_id'] ?>" <?= set_select('user', $item['tu_id']) ?>><?= $item['tu_nama'] ?></option>
-                  <?php } ?>
-                </select>                
-              </div>
-            </div>
+  return `
+    <div class="card mb-3" id="form-${number}">
+      <div class="card-header">
+        <div class="row align-items-center">
+          <div class="col">
+            <h4 class="card-title">Input Data Inventaris ${number}</h4>
           </div>
         </div>
-      `;
-    }
+      </div>
+      <div class="card-body">
+        <div class="row">
+          <div class="col-md-6 mb-3">
+            <label class="form-label">No Inventaris</label>
+            <select class="form-select no-inventaris" name="no_inventaris_${number}" id="no-inventaris-${number}">
+              <option selected disabled>-PILIH-</option>
+            </select>
+          </div>
+          <div class="col-md-6 mb-3">
+            <label class="form-label">User Penerima Barang</label>
+            <select class="form-select select2" name="user_${number}" id="user-${number}">
+              <option selected disabled>-PILIH-</option>
+              <?php foreach ($user as $item) { ?>
+                <option value="<?= $item['tu_id'] ?>" <?= set_select('user', $item['tu_id']) ?>><?= $item['tu_nama'] ?></option>
+              <?php } ?>
+            </select>
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
 
     function fetchInventarisOptions(tb_id, formNumber) {
       $.ajax({

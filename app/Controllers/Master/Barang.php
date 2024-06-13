@@ -56,13 +56,11 @@ class Barang extends BaseController
     }
 
     public function detail($id)
-    {
-        $inventaris = $this->tBarangInv->where('tbi_tb_id', $id)->findAll();
+    {        
         $data = [
             'title' => $this->title,
             'room' => $this->tBarang->getBarangInfoById($id),
-            'histories' => $this->tLogBarang->getAllLog($id),
-            'inventaris' => $inventaris,
+            'histories' => $this->tLogBarang->getAllLog($id),            
         ];
         return view('pages/master/barang/detail', $data);
     }
@@ -327,45 +325,11 @@ class Barang extends BaseController
             'histories' => $this->tPeminjamBarang->peminjamByRoom($id),
         ];
         return view('pages/master/barang/detailLaporan', $data);
-    }
-
-    public function findDetail($id)
-    {
-        try {
-            $startDate = $this->request->getVar('start_date');
-            $endDate = $this->request->getVar('end_date');
-
-            $convStart = date("Y-m-d", strtotime(str_replace('/', '-', $startDate)));
-            $convEnd = date("Y-m-d", strtotime(str_replace('/', '-', $endDate)));
-
-            if ($convStart >= $convEnd) {
-                session()->setFlashdata('error', 'Tanggal akhir harus lebih besar dari tanggal mulai');
-                return redirect()->back();
-            }
-
-            $bookings = $this->tPeminjamBarang->riwayatBarang($convStart, $convEnd);
-
-            if (!$bookings) {
-                session()->setFlashdata('error', 'Laporan tidak ditemukan');
-                return redirect()->back();
-            }
-
-            $data = [
-                'title' => $this->title,
-                'room' => $this->tBarang->getBarangInfoById($id),
-                'histories' => $this->tPeminjamBarang->peminjamByRoom($id),
-            ];
-            session()->setFlashdata('message', 'Berhasil barang telah ditemukan');
-            return view('pages/master/barang/detailLaporan', $data);
-        } catch (\Exception $e) {
-            session()->setFlashdata('error', $e->getMessage());
-            return redirect()->back();
-        }
-    }
+    }    
 
     public function getInvetarisBarang($id)
     {
-        $documents = $this->tBarangInv->where('tbi_tb_id', $id)->findAll();
+        $documents = $this->tBarangInv->getInvetarisBarang($id);
         return $this->response->setJSON($documents);
     }
 
@@ -379,12 +343,11 @@ class Barang extends BaseController
     }
 
     public function listInventaris($id)
-    {
-        $inventaris = $this->tBarangInv->where('tbi_tb_id', $id)->findAll();
+    {        
         $data = [
             'title' => $this->title,
             'room' => $this->tBarang->getBarangInfoById($id),            
-            'inventaris' => $inventaris,
+            'inventaris' => $this->tBarangInv->getInvetarisBarang($id),
         ];
         return view('pages/master/barang/inventaris', $data);
     }

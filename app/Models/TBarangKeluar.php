@@ -15,7 +15,7 @@ class TBarangKeluar extends Model
     protected $useSoftDeletes   = false;
     protected $protectFields    = true;
     protected $allowedFields    = ['tbk_id', 'tb_id', 'tbk_merek', 'tbk_date', 'tbk_selesai', 'tbk_jumlahkeluar', 'tbk_keperluan', 'tbk_user',
-    'tbi_id', 'tbk_progress', 'tbk_status', 'tbk_useride', 'tbk_userupde', 'tbk_created_at', 'tbk_updated_at'];
+    'tbk_progress', 'tbk_status', 'tbk_useride', 'tbk_userupde', 'tbk_created_at', 'tbk_updated_at'];
 
     public function list_process()
     {
@@ -49,8 +49,7 @@ class TBarangKeluar extends Model
     {
         return $this->db->table('t_barang_keluar')
             ->join('t_users', 't_users.tu_id = t_barang_keluar.tbk_user')
-            ->join('t_users as t_users2', 't_users2.tu_id = t_barang_keluar.tbk_useride', 'left')
-            ->join('t_barang_inventaris', 't_barang_inventaris.tbi_id = t_barang_keluar.tbi_id')
+            ->join('t_users as t_users2', 't_users2.tu_id = t_barang_keluar.tbk_useride', 'left')            
             ->join('t_barang', 't_barang.tb_id = t_barang_keluar.tb_id')
             ->where('tbk_id', $id)                        
             ->select('tbk_id, t_barang.tb_id, t_barang.tb_name, tbk_date, tbk_jumlahkeluar, tbk_merek, tbk_keperluan, tbk_progress, tbk_status, tbk_created_at, tbk_updated_at, t_users.tu_nama, t_users2.tu_nama AS tbk_userentry, tbk_selesai, tb_jenis')

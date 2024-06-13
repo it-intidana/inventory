@@ -12,15 +12,14 @@
     <div class="col-lg-12">
         <div class="card">
             <div class="card-header">
-                <h4 class="card-title">Informasi Request Pemasukan Barang</h4>
+                <h4 class="card-title">Informasi Request Pengeluaran Barang</h4>
             </div>
             <div class="card-body">
                 <div class="row">
                     <div class="col-md-12 ">
                         <div class="row">
                             <div class="col-md-6">
-                                <h6><b>Nama Barang :</b> <?= $barang['tb_name'] ?></h6>
-                                <h6><b>Jenis Barang :</b> <?= $barang['tb_jenis'] ?></h6>
+                                
                                 <h6><b>Merek Barang :</b> <?= $room['tbk_merek'] ?></h6>
                                 <h6><b>Jumlah Keluar Barang :</b> <?= $room['tbk_jumlahkeluar'] ?> </h6>
                                 <h6><b>Tanggal Keluar Barang :</b><?= $room['tbk_date'] ?></h6>
@@ -28,10 +27,10 @@
                             <div class="col-md-6">                                
                                 <h6><b>Tanggal Janji Pengembalian Barang :</b><?= $room['tbk_selesai'] ?></h6>
                                 <h6><b>Keperluan Keluar : </b> <?= $room['tbk_keperluan'] ?></h6>
-                                <h6><b>Input Data Oleh : </b> <?= $room['tbk_userentry'] ?></h6>
-                                <?php if ($room['tb_jenis'] !== 'ATK'): ?>
+                                
+                                
                                     <h6><b>Detail Inventaris : </b><a class="text-warning" href="#">Lihat</a></h6>
-                                <?php endif; ?>
+                                
                                 <!-- Modal -->
                                 <div class="modal fade" id="documentModal" tabindex="-1"
                                     aria-labelledby="documentModalLabel" aria-hidden="true">

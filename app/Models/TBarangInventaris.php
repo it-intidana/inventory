@@ -16,11 +16,11 @@ class TBarangInventaris extends Model
     protected $protectFields = true;
     protected $allowedFields = ['tbi_id', 'tbi_tb_id', 'tbi_tbm_id', 'tbi_tbk_id', 'tbi_user_at', 'tbi_noinv', 'tbi_namainv', 'tbi_kondisi', 'tbi_noseri', 'tbi_progress', 'tbi_status'];
 
-    public function getInventarisBarang($id)
+    public function getInvetarisBarang($id)
     {
         return $this->db->table('t_barang_inventaris')
-            ->where('tbi_progress', 2)
-            ->orWhere('tbi_progress', 3)
+            ->select('t_barang_inventaris.*, t_users.tu_nama')
+            ->join('t_users', 't_users.tu_id = t_barang_inventaris.tbi_user_at', 'left')
             ->where('tbi_tb_id', $id)
             ->get()
             ->getResultArray();
@@ -28,8 +28,8 @@ class TBarangInventaris extends Model
 
     public function getInventaris($id)
     {
-        return $this->db->table('t_barang_inventaris')            
-            ->join('t_users', 't_users.tu_id = t_barang_inventaris.tbi_user_at')            
+        return $this->db->table('t_barang_inventaris')
+            ->join('t_users', 't_users.tu_id = t_barang_inventaris.tbi_user_at')
             ->where('tbi_tb_id', $id)
             ->get()
             ->getResultArray();
@@ -39,10 +39,10 @@ class TBarangInventaris extends Model
     {
         return $this->db->table('t_barang_inventaris')
             ->join('t_users', 't_users.tu_id = t_barang_inventaris.tbi_user_at')
-            ->where('tbi_tbk_id', $id)                                                     
+            ->where('tbi_tbk_id', $id)
             ->get()
             ->getResultArray();
-    }  
+    }
 
     public function getInventarisKeluar($id)
     {

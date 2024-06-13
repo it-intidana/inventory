@@ -22,12 +22,12 @@
                 <th>No</th>
                 <th>Nama Barang</th>
                 <th>Jenis Barang</th>
-                <th>Category Barang</th>                                
+                <th>Category Barang</th>
                 <th>Jumlah Stok</th>
                 <th>Min Stok</th>
                 <th>Deskripsi Barang</th>
                 <th>Entry Barang</th>
-                <th>Last Barang</th>
+                <th>Update Barang</th>
                 <th>Aksi</th>
               </tr>
             </thead>
@@ -39,16 +39,30 @@
                 <tr>
                   <td><?= $no++; ?></td>
                   <td><?= $item['tb_name']; ?></td>
-                  <td><?= $item['tb_jenis']; ?></td>  
-                  <td><?= $item['tb_category']; ?></td>                                    
+                  <td><?= $item['tb_jenis']; ?></td>
+                  <td><?= $item['tb_category']; ?></td>
                   <td><?= $item['tb_stok'] !== null ? $item['tb_stok'] : '-'; ?>
                   </td>
                   <td><?= $item['tb_minstok'] !== null ? $item['tb_minstok'] : '-'; ?></td>
                   <td><?= $item['tb_desc']; ?></td>
-                  <td><?= $item['tb_user'] . ' - ' . $item['tb_created_at']; ?></td>
-                  <td><?= $item['td_user_update'] !== null ? $item['td_user_update'] : '-'; ?> -
-                    <?= $item['tb_updated_at']; ?>
+                  <td>
+                    <?php
+                    $date = new DateTime($item['tb_created_at']);
+                    echo $item['tb_user'] . ' - ' . $date->format('H:i:s d/m/Y');
+                    ?>
                   </td>
+                  <td>
+                    <?= $item['td_user_update'] !== null ? $item['td_user_update'] : '-'; ?> -
+                    <?php
+                    if (!empty($item['tb_updated_at'])) {
+                      $date = new DateTime($item['tb_updated_at']);
+                      echo $date->format('H:i:s d/m/Y');
+                    } else {
+                      echo '-';
+                    }
+                    ?>
+                  </td>
+
                   <td>
                     <div class="dropdown d-inline-block">
                       <a class="dropdown-toggle arrow-none" id="dLabel11" data-bs-toggle="dropdown" href="#" role="button"
@@ -57,8 +71,7 @@
                       </a>
                       <div class="dropdown-menu dropdown-menu-end" aria-labelledby="dLabel11">
                         <a class="dropdown-item" href="<?= base_url('barang/edit/' . $item['tb_id']) ?>">Edit</a>
-                        <a class="dropdown-item"
-                          href="<?= base_url('barang/detail/' . $item['tb_id']) ?>">Detail</a>                        
+                        <a class="dropdown-item" href="<?= base_url('barang/detail/' . $item['tb_id']) ?>">Detail</a>
                         <form action="<?= base_url('barang/delete/' . $item['tb_id']) ?>" method="POST"
                           id="formDelete<?= $item['tb_id'] ?>">
                           <?= csrf_field() ?>
@@ -72,7 +85,7 @@
                         </li>
                       </div>
                     </div>
-                  </td>                  
+                  </td>
                 </tr>
               <?php } ?>
             </tbody>

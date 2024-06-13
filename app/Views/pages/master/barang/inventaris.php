@@ -1,7 +1,7 @@
 <?= $this->extend('layout/main') ?>
 <?= $this->section('content') ?>
 <?= $this->include('layout/listErrors') ?>
-<div class="row">
+<div class="row mt-4">
   <div class="col-lg-12">
     <div class="card">
       <div class="card-header">
@@ -37,7 +37,7 @@
   <div class="col-lg-12">
     <div class="card">
       <div class="card-header">
-        <h4 class="card-title">History Barang</h4>
+        <h4 class="card-title">Data Inventaris Barang</h4>
       </div>
       <div class="card-body">
         <div class="table-responsive">
@@ -63,7 +63,7 @@
                   <td><?= $item['tbi_namainv'] ?></td>
                   <td><?= $item['tbi_kondisi'] ?></td>
                   <td><?= $item['tbi_noseri'] ?></td>
-                  <td><?= $item['tu_name'] ?? '-' ?></td>
+                  <td><?= $item['tu_nama'] ?? '-' ?></td>
                   <td>
                     <a href="<?= base_url('barang/inventaris/edit/' . $item['tbi_id']) ?>" class="btn btn-sm btn-primary">Edit</a>
                   </td>
