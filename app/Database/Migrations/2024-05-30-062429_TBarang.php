@@ -26,6 +26,10 @@ class TBarang extends Migration
                 'type' => 'VARCHAR',
                 'constraint' => 50
             ],
+            'tb_kode' => [
+                'type' => 'VARCHAR',
+                'constraint' => 50
+            ],
             'tb_jenis' => [
                 'type' => 'VARCHAR',
                 'constraint' => 50
