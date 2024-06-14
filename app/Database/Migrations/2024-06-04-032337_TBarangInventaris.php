@@ -52,6 +52,10 @@ class TBarangInventaris extends Migration
                 'type' => 'varchar',
                 'constraint' => 50
             ],
+            'tbi_nomor' => [
+                'type' => 'int',
+                'constraint' => 50
+            ],
             'tbi_progress' => [
                 'type' => 'int',
                 'constraint' => 11,

@@ -69,7 +69,8 @@ class Barang extends BaseController
     {
         $data = [
             'title' => $this->title,
-            'category' => $this->pCommon->getAllCategoryBarang()
+            'category' => $this->pCommon->getAllCategoryBarang(),
+            'kode' => $this->pCommon->getAllKodeBarang(),
         ];
         return view('pages/master/barang/create', $data);
     }
@@ -96,6 +97,12 @@ class Barang extends BaseController
                     'required' => 'Category barang harus diisi.'
                 ]
             ],
+            'kode' => [
+                'rules' => 'required',
+                'errors' => [
+                    'required' => 'Kode barang harus diisi.'
+                ]
+            ],
             'desc' => [
                 'rules' => 'required',
                 'errors' => [
@@ -119,6 +126,7 @@ class Barang extends BaseController
             $data = [
                 'title' => $this->title,
                 'category' => $this->pCommon->getAllCategoryBarang(),
+                'kode' => $this->pCommon->getAllKodeBarang(),
                 'validation' => $this->validator,
             ];
             session()->setFlashdata('error', 'Gagal melakukan penambahan barang.');
@@ -129,6 +137,7 @@ class Barang extends BaseController
                 "tb_name" => $this->request->getVar('name'),
                 "tb_desc" => $this->request->getVar('desc'),
                 "tb_category" => $this->request->getVar('category'),
+                "tb_kode" => $this->request->getVar('kode'),
                 "tb_jenis" => $this->request->getVar('jenis'),
                 "tb_stok" => $this->request->getVar('stok'),
                 "tb_minstok" => $this->request->getVar('minstok'),
@@ -162,7 +171,8 @@ class Barang extends BaseController
         $data = [
             'title' => $this->title,
             'room' => $room,
-            'category' => $this->pCommon->getAllCategoryBarang()
+            'category' => $this->pCommon->getAllCategoryBarang(),
+            'kode' => $this->pCommon->getAllKodeBarang(),
         ];
         return view('pages/master/barang/edit', $data);
     }
@@ -189,6 +199,12 @@ class Barang extends BaseController
                     'required' => 'Category barang harus diisi.'
                 ]
             ],
+            'kode' => [
+                'rules' => 'required',
+                'errors' => [
+                    'required' => 'Kode barang harus diisi.'
+                ]
+            ],
             'desc' => [
                 'rules' => 'required',
                 'errors' => [
@@ -207,7 +223,9 @@ class Barang extends BaseController
             $data = [
                 'title' => $this->title,
                 'room' => $room,
-                'category' => $this->pCommon->getAllCategoryBarang()
+                'category' => $this->pCommon->getAllCategoryBarang(),
+                'kode' => $this->pCommon->getAllKodeBarang(),
+                'validation' => $this->validator,
             ];
             session()->setFlashdata('error', 'Gagal melakukan pembaruan barang.');
             return view('pages/master/barang/edit', $data);
@@ -217,6 +235,7 @@ class Barang extends BaseController
                 "tb_name" => $this->request->getVar('name'),
                 "tb_desc" => $this->request->getVar('desc'),
                 "tb_category" => $this->request->getVar('category'),
+                "tb_kode" => $this->request->getVar('kode'),
                 "tb_jenis" => $this->request->getVar('jenis'),
                 "tb_minstok" => $this->request->getVar('minstok'),
                 "tb_userupde" => $this->userID,

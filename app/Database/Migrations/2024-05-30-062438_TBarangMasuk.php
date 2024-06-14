@@ -34,11 +34,6 @@ class TBarangMasuk extends Migration
                 'constraint' => 50,
                 'default' => null,
             ],
-            'tbm_kode' => [
-                'type' => 'varchar',
-                'constraint' => 50,
-                'default' => null,
-            ],
             'tbm_noorder' => [
                 'type' => 'varchar',
                 'constraint' => 50,

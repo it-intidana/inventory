@@ -59,6 +59,30 @@ class PCommonModel extends Model
             ->get()->getResultArray();
     }
 
+    public function getAllKodeBarang()
+    {
+        return $this->db->table('p_common')
+            ->select('pc_descrip, pc_fieldcd')
+            ->where('pc_fieldnm', 'KODEINV')
+            ->get()->getResultArray();
+    }
+
+    public function getAllCabangBarang()
+    {
+        return $this->db->table('p_common')
+            ->select('pc_descrip, pc_fieldcd')
+            ->where('pc_fieldnm', 'KODECAB')
+            ->get()->getResultArray();
+    }
+
+    public function getAllKantorBarang()
+    {
+        return $this->db->table('p_common')
+            ->select('pc_descrip, pc_fieldcd')
+            ->where('pc_fieldnm', 'KODEKANT')
+            ->get()->getResultArray();
+    }
+
     public function getAllDepartment()
     {
         return $this->db->table('p_common')

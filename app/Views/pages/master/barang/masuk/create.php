@@ -19,7 +19,8 @@
               <div class="mb-3 row">
                 <label class="col-sm-3 col-form-label text-end">Pilih Barang</label>
                 <div class="col-sm-9">
-                  <select class="form-select select2" id="pilihBarang" name="nama" required>
+                  <select class="form-select select2" id="pilihBarang" name="nama" required
+                    onchange="toggleVisibility()">
                     <option selected disabled>-PILIH-</option>
                     <?php
                     $jenisBarang = [];
@@ -30,10 +31,37 @@
                       <optgroup label="<?= $jenis ?>">
                         <?php foreach ($items as $item): ?>
                           <option value="<?= $item['tb_id'] ?>" data-jenis="<?= $item['tb_jenis'] ?>">
-                            <?= $item['tb_name'] ?></option>
+                            <?= $item['tb_name'] ?>
+                          </option>
                         <?php endforeach; ?>
                       </optgroup>
                     <?php endforeach; ?>
+                  </select>
+                </div>
+              </div>
+              <div class="mb-3 row" data-field="cabang" style="display:none;">
+                <label class="col-sm-3 col-form-label text-end">Untuk Cabang</label>
+                <div class="col-sm-9">
+                  <select class="form-select" name="cabang">
+                    <option value="">-Pilih-</option>
+                    <?php foreach ($cabang as $item) { ?>
+                      <option value="<?= $item['pc_fieldcd'] ?>" <?= set_select('cabang', $item['pc_fieldcd']) ?>>
+                        <?= $item['pc_descrip'] ?>
+                      </option>
+                    <?php } ?>
+                  </select>
+                </div>
+              </div>
+              <div class="mb-3 row" data-field="kantor" style="display:none;">
+                <label class="col-sm-3 col-form-label text-end">Untuk Kantor</label>
+                <div class="col-sm-9">
+                  <select class="form-select" name="kantor">
+                    <option value="">-Pilih-</option>
+                    <?php foreach ($kantor as $item) { ?>
+                      <option value="<?= $item['pc_fieldcd'] ?>" <?= set_select('kantor', $item['pc_fieldcd']) ?>>
+                        <?= $item['pc_descrip'] ?>
+                      </option>
+                    <?php } ?>
                   </select>
                 </div>
               </div>
@@ -49,6 +77,8 @@
                   <input class="form-control" name="date" type="date" id="date" value="<?= date('Y-m-d') ?>" required>
                 </div>
               </div>
+            </div>
+            <div class="col-lg-6 mt-4">
               <div class="mb-3 row">
                 <label class="col-sm-3 col-form-label text-end">Jumlah Masuk Barang</label>
                 <div class="col-sm-9">
@@ -56,8 +86,6 @@
                     name="jumlah" required>
                 </div>
               </div>
-            </div>
-            <div class="col-lg-6 mt-4">
               <div class="mb-3 row">
                 <label class="col-sm-3 col-form-label text-end">No Order Barang</label>
                 <div class="col-sm-9">
@@ -94,7 +122,6 @@
     </div>
   </form>
 </div>
-
 <?= $this->endSection() ?>
 <?= $this->section('script') ?>
 <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
@@ -126,35 +153,35 @@
   document.addEventListener("DOMContentLoaded", function () {
     let formContainer = document.getElementById("formContainer");
     let jumlahBarangMasuk = document.getElementById("jumlahBarangMasuk");
-    let pilihBarang = document.getElementById("pilihBarang");    
+    let pilihBarang = document.getElementById("pilihBarang");
     pilihBarang.addEventListener("change", function () {
-        let selectedOption = this.options[this.selectedIndex];
-        let jenisBarang = selectedOption.getAttribute('data-jenis');        
-        if (jenisBarang === "NON - ATK") {
-            formContainer.innerHTML = '';
-            let jumlah = parseInt(jumlahBarangMasuk.value) || 0;
-            for (let i = 1; i <= jumlah; i++) {
-                formContainer.insertAdjacentHTML('beforeend', createInventarisForm(i));
-            }
-        } else {            
-            formContainer.innerHTML = '';
+      let selectedOption = this.options[this.selectedIndex];
+      let jenisBarang = selectedOption.getAttribute('data-jenis');
+      if (jenisBarang === "NON - ATK") {
+        formContainer.innerHTML = '';
+        let jumlah = parseInt(jumlahBarangMasuk.value) || 0;
+        for (let i = 1; i <= jumlah; i++) {
+          formContainer.insertAdjacentHTML('beforeend', createInventarisForm(i));
         }
+      } else {
+        formContainer.innerHTML = '';
+      }
     });
 
     jumlahBarangMasuk.addEventListener("input", function () {
-        let jumlah = parseInt(this.value) || 0;
-        formContainer.innerHTML = '';        
-        let selectedOption = pilihBarang.options[pilihBarang.selectedIndex];
-        let jenisBarang = selectedOption.getAttribute('data-jenis');        
-        if (jenisBarang === "NON - ATK") {
-            for (let i = 1; i <= jumlah; i++) {
-                formContainer.insertAdjacentHTML('beforeend', createInventarisForm(i));
-            }
+      let jumlah = parseInt(this.value) || 0;
+      formContainer.innerHTML = '';
+      let selectedOption = pilihBarang.options[pilihBarang.selectedIndex];
+      let jenisBarang = selectedOption.getAttribute('data-jenis');
+      if (jenisBarang === "NON - ATK") {
+        for (let i = 1; i <= jumlah; i++) {
+          formContainer.insertAdjacentHTML('beforeend', createInventarisForm(i));
         }
+      }
     });
 
     function createInventarisForm(number) {
-        return `
+      return `
             <div class="card mb-3" id="form-${number}">
                 <div class="card-header">
                     <div class="row align-items-center">
@@ -190,6 +217,23 @@
             </div>
         `;
     }
-});
+  });
+</script>
+<script>
+  function toggleVisibility() {
+    var selectBox = document.getElementById("pilihBarang");
+    var selectedOption = selectBox.options[selectBox.selectedIndex];
+    var jenisBarang = selectedOption.getAttribute("data-jenis");
+    var cabangField = document.querySelector('div[data-field="cabang"]');
+    var kantorField = document.querySelector('div[data-field="kantor"]');
+
+    if (jenisBarang === "NON - ATK") {
+      cabangField.style.display = "flex";
+      kantorField.style.display = "flex";
+    } else {
+      cabangField.style.display = "none";
+      kantorField.style.display = "none";
+    }
+  }
 </script>
 <?= $this->endSection() ?>c

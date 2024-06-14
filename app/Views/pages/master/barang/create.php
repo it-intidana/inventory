@@ -33,6 +33,17 @@
                 </select>
               </div>
             </div>
+            <div class="mb-3 row">
+              <label class="col-sm-3 col-form-label text-end">Kode Barang</label>
+              <div class="col-sm-9">
+                <select class="form-select" name="kode" required>
+                  <option value="">-Pilih-</option>
+                  <?php foreach ($kode as $item) { ?>
+                    <option value="<?= $item['pc_fieldcd'] ?>" <?= set_select('kode', $item['pc_fieldcd']) ?>><?= $item['pc_descrip'] ?></option>
+                  <?php  } ?>
+                </select>
+              </div>
+            </div>
               <div class="mb-3 row">
                 <label class="col-sm-3 col-form-label text-end">Stok Barang</label>
                 <div class="col-sm-9">
