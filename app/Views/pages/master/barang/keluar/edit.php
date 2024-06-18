@@ -1,25 +1,22 @@
 <?= $this->extend('layout/main') ?>
 <?= $this->section('content') ?>
-<div class="row">
-  <div class="col-sm-12">
-    <div class="page-title-box">
-      <h4 class="page-title">Edit Request Barang Keluar</h4>
-    </div>
-  </div>
-</div>
 <?= $this->include('layout/listErrors') ?>
-<div class="row">
-  <form action="<?= base_url('barang/keluar/update/' . $room['tbk_id']) ?>" class="mb-4" method="POST" enctype="multipart/form-data">
+<div class="row mt-4">
+  <form action="<?= base_url('barang/keluar/update/' . $room['tbk_id']) ?>" class="mb-4" method="POST"
+    enctype="multipart/form-data">
     <?= csrf_field() ?>
     <div class="col-lg-12">
       <div class="card">
+        <div class="card-header">
+          <h4 class="card-title">Edit Request Barang Keluar</h4>
+        </div>
         <div class="card-body">
           <div class="row">
             <div class="col-lg-6 mt-4">
               <div class="mb-3 row">
                 <label class="col-sm-3 col-form-label text-end">Pilih Barang</label>
                 <div class="col-sm-9">
-                  <select class="form-select select2" name="nama" disabled>
+                  <select class="form-select select2" name="nama">
                     <option selected disabled>-PILIH-</option>
                     <?php
                     $jenisBarang = [];
@@ -47,13 +44,13 @@
               <div class="mb-3 row">
                 <label class="col-sm-3 col-form-label text-end">Tanggal Keluar Barang</label>
                 <div class="col-sm-9">
-                  <input class="form-control" name="date" type="date" id="date" value="<?= $room['tbk_date'] ?>" min="<?= date('Y-m-d') ?>"
-                    required>
+                  <input class="form-control" name="date" type="date" id="date" value="<?= $room['tbk_date'] ?>"
+                    min="<?= date('Y-m-d') ?>" required>
                 </div>
-              </div>              
+              </div>
             </div>
             <div class="col-lg-6 mt-4">
-            <div class="mb-3 row">
+              <div class="mb-3 row">
                 <label class="col-sm-3 col-form-label text-end">Jumlah Keluar Barang</label>
                 <div class="col-sm-9">
                   <input class="form-control" type="number" value="<?= $room['tbk_jumlahkeluar'] ?>" name="jumlah"
@@ -80,7 +77,7 @@
                         <h4 class="card-title">Input Data Inventaris <?= $index + 1 ?></h4>
                       </div>
                       <div class="col-auto">
-                        <a type="button" class="btn btn-danger btn-sm removeFormButton" data-id="<?= $index + 1 ?>">-</a>
+                        <a type="button" class="btn btn-danger btn-md removeFormButton" data-id="<?= $index + 1 ?>">-</a>
                       </div>
                     </div>
                   </div>
@@ -90,14 +87,14 @@
                         <label class="form-label">No Inventaris</label>
                         <input class="form-control" type="text" name="noinv-<?= $index + 1 ?>"
                           value="<?= $inv['tbi_noinv'] ?>">
-                      </div>                      
+                      </div>
                       <div class="col-md-6 mb-3">
                         <label class="form-label">User</label>
-                        <select class="form-select" name="kondisi-<?= $index + 1 ?>">
+                        <select class="form-select" name="user-<?= $index + 1 ?>">
                           <option value="Baru" <?= $inv['tbi_kondisi'] == 'Baru' ? 'selected' : '' ?>>Baru</option>
                           <option value="Bekas" <?= $inv['tbi_kondisi'] == 'Bekas' ? 'selected' : '' ?>>Bekas</option>
                         </select>
-                      </div>                      
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -119,18 +116,18 @@
 <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
 <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
 <script>
-$(document).ready(function() {
-    $('input[name="satuan"]').on('input', function() {
-        var num = $(this).val().replace(/\./g,'');
-        if(num != '' && !isNaN(num)) {
-            $(this).val(formatNumber(num));
-        }
+  $(document).ready(function () {
+    $('input[name="satuan"]').on('input', function () {
+      var num = $(this).val().replace(/\./g, '');
+      if (num != '' && !isNaN(num)) {
+        $(this).val(formatNumber(num));
+      }
     });
-});
+  });
 
-function formatNumber(num) {
+  function formatNumber(num) {
     return num.toString().replace(/(\d)(?=(\d{3})+(?!\d))/g, '$1.');
-}
+  }
 </script>
 <script>
   $(document).ready(function () {
@@ -142,65 +139,74 @@ function formatNumber(num) {
 </script>
 <script>
   document.addEventListener("DOMContentLoaded", function () {
-    let formContainer = document.getElementById("formContainer");
-    let jumlahBarangMasuk = document.getElementById("jumlahBarangMasuk");
-    let namaMerek = document.getElementById("nama-merek");
+    let formCount = <?= count($inventaris) ?>;
+    let usedNumbers = Array.from({ length: formCount }, (_, i) => i + 1);
+    let jumlahKeluar = <?= $room['tbk_jumlahkeluar'] ?>;
 
-    namaMerek.addEventListener("change", function () {
-      updateForms();
-    });
-
-    jumlahBarangMasuk.addEventListener("input", function () {
-      updateForms();
-    });
-
-    function updateForms() {
-      formContainer.innerHTML = '';
-      let selectedOption = namaMerek.options[namaMerek.selectedIndex];
-      let tb_id = selectedOption.getAttribute('data-tb_id');
-      let jumlah = parseInt(jumlahBarangMasuk.value) || 0;
-
-      for (let i = 1; i <= jumlah; i++) {
-        formContainer.insertAdjacentHTML('beforeend', createInventarisForm(i));
-        fetchInventarisOptions(tb_id, i);
+    document.getElementById("addFormButton").addEventListener("click", function () {
+      let newFormNumber = 1;
+      while (usedNumbers.includes(newFormNumber)) {
+        newFormNumber++;
       }
-    }
+      usedNumbers.push(newFormNumber);
+      formCount++;
 
-    function createInventarisForm(number) {
-  return `
-    <div class="card mb-3" id="form-${number}">
-      <div class="card-header">
-        <div class="row align-items-center">
-          <div class="col">
-            <h4 class="card-title">Input Data Inventaris ${number}</h4>
-          </div>
-        </div>
-      </div>
-      <div class="card-body">
-        <div class="row">
-          <div class="col-md-6 mb-3">
-            <label class="form-label">No Inventaris</label>
-            <select class="form-select no-inventaris" name="no_inventaris_${number}" id="no-inventaris-${number}">
-              <option selected disabled>-PILIH-</option>
-            </select>
-          </div>
-          <div class="col-md-6 mb-3">
-            <label class="form-label">User Penerima Barang</label>
-            <select class="form-select select2" name="user_${number}" id="user-${number}">
-              <option selected disabled>-PILIH-</option>
-              <?php foreach ($user as $item) { ?>
-                <option value="<?= $item['tu_id'] ?>" <?= set_select('user', $item['tu_id']) ?>><?= $item['tu_nama'] ?></option>
-              <?php } ?>
-            </select>
-          </div>
-        </div>
-      </div>
-    </div>
-  `;
-}
+      const formContainer = document.getElementById("formContainer");
 
+      const formHtml = `
+            <div class="card mb-3" id="form-${newFormNumber}">
+                <div class="card-header">
+                    <div class="row align-items-center">
+                        <div class="col">
+                            <h4 class="card-title">Input Data Inventaris ${newFormNumber}</h4>
+                        </div>
+                        <div class="col-auto">
+                            <a type="button" class="btn btn-danger btn-md removeFormButton" data-id="${newFormNumber}">-</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">No Inventaris</label>
+                            <input class="form-control" type="text" name="noinv-${newFormNumber}">
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">User</label>
+                            <select class="form-select" name="user-${newFormNumber}">
+                                <option selected disabled>-PILIH-</option>
+                                <option value="Baru">Baru</option>
+                                <option value="Bekas">Bekas</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        `;
 
-    function fetchInventarisOptions(tb_id, formNumber) {
+      formContainer.insertAdjacentHTML('beforeend', formHtml);
+      jumlahKeluar++;
+      document.querySelector('input[name="jumlah"]').value = jumlahKeluar;
+    });
+
+    document.getElementById("formContainer").addEventListener("click", function (event) {
+      if (event.target.classList.contains("removeFormButton")) {
+        const formId = event.target.getAttribute("data-id");
+        const formElement = document.getElementById(`form-${formId}`);
+        formElement.remove();
+        usedNumbers = usedNumbers.filter(number => number !== parseInt(formId));
+        formCount--;
+
+        if (formCount === 0) {
+          usedNumbers = [];
+        }
+        jumlahKeluar--;
+        document.querySelector('input[name="jumlah"]').value = jumlahKeluar;
+      }
+    });
+  });
+
+  function fetchInventarisOptions(tb_id, formNumber) {
       $.ajax({
         url: '<?= base_url('getNoInventarisOptions') ?>',
         type: 'POST',
@@ -217,6 +223,6 @@ function formatNumber(num) {
         }
       });
     }
-  });
+
 </script>
 <?= $this->endSection() ?>
