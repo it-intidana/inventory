@@ -9,7 +9,8 @@
 </div>
 <?= $this->include('layout/listErrors') ?>
 <div class="row">
-  <form action="<?= base_url('barang/masuk/update/' . $room['tbm_id']) ?>" class="mb-4" method="POST" enctype="multipart/form-data">
+  <form action="<?= base_url('barang/masuk/update/' . $room['tbm_id']) ?>" class="mb-4" method="POST"
+    enctype="multipart/form-data">
     <?= csrf_field() ?>
     <div class="col-lg-12">
       <div class="card">
@@ -19,7 +20,7 @@
               <div class="mb-3 row">
                 <label class="col-sm-3 col-form-label text-end">Pilih Barang</label>
                 <div class="col-sm-9">
-                  <select class="form-select select2" name="nama">
+                  <select class="form-select select2" name="nama" id="pilihBarang" onchange="toggleVisibility()">
                     <option selected disabled>-PILIH-</option>
                     <?php
                     $jenisBarang = [];
@@ -29,7 +30,8 @@
                     foreach ($jenisBarang as $jenis => $items): ?>
                       <optgroup label="<?= $jenis ?>">
                         <?php foreach ($items as $item): ?>
-                          <option value="<?= $item['tb_id'] ?>" <?= $room['tb_id'] == $item['tb_id'] ? 'selected' : '' ?>>
+                          <option value="<?= $item['tb_id'] ?>" <?= $room['tb_id'] == $item['tb_id'] ? 'selected' : '' ?>
+                            data-jenis="<?= $item['tb_jenis'] ?>">
                             <?= $item['tb_name'] ?>
                           </option>
                         <?php endforeach; ?>
@@ -38,10 +40,36 @@
                   </select>
                 </div>
               </div>
+              <div class="mb-3 row" data-field="cabang" style="display:none;">
+                <label class="col-sm-3 col-form-label text-end">Untuk Cabang</label>
+                <div class="col-sm-9">
+                  <select class="form-select" name="cabang">
+                    <option value="">-Pilih-</option>
+                    <?php foreach ($cabang as $item) { ?>
+                      <option value="<?= $item['pc_fieldcd'] ?>" <?= $room['tbm_cabang'] == $item['pc_fieldcd'] ? 'selected' : '' ?>>
+                        <?= $item['pc_descrip'] ?>
+                      </option>
+                    <?php } ?>
+                  </select>
+                </div>
+              </div>
+              <div class="mb-3 row" data-field="kantor" style="display:none;">
+                <label class="col-sm-3 col-form-label text-end">Untuk Kantor</label>
+                <div class="col-sm-9">
+                  <select class="form-select" name="kantor">
+                    <option value="">-Pilih-</option>
+                    <?php foreach ($kantor as $item) { ?>
+                      <option value="<?= $item['pc_fieldcd'] ?>" <?= $room['tbm_kantor'] == $item['pc_fieldcd'] ? 'selected' : '' ?>>
+                        <?= $item['pc_descrip'] ?>
+                      </option>
+                    <?php } ?>
+                  </select>
+                </div>
+              </div>
               <div class="mb-3 row">
                 <label class="col-sm-3 col-form-label text-end">Nama Merek Barang</label>
                 <div class="col-sm-9">
-                  <input class="form-control" type="text" value="<?= $room['tbm_merek'] ?>" name="merek" >
+                  <input class="form-control" type="text" value="<?= $room['tbm_merek'] ?>" name="merek">
                 </div>
               </div>
               <div class="mb-3 row">
@@ -51,6 +79,8 @@
                     required>
                 </div>
               </div>
+            </div>
+            <div class="col-lg-6 mt-4">
               <div class="mb-3 row">
                 <label class="col-sm-3 col-form-label text-end">Jumlah Masuk Barang</label>
                 <div class="col-sm-9">
@@ -58,8 +88,6 @@
                     required>
                 </div>
               </div>
-            </div>
-            <div class="col-lg-6 mt-4">
               <div class="mb-3 row">
                 <label class="col-sm-3 col-form-label text-end">No Order Barang</label>
                 <div class="col-sm-9">
@@ -77,7 +105,8 @@
               <div class="mb-3 row">
                 <label class="col-sm-3 col-form-label text-end">Jumlah Harga Barang</label>
                 <div class="col-sm-9">
-                  <input class="form-control" type="text" value="<?= $room['tbm_jumlahharga'] ?>" name="satuan" disabled>                  
+                  <input class="form-control" type="text" value="<?= $room['tbm_jumlahharga'] ?>" name="satuan"
+                    disabled>
                 </div>
               </div>
               <div class="mb-3 row">
@@ -149,18 +178,18 @@
 <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
 <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
 <script>
-$(document).ready(function() {
-    $('input[name="satuan"]').on('input', function() {
-        var num = $(this).val().replace(/\./g,'');
-        if(num != '' && !isNaN(num)) {
-            $(this).val(formatNumber(num));
-        }
+  $(document).ready(function () {
+    $('input[name="satuan"]').on('input', function () {
+      var num = $(this).val().replace(/\./g, '');
+      if (num != '' && !isNaN(num)) {
+        $(this).val(formatNumber(num));
+      }
     });
-});
+  });
 
-function formatNumber(num) {
+  function formatNumber(num) {
     return num.toString().replace(/(\d)(?=(\d{3})+(?!\d))/g, '$1.');
-}
+  }
 </script>
 <script>
   $(document).ready(function () {
@@ -227,7 +256,7 @@ function formatNumber(num) {
 
       formContainer.insertAdjacentHTML('beforeend', formHtml);
       jumlahMasuk++;
-    document.querySelector('input[name="jumlah"]').value = jumlahMasuk;
+      document.querySelector('input[name="jumlah"]').value = jumlahMasuk;
     });
 
     document.getElementById("formContainer").addEventListener("click", function (event) {
@@ -246,5 +275,26 @@ function formatNumber(num) {
       }
     });
   });
+</script>
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    toggleVisibility();
+  });
+
+  function toggleVisibility() {
+    var selectBox = document.getElementById("pilihBarang");
+    var selectedOption = selectBox.options[selectBox.selectedIndex];
+    var jenisBarang = selectedOption ? selectedOption.getAttribute("data-jenis") : null;
+    var cabangField = document.querySelector('div[data-field="cabang"]');
+    var kantorField = document.querySelector('div[data-field="kantor"]');
+
+    if (jenisBarang === "NON - ATK") {
+      cabangField.style.display = "flex";
+      kantorField.style.display = "flex";
+    } else {
+      cabangField.style.display = "none";
+      kantorField.style.display = "none";
+    }
+  }
 </script>
 <?= $this->endSection() ?>

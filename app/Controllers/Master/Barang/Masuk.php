@@ -312,13 +312,13 @@ class Masuk extends BaseController
             $all_namainv = $this->request->getVar();
             $all_kondisi = $this->request->getVar();
             $all_noseri = $this->request->getVar();
-
+    
             if (!empty($all_noinv) && !empty($all_namainv) && !empty($all_kondisi) && !empty($all_noseri)) {
                 $noinv = [];
                 $namainv = [];
                 $kondisi = [];
                 $noseri = [];
-
+    
                 foreach ($all_noinv as $key => $value) {
                     if (strpos($key, 'noinv-') === 0) {
                         $noinv[] = $value;
@@ -333,12 +333,12 @@ class Masuk extends BaseController
                         $noseri[] = $value;
                     }
                 }
-
+    
                 $existingInventaris = $this->tBarangInv->where('tbi_tbm_id', $id)->findAll();
                 $existingIds = array_column($existingInventaris, 'tbi_id');
-
+    
                 $newIds = [];
-
+    
                 foreach ($noinv as $index => $value) {
                     $dataInventaris = [
                         "tbi_tb_id" => $this->request->getVar('nama'),
@@ -348,7 +348,23 @@ class Masuk extends BaseController
                         "tbi_kondisi" => $kondisi[$index],
                         "tbi_noseri" => $noseri[$index],
                     ];
-
+    
+                    if (!empty($value)) {
+                        $newNumber = $this->extractNumberFromNoinv($value);
+                    } else {
+                        $newNumber = $this->generateNextNumber();
+                        $tbm_cabang = $this->request->getVar('cabang');
+                        $tbm_kantor = $this->request->getVar('kantor');                            
+                        $tbm_date = $this->request->getVar('date');
+                        $year = date('y', strtotime($tbm_date));
+                        $barang = $this->tBarang->getBarangInfoById($this->request->getVar('nama'));
+                        $tb_kode = $barang['tb_kode'];
+    
+                        $value = "{$tbm_cabang}.{$tbm_kantor}.{$tb_kode}.{$year}.{$newNumber}";
+                        $dataInventaris["tbi_noinv"] = $value;
+                        $dataInventaris["tbi_nomor"] = $newNumber;
+                    }
+    
                     if (isset($existingIds[$index])) {
                         $this->tBarangInv->update($existingIds[$index], $dataInventaris);
                         $newIds[] = $existingIds[$index];
@@ -356,7 +372,7 @@ class Masuk extends BaseController
                         $this->tBarangInv->insert($dataInventaris);
                     }
                 }
-
+    
                 foreach ($existingIds as $existingId) {
                     if (!in_array($existingId, $newIds)) {
                         $this->tBarangInv->delete($existingId);
