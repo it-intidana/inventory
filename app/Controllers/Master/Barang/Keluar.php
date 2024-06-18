@@ -164,17 +164,18 @@ class Keluar extends BaseController
     }
 
     public function edit($id)
-    {
-        $info = $this->tBarangKeluar->findBarangKeluar($id);
+    {        
         $inventaris = $this->tBarangInv->where('tbi_tbk_id', $id)->findAll();
+        $allInventaris = $this->tBarangInv->findAll();
         $data = [
-            'title' => $this->title,            
+            'title' => $this->title,
             'histories' => $this->tLogBarangKeluar->getAllLog($id),
             'room' => $this->tBarangKeluar->find($id),
             'merek' => $this->tBarangMasuk->getBarangMasuk(),
             'category' => $this->tBarang->getAllBarang(),
             'user' => $this->tUser->getAllUser(),
             'inventaris' => $inventaris,
+            'allInventaris' => $allInventaris,
         ];
         return view('pages/master/barang/keluar/edit', $data);
     }
@@ -212,6 +213,7 @@ class Keluar extends BaseController
                 'room' => $this->tBarangKeluar->find($id),
                 'merek' => $this->tBarangMasuk->getBarangMasuk(),
                 'category' => $this->tBarang->getAllBarang(),
+                'user' => $this->tUser->getAllUser(),
                 'inventaris' => $inventaris,
                 'validation' => $this->validator,
             ];
@@ -243,63 +245,56 @@ class Keluar extends BaseController
             if (!$document) {
                 throw new \Exception('Gagal memperbarui barang keluar.');
             }
-            $all_noinv = $this->request->getVar();
-            $all_namainv = $this->request->getVar();
-            $all_kondisi = $this->request->getVar();
-            $all_noseri = $this->request->getVar();
+            $existingInventarisList = $this->tBarangInv->where('tbi_tbk_id', $id)->findAll();
+            $existingInventarisMap = [];
+            foreach ($existingInventarisList as $existingInventaris) {
+                $existingInventarisMap[$existingInventaris['tbi_id']] = $existingInventaris;
+            }
 
-            if (!empty($all_noinv) && !empty($all_namainv) && !empty($all_kondisi) && !empty($all_noseri)) {
-                $noinv = [];
-                $namainv = [];
-                $kondisi = [];
-                $noseri = [];
+            $dataDocument = [
+                "tbk_keperluan" => $this->request->getVar('desc'),
+                "tbk_jumlahkeluar" => $jumlah_keluar,
+                "tbk_date" => $this->request->getVar('date'),
+                "tbk_userupde" => $this->userID,
+                "tbk_updated_at" => date('Y-m-d H:i:s'),
+            ];
+            $this->tBarangKeluar->update($id, $dataDocument);
 
-                foreach ($all_noinv as $key => $value) {
-                    if (strpos($key, 'noinv-') === 0) {
-                        $noinv[] = $value;
-                    }
-                    if (strpos($key, 'namainv-') === 0) {
-                        $namainv[] = $value;
-                    }
-                    if (strpos($key, 'kondisi-') === 0) {
-                        $kondisi[] = $value;
-                    }
-                    if (strpos($key, 'noseri-') === 0) {
-                        $noseri[] = $value;
-                    }
-                }
+            $usedInventaris = [];
 
-                $existingInventaris = $this->tBarangInv->where('tbi_tbk_id', $id)->findAll();
-                $existingIds = array_column($existingInventaris, 'tbi_id');
+            for ($i = 1; $i <= $jumlah_keluar; $i++) {
+                $no_inventaris = $this->request->getVar("noinv-$i");
+                $user = $this->request->getVar("user-$i");
 
-                $newIds = [];
-
-                foreach ($noinv as $index => $value) {
+                $existingInventaris = $this->tBarangInv->where('tbi_id', $no_inventaris)->first();
+                if ($existingInventaris) {
+                    $this->tBarangInv->where('tbi_id', $no_inventaris)
+                        ->set([
+                            'tbi_user_at' => $user,
+                            'tbi_tbk_id' => $id,
+                        ])
+                        ->update();
+                } else {
                     $dataInventaris = [
-                        "tbi_tb_id" => $tb_id,
-                        "tbi_tbk_id" => $id,
-                        "tbi_noinv" => $value,
-                        "tbi_namainv" => $namainv[$index],
-                        "tbi_kondisi" => $kondisi[$index],
-                        "tbi_noseri" => $noseri[$index],
+                        'tbi_id' => $no_inventaris,
+                        'tbi_user_at' => $user,
+                        'tbi_tbk_id' => $id,
                     ];
-
-                    if (isset($existingIds[$index])) {
-                        $this->tBarangInv->update($existingIds[$index], $dataInventaris);
-                        $newIds[] = $existingIds[$index];
-                    } else {
-                        $this->tBarangInv->insert($dataInventaris);
-                    }
+                    $this->tBarangInv->insert($dataInventaris);
                 }
 
-                foreach ($existingIds as $existingId) {
-                    if (!in_array($existingId, $newIds)) {
-                        $this->tBarangInv->delete($existingId);
-                    }
+                $usedInventaris[] = $no_inventaris;
+            }
+
+            foreach ($existingInventarisMap as $oldInventaris) {
+                if (!in_array($oldInventaris['tbi_id'], $usedInventaris)) {
+                    $this->tBarangInv->where('tbi_id', $oldInventaris['tbi_id'])
+                        ->set([
+                            'tbi_tbk_id' => null,
+                            'tbi_user_at' => null,
+                        ])
+                        ->update();
                 }
-            } else {
-                session()->setFlashdata('error', 'Data inventaris tidak lengkap.');
-                return redirect()->to(base_url('barang/keluar/edit/' . $id));
             }
             $data = [
                 'tbk_id' => $id,
@@ -508,6 +503,21 @@ class Keluar extends BaseController
                 ->where('tbi_tb_id', $tb_id)
                 ->where('tbi_progress', 2)
                 ->where('tbi_status', 'Tersedia')
+                ->findAll();
+
+            return $this->response->setJSON($no_inventaris);
+        }
+    }
+
+    public function getNoInventarisOptionsEdit()
+    {
+        if ($this->request->isAJAX()) {
+            $tb_id = $this->request->getVar('tb_id');
+            $no_inventaris = $this->tBarangInv
+                ->where('tbi_tb_id', $tb_id)
+                ->where('tbi_progress', 2)
+                ->where('tbi_status', 'Tersedia')
+                ->Orwhere('tbi_status', 'Menunggu')
                 ->findAll();
 
             return $this->response->setJSON($no_inventaris);

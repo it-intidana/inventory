@@ -16,7 +16,7 @@
               <div class="mb-3 row">
                 <label class="col-sm-3 col-form-label text-end">Pilih Barang</label>
                 <div class="col-sm-9">
-                  <select class="form-select select2" name="nama">
+                  <select class="form-select select2" name="nama" id="pilih-barang">
                     <option selected disabled>-PILIH-</option>
                     <?php
                     $jenisBarang = [];
@@ -85,14 +85,23 @@
                     <div class="row">
                       <div class="col-md-6 mb-3">
                         <label class="form-label">No Inventaris</label>
-                        <input class="form-control" type="text" name="noinv-<?= $index + 1 ?>"
-                          value="<?= $inv['tbi_noinv'] ?>">
+                        <select class="form-select no-inventaris select2" name="noinv-<?= $index + 1 ?>"
+                          id="no-inventaris-<?= $index + 1 ?>">
+                          <option selected disabled>-PILIH-</option>
+                          <?php foreach ($inventaris as $item) { ?>
+                            <option value="<?= $item['tbi_noinv'] ?>" <?= $item['tbi_noinv'] == $inv['tbi_noinv'] ? 'selected' : '' ?>>
+                              <?= $item['tbi_noinv'] ?></option>
+                          <?php } ?>
+                        </select>
                       </div>
                       <div class="col-md-6 mb-3">
                         <label class="form-label">User</label>
-                        <select class="form-select" name="user-<?= $index + 1 ?>">
-                          <option value="Baru" <?= $inv['tbi_kondisi'] == 'Baru' ? 'selected' : '' ?>>Baru</option>
-                          <option value="Bekas" <?= $inv['tbi_kondisi'] == 'Bekas' ? 'selected' : '' ?>>Bekas</option>
+                        <select class="form-select select2" name="user-<?= $index + 1 ?>">
+                          <option selected disabled>-PILIH-</option>
+                          <?php foreach ($user as $item) { ?>
+                            <option value="<?= $item['tu_id'] ?>" <?= $item['tu_id'] == $inv['tbi_user_at'] ? 'selected' : '' ?>>
+                              <?= $item['tu_nama'] ?></option>
+                          <?php } ?>
                         </select>
                       </div>
                     </div>
@@ -138,91 +147,117 @@
   });
 </script>
 <script>
-  document.addEventListener("DOMContentLoaded", function () {
-    let formCount = <?= count($inventaris) ?>;
-    let usedNumbers = Array.from({ length: formCount }, (_, i) => i + 1);
-    let jumlahKeluar = <?= $room['tbk_jumlahkeluar'] ?>;
+  function fetchInventarisOptions(tb_id, formNumber, selectedValue) {
+  $.ajax({
+    url: '<?= base_url('getNoInventarisOptionsEdit') ?>',
+    type: 'POST',
+    data: { tb_id: tb_id },
+    success: function (response) {
+      let options = '<option selected disabled>-PILIH-</option>';
+      response.forEach(function (item) {
+        options += `<option value="${item.tbi_id}" ${item.tbi_noinv == selectedValue ? 'selected' : ''}>${item.tbi_noinv}</option>`;
+      });
+      document.getElementById(`no-inventaris-${formNumber}`).innerHTML = options;
+    },
+    error: function () {
+      document.getElementById(`no-inventaris-${formNumber}`).innerHTML = '<option selected disabled>Error loading options</option>';
+    }
+  });
+}
 
-    document.getElementById("addFormButton").addEventListener("click", function () {
-      let newFormNumber = 1;
-      while (usedNumbers.includes(newFormNumber)) {
-        newFormNumber++;
-      }
-      usedNumbers.push(newFormNumber);
-      formCount++;
+document.addEventListener("DOMContentLoaded", function () {
+  let formCount = <?= count($inventaris) ?>;
+  let usedNumbers = Array.from({ length: formCount }, (_, i) => i + 1);
+  let jumlahKeluar = <?= $room['tbk_jumlahkeluar'] ?>;
 
-      const formContainer = document.getElementById("formContainer");
+  document.getElementById("addFormButton").addEventListener("click", function () {
+    let newFormNumber = 1;
+    while (usedNumbers.includes(newFormNumber)) {
+      newFormNumber++;
+    }
+    usedNumbers.push(newFormNumber);
+    formCount++;
 
-      const formHtml = `
-            <div class="card mb-3" id="form-${newFormNumber}">
-                <div class="card-header">
-                    <div class="row align-items-center">
-                        <div class="col">
-                            <h4 class="card-title">Input Data Inventaris ${newFormNumber}</h4>
-                        </div>
-                        <div class="col-auto">
-                            <a type="button" class="btn btn-danger btn-md removeFormButton" data-id="${newFormNumber}">-</a>
-                        </div>
-                    </div>
-                </div>
-                <div class="card-body">
-                    <div class="row">
-                        <div class="col-md-6 mb-3">
-                            <label class="form-label">No Inventaris</label>
-                            <input class="form-control" type="text" name="noinv-${newFormNumber}">
-                        </div>
-                        <div class="col-md-6 mb-3">
-                            <label class="form-label">User</label>
-                            <select class="form-select" name="user-${newFormNumber}">
-                                <option selected disabled>-PILIH-</option>
-                                <option value="Baru">Baru</option>
-                                <option value="Bekas">Bekas</option>
-                            </select>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        `;
+    const formContainer = document.getElementById("formContainer");
 
-      formContainer.insertAdjacentHTML('beforeend', formHtml);
-      jumlahKeluar++;
-      document.querySelector('input[name="jumlah"]').value = jumlahKeluar;
-    });
+    const formHtml = `
+      <div class="card mb-3" id="form-${newFormNumber}">
+          <div class="card-header">
+              <div class="row align-items-center">
+                  <div class="col">
+                      <h4 class="card-title">Input Data Inventaris ${newFormNumber}</h4>
+                  </div>
+                  <div class="col-auto">
+                      <a type="button" class="btn btn-danger btn-md removeFormButton" data-id="${newFormNumber}">-</a>
+                  </div>
+              </div>
+          </div>
+          <div class="card-body">
+              <div class="row">
+                  <div class="col-md-6 mb-3">
+                      <label class="form-label">No Inventaris</label>
+                      <select class="form-select no-inventaris select2" name="noinv-${newFormNumber}" id="no-inventaris-${newFormNumber}">
+                          <option selected disabled>-PILIH-</option>
+                          <?php foreach ($allInventaris as $item) { ?>
+                              <option value="<?= $item['tbi_noinv'] ?>"><?= $item['tbi_noinv'] ?></option>
+                          <?php } ?>
+                      </select>
+                  </div>
+                  <div class="col-md-6 mb-3">
+                      <label class="form-label">User Penerima Barang</label>
+                      <select class="form-select select2" name="user-${newFormNumber}">
+                          <option selected disabled>-PILIH-</option>
+                          <?php foreach ($user as $item) { ?>
+                              <option value="<?= $item['tu_id'] ?>"><?= $item['tu_nama'] ?></option>
+                          <?php } ?>
+                      </select>
+                  </div>
+              </div>
+          </div>
+      </div>
+    `;
 
-    document.getElementById("formContainer").addEventListener("click", function (event) {
-      if (event.target.classList.contains("removeFormButton")) {
-        const formId = event.target.getAttribute("data-id");
-        const formElement = document.getElementById(`form-${formId}`);
-        formElement.remove();
-        usedNumbers = usedNumbers.filter(number => number !== parseInt(formId));
-        formCount--;
-
-        if (formCount === 0) {
-          usedNumbers = [];
-        }
-        jumlahKeluar--;
-        document.querySelector('input[name="jumlah"]').value = jumlahKeluar;
-      }
-    });
+    formContainer.insertAdjacentHTML('beforeend', formHtml);
+    jumlahKeluar++;
+    document.querySelector('input[name="jumlah"]').value = jumlahKeluar;
+    const selectedOption = document.querySelector('#pilih-barang').selectedOptions[0];
+    const tb_id = selectedOption ? selectedOption.value : null;
+    if (tb_id) {
+      fetchInventarisOptions(tb_id, newFormNumber);
+    }
   });
 
-  function fetchInventarisOptions(tb_id, formNumber) {
-      $.ajax({
-        url: '<?= base_url('getNoInventarisOptions') ?>',
-        type: 'POST',
-        data: { tb_id: tb_id },
-        success: function (response) {
-          let options = '<option selected disabled>-PILIH-</option>';
-          response.forEach(function (item) {
-            options += `<option value="${item.tbi_id}">${item.tbi_noinv}</option>`;
-          });
-          document.getElementById(`no-inventaris-${formNumber}`).innerHTML = options;
-        },
-        error: function () {
-          document.getElementById(`no-inventaris-${formNumber}`).innerHTML = '<option selected disabled>Error loading options</option>';
-        }
-      });
-    }
+  document.getElementById("formContainer").addEventListener("click", function (event) {
+    if (event.target.classList.contains("removeFormButton")) {
+      const formId = event.target.getAttribute("data-id");
+      const formElement = document.getElementById(`form-${formId}`);
+      const no_inventaris = document.getElementById(`no-inventaris-${formId}`).value;
+      
+      formElement.remove();
+      usedNumbers = usedNumbers.filter(number => number !== parseInt(formId));
+      formCount--;
 
+      if (formCount === 0) {
+        usedNumbers = [];
+      }
+      jumlahKeluar--;
+      document.querySelector('input[name="jumlah"]').value = jumlahKeluar;
+
+      if (no_inventaris) {
+        updateInventoryOnRemove(no_inventaris);
+      }
+    }
+  });
+
+  const selectedOption = document.querySelector('#pilih-barang').selectedOptions[0];
+  const tb_id = selectedOption ? selectedOption.value : null;
+  if (tb_id) {
+    usedNumbers.forEach(number => {
+      const selectedValue = document.getElementById(`no-inventaris-${number}`).value;
+      fetchInventarisOptions(tb_id, number, selectedValue);
+    });
+  }
+});
 </script>
+
 <?= $this->endSection() ?>
