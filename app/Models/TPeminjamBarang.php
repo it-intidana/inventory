@@ -15,8 +15,8 @@ class TPeminjamBarang extends Model
     protected $useSoftDeletes   = false;
     protected $protectFields    = true;
     protected $allowedFields    = [
-    'tpb_id', 'tb_id', 'tpb_divisi', 'tpb_nama', 'tpb_posisi', 'tpb_unit', 'tpb_keperluan', 'tpb_start_date', 'tpb_useride', 'tpb_userupde',
-    'tpb_progress', 'tpb_active', 'tpb_status', 'tpb_created_at', 'tpb_updated_at'];
+    'tpb_id', 'tb_id', 'tpb_divisi', 'tpb_nama', 'tpb_posisi', 'tpb_jumlah', 'tpb_keperluan', 'tpb_start_date', 'tpb_end_date', 'tpb_useride', 'tpb_userupde',
+    'tpb_progress', 'tpb_nip', 'tpb_active', 'tpb_status', 'tpb_created_at', 'tpb_updated_at'];
 
     public function peminjamByRoom($id)
     {
@@ -43,12 +43,13 @@ class TPeminjamBarang extends Model
     public function getAllPeminjamRoom($department)
     {
         $pCommon = new PCommonModel();
-        if ($pCommon->checkInvAccess($department)) {
+        if ($pCommon->checkBarangAccess($department)) {
             return $this->db->table('t_peminjam_barang')
                 ->orderBy('tpb_id', 'DESC')
                 ->join('p_common', 'p_common.pc_fieldcd = t_peminjam_barang.tpb_divisi')
-                ->join('t_barang', 't_barang.tb_id = t_peminjam_barang.tb_id')                
-                ->where('tpb_progress IN (1, 2)')
+                ->join('t_barang', 't_barang.tb_id = t_peminjam_barang.tb_id')
+                ->join('t_users', 't_users.tu_id = t_peminjam_barang.tpb_useride')
+                ->where('tpb_progress', 0)
                 ->where('tpb_active', 1)
                 ->get()
                 ->getResultArray();
@@ -56,8 +57,9 @@ class TPeminjamBarang extends Model
             return $this->db->table('t_peminjam_barang')
                 ->orderBy('tpb_id', 'DESC')
                 ->join('p_common', 'p_common.pc_fieldcd = t_peminjam_barang.tpb_divisi')
-                ->join('t_barang', 't_barang.tb_id = t_peminjam_barang.tb_id')                
-                ->where('tpb_progress', 1)
+                ->join('t_barang', 't_barang.tb_id = t_peminjam_barang.tb_id')
+                ->join('t_users', 't_users.tu_id = t_peminjam_barang.tpb_useride')
+                ->where('tpb_progress', 0)
                 ->where('tpb_active', 1)
                 ->where('tpb_divisi', $department)
                 ->get()
@@ -68,7 +70,7 @@ class TPeminjamBarang extends Model
     public function list_approve($progress, $department)
     {
         $pCommon = new PCommonModel();
-        if ($pCommon->checkInvAccess($department)) {
+        if ($pCommon->checkBarangAccess($department)) {
             return $this->db->table('t_peminjam_barang')
                 ->join('t_barang', 't_barang.tb_id = t_peminjam_barang.tb_id')
                 ->join('p_common', 'p_common.pc_fieldcd = t_peminjam_barang.tpb_divisi')
@@ -93,7 +95,7 @@ class TPeminjamBarang extends Model
     public function getLaporanPeminjamRoom($status, $department)
     {
         $pCommon = new PCommonModel();
-        if ($pCommon->checkInvAccess($department)) {
+        if ($pCommon->checkBarangAccess($department)) {
             return $this->db->table('t_peminjam_barang')                
                 ->join('t_barang', 't_barang.tb_id = t_peminjam_barang.tb_id')                              
                 ->join('p_common', 'p_common.pc_fieldcd = t_peminjam_barang.tpb_divisi')
@@ -116,7 +118,7 @@ class TPeminjamBarang extends Model
     public function riwayatRuangan($startDate, $endDate, $divisi, $category, $status, $id, $department)
     {
         $pCommon = new PCommonModel();
-        if ($pCommon->checkInvAccess($department)) {
+        if ($pCommon->checkBarangAccess($department)) {
         $query = $this->db->table('t_peminjam_barang')
         ->join('t_barang', 't_barang.tb_id = t_peminjam_barang.tb_id')        
         ->join('p_common', 'p_common.pc_fieldcd = t_peminjam_barang.tpb_divisi')

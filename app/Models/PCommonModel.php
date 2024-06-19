@@ -15,29 +15,11 @@ class PCommonModel extends Model
     protected $createdField = 'pc_update_dte';
     protected $updatedField = 'pc_update_dte';    
 
-    public function checkUserAccess($userDepartment)
+    public function checkBarangAccess($userDepartment)
     {
         $accessList = $this->db->table('p_common')
             ->select('pc_descrip')
-            ->where('pc_fieldnm', 'AKSESDOC')
-            ->get()
-            ->getRowArray();
-
-        if ($accessList) {
-            $accessArray = json_decode($accessList['pc_descrip'], true);
-            if (in_array($userDepartment, $accessArray)) {
-                return true;
-            }
-        }
-
-        return false;
-    }
-
-    public function checkUserBooking($userDepartment)
-    {
-        $accessList = $this->db->table('p_common')
-            ->select('pc_descrip')
-            ->where('pc_fieldnm', 'AKSESBOOK')
+            ->where('pc_fieldnm', 'AKSESBARANG')
             ->get()
             ->getRowArray();
 
