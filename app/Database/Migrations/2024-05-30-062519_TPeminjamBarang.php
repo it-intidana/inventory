@@ -23,6 +23,11 @@ class TPeminjamBarang extends Migration
                 'type' => 'varchar',
                 'constraint' => 50,
             ],
+            'tpb_nip' => [
+                'type' => 'varchar',
+                'constraint' => 50,
+                'default' => null,
+            ],
             'tpb_divisi' => [
                 'type' => 'varchar',
                 'constraint' => 30,
@@ -31,7 +36,7 @@ class TPeminjamBarang extends Migration
                 'type' => 'varchar',
                 'constraint' => 50,
             ],
-            'tpb_unit' => [
+            'tpb_jumlah' => [
                 'type' => 'int',
                 'constraint' => 11,
             ],
@@ -40,16 +45,11 @@ class TPeminjamBarang extends Migration
             ],
             'tpb_start_date' => [
                 'type' => 'date',
-            ],                        
-            'tpb_useride' => [
-                'type' => 'int',
-                'constraint' => 11,
             ],
-            'tpb_userupde' => [
-                'type' => 'int',
-                'constraint' => 11,
-                'null' => true
-            ],
+            'tpb_end_date' => [
+                'type' => 'date',
+                'default' => null,
+            ],            
             'tpb_progress' => [
                 'type' => 'int',
                 'constraint' => 1,
@@ -61,6 +61,15 @@ class TPeminjamBarang extends Migration
             'tpb_status' => [
                 'type' => 'varchar',
                 'constraint' => 25,
+            ],
+            'tpb_useride' => [
+                'type' => 'int',
+                'constraint' => 11,
+            ],
+            'tpb_userupde' => [
+                'type' => 'int',
+                'constraint' => 11,
+                'null' => true
             ],
             'tpb_created_at' => [
                 'type' => 'datetime',
