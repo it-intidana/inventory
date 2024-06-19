@@ -1,15 +1,8 @@
 <?= $this->extend('layout/main') ?>
 <?= $this->section('content') ?>
-<div class="row">
-    <div class="col-sm-12">
-        <div class="page-title-box">
-            <h4 class="page-title"><?= $title ?></h4>
-        </div>
-    </div>
-</div>
 <?= $this->include('layout/listErrors') ?>
 <div class="row">
-<div class="col-lg-12">
+    <div class="col-lg-12">
         <div class="card">
             <div class="card-header">
                 <h4 class="card-title">Informasi Request Peminjaman</h4>
@@ -19,16 +12,17 @@
                     <div class="col-md-12 ">
                         <div class="row">
                             <div class="col-md-6">
-                                <h6><b>Tanggal Peminjaman Barang :</b></h6>
-                                <h6><b>Tanggal Kembali Barang :</b> </h6>
-                                <h6><b>Barang Dipinjam :</b> </h6>
-                                <h6><b>Nama Peminjam :</b></h6>
+                                <h6><b>Nama Pengguna :</b> <?= $peminjam['tpb_nama'] ?></h6>
+                                <h6><b>Barang Direquest :</b> <?= $barang['tb_name'] ?></h6>
+                                <h6><b>Jenis Barang :</b> <?= $barang['tb_jenis'] ?></h6>
+                                <h6><b>Jumlah Barang :</b> <?= $peminjam['tpb_jumlah'] ?></h6>
+                                <h6><b>Tanggal Request Barang :</b> <?= $peminjam['tpb_start_date'] ?></h6>
                             </div>
-                            <div class="col-md-6">                               
-                                <h6><b>Posisi :</b></h6>
-                                <h6><b>NIP :</b></h6>                                
-                                <h6><b>Jumlah :</b></h6>                               
-                                <h6><b>Keperluan :</b></h6>
+                            <div class="col-md-6">
+                                <h6><b>Tanggal Kembali Barang :</b> <?= $peminjam['tpb_end_date'] ?></h6>
+                                <h6><b>Posisi :</b> <?= $peminjam['tpb_posisi'] ?></h6>
+                                <h6><b>NIP :</b> <?= $peminjam['tpb_nip'] ?></h6>
+                                <h6><b>Keperluan :</b> <?= $peminjam['tpb_keperluan'] ?></h6>
                             </div>
                         </div>
                     </div>
@@ -37,29 +31,32 @@
         </div>
     </div>
     <div class="col-lg-6">
-          <div class="card">
+        <div class="card">
             <div class="card-header">
-              <div class="row align-items-center">
-                <div class="col">
-                  <h4 class="card-title">Konfirmasi Peminjaman Inventaris</h4>
+                <div class="row align-items-center">
+                    <div class="col">
+                        <h4 class="card-title">Konfirmasi Peminjaman Inventaris</h4>
+                    </div>
                 </div>
-              </div>
             </div>
             <div class="card-body">
-              <div class="row">              
-            <div class="col-md-12 mb-3">
-                <label class="form-label">Keterangan</label>
-                <textarea type="text" class="form-control" name="keterangan" rows="2"></textarea>
-              </div>
-              <div class="col-sm-12 text-end">              
-                <button type="submit" name="action" value="A" class="btn btn-success px-4 me-2">Setujui</button>
-                <button type="submit" name="action" value="B" class="btn btn-danger px-4 me-2" id="cancel-btn">Reject</button>                            
-                <a href="<?= base_url('pinjam/setuju') ?>" class="btn btn-secondary px-4">Kembali</a>
+                <div class="row">
+                <form action="<?= base_url('pinjam/setuju/kadiv/save/' . $peminjam['tpb_id']) ?>" class="mb-4" method="POST">
+                    <div class="col-md-12 mb-3">
+                        <label class="form-label">Keterangan</label>
+                        <textarea type="text" class="form-control" name="keterangan" rows="2"></textarea>
+                    </div>
+                    <div class="col-sm-12 text-end">
+                        <button type="submit" name="action" value="A" class="btn btn-success px-4 me-2">Setujui</button>
+                        <button type="submit" name="action" value="B" class="btn btn-danger px-4 me-2"
+                            id="cancel-btn">Reject</button>
+                        <a href="<?= base_url('pinjam/setuju') ?>" class="btn btn-secondary px-4">Kembali</a>
+                    </div>
+                    </form>
+                </div>
             </div>
-              </div>
-            </div>
-          </div>
         </div>
+    </div>
     <div class="col-lg-6">
         <div class="card">
             <div class="card-header">
@@ -76,7 +73,18 @@
                                 <th>Data Entry</th>
                             </tr>
                         </thead>
-
+                        <tbody>
+                            <?php
+                            $no = 1;
+                            foreach ($histories as $item) { ?>
+                                <tr>
+                                    <td><?= $no++ ?></td>
+                                    <td><?= $item['tlpb_username'] ?></td>
+                                    <td><?= $item['tlpb_keterangan'] ?></td>
+                                    <td><?= date('d/m/Y H:i', strtotime($item['tlpb_created_at'])) ?></td>
+                                </tr>
+                            <?php } ?>
+                        </tbody>
                     </table>
                 </div>
             </div>
@@ -89,7 +97,6 @@
 <script src="<?= base_url(''); ?>/assets/plugins/datatables/simple-datatables.js"></script>
 <script>
     function validateNumericInput(input) {
-        // Remove any non-numeric characters and the decimal point
         input.value = input.value.replace(/[^0-9]/g, '');
     }
 </script>

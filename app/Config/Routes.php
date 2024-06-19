@@ -90,7 +90,7 @@ $routes->group('pinjam', ['filter' => 'auth'], function ($routes) {
 	$routes->post('update/(:segment)', 'Outgoing\Pinjam::update/$1');	
 	$routes->get('setuju', 'Outgoing\Pinjam::listApproval');
 	$routes->get('setuju/kadiv/form/(:segment)', 'Outgoing\Pinjam::approvalKadiv/$1');
-	$routes->get('setuju/kadiv/form/(:segment)', 'Outgoing\Pinjam::approvalKadiv/$1');
+	$routes->post('setuju/kadiv/save/(:segment)', 'Outgoing\Pinjam::setujuiKadiv/$1');
 	$routes->get('setuju/ga', 'Outgoing\Pinjam::listApprovalGA');
 	$routes->get('setuju/ga/form', 'Outgoing\Pinjam::approvalGA');
 	$routes->get('terima', 'Outgoing\Pinjam::listTerima');

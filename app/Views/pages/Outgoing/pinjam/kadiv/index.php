@@ -48,7 +48,7 @@
                     ?>
                     <span class="badge rounded-pill badge-soft-<?= $color ?>"><?= $status ?></span>
                   </td>
-                  <td><a class="btn btn-sm btn-primary" href="<?= base_url('pinjam/setuju/' . $item['tpb_id']) ?>">Edit</a></td>
+                  <td><a class="btn btn-sm btn-primary" href="<?= base_url('pinjam/setuju/kadiv/form/' . $item['tpb_id']) ?>">Setujui</a></td>
                 </tr>
               <?php } ?>
             </tbody>
