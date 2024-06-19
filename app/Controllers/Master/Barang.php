@@ -366,7 +366,7 @@ class Barang extends BaseController
         $data = [
             'title' => $this->title,
             'room' => $this->tBarang->getBarangInfoById($id),            
-            'inventaris' => $this->tBarangInv->getInvetarisBarang($id),
+            'inventaris' => $this->tBarangInv->getInventaris($id),
         ];
         return view('pages/master/barang/inventaris', $data);
     }
