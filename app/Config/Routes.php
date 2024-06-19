@@ -83,33 +83,21 @@ $routes->get('getSub/(:segment)', 'Master\User::getSub/$1');;
 // Peminjaman Barang
 $routes->group('pinjam', ['filter' => 'auth'], function ($routes) {
 	$routes->get('listBarang', 'Outgoing\Pinjam::listBarang');
-	$routes->get('form', 'Outgoing\Pinjam::request');		
+	$routes->get('form/(:segment)', 'Outgoing\Pinjam::request/$1');
+	$routes->post('form/save/(:segment)', 'Outgoing\Pinjam::formRequest/$1');
 	$routes->get('list', 'Outgoing\Pinjam::listPeminjaman');
-	$routes->get('detail', 'Outgoing\Pinjam::details');		
+	$routes->get('edit/(:segment)', 'Outgoing\Pinjam::edit/$1');		
+	$routes->post('update/(:segment)', 'Outgoing\Pinjam::update/$1');	
 	$routes->get('setuju', 'Outgoing\Pinjam::listApproval');
-	$routes->get('setuju/kadiv/form', 'Outgoing\Pinjam::approvalKadiv');
+	$routes->get('setuju/kadiv/form/(:segment)', 'Outgoing\Pinjam::approvalKadiv/$1');
+	$routes->get('setuju/kadiv/form/(:segment)', 'Outgoing\Pinjam::approvalKadiv/$1');
 	$routes->get('setuju/ga', 'Outgoing\Pinjam::listApprovalGA');
 	$routes->get('setuju/ga/form', 'Outgoing\Pinjam::approvalGA');
 	$routes->get('terima', 'Outgoing\Pinjam::listTerima');
 	$routes->get('terima/form', 'Outgoing\Pinjam::formTerima');
 	$routes->get('laporan', 'Outgoing\Pinjam::laporanPeminjamans');
 	$routes->get('detailLaporan', 'Outgoing\Pinjam::detailLaporans');	
-	$routes->post('laporan', 'Outgoing\Pinjam::riwayatFind');
-	$routes->get('formATK', 'Outgoing\Pinjam::requestATK');		
-	// $routes->post('form/save', 'Outgoing\Pinjam::formRequest');
-	// $routes->get('detail/(:segment)', 'Outgoing\Pinjam::detail/$1');	
-	// $routes->post('form/update/(:segment)', 'Outgoing\Pinjam::updateRequest/$1');
-	// $routes->post('form/save', 'Outgoing\Pinjam::formRequest');
-	// $routes->get('detail/(:segment)', 'Outgoing\Pinjam::detail/$1');	
-	// $routes->post('form/update/(:segment)', 'Outgoing\Pinjam::updateRequest/$1');
-	// $routes->get('setuju/kadiv/form/(:segment)', 'Outgoing\Pinjam::approvalKadiv/$1');
-	// $routes->post('setuju/kadiv/save/(:segment)', 'Outgoing\Pinjam::approvalKadivSave/$1');	
-	// $routes->get('setuju/ga/form/(:segment)', 'Outgoing\Pinjam::approvalGA/$1');
-	// $routes->post('setuju/ga/save/(:segment)', 'Outgoing\Pinjam::approvalGASave/$1');	
-	// $routes->get('terima/form/(:segment)', 'Outgoing\Pinjam::formTerima/$1');
-	// $routes->post('terima/form/save/(:segment)', 'Outgoing\Pinjam::terimaSelesai/$1');	
-	// $routes->get('laporan', 'Outgoing\Pinjam::laporanPeminjaman');
-	// $routes->get('detailLaporan/(:segment)', 'Outgoing\Pinjam::detailLaporan/$1');		
+	$routes->post('laporan', 'Outgoing\Pinjam::riwayatFind');			
 });
 
 // Barang Mutasi
