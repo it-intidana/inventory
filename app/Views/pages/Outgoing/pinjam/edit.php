@@ -88,10 +88,12 @@
               <label class="form-label">Tanggal Peminjaman Barang</label>
               <input class="form-control" name="start_date" type="date" id="start_date" value="<?= date('Y-m-d') ?>" min="<?= date('Y-m-d') ?>" disabled>
             </div>
+            <?php if ($barang['tb_jenis'] == "NON - ATK") { ?>
             <div class="col-md-6 mb-3">
               <label class="form-label">Tanggal Kembali Barang</label>
               <input class="form-control" name="end_date" type="date" id="end_date" value="<?= date('Y-m-d') ?>" min="<?= date('Y-m-d') ?>" disabled>
             </div>
+            <?php } ?>
             <div class="col-md-6 mb-3">
               <label class="form-label">Nama Peminjam</label>
               <input class="form-control" type="text" name="nama" value="<?= $peminjam['tpb_nama'] ?>" disabled>
@@ -100,10 +102,12 @@
               <label class="form-label">Posisi</label>
               <input class="form-control" type="text" name="posisi" value="<?= $peminjam['tpb_posisi'] ?>" disabled>
             </div>
+            <?php if ($barang['tb_jenis'] == "NON - ATK") { ?>
             <div class="col-md-6 mb-3">
               <label class="form-label">NIP</label>
               <input class="form-control" type="text" name="nip" value="<?= $peminjam['tpb_nip'] ?>" disabled>
             </div>
+            <?php } ?>
             <div class="col-md-6 mb-3">
               <label class="form-label">Jumlah</label>
               <input class="form-control" type="text" name="jumlah" value="<?= $peminjam['tpb_jumlah'] ?>" disabled>

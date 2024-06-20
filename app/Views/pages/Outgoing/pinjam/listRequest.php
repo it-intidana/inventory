@@ -44,11 +44,21 @@
                       case 'Menunggu':
                         $color = 'warning';
                         break;
+                        case 'Disetujui':
+                        $color = 'success';
+                        break;
                     }
                     ?>
                     <span class="badge rounded-pill badge-soft-<?= $color ?>"><?= $status ?></span>
                   </td>
-                  <td><a class="btn btn-sm btn-primary" href="<?= base_url('pinjam/edit/' . $item['tpb_id']) ?>">Edit</a></td>
+                  <td>
+                  <?php if ($item['tpb_progress'] == 0) { ?>
+                    <a class="btn btn-sm btn-primary" href="<?= base_url('pinjam/edit/' . $item['tpb_id']) ?>">Edit</a>
+                    <?php } ?>
+                    <?php if ($item['tpb_progress'] == 1 || $item['tpb_progress'] == 2 && $item['tpb_active'] == 1) { ?>
+                    <a class="btn btn-sm btn-info" href="<?= base_url('pinjam/edit/' . $item['tpb_id']) ?>">Detail</a>
+                    <?php } ?>
+                  </td>
                 </tr>
               <?php } ?>
             </tbody>
