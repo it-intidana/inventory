@@ -60,7 +60,7 @@
             <?php if ($room['tb_jenis'] == "NON - ATK") { ?>
               <div class="col-md-6 mb-3">
                 <label class="form-label">NIP</label>
-                <input class="form-control" type="text" name="nip">
+                <input class="form-control" type="text" name="nip" id="nip">
               </div>
             <?php } ?>
             <div class="col-md-6 mb-3">
@@ -96,5 +96,20 @@
     fixedWidth: true,
     sortable: false,
   })
+</script>
+<script>
+  document.addEventListener("DOMContentLoaded", function() {
+    var tbJenis = "<?= $roomx['tb_jenis'] ?>";
+    var endDate = document.getElementById('end_date');
+    var nip = document.getElementById('nip');
+
+    if (tbJenis === "NON - ATK") {
+      endDate.setAttribute('required', 'required');
+      nip.setAttribute('required', 'required');
+    } else {
+      endDate.removeAttribute('required');
+      nip.removeAttribute('required');
+    }
+  });
 </script>
 <?= $this->endSection() ?>

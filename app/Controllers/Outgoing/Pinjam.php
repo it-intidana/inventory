@@ -130,8 +130,8 @@ class Pinjam extends BaseController
     try {
       $db = \Config\Database::connect();
       $db->transBegin();
-      $jumlah_keluar = $this->request->getVar('jumlah');
-      if ($jumlah_keluar > $room['tb_minstok']) {
+      $jumlah_keluar = $this->request->getVar('jumlah');      
+      if ($jumlah_keluar > $room['tb_stok']) {
         session()->setFlashdata('error', 'Maaf stok barang tidak tercukupi.');
         return redirect()->back()->withInput();
       }
@@ -311,7 +311,7 @@ class Pinjam extends BaseController
       // }
       $barang = $this->tBarang->find($peminjam['tb_id']);
       $jumlah_keluar = $this->request->getVar('jumlah');
-      if ($jumlah_keluar > $barang['tb_minstok']) {
+      if ($jumlah_keluar > $barang['tb_stok']) {
         session()->setFlashdata('error', 'Maaf stok barang tidak tercukupi.');
         return redirect()->back()->withInput();
       }
