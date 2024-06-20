@@ -92,11 +92,12 @@ $routes->group('pinjam', ['filter' => 'auth'], function ($routes) {
 	$routes->get('setuju/kadiv/form/(:segment)', 'Outgoing\Pinjam::approvalKadiv/$1');
 	$routes->post('setuju/kadiv/save/(:segment)', 'Outgoing\Pinjam::setujuiKadiv/$1');
 	$routes->get('setuju/ga', 'Outgoing\Pinjam::listApprovalGA');
-	$routes->get('setuju/ga/form', 'Outgoing\Pinjam::approvalGA');
+	$routes->get('setuju/ga/form/(:segment)', 'Outgoing\Pinjam::approvalGA/$1');
+	$routes->post('setuju/ga/save/(:segment)', 'Outgoing\Pinjam::setujuiGA/$1');
 	$routes->get('terima', 'Outgoing\Pinjam::listTerima');
 	$routes->get('terima/form', 'Outgoing\Pinjam::formTerima');
-	$routes->get('laporan', 'Outgoing\Pinjam::laporanPeminjamans');
-	$routes->get('detailLaporan', 'Outgoing\Pinjam::detailLaporans');	
+	$routes->get('laporan', 'Outgoing\Pinjam::laporanPeminjaman');
+	$routes->get('detailLaporan/(:segment)', 'Outgoing\Pinjam::detailLaporan/$1');	
 	$routes->post('laporan', 'Outgoing\Pinjam::riwayatFind');			
 });
 
