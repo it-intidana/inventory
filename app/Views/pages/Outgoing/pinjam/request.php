@@ -2,29 +2,29 @@
 <?= $this->section('content') ?>
 <?= $this->include('layout/listErrors') ?>
 <div class="row mt-4">
-<div class="col-lg-12">
-        <div class="card">
-            <div class="card-header">
-                <h4 class="card-title">Informasi Request Peminjaman</h4>
+  <div class="col-lg-12">
+    <div class="card">
+      <div class="card-header">
+        <h4 class="card-title">Informasi Request Peminjaman</h4>
+      </div>
+      <div class="card-body">
+        <div class="row">
+          <div class="col-md-12 ">
+            <div class="row">
+              <div class="col-md-6">
+                <h6><b>Nama Barang :</b> <?= $room['tb_name'] ?></h6>
+                <h6><b>Jenis Barang :</b> <?= $room['tb_jenis'] ?></h6>
+              </div>
+              <div class="col-md-6">
+                <h6><b>Category Barang :</b> <?= $room['tb_category'] ?></h6>
+                <h6><b>Deskripsi Barang :</b> <?= $room['tb_desc'] ?></h6>
+              </div>
             </div>
-            <div class="card-body">
-                <div class="row">
-                    <div class="col-md-12 ">
-                        <div class="row">
-                            <div class="col-md-6">
-                                <h6><b>Nama Barang :</b> <?= $room['tb_name'] ?></h6>
-                                <h6><b>Jenis Barang :</b> <?= $room['tb_jenis'] ?></h6>
-                              </div>                           
-                              <div class="col-md-6">
-                                <h6><b>Category Barang :</b> <?= $room['tb_category'] ?></h6>
-                                <h6><b>Deskripsi Barang :</b> <?= $room['tb_desc'] ?></h6>
-                              </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
+          </div>
         </div>
+      </div>
     </div>
+  </div>
   <div class="col-lg-12">
     <div class="card">
       <div class="card-header">
@@ -40,48 +40,53 @@
           <div class="row">
             <div class="col-md-6 mb-3">
               <label class="form-label">Tanggal Request Barang</label>
-              <input class="form-control" name="start_date" type="date" id="start_date" value="<?= date('Y-m-d') ?>" min="<?= date('Y-m-d') ?>" required>
+              <input class="form-control" name="start_date" type="date" id="start_date" value="<?= date('Y-m-d') ?>"
+                min="<?= date('Y-m-d') ?>" required>
             </div>
-            <div class="col-md-6 mb-3">
-              <label class="form-label">Tanggal Pengembalian Barang</label>
-              <input class="form-control" name="end_date" type="date" id="end_date" value="<?= date('Y-m-d') ?>" min="<?= date('Y-m-d') ?>">
-            </div>
+            <?php if ($room['tb_jenis'] == "NON - ATK") { ?>
+              <div class="col-md-6 mb-3">
+                <label class="form-label">Tanggal Pengembalian Barang</label>
+                <input class="form-control" name="end_date" type="date" id="end_date" min="<?= date('Y-m-d') ?>">
+              </div>
+            <?php } ?>
             <div class="col-md-6 mb-3">
               <label class="form-label">Nama Pengguna</label>
               <input class="form-control" type="text" name="nama" value="<?= session()->get('user_name') ?>" required>
-            </div>            
+            </div>
             <div class="col-md-6 mb-3">
               <label class="form-label">Posisi</label>
               <input class="form-control" type="text" name="posisi" required>
             </div>
-            <div class="col-md-6 mb-3">
-              <label class="form-label">NIP</label>
-              <input class="form-control" type="text" name="nip">
-            </div>            
+            <?php if ($room['tb_jenis'] == "NON - ATK") { ?>
+              <div class="col-md-6 mb-3">
+                <label class="form-label">NIP</label>
+                <input class="form-control" type="text" name="nip">
+              </div>
+            <?php } ?>
             <div class="col-md-6 mb-3">
               <label class="form-label">Jumlah</label>
               <input class="form-control" type="text" name="jumlah" required>
-            </div>            
+            </div>
             <div class="col-md-12 mb-3">
               <label class="form-label">Keperluan</label>
               <textarea class="form-control" type="text" name="keperluan" rows="3" required></textarea>
             </div>
             <div class="col-sm-12 mt-2 text-end">
-              <button type="submit" class="btn btn-primary px-4 me-2">Simpan</button>              
+              <button type="submit" class="btn btn-primary px-4 me-2">Simpan</button>
               <a href="javascript:window.history.go(-1);" class="btn btn-secondary px-4">Kembali</a>
             </div>
           </div>
         </form>
       </div>
     </div>
-  </div>  
+  </div>
 </div>
 
 <?= $this->endSection() ?>
 <?= $this->section('script') ?>
 <script src="<?= base_url(''); ?>/assets/plugins/datatables/simple-datatables.js"></script>
 <script>
-  function validateNumericInput(input) {    
+  function validateNumericInput(input) {
     input.value = input.value.replace(/[^0-9]/g, '');
   }
 </script>

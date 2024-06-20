@@ -15,13 +15,17 @@
                                 <h6><b>Nama Pengguna :</b> <?= $peminjam['tpb_nama'] ?></h6>
                                 <h6><b>Barang Direquest :</b> <?= $barang['tb_name'] ?></h6>
                                 <h6><b>Jenis Barang :</b> <?= $barang['tb_jenis'] ?></h6>
-                                <h6><b>Jumlah Barang :</b> <?= $peminjam['tpb_jumlah'] ?></h6>
-                                <h6><b>Tanggal Request Barang :</b> <?= $peminjam['tpb_start_date'] ?></h6>
+                                <h6><b>Jumlah Barang :</b> <?= $peminjam['tpb_jumlah'] ?></h6>                                
                             </div>
                             <div class="col-md-6">
-                                <h6><b>Tanggal Kembali Barang :</b> <?= $peminjam['tpb_end_date'] ?></h6>
+                            <h6><b>Tanggal Request Barang :</b> <?= $peminjam['tpb_start_date'] ?></h6>
+                                <?php if (!is_null($peminjam['tpb_end_date'])): ?>
+                                    <h6><b>Tanggal Kembali Barang :</b> <?= $peminjam['tpb_end_date'] ?></h6>
+                                <?php endif; ?>
                                 <h6><b>Posisi :</b> <?= $peminjam['tpb_posisi'] ?></h6>
+                                <?php if (!is_null($peminjam['tpb_nip'])): ?>
                                 <h6><b>NIP :</b> <?= $peminjam['tpb_nip'] ?></h6>
+                                <?php endif; ?>
                                 <h6><b>Keperluan :</b> <?= $peminjam['tpb_keperluan'] ?></h6>
                             </div>
                         </div>
@@ -41,17 +45,19 @@
             </div>
             <div class="card-body">
                 <div class="row">
-                <form action="<?= base_url('pinjam/setuju/kadiv/save/' . $peminjam['tpb_id']) ?>" class="mb-4" method="POST">
-                    <div class="col-md-12 mb-3">
-                        <label class="form-label">Keterangan</label>
-                        <textarea type="text" class="form-control" name="keterangan" rows="2"></textarea>
-                    </div>
-                    <div class="col-sm-12 text-end">
-                        <button type="submit" name="action" value="A" class="btn btn-success px-4 me-2">Setujui</button>
-                        <button type="submit" name="action" value="B" class="btn btn-danger px-4 me-2"
-                            id="cancel-btn">Reject</button>
-                        <a href="<?= base_url('pinjam/setuju') ?>" class="btn btn-secondary px-4">Kembali</a>
-                    </div>
+                    <form action="<?= base_url('pinjam/setuju/kadiv/save/' . $peminjam['tpb_id']) ?>" class="mb-4"
+                        method="POST">
+                        <div class="col-md-12 mb-3">
+                            <label class="form-label">Keterangan</label>
+                            <textarea type="text" class="form-control" name="keterangan" rows="2"></textarea>
+                        </div>
+                        <div class="col-sm-12 text-end">
+                            <button type="submit" name="action" value="A"
+                                class="btn btn-success px-4 me-2">Setujui</button>
+                            <button type="submit" name="action" value="B" class="btn btn-danger px-4 me-2"
+                                id="cancel-btn">Reject</button>
+                            <a href="<?= base_url('pinjam/setuju') ?>" class="btn btn-secondary px-4">Kembali</a>
+                        </div>
                     </form>
                 </div>
             </div>

@@ -34,18 +34,21 @@
           </div>
         </div>
       </div>
+      <?php if ($peminjam['tpb_progress'] == 0) { ?>
       <div class="card-body">
         <form action="<?= base_url('pinjam/update/' . $peminjam['tpb_id']) ?>" class="mb-4" method="POST">
           <?= csrf_field() ?>
           <div class="row">
             <div class="col-md-6 mb-3">
-              <label class="form-label">Tanggal Peminjaman Barang</label>
-              <input class="form-control" name="start_date" type="date" id="start_date" value="<?= date('Y-m-d') ?>" min="<?= date('Y-m-d') ?>" required>
+              <label class="form-label">Tanggal Request Barang</label>
+              <input class="form-control" name="start_date" type="date" id="start_date" value="<?= $peminjam['tpb_start_date'] ?>" min="<?= date('Y-m-d') ?>" required>
             </div>
+            <?php if ($barang['tb_jenis'] == "NON - ATK") { ?>
             <div class="col-md-6 mb-3">
               <label class="form-label">Tanggal Kembali Barang</label>
-              <input class="form-control" name="end_date" type="date" id="end_date" value="<?= date('Y-m-d') ?>" min="<?= date('Y-m-d') ?>">
+              <input class="form-control" name="end_date" type="date" id="end_date" value="<?= $peminjam['tpb_end_date'] ?>" min="<?= date('Y-m-d') ?>">
             </div>
+            <?php } ?>
             <div class="col-md-6 mb-3">
               <label class="form-label">Nama Peminjam</label>
               <input class="form-control" type="text" name="nama" value="<?= $peminjam['tpb_nama'] ?>" required>
@@ -54,10 +57,12 @@
               <label class="form-label">Posisi</label>
               <input class="form-control" type="text" name="posisi" value="<?= $peminjam['tpb_posisi'] ?>" required>
             </div>
+            <?php if ($barang['tb_jenis'] == "NON - ATK") { ?>
             <div class="col-md-6 mb-3">
               <label class="form-label">NIP</label>
               <input class="form-control" type="text" name="nip" value="<?= $peminjam['tpb_nip'] ?>">
             </div>
+            <?php } ?>
             <div class="col-md-6 mb-3">
               <label class="form-label">Jumlah</label>
               <input class="form-control" type="text" name="jumlah" value="<?= $peminjam['tpb_jumlah'] ?>" required>
@@ -73,6 +78,47 @@
           </div>
         </form>
       </div>
+      <?php } ?>
+      <?php if ($peminjam['tpb_progress'] == 1 || $peminjam['tpb_progress'] == 2 && $peminjam['tpb_active'] == 1) { ?>
+      <div class="card-body">
+        <form action="<?= base_url('pinjam/update/' . $peminjam['tpb_id']) ?>" class="mb-4" method="POST">
+          <?= csrf_field() ?>
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Tanggal Peminjaman Barang</label>
+              <input class="form-control" name="start_date" type="date" id="start_date" value="<?= date('Y-m-d') ?>" min="<?= date('Y-m-d') ?>" disabled>
+            </div>
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Tanggal Kembali Barang</label>
+              <input class="form-control" name="end_date" type="date" id="end_date" value="<?= date('Y-m-d') ?>" min="<?= date('Y-m-d') ?>" disabled>
+            </div>
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Nama Peminjam</label>
+              <input class="form-control" type="text" name="nama" value="<?= $peminjam['tpb_nama'] ?>" disabled>
+            </div>
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Posisi</label>
+              <input class="form-control" type="text" name="posisi" value="<?= $peminjam['tpb_posisi'] ?>" disabled>
+            </div>
+            <div class="col-md-6 mb-3">
+              <label class="form-label">NIP</label>
+              <input class="form-control" type="text" name="nip" value="<?= $peminjam['tpb_nip'] ?>" disabled>
+            </div>
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Jumlah</label>
+              <input class="form-control" type="text" name="jumlah" value="<?= $peminjam['tpb_jumlah'] ?>" disabled>
+            </div>
+            <div class="col-md-12 mb-3">
+              <label class="form-label">Keperluan</label>
+              <textarea class="form-control" type="text" name="keperluan" rows="3" disabled><?= $peminjam['tpb_keperluan'] ?></textarea>
+            </div>
+            <div class="col-sm-12 mt-2 text-end">                   
+              <a href="<?= base_url('pinjam/list')?>" class="btn btn-secondary px-4">Kembali</a>
+            </div>
+          </div>
+        </form>
+      </div>
+      <?php } ?>
     </div>
   </div>  
   <div class="col-lg-6">
