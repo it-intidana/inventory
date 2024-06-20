@@ -99,7 +99,7 @@
 </script>
 <script>
   document.addEventListener("DOMContentLoaded", function() {
-    var tbJenis = "<?= $roomx['tb_jenis'] ?>";
+    var tbJenis = "<?= $room['tb_jenis'] ?>";
     var endDate = document.getElementById('end_date');
     var nip = document.getElementById('nip');
 
