@@ -6,6 +6,7 @@ use App\Controllers\BaseController;
 use App\Models\PCommonModel;
 use App\Models\TBarang;
 use App\Models\TBarangInventaris;
+use App\Models\TBarangKeluar;
 use App\Models\TLogBarang;
 use App\Models\TLogBarangKeluar;
 use App\Models\TLogPeminjamBarang;
@@ -25,6 +26,7 @@ class Pinjam extends BaseController
   protected $tLogPeminjamBarang;
   protected $tBarangKeluar;
   protected $tLogBarangKeluar;
+  protected $tBarangInv;
 
   public function __construct()
   {
@@ -33,7 +35,7 @@ class Pinjam extends BaseController
     $this->tLogBarang = new TLogBarang();
     $this->tPeminjamBarang = new TPeminjamBarang();
     $this->tLogPeminjamBarang = new TLogPeminjamBarang();
-    $this->tBarangKeluar = new TLogBarangKeluar();
+    $this->tBarangKeluar = new TBarangKeluar();
     $this->tLogBarangKeluar = new TLogBarangKeluar();
     $this->tBarangInv = new TBarangInventaris();
     $this->tUser = new TUserModel();
@@ -46,7 +48,7 @@ class Pinjam extends BaseController
   {
     $data = [
       'title' => $this->title,
-      'barang' => $this->tBarang->findAll(),
+      'barang' => $this->tBarang->getListStokBarang(),
     ];
 
     return view('pages/outgoing/pinjam/index', $data);
@@ -109,7 +111,12 @@ class Pinjam extends BaseController
     }
 
     $start_date = date("Y-m-d ", strtotime(str_replace('/', '-', $this->request->getVar('start_date'))));
-    $end_date = date("Y-m-d ", strtotime(str_replace('/', '-', $this->request->getVar('end_date'))));
+    $end_date_input = $this->request->getVar('end_date');
+    if (!empty($end_date_input)) {
+      $end_date = date("Y-m-d", strtotime(str_replace('/', '-', $end_date_input)));
+    } else {
+      $end_date = null;
+    }
     // if ($start_date >= $end_date) {
     //   session()->setFlashdata('error', 'Tanggal akhir harus lebih besar dari tanggal mulai');
     //   return redirect()->back();
@@ -123,38 +130,79 @@ class Pinjam extends BaseController
     try {
       $db = \Config\Database::connect();
       $db->transBegin();
-      $data = [
-        "tb_id" => $room['tb_id'],
-        "tpb_start_date" => $start_date,
-        "tpb_end_date" => $end_date,
-        'tpb_nama' => $this->request->getVar('nama'),
-        'tpb_divisi' => $this->department,
-        "tpb_nip" => $this->request->getVar('nip'),
-        "tpb_jumlah" => $this->request->getVar('jumlah'),
-        "tpb_posisi" => $this->request->getVar('posisi'),
-        "tpb_keperluan" => $this->request->getVar('keperluan'),
-        "tpb_progress" => 0,
-        "tpb_useride" => $this->userID,
-        'tpb_status' => 'Menunggu',
-        'tpb_active' => 1,
-      ];
-
-      $tpb_id = $this->tPeminjamBarang->insert($data);
-
-      if (!$tpb_id) {
-        throw new \Exception('Failed to insert peminjam room.');
+      $jumlah_keluar = $this->request->getVar('jumlah');
+      if ($jumlah_keluar > $room['tb_minstok']) {
+        session()->setFlashdata('error', 'Maaf stok barang tidak tercukupi.');
+        return redirect()->back()->withInput();
       }
+      if ($room['tb_jenis'] === 'NON - ATK') {
+        $data = [
+          "tb_id" => $room['tb_id'],
+          "tpb_start_date" => $start_date,
+          "tpb_end_date" => $end_date,
+          'tpb_nama' => $this->request->getVar('nama'),
+          'tpb_divisi' => $this->department,
+          "tpb_nip" => $this->request->getVar('nip'),
+          "tpb_jumlah" => $jumlah_keluar,
+          "tpb_posisi" => $this->request->getVar('posisi'),
+          "tpb_keperluan" => $this->request->getVar('keperluan'),
+          "tpb_progress" => 0,
+          "tpb_useride" => $this->userID,
+          'tpb_status' => 'Menunggu',
+          'tpb_active' => 1,
+        ];
 
-      $log = [
-        'tpb_id' => $tpb_id,
-        'tlpb_username' => session()->get('user_name'),
-        'tlpb_keterangan' => 'Request Peminjaman Barang',
-      ];
 
-      $logIns = $this->tLogPeminjamBarang->insert($log);
+        $tpb_id = $this->tPeminjamBarang->insert($data);
 
-      if (!$logIns) {
-        throw new \Exception('Failed to insert Log peminjam barang.');
+        if (!$tpb_id) {
+          throw new \Exception('Failed to insert peminjam room.');
+        }
+
+        $log = [
+          'tpb_id' => $tpb_id,
+          'tlpb_username' => session()->get('user_name'),
+          'tlpb_keterangan' => 'Request Peminjaman Barang',
+        ];
+
+        $logIns = $this->tLogPeminjamBarang->insert($log);
+
+        if (!$logIns) {
+          throw new \Exception('Failed to insert Log peminjam barang.');
+        }
+      } else {
+        $data = [
+          "tb_id" => $room['tb_id'],
+          "tpb_start_date" => $start_date,
+          "tpb_end_date" => $end_date,
+          'tpb_nama' => $this->request->getVar('nama'),
+          'tpb_divisi' => $this->department,
+          "tpb_jumlah" => $jumlah_keluar,
+          "tpb_posisi" => $this->request->getVar('posisi'),
+          "tpb_keperluan" => $this->request->getVar('keperluan'),
+          "tpb_progress" => 0,
+          "tpb_useride" => $this->userID,
+          'tpb_status' => 'Menunggu',
+          'tpb_active' => 2,
+        ];
+
+        $tpb_id = $this->tPeminjamBarang->insert($data);
+
+        if (!$tpb_id) {
+          throw new \Exception('Failed to insert peminjam room.');
+        }
+
+        $log = [
+          'tpb_id' => $tpb_id,
+          'tlpb_username' => session()->get('user_name'),
+          'tlpb_keterangan' => 'Request Peminjaman Barang',
+        ];
+
+        $logIns = $this->tLogPeminjamBarang->insert($log);
+
+        if (!$logIns) {
+          throw new \Exception('Failed to insert Log peminjam barang.');
+        }
       }
 
       $db->transCommit(); // Commit transaction
@@ -251,16 +299,27 @@ class Pinjam extends BaseController
       $db->transBegin();
 
       $start_date = date("Y-m-d ", strtotime(str_replace('/', '-', $this->request->getVar('start_date'))));
-      $end_date = date("Y-m-d ", strtotime(str_replace('/', '-', $this->request->getVar('end_date'))));
+      $end_date_input = $this->request->getVar('end_date');
+      if (!empty($end_date_input)) {
+        $end_date = date("Y-m-d", strtotime(str_replace('/', '-', $end_date_input)));
+      } else {
+        $end_date = null;
+      }
       // if ($start_date >= $end_date) {
       //   session()->setFlashdata('error', 'Tanggal akhir harus lebih besar dari tanggal mulai');
       //   return redirect()->back();
       // }
+      $barang = $this->tBarang->find($peminjam['tb_id']);
+      $jumlah_keluar = $this->request->getVar('jumlah');
+      if ($jumlah_keluar > $barang['tb_minstok']) {
+        session()->setFlashdata('error', 'Maaf stok barang tidak tercukupi.');
+        return redirect()->back()->withInput();
+      }
       $data = [
         "tpb_start_date" => $start_date,
         "tpb_end_date" => $end_date,
         'tpb_nama' => $this->request->getVar('nama'),
-        'tpb_jumlah' => $this->request->getVar('jumlah'),
+        'tpb_jumlah' => $jumlah_keluar,
         "tpb_posisi" => $this->request->getVar('posisi'),
         "tpb_keperluan" => $this->request->getVar('keperluan'),
         "tpb_nip" => $this->request->getVar('nip'),
@@ -285,173 +344,12 @@ class Pinjam extends BaseController
     }
   }
 
-  public function updateRequest($id)
-  {
-    helper(['form', 'url']);
-
-    $validation = $this->validate([
-      'start_date' => [
-        'rules' => 'required',
-        'errors' => [
-          'required' => 'Tanggal request harus diisi.'
-        ]
-      ],
-      'nama' => [
-        'rules' => 'required',
-        'errors' => [
-          'required' => 'Nama pengguna harus diisi.'
-        ]
-      ],
-      'posisi' => [
-        'rules' => 'required',
-        'errors' => [
-          'required' => 'Posisi pengguna harus diisi.'
-        ]
-      ],
-      'jumlah' => [
-        'rules' => 'required',
-        'errors' => [
-          'required' => 'Jumlah barang harus diisi.'
-        ]
-      ],
-      'keperluan' => [
-        'rules' => 'required',
-        'errors' => [
-          'required' => 'Keperluan peminjaman harus diisi.'
-        ]
-      ],
-    ]);
-
-    $peminjam = $this->tPeminjamBarang->findPeminjamRoom($id);
-
-    if (!$peminjam) {
-      session()->setFlashdata('error', 'Data tidak di temukan');
-      return redirect()->back();
-    }
-
-    if (!$validation) {
-      $peminjam = $this->tPeminjamBarang->findPeminjamRoom($id);
-      $data = [
-        'title' => $this->title,
-        'peminjam' => $peminjam,
-        'barang' => $this->tBarang->find($peminjam['tb_id']),
-        'histories' => $this->tLogPeminjamBarang->getAllLog($id),
-        'validation' => $this->validator,
-      ];
-      session()->setFlashdata('error', 'Gagal melakukan pembaruan request');
-      return view('pages/outgoing/pinjam/edit', $data);
-    }
-
-    try {
-      $db = \Config\Database::connect();
-      $db->transBegin();
-      $action = $this->request->getVar('action');
-
-      if ($action == 'A') {
-        $start_date = date("Y-m-d ", strtotime(str_replace('/', '-', $this->request->getVar('start_date'))));
-        $end_date = date("Y-m-d ", strtotime(str_replace('/', '-', $this->request->getVar('end_date'))));
-        // if ($start_date >= $end_date) {
-        //   session()->setFlashdata('error', 'Tanggal akhir harus lebih besar dari tanggal mulai');
-        //   return redirect()->back();
-        // }
-        $data = [
-          "tpb_start_date" => $start_date,
-          "tpb_end_date" => $end_date,
-          'tpb_nama' => $this->request->getVar('nama_peminjam'),
-          "tpb_posisi" => $this->request->getVar('posisi'),
-          "tpb_keperluan" => $this->request->getVar('keperluan'),
-          'tpb_divisi' => $this->department,
-        ];
-
-        $this->tPeminjamBarang->update($id, $data);
-
-        $log = [
-          'tpb_id' => $id,
-          'tlpb_username' => session()->get('user_name'),
-          'tlpb_keterangan' => 'Update Pemakaian Barang',
-        ];
-
-        $this->tLogPeminjamBarang->insert($log);
-
-        $db->transCommit(); // Commit transaction
-        session()->setFlashdata('message', 'Berhasil melakukan perubahan booking barang');
-        return redirect()->to(base_url('document/list'));
-      } else if ($action == 'B') {
-        $end_date = date("Y-m-d ");
-        $data = [
-          "tpb_end_date" => $end_date,
-          "tpb_is_active" => 0,
-          "tpb_progress" => 2,
-          'tpb_status' => 'Selesai'
-        ];
-
-        $this->tPeminjamBarang->update($id, $data);
-
-        $log = [
-          'tpb_id' => $id,
-          'tlpb_username' => session()->get('user_name'),
-          'tlpb_keterangan' => 'Selesai Pemakaian Barang',
-        ];
-
-        $dataRoom = [
-          'tb_is_booked' => 0,
-        ];
-
-        $this->tBarang->update($peminjam['tpb_id'], $dataRoom);
-
-        $this->tLogPeminjamBarang->insert($log);
-
-        $db->transCommit(); // Commit transaction
-        session()->setFlashdata('message', 'Berhasil melakukan penyelesaian booking barang');
-        return redirect()->to(base_url('document/list'));
-      } else if ($action == 'C') {
-        $end_date = date("Y-m-d ");
-        $data = [
-          "tpb_end_date" => $end_date,
-          "tpb_is_active" => 0,
-          "tpb_progress" => 0,
-          'tpb_status' => 'Dibatalkan'
-        ];
-
-        $this->tPeminjamBarang->update($id, $data);
-
-        $log = [
-          'tpb_id' => $id,
-          'tlpb_username' => session()->get('user_name'),
-          'tlpb_keterangan' => 'Batal Pemakaian Barang',
-        ];
-
-        $dataRoom = [
-          'tb_is_booked' => 0,
-        ];
-
-        $this->tBarang->update($peminjam['tpb_id'], $dataRoom);
-
-        $this->tLogPeminjamBarang->insert($log);
-
-        $db->transCommit(); // Commit transaction
-        session()->setFlashdata('message', 'Berhasil melakukan pembatalan booking barang');
-        return redirect()->to(base_url('document/list'));
-      } else {
-        $db->transRollback(); // rollback data
-        session()->setFlashdata('error', 'Aksi tidak di temukan');
-        return redirect()->back();
-      }
-    } catch (\Exception $e) {
-      $db->transRollback(); // rollback data
-      log_message('error', $e->getMessage()); // Log the error
-      session()->setFlashdata('error', 'Gagal melakukan pembaruan request');
-      return redirect()->back();
-    }
-  }
-
   public function listApproval()
   {
     $data = [
       'title' => $this->title,
       'peminjam' => $this->tPeminjamBarang->list_approve(0, $this->department)
     ];
-
     return view('pages/outgoing/pinjam/kadiv/index', $data);
   }
 
@@ -471,8 +369,8 @@ class Pinjam extends BaseController
   {
     helper(['form', 'url']);
     $action = $this->request->getVar('action');
-    $peminjam_room = $this->tPeminjamBarang->findPeminjamRoom($id);
-    if (!$peminjam_room) {
+    $peminjam = $this->tPeminjamBarang->findPeminjamRoom($id);
+    if (!$peminjam) {
       session()->setFlashdata('error', 'Peminjam barang tidak ditemukan');
       return redirect()->back();
     }
@@ -508,12 +406,10 @@ class Pinjam extends BaseController
           "tpb_status" => "Disetujui",
         ];
       } else {
-        $end_date = date("Y-m-d");
         $data = [
-          "tpb_end_date" => $end_date,
           "tpb_progress" => 1,
           "tpb_status" => 'Reject',
-          "tpb_is_active" => 0,
+          "tpb_active" => 0,
         ];
       }
       $this->tPeminjamBarang->update($id, $data);
@@ -532,23 +428,132 @@ class Pinjam extends BaseController
       session()->setFlashdata('error', 'Gagal melakukan approve peminjaman barang');
       return redirect()->back();
     }
-  } 
+  }
 
   public function listApprovalGA()
   {
     $data = [
       'title' => $this->title,
-      'peminjam' => $this->tPeminjamBarang->list_approve(1, $this->department)
+      'peminjam' => $this->tPeminjamBarang->listga($this->department)
     ];
     return view('pages/outgoing/pinjam/ga/index', $data);
   }
 
-  public function approvalGA()
+  public function approvalGA($id)
   {
+    $peminjam = $this->tPeminjamBarang->findPeminjamRoom($id);
     $data = [
       'title' => $this->title,
+      'peminjam' => $peminjam,
+      'barang' => $this->tBarang->find($peminjam['tb_id']),
+      'histories' => $this->tLogPeminjamBarang->getAllLog($id),
+      'inventaris' => $this->tBarangInv->findAll(),
     ];
     return view('pages/outgoing/pinjam/ga/setuju', $data);
+  }
+
+  public function setujuiGA($id)
+  {
+    helper(['form', 'url']);
+    $action = $this->request->getVar('action');
+    $peminjam = $this->tPeminjamBarang->findPeminjamRoom($id);
+    if (!$peminjam) {
+      session()->setFlashdata('error', 'Peminjam barang tidak ditemukan');
+      return redirect()->back();
+    }
+    if ($action == 'A') {
+      $validation = $this->validate([
+        'keterangan' => [
+          'rules' => 'required',
+          'errors' => [
+            'required' => 'Keterangan persetujuan harus diisi.'
+          ]
+        ],
+      ]);
+      if (!$validation) {
+        $peminjam = $this->tPeminjamBarang->findPeminjamRoom($id);
+        $data = [
+          'title' => $this->title,
+          'peminjam' => $peminjam,
+          'barang' => $this->tBarang->find($peminjam['tb_id']),
+          'histories' => $this->tLogPeminjamBarang->getAllLog($id),
+          'validation' => $this->validator,
+        ];
+        session()->setFlashdata('error', 'Gagal melakukan approval peminjaman barang');
+        return view('pages/outgoing/pinjam/ga/setuju', $data);
+      }
+    }
+    try {
+      $db = \Config\Database::connect();
+      $db->transBegin();
+      $message = ($action == 'A') ? 'Approve' : 'Reject';
+      if ($action == 'A') {
+        $barang = $this->tBarang->find($peminjam['tb_id']);
+        if ($barang['tb_jenis'] === 'NON - ATK') {
+          $data = [
+            "tpb_progress" => 2,
+            "tpb_status" => "Proses",
+          ];
+        } else {
+          $data = [
+            "tpb_progress" => 4,
+            "tpb_status" => "Selesai",
+          ];
+          $new_stok = $barang['tb_stok'] - $peminjam['tpb_jumlah'];
+          $this->tBarang->update($barang['tb_id'], ['tb_stok' => $new_stok]);
+          $logBarang = [
+            'tb_id' => $barang['tb_id'],
+            'tlb_username' => session()->get('user_name'),
+            'tlb_keterangan' => "Barang Berhasil dikeluarkan dari request user sejumlah " . $new_stok,
+          ];
+          $this->tLogBarang->insert($logBarang);
+          $tbk_selesai = is_null($peminjam['tpb_end_date']) ? null : $peminjam['tpb_end_date'];
+          $barang_keluar = [
+            'tb_id' => $barang['tb_id'],
+            'tbk_merek' => null,
+            'tbk_date' => $peminjam['tpb_start_date'],
+            'tbk_selesai' => $tbk_selesai,
+            'tbk_jumlahkeluar' => $peminjam['tpb_jumlah'],
+            'tbk_keperluan' => $peminjam['tpb_keperluan'],
+            'tbk_progress' => 2,
+            'tbk_status' => 'Disetujui',
+            'tbk_user' => $peminjam['tpb_useride'],
+            'tbk_useride' => session()->get('user_id'),
+            'tbk_userupde' => null,
+            'tbk_created_at' => date('Y-m-d H:i:s'),
+            'tbk_updated_at' => null,
+          ];
+          $barangKeluar = $this->tBarangKeluar->insert($barang_keluar);
+          $log = [
+            'tbk_id' => $barangKeluar,
+            'tlbk_username' => session()->get('user_name'),
+            'tlbk_keterangan' => "Barang dikeluarkan dari request user sejumlah" . $peminjam['tpb_jumlah'] . "dengan keterangan" . $peminjam['tpb_keperluan'],
+          ];
+          $this->tLogBarangKeluar->insert($log);
+        }
+      } else {
+        $data = [
+          "tpb_progress" => 2,
+          "tpb_status" => 'Reject',
+          "tpb_active" => 0,
+        ];
+      }
+      $this->tPeminjamBarang->update($id, $data);
+      $log = [
+        'tpb_id' => $id,
+        'tlpb_username' => session()->get('user_name'),
+        'tlpb_keterangan' => $this->request->getVar('keterangan'),
+      ];
+      $this->tLogPeminjamBarang->insert($log);
+      $db->transCommit(); // Commit transaction
+      session()->setFlashdata('message', 'Berhasil melakukan ' . $message . ' peminjaman barang');
+      return redirect()->to(base_url('pinjam/setuju/ga'));
+    } catch (\Exception $e) {
+      $db->transRollback(); // rollback data
+      log_message('error', $e->getMessage()); // Log the error
+      session()->setFlashdata('error', 'Gagal melakukan pemprosesan peminjaman barang');
+      return redirect()->back();
+    }
   }
 
   public function listTerima()
@@ -567,60 +572,51 @@ class Pinjam extends BaseController
     return view('pages/outgoing/pinjam/terimaForm', $data);
   }
 
-  public function laporanPeminjamans()
-  {
-    $data = [
-      'title' => $this->title,
-    ];
-    return view('pages/outgoing/pinjam/laporan/index', $data);
-  }
-
   public function laporanPeminjaman()
   {
     $data = [
       'title' => $this->title,
-      // 'peminjams' => $this->tPeminjamBarang->getLaporanPeminjamRoom(['Selesai', 'Dibatalkan', 'Reject', 'Semua'], $this->userID, $this->department),
-      'rooms' => $this->tBarang->getDepartment(),
+      'peminjam' => $this->tPeminjamBarang->getLaporanPeminjamRoom($this->department),
     ];
-    return view('pages/booking/document/laporan_peminjaman/index', $data);
+    return view('pages/outgoing/pinjam/laporan/index', $data);
   }
 
-  public function riwayatFind()
-  {
-    try {
-      $startDate = $this->request->getVar('start_date');
-      $endDate = $this->request->getVar('end_date');
-      $status = $this->request->getVar('status');
-      $category = $this->request->getVar('category');
-      $divisi = $this->request->getVar('divisi');
+  // public function riwayatFind()
+  // {
+  //   try {
+  //     $startDate = $this->request->getVar('start_date');
+  //     $endDate = $this->request->getVar('end_date');
+  //     $status = $this->request->getVar('status');
+  //     $category = $this->request->getVar('category');
+  //     $divisi = $this->request->getVar('divisi');
 
-      $convStart = date("Y-m-d", strtotime(str_replace('/', '-', $startDate)));
-      $convEnd = date("Y-m-d", strtotime(str_replace('/', '-', $endDate)));
+  //     $convStart = date("Y-m-d", strtotime(str_replace('/', '-', $startDate)));
+  //     $convEnd = date("Y-m-d", strtotime(str_replace('/', '-', $endDate)));
 
-      if ($convStart >= $convEnd) {
-        session()->setFlashdata('error', 'Tanggal akhir harus lebih besar dari tanggal mulai');
-        return redirect()->back();
-      }
+  //     if ($convStart >= $convEnd) {
+  //       session()->setFlashdata('error', 'Tanggal akhir harus lebih besar dari tanggal mulai');
+  //       return redirect()->back();
+  //     }
 
-      $bookings = $this->tPeminjamBarang->riwayatRuangan($convStart, $convEnd, $divisi, $category, $status, $this->userID, $this->department);
+  //     $bookings = $this->tPeminjamBarang->riwayatRuangan($convStart, $convEnd, $divisi, $category, $status, $this->userID, $this->department);
 
-      if (!$bookings) {
-        session()->setFlashdata('error', 'Laporan tidak ditemukan');
-        return redirect()->back();
-      }
+  //     if (!$bookings) {
+  //       session()->setFlashdata('error', 'Laporan tidak ditemukan');
+  //       return redirect()->back();
+  //     }
 
-      $data = [
-        'title' => $this->title,
-        'rooms' => $this->tBarang->findAll(),
-        'peminjams' => $bookings,
-      ];
-      session()->setFlashdata('message', 'Berhasil barang telah ditemukan');
-      return view('pages/booking/document/laporan_peminjaman/index', $data);
-    } catch (\Exception $e) {
-      session()->setFlashdata('error', $e->getMessage());
-      return redirect()->back();
-    }
-  }
+  //     $data = [
+  //       'title' => $this->title,
+  //       'rooms' => $this->tBarang->findAll(),
+  //       'peminjams' => $bookings,
+  //     ];
+  //     session()->setFlashdata('message', 'Berhasil barang telah ditemukan');
+  //     return view('pages/booking/document/laporan_peminjaman/index', $data);
+  //   } catch (\Exception $e) {
+  //     session()->setFlashdata('error', $e->getMessage());
+  //     return redirect()->back();
+  //   }
+  // }
 
   public function detailLaporan($id)
   {
@@ -628,18 +624,8 @@ class Pinjam extends BaseController
     $data = [
       'title' => $this->title,
       'peminjam' => $peminjam,
-      'divisi' => $this->pCommon->getAllDepartment(),
-      'room' => $this->tBarang->find($peminjam['tb_id']),
-      'doc' => $this->tBarang->getDocumentInfoById($peminjam['tb_id']),
+      'barang' => $this->tBarang->find($peminjam['tb_id']),
       'histories' => $this->tLogPeminjamBarang->getAllLog($id),
-    ];
-    return view('pages/booking/document/detailSelesai', $data);
-  }
-
-  public function detailLaporans()
-  {
-    $data = [
-      'title' => $this->title,
     ];
     return view('pages/outgoing/pinjam/laporan/detail', $data);
   }
