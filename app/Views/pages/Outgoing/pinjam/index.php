@@ -30,7 +30,7 @@
                   <td><?= $item['tb_jenis']; ?></td>
                   <td><?= $item['tb_category']; ?></td>
                   <td><?= $item['tb_desc']; ?></td>
-                  <td><a class="btn btn-md btn-primary" href="<?= base_url('pinjam/form/' . $item['tb_id']) ?>">Request Peminjaman</a></td>
+                  <td><a class="btn btn-sm btn-primary" href="<?= base_url('pinjam/form/' . $item['tb_id']) ?>">Request</a></td>
                 </tr>
               <?php } ?>
             </tbody>
