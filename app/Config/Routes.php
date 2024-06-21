@@ -95,7 +95,8 @@ $routes->group('pinjam', ['filter' => 'auth'], function ($routes) {
 	$routes->get('setuju/ga/form/(:segment)', 'Outgoing\Pinjam::approvalGA/$1');
 	$routes->post('setuju/ga/save/(:segment)', 'Outgoing\Pinjam::setujuiGA/$1');
 	$routes->get('terima', 'Outgoing\Pinjam::listTerima');
-	$routes->get('terima/form', 'Outgoing\Pinjam::formTerima');
+	$routes->get('terima/form/(:segment)', 'Outgoing\Pinjam::formTerima/$1');
+	$routes->post('terima/form/save/(:segment)', 'Outgoing\Pinjam::terimaBarang/$1');
 	$routes->get('laporan', 'Outgoing\Pinjam::laporanPeminjaman');
 	$routes->get('detailLaporan/(:segment)', 'Outgoing\Pinjam::detailLaporan/$1');	
 	$routes->post('laporan', 'Outgoing\Pinjam::riwayatFind');			
@@ -210,6 +211,7 @@ $routes->group('barang/masuk', ['filter' => 'auth'], function ($routes) {
 
 $routes->get('getBarangInv/(:segment)', 'Master\Barang\Masuk::getInvetarisById/$1');
 $routes->get('getBarang/(:segment)', 'Master\Barang::getInvetarisBarang/$1');
+$routes->post('getInventarisDetail', 'Outgoing\Pinjam::getInventarisDetail');
 $routes->post('getNoInventarisOptions', 'Master\Barang\Keluar::getNoInventarisOptions');
 $routes->post('getNoInventarisOptionsEdit', 'Master\Barang\Keluar::getNoInventarisOptionsEdit');
 $routes->get('getbarangInvKeluar/(:segment)', 'Master\Barang\Keluar::getInvetarisById/$1');
