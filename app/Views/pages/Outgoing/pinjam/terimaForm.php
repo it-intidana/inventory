@@ -1,14 +1,7 @@
 <?= $this->extend('layout/main') ?>
 <?= $this->section('content') ?>
-<div class="row">
-    <div class="col-sm-12">
-        <div class="page-title-box">
-            <h4 class="page-title"><?= $title ?></h4>
-        </div>
-    </div>
-</div>
 <?= $this->include('layout/listErrors') ?>
-<div class="row">
+<div class="row mt-4">
     <div class="col-lg-12">
         <div class="card">
             <div class="card-header">
@@ -19,16 +12,21 @@
                     <div class="col-md-12 ">
                         <div class="row">
                             <div class="col-md-6">
-                                <h6><b>Tanggal Peminjaman Barang :</b></h6>
-                                <h6><b>Tanggal Kembali Barang :</b> </h6>
-                                <h6><b>Barang Dipinjam :</b></h6>
-                                <h6><b>Nama Peminjam :</b></h6>
-                                <h6><b>Posisi :</b></h6>
+                                <h6><b>Nama Pengguna :</b> <?= $peminjam['tpb_nama'] ?></h6>
+                                <h6><b>Posisi :</b> <?= $peminjam['tpb_posisi'] ?></h6>
+                                <h6><b>Barang Direquest :</b> <?= $barang['tb_name'] ?></h6>
+                                <h6><b>Jenis Barang :</b> <?= $barang['tb_jenis'] ?></h6>
+                                <h6><b>Jumlah Barang :</b> <?= $peminjam['tpb_jumlah'] ?></h6>
                             </div>
                             <div class="col-md-6">
-                                <h6><b>NIP :</b></h6>
-                                <h6><b>Jumlah :</b></h6>
-                                <h6><b>Keperluan :</b></h6>
+                                <h6><b>Tanggal Request Barang :</b> <?= $peminjam['tpb_start_date'] ?></h6>
+                                <?php if (!is_null($peminjam['tpb_end_date'])): ?>
+                                    <h6><b>Tanggal Kembali Barang :</b> <?= $peminjam['tpb_end_date'] ?></h6>
+                                <?php endif; ?>
+                                <?php if (!is_null($peminjam['tpb_nip'])): ?>
+                                    <h6><b>NIP :</b> <?= $peminjam['tpb_nip'] ?></h6>
+                                <?php endif; ?>
+                                <h6><b>Keperluan :</b> <?= $peminjam['tpb_keperluan'] ?></h6>
                                 <h6><b>Detail Inventaris : </b><a class="text-warning" href="">Lihat</a></h6>
                                 <div class="modal fade" id="documentModal" tabindex="-1"
                                     aria-labelledby="documentModalLabel" aria-hidden="true">
@@ -66,23 +64,27 @@
             <div class="card-header">
                 <div class="row align-items-center">
                     <div class="col">
-                        <h4 class="card-title">Konfirmasi Penerimaan Inventaris</h4>
+                        <h4 class="card-title">Konfirmasi Penerimaan Barang</h4>
                     </div>
                 </div>
             </div>
             <div class="card-body">
-                <div class="row">
-                    <div class="col-md-12 mb-3">
-                        <label class="form-label">Keterangan</label>
-                        <textarea type="text" class="form-control" name="keterangan" rows="2"></textarea>
+                <form action="<?= base_url('pinjam/terima/form/save/' . $peminjam['tpb_id']) ?>" class="row mb-4"
+                    method="POST">
+                    <div class="row">
+                        <div class="col-md-12 mb-3">
+                            <label class="form-label">Keterangan</label>
+                            <textarea type="text" class="form-control" name="keterangan" rows="2"></textarea>
+                        </div>
+                        <div class="col-sm-12 text-end">
+                            <button type="submit" name="action" value="A"
+                                class="btn btn-success px-4 me-2">Sesuai</button>
+                            <button type="submit" name="action" value="B" class="btn btn-danger px-4 me-2"
+                                id="cancel-btn">Tidak Sesuai</button>
+                            <a href="<?= base_url('pinjam/terima') ?>" class="btn btn-secondary px-4">Kembali</a>
+                        </div>
                     </div>
-                    <div class="col-sm-12 text-end">
-                        <button type="submit" name="action" value="A" class="btn btn-success px-4 me-2">Sesuai</button>
-                        <button type="submit" name="action" value="B" class="btn btn-danger px-4 me-2"
-                            id="cancel-btn">Tidak Sesuai</button>
-                        <a href="<?= base_url('pinjam/terima') ?>" class="btn btn-secondary px-4">Kembali</a>
-                    </div>
-                </div>
+                </form>
             </div>
         </div>
     </div>
@@ -102,7 +104,18 @@
                                 <th>Data Entry</th>
                             </tr>
                         </thead>
-
+                        <tbody>
+                            <?php
+                            $no = 1;
+                            foreach ($histories as $item) { ?>
+                                <tr>
+                                    <td><?= $no++ ?></td>
+                                    <td><?= $item['tlpb_username'] ?></td>
+                                    <td><?= $item['tlpb_keterangan'] ?></td>
+                                    <td><?= date('d/m/Y H:i', strtotime($item['tlpb_created_at'])) ?></td>
+                                </tr>
+                            <?php } ?>
+                        </tbody>
                     </table>
                 </div>
             </div>
@@ -127,13 +140,13 @@
     })
 </script>
 <script>
-  document.addEventListener("DOMContentLoaded", function () {
-    const linkDetail = document.querySelector('.text-warning');
-    linkDetail.addEventListener('click', function (e) {
-      e.preventDefault();      
-      var documentModal = new bootstrap.Modal(document.getElementById('documentModal'));
-      documentModal.show();
+    document.addEventListener("DOMContentLoaded", function () {
+        const linkDetail = document.querySelector('.text-warning');
+        linkDetail.addEventListener('click', function (e) {
+            e.preventDefault();
+            var documentModal = new bootstrap.Modal(document.getElementById('documentModal'));
+            documentModal.show();
+        });
     });
-  });
 </script>
 <?= $this->endSection() ?>
