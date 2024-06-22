@@ -119,7 +119,9 @@
             </div>
           </div>
           <div class="container mt-5">
+          <?php if ($room['tb_jenis'] !== 'ATK'): ?>
             <a id="addFormButton" class="btn btn-primary mb-3">+</a>
+            <?php endif; ?>
             <div id="formContainer">
               <?php foreach ($inventaris as $index => $inv): ?>
                 <div class="card mb-3" id="form-<?= $index + 1 ?>">
@@ -235,11 +237,11 @@
                         </div>
                         <div class="col-md-6 mb-3">
                             <label class="form-label">Nama Inventaris</label>
-                            <input class="form-control" type="text" name="namainv-${newFormNumber}">
+                            <input class="form-control" type="text" name="namainv-${newFormNumber}" required>
                         </div>
                         <div class="col-md-6 mb-3">
                             <label class="form-label">Kondisi</label>
-                            <select class="form-select" name="kondisi-${newFormNumber}">
+                            <select class="form-select" name="kondisi-${newFormNumber}" required>
                                 <option selected disabled>-PILIH-</option>
                                 <option value="Baru">Baru</option>
                                 <option value="Bekas">Bekas</option>
@@ -247,7 +249,7 @@
                         </div>
                         <div class="col-md-6 mb-3">
                             <label class="form-label">No Seri</label>
-                            <input class="form-control" type="text" name="noseri-${newFormNumber}">
+                            <input class="form-control" type="text" name="noseri-${newFormNumber}" required>
                         </div>
                     </div>
                 </div>

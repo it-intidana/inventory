@@ -57,4 +57,11 @@
 <?= $this->section('script') ?>
 <script src="<?= base_url(''); ?>/assets/plugins/datatables/simple-datatables.js"></script>
 <script src="<?= base_url(''); ?>/assets/pages/datatable.init.js"></script>
+<script>
+    const list_booking = new simpleDatatables.DataTable("#datatable_1", {
+        searchable: true,
+        fixedWidth: true,
+        sortable: true
+    })
+</script>
 <?= $this->endSection() ?>

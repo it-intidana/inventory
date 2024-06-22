@@ -51,7 +51,7 @@ class TBarangMasuk extends Model
             ->join('t_users', 't_users.tu_id = t_barang_masuk.tbm_useride')            
             ->join('t_barang', 't_barang.tb_id = t_barang_masuk.tb_id')
             ->where('tbm_id', $id)                        
-            ->select('tbm_id, t_barang.tb_id, t_barang.tb_name, tbm_noorder, tbm_date, tbm_cabang, tbm_kantor, tbm_jumlahmasuk, tbm_satuan, tbm_jumlahharga, tbm_keterangan, tbm_progress, tbm_status, tbm_created_at, tbm_updated_at, t_users.tu_nama AS tbm_user, tb_jenis')
+            ->select('tbm_id, t_barang.tb_id, t_barang.tb_name, tbm_noorder, tbm_merek, tbm_date, tbm_cabang, tbm_kantor, tbm_jumlahmasuk, tbm_satuan, tbm_jumlahharga, tbm_keterangan, tbm_progress, tbm_status, tbm_created_at, tbm_updated_at, t_users.tu_nama AS tbm_user, tb_jenis')
             ->get()
             ->getRowArray();
     }    

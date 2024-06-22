@@ -80,4 +80,12 @@
 <?= $this->endSection() ?>
 <?= $this->section('script') ?>
 <script src="<?= base_url(''); ?>/assets/plugins/datatables/simple-datatables.js"></script>
+<script src="<?= base_url(''); ?>/assets/pages/datatable.init.js"></script>
+<script>
+    const list_booking = new simpleDatatables.DataTable("#history", {
+        searchable: true,
+        fixedWidth: true,
+        sortable: true
+    })
+</script>
 <?= $this->endSection() ?>

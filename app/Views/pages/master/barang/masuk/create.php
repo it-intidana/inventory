@@ -198,11 +198,11 @@
                         </div>
                         <div class="col-md-6 mb-3">
                             <label class="form-label">Nama Inventaris</label>
-                            <input class="form-control" type="text" name="namainv-${number}">
+                            <input class="form-control" type="text" name="namainv-${number}" required>
                         </div>
                         <div class="col-md-6 mb-3">
                             <label class="form-label">Kondisi</label>
-                            <select class="form-select" name="kondisi-${number}">
+                            <select class="form-select" name="kondisi-${number}" required>
                                 <option selected disabled>-PILIH-</option>
                                 <option value="Baru">Baru</option>
                                 <option value="Bekas">Bekas</option>
@@ -210,7 +210,7 @@
                         </div>
                         <div class="col-md-6 mb-3">
                             <label class="form-label">No Seri</label>
-                            <input class="form-control" type="text" name="noseri-${number}">
+                            <input class="form-control" type="text" name="noseri-${number}" required>
                         </div>
                     </div>
                 </div>
