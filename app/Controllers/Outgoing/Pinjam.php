@@ -220,7 +220,7 @@ class Pinjam extends BaseController
   {
     $data = [
       'title' => $this->title,
-      'peminjam' => $this->tPeminjamBarang->getAllPeminjamRoom($this->department),
+      'peminjam' => $this->tPeminjamBarang->getAllPeminjamRoom($this->userID, $this->department),
     ];
 
     return view('pages/outgoing/pinjam/listRequest', $data);
@@ -570,7 +570,7 @@ class Pinjam extends BaseController
   {
     $data = [
       'title' => $this->title,
-      'peminjam' => $this->tPeminjamBarang->list_approve(2, $this->department)    
+      'peminjam' => $this->tPeminjamBarang->listTerima($this->userID, $this->department)    
     ];
     return view('pages/outgoing/pinjam/listTerima', $data);
   }
@@ -705,7 +705,7 @@ class Pinjam extends BaseController
   {
     $data = [
       'title' => $this->title,
-      'peminjam' => $this->tPeminjamBarang->getLaporanPeminjamRoom($this->department),
+      'peminjam' => $this->tPeminjamBarang->getLaporanPeminjamRoom($this->userID, $this->department),
     ];
     return view('pages/outgoing/pinjam/laporan/index', $data);
   }
