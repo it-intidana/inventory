@@ -113,7 +113,7 @@
               <?php } elseif ($uMenu['m_module_id'] == 'MD4' && !$outgoingLabelDisplayed) { ?>
                 <li class="menu-label mt-0 text-primary font-12 fw-semibold">Outgoing Item</span><br><span class="font-10 text-secondary fw-normal"></span></li>
                 <?php $outgoingLabelDisplayed = true; ?>
-                <?php } elseif ($menu['m_module_id'] == 'MD5' && !$missingLabelDisplayed) { ?>
+                <?php } elseif ($uMenu['m_module_id'] == 'MD5' && !$missingLabelDisplayed) { ?>
                 <li class="menu-label mt-0 text-primary font-12 fw-semibold">Missing Item</span><br><span class="font-10 text-secondary fw-normal"></span></li>
                 <?php $missingLabelDisplayed = true; ?>
               <?php } elseif ($uMenu['m_module_id'] == 'MD2' && !$masterLabelDisplayed) { ?>
