@@ -20,9 +20,9 @@ class TBarangKeluar extends Migration
                 'constraint' => 11
             ],
             'tbi_id' => [
-                'type' => 'INT',
-                'constraint' => 11,
-                'default' => null
+                'type' => 'varchar',
+                'constraint' => 50,
+                'default' => null,
             ],
             'tbk_merek' => [
                 'type' => 'varchar',

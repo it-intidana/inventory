@@ -20,8 +20,8 @@ class TPeminjamBarang extends Migration
                 'constraint' => 11,
             ],
             'tbi_id' => [
-                'type' => 'int',
-                'constraint' => 11,
+                'type' => 'varchar',
+                'constraint' => 50,
                 'default' => null,
             ],
             'tpb_nama' => [
