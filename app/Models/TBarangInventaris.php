@@ -20,10 +20,12 @@ class TBarangInventaris extends Model
     {
         return $this->db->table('t_barang_inventaris')
             ->select('t_barang_inventaris.*, t_users.tu_nama')
-            ->join('t_users', 't_users.tu_id = t_barang_inventaris.tbi_user_at', 'left')
+            ->join('t_users', 't_users.tu_id = t_barang_inventaris.tbi_user_at', 'left')            
+            ->groupStart()
+                ->where('tbi_progress', 2)
+                ->Orwhere('tbi_progress', 3)
+            ->groupEnd()
             ->where('tbi_tb_id', $id)
-            ->where('tbi_progress', 2)
-            ->Orwhere('tbi_progress', 3)
             ->get()
             ->getResultArray();
     }
