@@ -17,6 +17,7 @@ class TPeminjamBarang extends Model
     protected $allowedFields = [
         'tpb_id',
         'tb_id',
+        'tbi_id',
         'tpb_divisi',
         'tpb_nama',
         'tpb_posisi',
@@ -32,7 +33,7 @@ class TPeminjamBarang extends Model
         'tpb_status',
         'tpb_created_at',
         'tpb_updated_at'
-    ];    
+    ];
 
     public function findPeminjamRoom($id)
     {
@@ -54,7 +55,7 @@ class TPeminjamBarang extends Model
                 ->orderBy('tpb_id', 'DESC')
                 ->join('p_common', 'p_common.pc_fieldcd = t_peminjam_barang.tpb_divisi')
                 ->join('t_barang', 't_barang.tb_id = t_peminjam_barang.tb_id')
-                ->join('t_users', 't_users.tu_id = t_peminjam_barang.tpb_useride')                
+                ->join('t_users', 't_users.tu_id = t_peminjam_barang.tpb_useride')
                 ->where('tpb_active', 1)
                 ->Orwhere('tpb_active', 2)
                 ->get()
@@ -135,8 +136,8 @@ class TPeminjamBarang extends Model
                 ->join('p_common', 'p_common.pc_fieldcd = t_peminjam_barang.tpb_divisi')
                 ->join('t_users', 't_users.tu_id = t_peminjam_barang.tpb_useride')
                 ->orderBy('tpb_id', 'DESC')
-                ->whereIn('tpb_progress', 3)
-                ->where('tpb_active', 1)
+                ->where('tpb_progress', 3)
+                ->Orwhere('tpb_active', 1)
                 ->get()
                 ->getResultArray();
         } else {
@@ -146,7 +147,7 @@ class TPeminjamBarang extends Model
                 ->join('t_users', 't_users.tu_id = t_peminjam_barang.tpb_useride')
                 ->orderBy('tpb_id', 'DESC')
                 ->where('tpb_useride', $id)
-                ->whereIn('tpb_progress', 3)
+                ->where('tpb_progress', 3)
                 ->Orwhere('tpb_active', 1)
                 ->get()
                 ->getResultArray();
