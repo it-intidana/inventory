@@ -41,7 +41,7 @@
                   <select class="form-select" name="kode" required>
                     <option value="">-Pilih-</option>
                     <?php foreach ($kode as $item) { ?>
-                      <option value="<?= $item['pc_descrip'] ?>" <?= $room['tb_kode'] == $item['pc_descrip'] ? 'selected' : '' ?>>
+                      <option value="<?= $item['pc_fieldcd'] ?>" <?= $room['tb_kode'] == $item['pc_fieldcd'] ? 'selected' : '' ?>>
                         <?= $item['pc_descrip'] ?>
                       </option>
                     <?php } ?>
