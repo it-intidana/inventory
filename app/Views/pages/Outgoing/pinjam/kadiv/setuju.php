@@ -49,7 +49,7 @@
                         method="POST">
                         <div class="col-md-12 mb-3">
                             <label class="form-label">Keterangan</label>
-                            <textarea type="text" class="form-control" name="keterangan" rows="2"></textarea>
+                            <textarea type="text" class="form-control" name="keterangan" rows="2" required></textarea>
                         </div>
                         <div class="col-sm-12 text-end">
                             <button type="submit" name="action" value="A"

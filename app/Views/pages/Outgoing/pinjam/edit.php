@@ -79,7 +79,7 @@
         </form>
       </div>
       <?php } ?>
-      <?php if ($peminjam['tpb_progress'] == 1 || $peminjam['tpb_progress'] == 2 && $peminjam['tpb_active'] == 1) { ?>
+      <?php if ($peminjam['tpb_progress'] == 1 || $peminjam['tpb_progress'] == 2 || $peminjam['tpb_progress'] == 3 && $peminjam['tpb_active'] == 1) { ?>
       <div class="card-body">
         <form action="<?= base_url('pinjam/update/' . $peminjam['tpb_id']) ?>" class="mb-4" method="POST">
           <?= csrf_field() ?>

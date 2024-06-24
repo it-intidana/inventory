@@ -30,15 +30,41 @@
                                                 <button type="button" class="btn-close" data-bs-dismiss="modal"
                                                     aria-label="Close"></button>
                                             </div>
-                                            <div class="modal-body">
-                                                <!-- Isi File Dokumen Card -->
-                                                <div class="card">
-                                                    <div class="card-header">
-                                                        <h4 class="card-title">Data Inventaris</h4>
-                                                    </div>
-                                                    <div class="card-body">
-                                                        <div class="row" id="documentList">
-                                                        </div>
+                                            <div class="card">
+                                                <div class="card-header">
+                                                    <h4 class="card-title">Data Inventaris</h4>
+                                                </div>
+                                                <div class="card-body">
+                                                    <div class="table-responsive">
+                                                        <table class="table table-bordered">
+                                                            <thead>
+                                                                <tr>
+                                                                    <th>Nomor</th>
+                                                                    <th>Nama Inventaris</th>
+                                                                    <th>No Inventaris</th>
+                                                                    <th>Kondisi</th>
+                                                                    <th>No Seri</th>
+                                                                </tr>
+                                                            </thead>
+                                                            <tbody>
+                                                                <?php if (!empty($inventaris)): ?>
+                                                                    <?php $no = 1; foreach ($inventaris as $item): ?>
+                                                                        <tr>
+                                                                            <td class="text-center"><?= $no++; ?></td>
+                                                                            <td><?= $item['tbi_namainv'] ?></td>
+                                                                            <td><?= $item['tbi_noinv'] ?></td>
+                                                                            <td><?= $item['tbi_kondisi'] ?></td>
+                                                                            <td><?= $item['tbi_noseri'] ?></td>
+                                                                        </tr>
+                                                                    <?php endforeach; ?>
+                                                                <?php else: ?>
+                                                                    <tr>
+                                                                        <td colspan="4" class="text-center">Tidak ada data
+                                                                            inventaris yang ditemukan.</td>
+                                                                    </tr>
+                                                                <?php endif; ?>
+                                                            </tbody>
+                                                        </table>
                                                     </div>
                                                 </div>
                                             </div>

@@ -54,7 +54,7 @@
                   data-index="<?= $i ?>" required>
                   <option selected disabled>-PILIH-</option>
                   <?php foreach ($inventaris as $item) { ?>
-                    <option value="<?= $item['tbi_noinv'] ?>" <?= set_select('noinv', $item['tbi_noinv']) ?>>
+                    <option value="<?= $item['tbi_id'] ?>" <?= set_select('noinv', $item['tbi_id']) ?>>
                       <?= $item['tbi_noinv'] ?>
                     </option>
                   <?php } ?>
@@ -96,7 +96,7 @@
         <div class="row">          
             <div class="col-md-12 mb-3">
               <label class="form-label">Keterangan</label>
-              <textarea type="text" class="form-control" name="keterangan" rows="2"></textarea>
+              <textarea type="text" class="form-control" name="keterangan" rows="2" required></textarea>
             </div>
             <div class="col-sm-12 text-end">
               <button type="submit" name="action" value="A" class="btn btn-success px-4 me-2">Setujui</button>
