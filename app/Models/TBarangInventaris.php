@@ -49,6 +49,15 @@ class TBarangInventaris extends Model
             ->getResultArray();
     }
 
+    public function getInventarisByIds($tbiIds)
+    {
+        return $this->db->table($this->table)
+            ->join('t_users', 't_users.tu_id = t_barang_inventaris.tbi_user_at')
+            ->whereIn('tbi_id', $tbiIds)
+            ->get()
+            ->getResultArray();
+    }
+
     public function getInventarisKeluar($id)
     {
         return $this->db->table('t_barang_inventaris')

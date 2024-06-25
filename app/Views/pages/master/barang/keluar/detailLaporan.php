@@ -133,7 +133,7 @@
         const linkDetail = document.querySelector('.text-warning');
         linkDetail.addEventListener('click', function (e) {
             e.preventDefault();
-            fetch(`/getbarangInvKeluar/${<?= $room['tbk_id'] ?>}`)
+            fetch(`/getBarangInventarisKeluar/${<?= $room['tbk_id'] ?>}`)
                 .then(response => response.json())
                 .then(data => {
                     const documentList = document.getElementById('documentList');

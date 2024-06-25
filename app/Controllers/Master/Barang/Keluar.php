@@ -164,7 +164,7 @@ class Keluar extends BaseController
     }
 
     public function edit($id)
-    {        
+    {
         $inventaris = $this->tBarangInv->where('tbi_tbk_id', $id)->findAll();
         $allInventaris = $this->tBarangInv->findAll();
         $data = [
@@ -329,7 +329,7 @@ class Keluar extends BaseController
         $inventaris = $this->tBarangInv->where('tbi_tbk_id', $id)->findAll();
         $data = [
             'title' => $this->title,
-            // 'barang' => $this->tBarang->getBarangInfoById($info['tb_id']),
+            'barang' => $this->tBarang->getBarangInfoById($info['tb_id']),
             'histories' => $this->tLogBarangKeluar->getAllLog($id),
             'room' => $this->tBarangKeluar->find($id),
             'category' => $this->tBarang->getAllBarang(),
@@ -388,9 +388,13 @@ class Keluar extends BaseController
                     'tb_dipinjam' => $tbDipinjamBaru,
                 ];
                 $this->tBarang->update($barangId, $barang);
+                $inventaris = $this->tBarangInv->where('tbi_tbk_id', $id)->findAll();
+                $tbiIds = array_column($inventaris, 'tbi_id');
+                $tbiIdValue = count($tbiIds) === 1 ? $tbiIds[0] : json_encode($tbiIds);
                 $data = [
                     "tbk_status" => 'Disetujui',
                     "tbk_progress" => 2,
+                    "tbi_id" => $tbiIdValue
                 ];
                 $this->tBarangKeluar->update($id, $data);
                 $log = [
@@ -494,6 +498,25 @@ class Keluar extends BaseController
         $documents = $this->tBarangInv->getInventarisUser($id);
         return $this->response->setJSON($documents);
     }
+
+    public function getBarangInventarisKeluar($id)
+    {        
+        $barangKeluar = $this->tBarangKeluar->find($id);
+        if (!$barangKeluar) {
+            return $this->response->setJSON(['error' => 'Data tidak ditemukan'])->setStatusCode(404);
+        }        
+        $tbiId = $barangKeluar['tbi_id'];        
+        $tbiIds = is_string($tbiId) && $this->isJson($tbiId) ? json_decode($tbiId, true) : [$tbiId];        
+        $documents = $this->tBarangInv->getInventarisByIds($tbiIds);        
+        return $this->response->setJSON($documents);
+    }
+
+    private function isJson($string)
+    {
+        json_decode($string);
+        return (json_last_error() == JSON_ERROR_NONE);
+    }
+
 
     public function getNoInventarisOptions()
     {

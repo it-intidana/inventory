@@ -27,10 +27,7 @@
                             <div class="col-md-6">                                
                                 <h6><b>Tanggal Janji Pengembalian Barang :</b><?= $room['tbk_selesai'] ?></h6>
                                 <h6><b>Keperluan Keluar : </b> <?= $room['tbk_keperluan'] ?></h6>
-                                
-                                
-                                    <h6><b>Detail Inventaris : </b><a class="text-warning" href="#">Lihat</a></h6>
-                                
+                                <h6><b>Detail Inventaris : </b><a class="text-warning" href="#">Lihat</a></h6>
                                 <!-- Modal -->
                                 <div class="modal fade" id="documentModal" tabindex="-1"
                                     aria-labelledby="documentModalLabel" aria-hidden="true">
