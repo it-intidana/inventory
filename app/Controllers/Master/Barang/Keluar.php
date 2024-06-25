@@ -325,11 +325,11 @@ class Keluar extends BaseController
 
     public function approval($id)
     {
-        $info = $this->tBarangKeluar->findBarangKeluar($id);
+        // $info = $this->tBarangKeluar->findBarangKeluar($id);
         $inventaris = $this->tBarangInv->where('tbi_tbk_id', $id)->findAll();
         $data = [
             'title' => $this->title,
-            'barang' => $this->tBarang->getBarangInfoById($info['tb_id']),
+            // 'barang' => $this->tBarang->getBarangInfoById($info['tb_id']),
             'histories' => $this->tLogBarangKeluar->getAllLog($id),
             'room' => $this->tBarangKeluar->find($id),
             'category' => $this->tBarang->getAllBarang(),
