@@ -294,8 +294,8 @@ class Masuk extends BaseController
                 "tb_id" => $this->request->getVar('nama'),
                 "tbm_keterangan" => $this->request->getVar('desc'),
                 "tbm_merek" => $this->request->getVar('merek'),
-                "tbm_cabang" => $this->request->getVar('cabang'),
-                "tbm_kantor" => $this->request->getVar('kantor'),
+                // "tbm_cabang" => $this->request->getVar('cabang'),
+                // "tbm_kantor" => $this->request->getVar('kantor'),
                 "tbm_jumlahmasuk" => $tbm_jumlahmasuk,
                 "tbm_jumlahharga" => $tbm_jumlahharga,
                 "tbm_noorder" => $this->request->getVar('ref'),
@@ -587,6 +587,7 @@ class Masuk extends BaseController
             ->select('t_barang_inventaris.*')
             ->join('t_barang_masuk', 't_barang_masuk.tbm_id = t_barang_inventaris.tbi_tbm_id')
             ->where('YEAR(t_barang_masuk.tbm_date)', $year)
+            ->whereIn('t_barang_inventaris.tbi_progress', [0, 2])
             ->orderBy('t_barang_inventaris.tbi_nomor', 'DESC')
             ->first();
 

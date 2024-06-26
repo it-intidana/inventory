@@ -43,6 +43,11 @@ class TBarang extends Migration
                 'type' => 'INT',
                 'constraint' => 11
             ],                       
+            'tb_dipinjam' => [
+                'type' => 'INT',
+                'constraint' => 11,
+                'default' => null
+            ],
             'tb_useride' => [
                 'type' => 'INT',
                 'constraint' => 11,

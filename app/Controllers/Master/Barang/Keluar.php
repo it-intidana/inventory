@@ -140,7 +140,8 @@ class Keluar extends BaseController
                     ->set([
                         'tbi_user_at' => $user,
                         'tbi_tbk_id' => $document,
-                        'tbi_status' => "Menunggu"
+                        'tbi_progress' => 3,
+                        'tbi_status' => "Proses"
                     ])
                     ->update();
             }
@@ -410,7 +411,7 @@ class Keluar extends BaseController
                 ];
                 $this->tLogBarang->insert($logBarang);
                 $updateData = [
-                    'tbi_progress' => 3,
+                    'tbi_progress' => 4,
                     'tbi_status' => 'Dipinjamkan'
                 ];
                 $this->tBarangInv->where('tbi_tbk_id', $id)->set($updateData)->update();
@@ -539,8 +540,7 @@ class Keluar extends BaseController
             $no_inventaris = $this->tBarangInv
                 ->where('tbi_tb_id', $tb_id)
                 ->where('tbi_progress', 2)
-                ->where('tbi_status', 'Tersedia')
-                ->Orwhere('tbi_status', 'Menunggu')
+                ->Orwhere('tbi_progress', 3)                
                 ->findAll();
 
             return $this->response->setJSON($no_inventaris);

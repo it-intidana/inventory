@@ -32,6 +32,10 @@ class TBarangKeluar extends Migration
             'tbk_date' => [
                 'type' => 'DATE',
             ],
+            'tbk_selesai' => [
+                'type' => 'DATE',
+                'default' => null
+            ],
             'tbk_jumlahkeluar' => [
                 'type' => 'INT',
                 'constraint' => 11,                
@@ -47,6 +51,11 @@ class TBarangKeluar extends Migration
             'tbk_status' => [
                 'type' => 'varchar',
                 'constraint' => 50
+            ],
+            'tbk_user' => [
+                'type' => 'INT',
+                'constraint' => 11,
+                'null' => true,
             ],
             'tbk_useride' => [
                 'type' => 'INT',

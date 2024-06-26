@@ -43,7 +43,7 @@
               <div class="mb-3 row" data-field="cabang" style="display:none;">
                 <label class="col-sm-3 col-form-label text-end">Untuk Cabang</label>
                 <div class="col-sm-9">
-                  <select class="form-select" name="cabang">
+                  <select class="form-select" name="cabang" disabled>
                     <option value="">-Pilih-</option>
                     <?php foreach ($cabang as $item) { ?>
                       <option value="<?= $item['pc_fieldcd'] ?>" <?= $room['tbm_cabang'] == $item['pc_fieldcd'] ? 'selected' : '' ?>>
@@ -56,7 +56,7 @@
               <div class="mb-3 row" data-field="kantor" style="display:none;">
                 <label class="col-sm-3 col-form-label text-end">Untuk Kantor</label>
                 <div class="col-sm-9">
-                  <select class="form-select" name="kantor">
+                  <select class="form-select" name="kantor" disabled>
                     <option value="">-Pilih-</option>
                     <?php foreach ($kantor as $item) { ?>
                       <option value="<?= $item['pc_fieldcd'] ?>" <?= $room['tbm_kantor'] == $item['pc_fieldcd'] ? 'selected' : '' ?>>

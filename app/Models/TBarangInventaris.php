@@ -23,7 +23,7 @@ class TBarangInventaris extends Model
             ->join('t_users', 't_users.tu_id = t_barang_inventaris.tbi_user_at', 'left')            
             ->groupStart()
                 ->where('tbi_progress', 2)
-                ->Orwhere('tbi_progress', 3)
+                ->Orwhere('tbi_progress', 4)
             ->groupEnd()
             ->where('tbi_tb_id', $id)
             ->get()
@@ -51,7 +51,7 @@ class TBarangInventaris extends Model
 
     public function getInventarisByIds($tbiIds)
     {
-        return $this->db->table($this->table)
+        return $this->db->table('t_barang_inventaris')
             ->join('t_users', 't_users.tu_id = t_barang_inventaris.tbi_user_at')
             ->whereIn('tbi_id', $tbiIds)
             ->get()
