@@ -25,23 +25,9 @@ class PBranchTable extends Migration
                 'type' => 'varchar',
                 'constraint' => 100,
             ],
-            'pb_target' => [
-                'type' => 'double',
-                'constraint' => '16,2',
-                'null' => true,
-            ],
-            'pb_target_ia' => [
-                'type' => 'double',
-                'constraint' => '16,2',
-            ],
-            'pb_target_bia_p' => [
-                'type' => 'double',
-                'constraint' => '16,2',
-                'null' => true,
-            ],
-            'pb_target_ia_p' => [
-                'type' => 'double',
-                'constraint' => '16,2',
+            'pb_shrtnm' => [
+                'type' => 'varchar',
+                'constraint' => 50,
                 'null' => true,
             ],
             'pb_useride' => [

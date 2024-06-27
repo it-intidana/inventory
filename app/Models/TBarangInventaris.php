@@ -36,6 +36,11 @@ class TBarangInventaris extends Model
             ->select('t_barang_inventaris.*, t_users.tu_nama')
             ->join('t_users', 't_users.tu_id = t_barang_inventaris.tbi_user_at', 'left')
             ->where('tbi_tb_id', $id)
+            ->groupStart()
+            ->where('tbi_progress', 2)
+            ->Orwhere('tbi_progress', 3)
+            ->Orwhere('tbi_progress', 4)
+            ->groupEnd()
             ->get()
             ->getResultArray();
     }
