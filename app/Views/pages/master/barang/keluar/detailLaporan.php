@@ -19,8 +19,6 @@
                     <div class="col-md-12 ">
                         <div class="row">
                             <div class="col-md-6">
-                                
-                                <h6><b>Merek Barang :</b> <?= $room['tbk_merek'] ?></h6>
                                 <h6><b>Jumlah Keluar Barang :</b> <?= $room['tbk_jumlahkeluar'] ?> </h6>
                                 <h6><b>Tanggal Keluar Barang :</b><?= $room['tbk_date'] ?></h6>
                             </div>
@@ -42,9 +40,9 @@
                                 <h6><b>Status Laporan : </b> <span class="badge rounded badge-soft-<?= $color ?>">
                                         <?= $status ?></span></h6>
                                 
-                                    <h6><b>Detail Inventaris : </b><a class="text-warning" href="#">Lihat</a></h6>
-                                
-                                <!-- Modal -->
+                                        <?php if ($barang['tb_jenis'] == "NON - ATK") { ?>
+                                <h6><b>Detail Inventaris : </b><a class="text-warning" href="">Lihat</a></h6>
+                                <?php } ?>
                                 <div class="modal fade" id="documentModal" tabindex="-1"
                                     aria-labelledby="documentModalLabel" aria-hidden="true">
                                     <div class="modal-dialog modal-lg">
@@ -54,14 +52,41 @@
                                                 <button type="button" class="btn-close" data-bs-dismiss="modal"
                                                     aria-label="Close"></button>
                                             </div>
-                                            <div class="modal-body">
-                                                <div class="card">
-                                                    <div class="card-header">
-                                                        <h4 class="card-title">Isi Data Inventaris</h4>
-                                                    </div>
-                                                    <div class="card-body">
-                                                        <div class="row" id="documentList">
-                                                        </div>
+                                            <div class="card">
+                                                <div class="card-header">
+                                                    <h4 class="card-title">Data Inventaris</h4>
+                                                </div>
+                                                <div class="card-body">
+                                                    <div class="table-responsive">
+                                                        <table class="table table-bordered">
+                                                            <thead>
+                                                                <tr>
+                                                                    <th>Nomor</th>
+                                                                    <th>Nama Inventaris</th>
+                                                                    <th>No Inventaris</th>
+                                                                    <th>Kondisi</th>
+                                                                    <th>No Seri</th>
+                                                                </tr>
+                                                            </thead>
+                                                            <tbody>
+                                                                <?php if (!empty($inventaris)): ?>
+                                                                    <?php $no = 1; foreach ($inventaris as $item): ?>
+                                                                        <tr>
+                                                                            <td class="text-center"><?= $no++; ?></td>
+                                                                            <td><?= $item['tbi_namainv'] ?></td>
+                                                                            <td><?= $item['tbi_noinv'] ?></td>
+                                                                            <td><?= $item['tbi_kondisi'] ?></td>
+                                                                            <td><?= $item['tbi_noseri'] ?></td>
+                                                                        </tr>
+                                                                    <?php endforeach; ?>
+                                                                <?php else: ?>
+                                                                    <tr>
+                                                                        <td colspan="4" class="text-center">Tidak ada data
+                                                                            inventaris yang ditemukan.</td>
+                                                                    </tr>
+                                                                <?php endif; ?>
+                                                            </tbody>
+                                                        </table>
                                                     </div>
                                                 </div>
                                             </div>
@@ -133,42 +158,6 @@
         const linkDetail = document.querySelector('.text-warning');
         linkDetail.addEventListener('click', function (e) {
             e.preventDefault();
-            fetch(`/getBarangInventarisKeluar/${<?= $room['tbk_id'] ?>}`)
-                .then(response => response.json())
-                .then(data => {
-                    const documentList = document.getElementById('documentList');
-                    documentList.innerHTML = '';
-                    const tableElement = document.createElement('table');
-                    tableElement.classList.add('table', 'table-striped', 'table-bordered');
-                    tableElement.innerHTML = `
-                    <thead>
-                        <tr>
-                            <th>No</th>
-                            <th>No Inventaris</th>
-                            <th>Nama Inventaris</th>
-                            <th>Kondisi</th>
-                            <th>No Seri</th>
-                            <th>User Peminjam</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                    </tbody>
-                `;
-                    const tbodyElement = tableElement.querySelector('tbody');
-                    data.forEach((doc, index) => {
-                        const rowElement = document.createElement('tr');
-                        rowElement.innerHTML = `
-                        <td>${index + 1}</td>
-                        <td>${doc.tbi_noinv}</td>
-                        <td>${doc.tbi_namainv}</td>
-                        <td>${doc.tbi_kondisi}</td>
-                        <td>${doc.tbi_noseri}</td>
-                        <td>${doc.tu_nama}</td>
-                    `;
-                        tbodyElement.appendChild(rowElement);
-                    });
-                    documentList.appendChild(tableElement);
-                });
             var documentModal = new bootstrap.Modal(document.getElementById('documentModal'));
             documentModal.show();
         });

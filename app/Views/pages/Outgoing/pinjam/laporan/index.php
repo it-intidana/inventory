@@ -45,6 +45,9 @@
                         case 'Selesai':
                         $color = 'success';
                         break;
+                        case 'Reject':
+                          $color = 'danger';
+                          break;
                     }
                     ?>
                     <span class="badge rounded-pill badge-soft-<?= $color ?>"><?= $status ?></span>

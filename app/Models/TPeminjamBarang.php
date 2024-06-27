@@ -163,6 +163,9 @@ class TPeminjamBarang extends Model
                 ->join('p_common', 'p_common.pc_fieldcd = t_peminjam_barang.tpb_divisi')
                 ->join('t_users', 't_users.tu_id = t_peminjam_barang.tpb_useride')
                 ->where('tpb_progress', 4)
+                ->Orwhere('tpb_progress', 1)
+                ->Orwhere('tpb_progress', 2)
+                ->where('tpb_active', 0)
                 ->orderBy('tpb_created_at', 'DESC')
                 ->get()
                 ->getResultArray();
@@ -172,7 +175,10 @@ class TPeminjamBarang extends Model
                 ->join('p_common', 'p_common.pc_fieldcd = t_peminjam_barang.tpb_divisi')
                 ->join('t_users', 't_users.tu_id = t_peminjam_barang.tpb_useride')
                 ->where('tpb_useride', $id)
-                ->Orwhere('tpb_progress', 4)
+                ->where('tpb_progress', 4)
+                ->Orwhere('tpb_progress', 1)
+                ->Orwhere('tpb_progress', 2)
+                ->where('tpb_active', 0)
                 ->orderBy('tpb_created_at', 'DESC')
                 ->get()
                 ->getResultArray();
