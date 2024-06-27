@@ -513,13 +513,9 @@ class Pinjam extends BaseController
             "tpb_status" => "Proses",
           ];
 
-          if (!empty($noinv)) {
-            if (count($noinv) > 1) {
-              $data['tbi_id'] = json_encode($noinv);
-            } else {
-              $data['tbi_id'] = $noinv[0];
-            }
-          }
+          if (!empty($noinv)) {            
+            $data['tbi_id'] = json_encode($noinv);
+        }
 
           foreach ($noinv as $tbi_id) {
             $this->tBarangInv->update($tbi_id, [
