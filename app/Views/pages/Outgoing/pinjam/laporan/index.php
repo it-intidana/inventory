@@ -48,6 +48,9 @@
                         case 'Reject':
                           $color = 'danger';
                           break;
+                          case 'Dibatalkan':
+                            $color = 'danger';
+                            break;
                     }
                     ?>
                     <span class="badge rounded-pill badge-soft-<?= $color ?>"><?= $status ?></span>

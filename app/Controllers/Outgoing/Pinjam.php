@@ -241,7 +241,7 @@ class Pinjam extends BaseController
   public function update($id)
   {
     helper(['form', 'url']);
-
+    $action = $this->request->getVar('action');
     $validation = $this->validate([
       'start_date' => [
         'rules' => 'required',
@@ -314,28 +314,45 @@ class Pinjam extends BaseController
       if ($jumlah_keluar > $barang['tb_stok']) {
         session()->setFlashdata('error', 'Maaf stok barang tidak tercukupi.');
         return redirect()->back()->withInput();
-      }
-      $data = [
-        "tpb_start_date" => $start_date,
-        "tpb_end_date" => $end_date,
-        'tpb_nama' => $this->request->getVar('nama'),
-        'tpb_jumlah' => $jumlah_keluar,
-        "tpb_posisi" => $this->request->getVar('posisi'),
-        "tpb_keperluan" => $this->request->getVar('keperluan'),
-        "tpb_nip" => $this->request->getVar('nip'),
-      ];
-      $this->tPeminjamBarang->update($id, $data);
-
-      $log = [
-        'tpb_id' => $id,
-        'tlpb_username' => session()->get('user_name'),
-        'tlpb_keterangan' => 'Update Request Peminjaman Barang',
-      ];
-      $this->tLogPeminjamBarang->insert($log);
-
-      $db->transCommit(); // Commit transaction
-      session()->setFlashdata('message', 'Berhasil melakukan perubahan request peminjaman barang');
-      return redirect()->to(base_url('pinjam/edit/' . $peminjam['tpb_id']));
+      }      
+      if ($action == 'A') {
+        $data = [
+          "tpb_start_date" => $start_date,
+          "tpb_end_date" => $end_date,
+          'tpb_nama' => $this->request->getVar('nama'),
+          'tpb_jumlah' => $jumlah_keluar,
+          "tpb_posisi" => $this->request->getVar('posisi'),
+          "tpb_keperluan" => $this->request->getVar('keperluan'),
+          "tpb_nip" => $this->request->getVar('nip'),
+        ];
+        $this->tPeminjamBarang->update($id, $data);
+  
+        $log = [
+          'tpb_id' => $id,
+          'tlpb_username' => session()->get('user_name'),
+          'tlpb_keterangan' => 'Update Request Peminjaman Barang',
+        ];
+        $this->tLogPeminjamBarang->insert($log);
+        $db->transCommit(); // Commit transaction
+        session()->setFlashdata('message', 'Berhasil melakukan perubahan request peminjaman barang');
+        return redirect()->to(base_url('pinjam/edit/' . $peminjam['tpb_id']));
+      } else {
+        $data = [
+          "tpb_progress" => 0,
+          "tpb_status" => 'Dibatalkan',
+          "tpb_active" => 0,
+        ];
+        $this->tPeminjamBarang->update($id, $data);
+        $log = [
+          'tpb_id' => $id,
+          'tlpb_username' => session()->get('user_name'),
+          'tlpb_keterangan' => 'Pembatalan Peminjaman Barang',
+        ];
+        $this->tLogPeminjamBarang->insert($log);
+        $db->transCommit(); // Commit transaction
+        session()->setFlashdata('message', 'Berhasil melakukan pembatalan peminjaman barang');
+        return redirect()->to(base_url('pinjam/list'));
+      }            
     } catch (\Exception $e) {
       $db->transRollback(); // rollback data
       log_message('error', $e->getMessage()); // Log the error
