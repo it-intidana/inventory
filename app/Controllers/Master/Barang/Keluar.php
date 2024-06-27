@@ -402,7 +402,7 @@ class Keluar extends BaseController
                 $this->tBarang->update($barangId, $barang);
                 $inventaris = $this->tBarangInv->where('tbi_tbk_id', $id)->findAll();
                 $tbiIds = array_column($inventaris, 'tbi_id');
-                $tbiIdValue = count($tbiIds) === 1 ? $tbiIds[0] : json_encode($tbiIds);
+                $tbiIdValue = count($tbiIds) === 1 ? json_encode($tbiIds[0]) : json_encode($tbiIds);
                 $data = [
                     "tbk_status" => 'Disetujui',
                     "tbk_progress" => 2,
@@ -473,7 +473,7 @@ class Keluar extends BaseController
 
     public function detailLaporan($id)
     {
-        $info = $this->tBarangKeluar->findBarangKeluar($id);
+        $info = $this->tBarangKeluar->findBarangKeluar($id);        
         $tbi_ids = json_decode($info['tbi_id'], true);
 
         $inventaris = [];
