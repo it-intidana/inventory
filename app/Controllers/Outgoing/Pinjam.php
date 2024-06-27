@@ -525,29 +525,6 @@ class Pinjam extends BaseController
             'tlb_keterangan' => "Barang Berhasil dikeluarkan dari request user sejumlah " . $new_stok,
           ];
           $this->tLogBarang->insert($logBarang);
-          // $tbk_selesai = is_null($peminjam['tpb_end_date']) ? null : $peminjam['tpb_end_date'];
-          // $barang_keluar = [
-          //   'tb_id' => $barang['tb_id'],
-          //   'tbk_merek' => null,
-          //   'tbk_date' => $peminjam['tpb_start_date'],
-          //   'tbk_selesai' => $tbk_selesai,
-          //   'tbk_jumlahkeluar' => $peminjam['tpb_jumlah'],
-          //   'tbk_keperluan' => $peminjam['tpb_keperluan'],
-          //   'tbk_progress' => 2,
-          //   'tbk_status' => 'Disetujui',
-          //   'tbk_user' => $peminjam['tpb_useride'],
-          //   'tbk_useride' => session()->get('user_id'),
-          //   'tbk_userupde' => null,
-          //   'tbk_created_at' => date('Y-m-d H:i:s'),
-          //   'tbk_updated_at' => null,
-          // ];
-          // $barangKeluar = $this->tBarangKeluar->insert($barang_keluar);
-          // $log = [
-          //   'tbk_id' => $barangKeluar,
-          //   'tlbk_username' => session()->get('user_name'),
-          //   'tlbk_keterangan' => "Barang dikeluarkan dari request user sejumlah" . $peminjam['tpb_jumlah'] . "dengan keterangan" . $peminjam['tpb_keperluan'],
-          // ];
-          // $this->tLogBarangKeluar->insert($log);
         }
       } else {
         $data = [
@@ -590,7 +567,7 @@ class Pinjam extends BaseController
 
     $inventaris = [];
     if (!empty($tbi_ids)) {
-      $inventaris = $this->tBarangInv->where('tbi_id', $tbi_ids)->findAll();
+      $inventaris = $this->tBarangInv->whereIn('tbi_id', $tbi_ids)->findAll();
     }
 
     $data = [
@@ -608,6 +585,7 @@ class Pinjam extends BaseController
     helper(['form', 'url']);
     $action = $this->request->getVar('action');
     $peminjam = $this->tPeminjamBarang->findPeminjamRoom($id);
+    $tbi_ids = json_decode($peminjam['tbi_id'], true);
     if (!$peminjam) {
       session()->setFlashdata('error', 'Peminjam barang tidak ditemukan');
       return redirect()->back();
@@ -646,55 +624,61 @@ class Pinjam extends BaseController
       $db = \Config\Database::connect();
       $db->transBegin();
       $barang = $this->tBarang->find($peminjam['tb_id']);
-      $message = ($action == 'A') ? 'Approve' : 'Reject';      
-        $data = [
-          "tpb_progress" => 4,
-          "tpb_status" => "Selesai",
-          "tpb_active" => 0,
-        ];
-        $this->tPeminjamBarang->update($id, $data);
-        $new_stok = $barang['tb_dipinjam'] + $peminjam['tpb_jumlah'];
-        $stok = $barang['tb_stok'] - $peminjam ['tpb_jumlah'];
-        $stokBarang = [
-          'tb_stok' => $stok,
-          'tb_dipinjam' => $new_stok
-        ];
-        $this->tBarang->update($barang['tb_id'], $stokBarang);
-        $logBarang = [
-          'tb_id' => $barang['tb_id'],
-          'tlb_username' => session()->get('user_name'),
-          'tlb_keterangan' => "Barang Berhasil dipinjamkan dari request user sejumlah " . $peminjam['tpb_jumlah'],
-        ];
-        $this->tLogBarang->insert($logBarang);
-        $tbk_selesai = is_null($peminjam['tpb_end_date']) ? null : $peminjam['tpb_end_date'];
-        $barang_keluar = [
-          'tb_id' => $barang['tb_id'],
-          'tbk_merek' => null,
-          'tbk_date' => $peminjam['tpb_start_date'],
-          'tbk_selesai' => $tbk_selesai,
-          'tbk_jumlahkeluar' => $peminjam['tpb_jumlah'],
-          'tbk_keperluan' => $peminjam['tpb_keperluan'],
-          'tbk_progress' => 2,
-          'tbk_status' => 'Disetujui',
-          'tbk_user' => $peminjam['tpb_useride'],
-          'tbk_useride' => session()->get('user_id'),
-          'tbk_userupde' => null,
-          'tbk_created_at' => date('Y-m-d H:i:s'),
-          'tbk_updated_at' => null,
-        ];
-        $barangKeluar = $this->tBarangKeluar->insert($barang_keluar);
-        $log = [
-          'tbk_id' => $barangKeluar,
-          'tlbk_username' => session()->get('user_name'),
-          'tlbk_keterangan' => "Barang dipinjamkan dari request user sejumlah" . $peminjam['tpb_jumlah'] . "dengan keterangan" . $peminjam['tpb_keperluan'],
-        ];
-        $this->tLogBarangKeluar->insert($log);
+      $message = ($action == 'A') ? 'Approve' : 'Reject';
+      $data = [
+        "tpb_progress" => 4,
+        "tpb_status" => "Selesai",
+        "tpb_active" => 0,
+      ];
+      $this->tPeminjamBarang->update($id, $data);
+      $new_stok = $barang['tb_dipinjam'] + $peminjam['tpb_jumlah'];
+      $stok = $barang['tb_stok'] - $peminjam['tpb_jumlah'];
+      $stokBarang = [
+        'tb_stok' => $stok,
+        'tb_dipinjam' => $new_stok
+      ];
+      $this->tBarang->update($barang['tb_id'], $stokBarang);
+      $logBarang = [
+        'tb_id' => $barang['tb_id'],
+        'tlb_username' => session()->get('user_name'),
+        'tlb_keterangan' => "Barang Berhasil dipinjamkan dari request user sejumlah " . $peminjam['tpb_jumlah'],
+      ];
+      $this->tLogBarang->insert($logBarang);
       $log = [
         'tpb_id' => $id,
         'tlpb_username' => session()->get('user_name'),
         'tlpb_keterangan' => $this->request->getVar('keterangan'),
       ];
       $this->tLogPeminjamBarang->insert($log);
+      $tbk_selesai = is_null($peminjam['tpb_end_date']) ? null : $peminjam['tpb_end_date'];
+        $barang_keluar = [
+            'tb_id' => $barang['tb_id'],
+            'tbi_id' => $peminjam['tbi_id'],
+            'tbk_merek' => null,
+            'tbk_date' => $peminjam['tpb_start_date'],
+            'tbk_selesai' => $tbk_selesai,
+            'tbk_jumlahkeluar' => $peminjam['tpb_jumlah'],
+            'tbk_keperluan' => $peminjam['tpb_keperluan'],
+            'tbk_progress' => 2,
+            'tbk_status' => 'Disetujui',
+            'tbk_user' => $peminjam['tpb_useride'],
+            'tbk_useride' => session()->get('user_id'),
+            'tbk_userupde' => null,
+            'tbk_created_at' => date('Y-m-d H:i:s'),
+            'tbk_updated_at' => null,
+        ];
+        $barangKeluar = $this->tBarangKeluar->insert($barang_keluar);
+        
+        foreach ($tbi_ids as $tbi_id) {
+            $this->tBarangInv->update($tbi_id, ['tbi_tbk_id' => $barangKeluar]);
+        }
+        
+        $log = [
+            'tbk_id' => $barangKeluar,
+            'tlbk_username' => session()->get('user_name'),
+            'tlbk_keterangan' => "Barang dipinjamkan dari request user sejumlah " . $peminjam['tpb_jumlah'] . " dengan keterangan " . $peminjam['tpb_keperluan'],
+        ];
+        $this->tLogBarangKeluar->insert($log);
       $db->transCommit(); // Commit transaction
       session()->setFlashdata('message', 'Berhasil melakukan ' . $message . ' peminjaman barang');
       return redirect()->to(base_url('pinjam/laporan'));
@@ -759,7 +743,7 @@ class Pinjam extends BaseController
 
     $inventaris = [];
     if (!empty($tbi_ids)) {
-      $inventaris = $this->tBarangInv->where('tbi_id', $tbi_ids)->findAll();
+      $inventaris = $this->tBarangInv->whereIn('tbi_id', $tbi_ids)->findAll();
     }
     $data = [
       'title' => $this->title,

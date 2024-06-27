@@ -463,10 +463,16 @@ class Keluar extends BaseController
     public function detailLaporan($id)
     {
         $info = $this->tBarangKeluar->findBarangKeluar($id);
-        $inventaris = $this->tBarangInv->getInventarisUser($id);
+        $tbi_ids = json_decode($info['tbi_id'], true);
+
+        $inventaris = [];
+        if (!empty($tbi_ids)) {
+            $inventaris = $this->tBarangInv->whereIn('tbi_id', $tbi_ids)->findAll();
+        }
+        
         $data = [
             'title' => $this->title,
-            // 'barang' => $this->tBarang->getBarangInfoById($info['tb_id']),
+            'barang' => $this->tBarang->find($info['tb_id']),
             'histories' => $this->tLogBarangKeluar->getAllLog($id),
             'room' => $this->tBarangKeluar->find($id),
             'category' => $this->tBarang->getAllBarang(),
@@ -501,14 +507,14 @@ class Keluar extends BaseController
     }
 
     public function getBarangInventarisKeluar($id)
-    {        
+    {
         $barangKeluar = $this->tBarangKeluar->find($id);
         if (!$barangKeluar) {
             return $this->response->setJSON(['error' => 'Data tidak ditemukan'])->setStatusCode(404);
-        }        
-        $tbiId = $barangKeluar['tbi_id'];        
-        $tbiIds = is_string($tbiId) && $this->isJson($tbiId) ? json_decode($tbiId, true) : [$tbiId];        
-        $documents = $this->tBarangInv->getInventarisByIds($tbiIds);        
+        }
+        $tbiId = $barangKeluar['tbi_id'];
+        $tbiIds = is_string($tbiId) && $this->isJson($tbiId) ? json_decode($tbiId, true) : [$tbiId];
+        $documents = $this->tBarangInv->getInventarisByIds($tbiIds);
         return $this->response->setJSON($documents);
     }
 
@@ -540,7 +546,7 @@ class Keluar extends BaseController
             $no_inventaris = $this->tBarangInv
                 ->where('tbi_tb_id', $tb_id)
                 ->where('tbi_progress', 2)
-                ->Orwhere('tbi_progress', 3)                
+                ->Orwhere('tbi_progress', 3)
                 ->findAll();
 
             return $this->response->setJSON($no_inventaris);
