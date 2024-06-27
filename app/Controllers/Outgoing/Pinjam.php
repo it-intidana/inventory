@@ -653,8 +653,7 @@ class Pinjam extends BaseController
       $tbk_selesai = is_null($peminjam['tpb_end_date']) ? null : $peminjam['tpb_end_date'];
         $barang_keluar = [
             'tb_id' => $barang['tb_id'],
-            'tbi_id' => $peminjam['tbi_id'],
-            'tbk_merek' => null,
+            'tbi_id' => $peminjam['tbi_id'],            
             'tbk_date' => $peminjam['tpb_start_date'],
             'tbk_selesai' => $tbk_selesai,
             'tbk_jumlahkeluar' => $peminjam['tpb_jumlah'],

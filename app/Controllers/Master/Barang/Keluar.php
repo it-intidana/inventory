@@ -118,8 +118,7 @@ class Keluar extends BaseController
             }
             $dataDocument = [
                 "tb_id" => $tb_id,
-                "tbk_keperluan" => $this->request->getVar('desc'),
-                "tbk_merek" => $this->request->getVar('merek'),
+                "tbk_keperluan" => $this->request->getVar('desc'),                
                 "tbk_date" => $this->request->getVar('date'),
                 "tbk_selesai" => $this->request->getVar('dateselesai'),
                 "tbk_jumlahkeluar" => $jumlah_keluar,

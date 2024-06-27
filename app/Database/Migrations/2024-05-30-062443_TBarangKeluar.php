@@ -24,11 +24,6 @@ class TBarangKeluar extends Migration
                 'constraint' => 50,
                 'default' => null,
             ],
-            'tbk_merek' => [
-                'type' => 'varchar',
-                'constraint' => 50,
-                'default' => null,
-            ],
             'tbk_date' => [
                 'type' => 'DATE',
             ],

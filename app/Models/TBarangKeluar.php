@@ -14,7 +14,7 @@ class TBarangKeluar extends Model
     protected $returnType       = 'array';
     protected $useSoftDeletes   = false;
     protected $protectFields    = true;
-    protected $allowedFields    = ['tbk_id', 'tb_id', 'tbi_id', 'tbk_merek', 'tbk_date', 'tbk_selesai', 'tbk_jumlahkeluar', 'tbk_keperluan', 'tbk_user',
+    protected $allowedFields    = ['tbk_id', 'tb_id', 'tbi_id', 'tbk_date', 'tbk_selesai', 'tbk_jumlahkeluar', 'tbk_keperluan', 'tbk_user',
     'tbk_progress', 'tbk_status', 'tbk_useride', 'tbk_userupde', 'tbk_created_at', 'tbk_updated_at'];
 
     public function list_process()
@@ -24,7 +24,7 @@ class TBarangKeluar extends Model
             ->join('t_users as t_users2', 't_users2.tu_id = t_barang_keluar.tbk_userupde', 'left')
             ->join('t_barang', 't_barang.tb_id = t_barang_keluar.tb_id')
             ->where('tb_deleted_at', null)
-            ->select('tbk_id, t_barang.tb_id as tb_masuk, tb_name, tb_jenis, tbk_date, tbk_jumlahkeluar, tbk_merek, tbk_keperluan, tbk_progress, tbk_status, tbk_created_at, tbk_updated_at, t_users.tu_nama AS tbk_user, t_users2.tu_nama AS td_user_update')
+            ->select('tbk_id, t_barang.tb_id as tb_masuk, tb_name, tb_jenis, tbk_date, tbk_jumlahkeluar, tbk_keperluan, tbk_progress, tbk_status, tbk_created_at, tbk_updated_at, t_users.tu_nama AS tbk_user, t_users2.tu_nama AS td_user_update')
             ->orderBy('tbk_id', 'DESC')
             ->whereIn('tbk_progress', [0])
             ->get()
@@ -38,7 +38,7 @@ class TBarangKeluar extends Model
             ->join('t_users as t_users2', 't_users2.tu_id = t_barang_keluar.tbk_userupde', 'left')
             ->join('t_barang', 't_barang.tb_id = t_barang_keluar.tb_id')
             ->where('tb_deleted_at', null)
-            ->select('tbk_id, t_barang.tb_id as tb_masuk, tb_jenis, tb_name, tbk_date, tb_category, tbk_jumlahkeluar, tbk_merek, tbk_keperluan, tbk_progress, tbk_status, tbk_created_at, tbk_updated_at, t_users.tu_nama AS tbk_user, t_users2.tu_nama AS td_user_update')
+            ->select('tbk_id, t_barang.tb_id as tb_masuk, tb_jenis, tb_name, tbk_date, tb_category, tbk_jumlahkeluar, tbk_keperluan, tbk_progress, tbk_status, tbk_created_at, tbk_updated_at, t_users.tu_nama AS tbk_user, t_users2.tu_nama AS td_user_update')
             ->orderBy('tbk_id', 'DESC')
             ->whereIn('tbk_progress', [1,2])
             ->get()
@@ -52,7 +52,7 @@ class TBarangKeluar extends Model
             ->join('t_users as t_users2', 't_users2.tu_id = t_barang_keluar.tbk_useride', 'left')            
             ->join('t_barang', 't_barang.tb_id = t_barang_keluar.tb_id')
             ->where('tbk_id', $id)                        
-            ->select('tbk_id, t_barang.tb_id, t_barang_keluar.tbi_id, t_barang.tb_name, tbk_date, tbk_jumlahkeluar, tbk_merek, tbk_keperluan, tbk_progress, tbk_status, tbk_created_at, tbk_updated_at, t_users.tu_nama, t_users2.tu_nama AS tbk_userentry, tbk_selesai, tb_jenis')
+            ->select('tbk_id, t_barang.tb_id, t_barang_keluar.tbi_id, t_barang.tb_name, tbk_date, tbk_jumlahkeluar, tbk_keperluan, tbk_progress, tbk_status, tbk_created_at, tbk_updated_at, t_users.tu_nama, t_users2.tu_nama AS tbk_userentry, tbk_selesai, tb_jenis')
             ->get()
             ->getRowArray();
     }

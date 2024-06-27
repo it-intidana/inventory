@@ -18,14 +18,12 @@
                 <div class="row">
                     <div class="col-md-12 ">
                         <div class="row">
-                            <div class="col-md-6">
-                                
-                                <h6><b>Merek Barang :</b> <?= $room['tbk_merek'] ?></h6>
+                            <div class="col-md-6">                                
                                 <h6><b>Jumlah Keluar Barang :</b> <?= $room['tbk_jumlahkeluar'] ?> </h6>
                                 <h6><b>Tanggal Keluar Barang :</b><?= $room['tbk_date'] ?></h6>
-                            </div>
-                            <div class="col-md-6">                                
                                 <h6><b>Tanggal Janji Pengembalian Barang :</b><?= $room['tbk_selesai'] ?></h6>
+                            </div>
+                            <div class="col-md-6">                                                                
                                 <h6><b>Keperluan Keluar : </b> <?= $room['tbk_keperluan'] ?></h6>
                                 <h6><b>Detail Inventaris : </b><a class="text-warning" href="#">Lihat</a></h6>
                                 <!-- Modal -->

@@ -34,13 +34,7 @@
                     <?php endforeach; ?>
                   </select>
                 </div>
-              </div>
-              <div class="mb-3 row">
-                <label class="col-sm-3 col-form-label text-end">Nama Merek Barang</label>
-                <div class="col-sm-9">
-                  <input class="form-control" type="text" value="<?= $room['tbk_merek'] ?>" name="merek" disabled>
-                </div>
-              </div>
+              </div>              
               <div class="mb-3 row">
                 <label class="col-sm-3 col-form-label text-end">Tanggal Keluar Barang</label>
                 <div class="col-sm-9">
