@@ -21,9 +21,9 @@
                             <div class="col-md-6">
                                 <h6><b>Jumlah Keluar Barang :</b> <?= $room['tbk_jumlahkeluar'] ?> </h6>
                                 <h6><b>Tanggal Keluar Barang :</b><?= $room['tbk_date'] ?></h6>
-                            </div>
-                            <div class="col-md-6">                                
                                 <h6><b>Tanggal Janji Pengembalian Barang :</b><?= $room['tbk_selesai'] ?></h6>
+                            </div>
+                            <div class="col-md-6">                                                                
                                 <h6><b>Keperluan Keluar :</b> <?= $room['tbk_keperluan'] ?></h6>
                                 <?php
                                 $status = $room['tbk_status'];

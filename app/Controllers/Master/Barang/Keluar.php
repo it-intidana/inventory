@@ -55,9 +55,21 @@ class Keluar extends BaseController
 
     public function create()
     {
+        $merekData = $this->tBarangMasuk->getBarangMasuk();
+
+        $uniqueMerek = [];
+        $merek = [];
+
+        foreach ($merekData as $item) {
+            if (!in_array($item['tbm_merek'], $uniqueMerek)) {
+                $uniqueMerek[] = $item['tbm_merek'];
+                $merek[] = $item;
+            }
+        }
+
         $data = [
             'title' => $this->title,
-            'merek' => $this->tBarangMasuk->getBarangMasuk(),
+            'merek' => $merek,
             'category' => $this->tBarang->getAllBarang(),
             'user' => $this->tUser->getAllUser(),
         ];
@@ -118,7 +130,7 @@ class Keluar extends BaseController
             }
             $dataDocument = [
                 "tb_id" => $tb_id,
-                "tbk_keperluan" => $this->request->getVar('desc'),                
+                "tbk_keperluan" => $this->request->getVar('desc'),
                 "tbk_date" => $this->request->getVar('date'),
                 "tbk_selesai" => $this->request->getVar('dateselesai'),
                 "tbk_jumlahkeluar" => $jumlah_keluar,
@@ -468,7 +480,7 @@ class Keluar extends BaseController
         if (!empty($tbi_ids)) {
             $inventaris = $this->tBarangInv->whereIn('tbi_id', $tbi_ids)->findAll();
         }
-        
+
         $data = [
             'title' => $this->title,
             'barang' => $this->tBarang->find($info['tb_id']),

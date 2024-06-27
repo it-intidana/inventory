@@ -44,11 +44,11 @@
                   <select class="form-select" name="merek" id="nama-merek">
                     <option selected disabled>-PILIH-</option>
                     <?php foreach ($merek as $item) { ?>
-                      <option value="<?= $item['tbm_merek'] ?>" data-tb_id="<?= $item['tb_masuk'] ?>"
-                        data-tbm_id="<?= $item['tbm_id'] ?>" <?= set_select('merek', $item['tbm_merek']) ?>>
-                        <?= $item['tbm_merek'] ?>
-                      </option>
-                    <?php } ?>
+    <option value="<?= $item['tbm_merek'] ?>" data-tb_id="<?= $item['tb_masuk'] ?>"
+        data-tbm_id="<?= $item['tbm_id'] ?>" <?= set_select('merek', $item['tbm_merek']) ?>>
+        <?= $item['tbm_merek'] ?>
+    </option>
+<?php } ?>
                   </select>
                 </div>
               </div>
