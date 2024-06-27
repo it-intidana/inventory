@@ -5,9 +5,11 @@ namespace App\Controllers\Master\Barang;
 use App\Controllers\BaseController;
 use App\Models\PCommonModel;
 use App\Models\TBarangInventaris;
+use App\Models\TBarangKeluar;
 use App\Models\TBarangMasuk;
 use App\Models\tBarang;
 use App\Models\TLogBarang;
+use App\Models\TLogBarangKeluar;
 use App\Models\TLogBarangMasuk;
 use App\Models\TUserModel;
 
@@ -23,6 +25,8 @@ class Masuk extends BaseController
     protected $tBarangMasuk;
     protected $tLogBarang;
     protected $tLogBarangMasuk;
+    protected $tBarangKeluar;
+    protected $tLogBarangKeluar;
     protected $tBarangInv;
 
     public function __construct()
@@ -32,6 +36,8 @@ class Masuk extends BaseController
         $this->tBarangMasuk = new TBarangMasuk();
         $this->tLogBarang = new TLogBarang();
         $this->tLogBarangMasuk = new TLogBarangMasuk();
+        $this->tBarangKeluar = new TBarangKeluar();
+        $this->tLogBarangKeluar = new TLogBarangKeluar();
         $this->tBarangInv = new TBarangInventaris();
         $this->userID = session()->get('user_id');
         $this->userName = session()->get('user_name');
@@ -574,10 +580,93 @@ class Masuk extends BaseController
     {
         $data = [
             'title' => $this->title,
-            'barang' => $this->tBarangMasuk->list_process(),
+            'inventaris' => $this->tBarangInv->getAllPakaiInventaris(),
         ];
-        return view('pages/master/barang/masuk/pengembalian', $data);
+        return view('pages/master/barang/masuk/kembali/index', $data);
     }
+
+    public function pengembalian($id)
+    {
+        $info = $this->tBarangInv->getInventarisById($id);
+        $data = [
+            'title' => $this->title,
+            'barang' => $this->tBarang->getBarangInfoById($info['tbi_tb_id']),
+            'inventaris' => $this->tBarangInv->find($id),
+            'info' => $info,
+            'histories' => $this->tLogBarangKeluar->getAllLog($info['tbi_tbk_id']),
+        ];
+        return view('pages/master/barang/masuk/kembali/create', $data);
+    }
+
+    public function pengembalianSetuju($id)
+    {
+        helper(['form', 'url']);
+        $action = $this->request->getVar('action');
+        $peminjam = $this->tBarangInv->getInventarisById($id);
+        $barang = $this->tBarang->getBarangInfoById($peminjam['tbi_tb_id']);
+        if (!$peminjam) {
+          session()->setFlashdata('error', 'pengembalian barang tidak ditemukan');
+          return redirect()->back();
+        }
+        if ($action == 'A') {
+          $validation = $this->validate([
+            'keterangan' => [
+              'rules' => 'required',
+              'errors' => [
+                'required' => 'Keterangan persetujuan harus diisi.'
+              ]
+            ],
+          ]);
+          if (!$validation) {
+            $info = $this->tBarangInv->getInventarisById($id);
+            $data = [
+            'title' => $this->title,
+            'barang' => $this->tBarang->getBarangInfoById($info['tbi_tb_id']),
+            'info' => $info,
+            'histories' => $this->tLogBarangKeluar->getAllLog($info['tbi_tbk_id']),
+            'validation' => $this->validator,
+            ];
+            session()->setFlashdata('error', 'Gagal melakukan approval peminjaman barang');
+            return view('pages/master/barang/masuk/kembali/create', $data);
+          }
+        }
+        try {
+          $db = \Config\Database::connect();
+          $db->transBegin();
+          $message = ($action == 'A') ? 'Approve' : 'Reject';
+          if ($action == 'A') {
+            $data = [
+              "tbi_progress" => 2,
+              "tbi_status" => "Tersedia",
+              "tbi_user_at" => null,
+              "tbi_tbk_id" => null,
+            ];
+          } else {            
+          }
+          $this->tBarangInv->update($id, $data);
+          $dipinjam = $barang['tb_dipinjam'] - 1;
+          $stok = $barang['tb_stok'] + 1;
+          $dataBarang = [
+            'tb_stok' => $stok,
+            'tb_dipinjam' => $dipinjam,
+          ];
+          $this->tBarang->update($barang, $dataBarang);
+          $log = [
+            'tb_id' => $barang,
+            'tlb_username' => session()->get('user_name'),
+            'tlb_keterangan' => $this->request->getVar('keterangan'),
+          ];
+          $this->tBarang->insert($log);
+          $db->transCommit(); // Commit transaction
+          session()->setFlashdata('message', 'Berhasil melakukan ' . $message . ' pengembalian barang');
+          return redirect()->to(base_url('barang/masuk/pengembalian'));
+        } catch (\Exception $e) {
+          $db->transRollback(); // rollback data
+          log_message('error', $e->getMessage()); // Log the error
+          session()->setFlashdata('error', 'Gagal melakukan penyetujuan pengembalian barang');
+          return redirect()->back();
+        }
+      }
 
     private function generateNextNumber($tbm_date)
     {

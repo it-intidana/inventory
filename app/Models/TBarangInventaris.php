@@ -20,10 +20,10 @@ class TBarangInventaris extends Model
     {
         return $this->db->table('t_barang_inventaris')
             ->select('t_barang_inventaris.*, t_users.tu_nama')
-            ->join('t_users', 't_users.tu_id = t_barang_inventaris.tbi_user_at', 'left')            
+            ->join('t_users', 't_users.tu_id = t_barang_inventaris.tbi_user_at', 'left')
             ->groupStart()
-                ->where('tbi_progress', 2)
-                ->Orwhere('tbi_progress', 4)
+            ->where('tbi_progress', 2)
+            ->Orwhere('tbi_progress', 4)
             ->groupEnd()
             ->where('tbi_tb_id', $id)
             ->get()
@@ -70,7 +70,7 @@ class TBarangInventaris extends Model
     }
 
     public function getReadyInventaris($id)
-    { 
+    {
         return $this->db->table('t_barang_inventaris')
             ->select('t_barang_inventaris.*, t_users.tu_nama')
             ->join('t_users', 't_users.tu_id = t_barang_inventaris.tbi_user_at', 'left')
@@ -79,6 +79,34 @@ class TBarangInventaris extends Model
             ->where('tbi_status', "Tersedia")
             ->get()
             ->getResultArray();
-    } 
+    }
 
+    public function getAllPakaiInventaris()
+    {
+        return $this->db->table('t_barang_inventaris')
+            ->join('t_barang', 't_barang.tb_id = t_barang_inventaris.tbi_tb_id')
+            ->join('t_users', 't_users.tu_id = t_barang_inventaris.tbi_user_at', 'left')
+            ->join('t_barang_keluar', 't_barang_keluar.tbk_id = t_barang_inventaris.tbi_tbk_id', 'left')
+            ->join('p_common as dept', 'dept.pc_fieldcd = t_users.tu_department_id', 'left')
+            ->join('p_common as level', 'level.pc_fieldcd = t_users.tu_level', 'left')
+            ->where('tbi_progress', 4)
+            ->select('t_barang_inventaris.*, t_barang.*, t_users.*, t_barang_keluar.*, dept.pc_descrip as department_name, level.pc_descrip as level_name')
+            ->get()
+            ->getResultArray();
+    }
+
+    public function getInventarisById($id)
+    {
+        $result = $this->db->table('t_barang_inventaris')
+            ->join('t_barang', 't_barang.tb_id = t_barang_inventaris.tbi_tb_id')
+            ->join('t_users', 't_users.tu_id = t_barang_inventaris.tbi_user_at', 'left')
+            ->join('t_barang_keluar', 't_barang_keluar.tbk_id = t_barang_inventaris.tbi_tbk_id', 'left')
+            ->join('p_common as dept', 'dept.pc_fieldcd = t_users.tu_department_id', 'left')
+            ->join('p_common as level', 'level.pc_fieldcd = t_users.tu_level', 'left')
+            ->where('t_barang_inventaris.tbi_id', $id)
+            ->select('t_barang_inventaris.*, t_barang.*, t_users.*, t_barang_keluar.*, dept.pc_descrip as department_name, level.pc_descrip as level_name')
+            ->get()
+            ->getRowArray();
+        return $result;
+    }
 }

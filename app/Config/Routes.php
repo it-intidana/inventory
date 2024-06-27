@@ -206,7 +206,7 @@ $routes->group('barang/masuk', ['filter' => 'auth'], function ($routes) {
 	$routes->get('detailLaporan/(:segment)', 'Master\Barang\Masuk::detailLaporan/$1');
 	$routes->get('pengembalian', 'Master\Barang\Masuk::listPengembalian');
 	$routes->get('pengembalian/(:segment)', 'Master\Barang\Masuk::pengembalian/$1');
-	$routes->get('pengembalian/setuju/(:segment)', 'Master\Barang\Masuk::pengembalianSetuju/$1');
+	$routes->post('pengembalian/setuju/(:segment)', 'Master\Barang\Masuk::pengembalianSetuju/$1');
 });
 
 $routes->get('getBarangInv/(:segment)', 'Master\Barang\Masuk::getInvetarisById/$1');
