@@ -135,74 +135,39 @@ class Pinjam extends BaseController
         session()->setFlashdata('error', 'Maaf stok barang tidak tercukupi.');
         return redirect()->back()->withInput();
       }
-      if ($room['tb_jenis'] === 'NON - ATK') {
-        $data = [
-          "tb_id" => $room['tb_id'],
-          "tpb_start_date" => $start_date,
-          "tpb_end_date" => $end_date,
-          'tpb_nama' => $this->request->getVar('nama'),
-          'tpb_divisi' => $this->department,
-          "tpb_nip" => $this->request->getVar('nip'),
-          "tpb_jumlah" => $jumlah_keluar,
-          "tpb_posisi" => $this->request->getVar('posisi'),
-          "tpb_keperluan" => $this->request->getVar('keperluan'),
-          "tpb_progress" => 0,
-          "tpb_useride" => $this->userID,
-          'tpb_status' => 'Menunggu',
-          'tpb_active' => 1,
-        ];
+      $data = [
+        "tb_id" => $room['tb_id'],
+        "tpb_start_date" => $start_date,
+        "tpb_end_date" => $end_date,
+        'tpb_nama' => $this->request->getVar('nama'),
+        'tpb_divisi' => $this->department,
+        "tpb_nip" => $this->request->getVar('nip'),
+        "tpb_jumlah" => $jumlah_keluar,
+        "tpb_posisi" => $this->request->getVar('posisi'),
+        "tpb_keperluan" => $this->request->getVar('keperluan'),
+        "tpb_progress" => 0,
+        "tpb_useride" => $this->userID,
+        'tpb_status' => 'Menunggu',
+        'tpb_active' => 1,
+      ];
 
 
-        $tpb_id = $this->tPeminjamBarang->insert($data);
+      $tpb_id = $this->tPeminjamBarang->insert($data);
 
-        if (!$tpb_id) {
-          throw new \Exception('Failed to insert peminjam room.');
-        }
+      if (!$tpb_id) {
+        throw new \Exception('Failed to insert peminjam room.');
+      }
 
-        $log = [
-          'tpb_id' => $tpb_id,
-          'tlpb_username' => session()->get('user_name'),
-          'tlpb_keterangan' => 'Request Peminjaman Barang',
-        ];
+      $log = [
+        'tpb_id' => $tpb_id,
+        'tlpb_username' => session()->get('user_name'),
+        'tlpb_keterangan' => 'Request Peminjaman Barang',
+      ];
 
-        $logIns = $this->tLogPeminjamBarang->insert($log);
+      $logIns = $this->tLogPeminjamBarang->insert($log);
 
-        if (!$logIns) {
-          throw new \Exception('Failed to insert Log peminjam barang.');
-        }
-      } else {
-        $data = [
-          "tb_id" => $room['tb_id'],
-          "tpb_start_date" => $start_date,
-          "tpb_end_date" => $end_date,
-          'tpb_nama' => $this->request->getVar('nama'),
-          'tpb_divisi' => $this->department,
-          "tpb_jumlah" => $jumlah_keluar,
-          "tpb_posisi" => $this->request->getVar('posisi'),
-          "tpb_keperluan" => $this->request->getVar('keperluan'),
-          "tpb_progress" => 0,
-          "tpb_useride" => $this->userID,
-          'tpb_status' => 'Menunggu',
-          'tpb_active' => 2,
-        ];
-
-        $tpb_id = $this->tPeminjamBarang->insert($data);
-
-        if (!$tpb_id) {
-          throw new \Exception('Failed to insert peminjam room.');
-        }
-
-        $log = [
-          'tpb_id' => $tpb_id,
-          'tlpb_username' => session()->get('user_name'),
-          'tlpb_keterangan' => 'Request Peminjaman Barang',
-        ];
-
-        $logIns = $this->tLogPeminjamBarang->insert($log);
-
-        if (!$logIns) {
-          throw new \Exception('Failed to insert Log peminjam barang.');
-        }
+      if (!$logIns) {
+        throw new \Exception('Failed to insert Log peminjam barang.');
       }
 
       $db->transCommit(); // Commit transaction
@@ -420,7 +385,7 @@ class Pinjam extends BaseController
       if ($action == 'A') {
         $data = [
           "tpb_progress" => 1,
-          "tpb_status" => "Disetujui",
+          "tpb_status" => "Disetujui Kadiv",
         ];
       } else {
         $data = [

@@ -57,7 +57,6 @@ class TPeminjamBarang extends Model
                 ->join('t_barang', 't_barang.tb_id = t_peminjam_barang.tb_id')
                 ->join('t_users', 't_users.tu_id = t_peminjam_barang.tpb_useride')
                 ->where('tpb_active', 1)
-                ->Orwhere('tpb_active', 2)
                 ->get()
                 ->getResultArray();
         } else {
@@ -65,11 +64,8 @@ class TPeminjamBarang extends Model
                 ->orderBy('tpb_id', 'DESC')
                 ->join('p_common', 'p_common.pc_fieldcd = t_peminjam_barang.tpb_divisi')
                 ->join('t_barang', 't_barang.tb_id = t_peminjam_barang.tb_id')
-                ->join('t_users', 't_users.tu_id = t_peminjam_barang.tpb_useride')                
-                ->groupStart()
-                    ->where('tpb_active', 1)
-                    ->orWhere('tpb_active', 2)
-                ->groupEnd()
+                ->join('t_users', 't_users.tu_id = t_peminjam_barang.tpb_useride')
+                ->where('tpb_active', 1)
                 ->where('tpb_useride', $id)
                 ->get()
                 ->getResultArray();
