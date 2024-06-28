@@ -64,11 +64,17 @@
                   <label class="form-label">NIP</label>
                   <input class="form-control" type="text" name="nip" id="nip" value="<?= $peminjam['tpb_nip'] ?>">
                 </div>
+                <div class="col-md-6 mb-3">
+                <label class="form-label">Jumlah</label>
+                <input class="form-control" type="text" name="jumlah" value="1" readonly>
+              </div>
               <?php } ?>
+              <?php if ($barang['tb_jenis'] == "ATK") { ?>
               <div class="col-md-6 mb-3">
                 <label class="form-label">Jumlah</label>
                 <input class="form-control" type="text" name="jumlah" value="<?= $peminjam['tpb_jumlah'] ?>" required>
               </div>
+              <?php } ?>
               <div class="col-md-12 mb-3">
                 <label class="form-label">Keperluan</label>
                 <textarea class="form-control" type="text" name="keperluan" rows="3"
