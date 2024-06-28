@@ -39,27 +39,14 @@
                   </select>
                 </div>
               </div>
-              <div class="mb-3 row" data-field="cabang" style="display:none;">
-                <label class="col-sm-3 col-form-label text-end">Untuk Cabang</label>
-                <div class="col-sm-9">
-                  <select class="form-select" name="cabang">
-                    <option value="">-Pilih-</option>
-                    <?php foreach ($cabang as $item) { ?>
-                      <option value="<?= $item['pc_fieldcd'] ?>" <?= set_select('cabang', $item['pc_fieldcd']) ?>>
-                        <?= $item['pc_descrip'] ?>
-                      </option>
-                    <?php } ?>
-                  </select>
-                </div>
-              </div>
               <div class="mb-3 row" data-field="kantor" style="display:none;">
                 <label class="col-sm-3 col-form-label text-end">Untuk Kantor</label>
                 <div class="col-sm-9">
                   <select class="form-select" name="kantor">
                     <option value="">-Pilih-</option>
                     <?php foreach ($kantor as $item) { ?>
-                      <option value="<?= $item['pc_fieldcd'] ?>" <?= set_select('kantor', $item['pc_fieldcd']) ?>>
-                        <?= $item['pc_descrip'] ?>
+                      <option value="<?= $item['pb_shrtnm'] ?>" <?= set_select('kantor', $item['pb_shrtnm']) ?>>
+                        <?= $item['pb_brnnm'] ?>
                       </option>
                     <?php } ?>
                   </select>
@@ -195,6 +182,7 @@
                         <div class="col-md-6 mb-3">
                             <label class="form-label">No Inventaris</label>
                             <input class="form-control" type="text" name="noinv-${number}">
+                            <small class="text-danger mt-2">* Notes :</small><small class="text-muted mt-2"> Jika tidak diisi maka sistem akan generate nomor inventaris</small>
                         </div>
                         <div class="col-md-6 mb-3">
                             <label class="form-label">Nama Inventaris</label>
@@ -223,15 +211,12 @@
   function toggleVisibility() {
     var selectBox = document.getElementById("pilihBarang");
     var selectedOption = selectBox.options[selectBox.selectedIndex];
-    var jenisBarang = selectedOption.getAttribute("data-jenis");
-    var cabangField = document.querySelector('div[data-field="cabang"]');
+    var jenisBarang = selectedOption.getAttribute("data-jenis");    
     var kantorField = document.querySelector('div[data-field="kantor"]');
 
     if (jenisBarang === "NON - ATK") {
-      cabangField.style.display = "flex";
       kantorField.style.display = "flex";
     } else {
-      cabangField.style.display = "none";
       kantorField.style.display = "none";
     }
   }

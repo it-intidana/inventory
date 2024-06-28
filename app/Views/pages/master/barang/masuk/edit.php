@@ -40,27 +40,14 @@
                   </select>
                 </div>
               </div>
-              <div class="mb-3 row" data-field="cabang" style="display:none;">
-                <label class="col-sm-3 col-form-label text-end">Untuk Cabang</label>
-                <div class="col-sm-9">
-                  <select class="form-select" name="cabang" disabled>
-                    <option value="">-Pilih-</option>
-                    <?php foreach ($cabang as $item) { ?>
-                      <option value="<?= $item['pc_fieldcd'] ?>" <?= $room['tbm_cabang'] == $item['pc_fieldcd'] ? 'selected' : '' ?>>
-                        <?= $item['pc_descrip'] ?>
-                      </option>
-                    <?php } ?>
-                  </select>
-                </div>
-              </div>
               <div class="mb-3 row" data-field="kantor" style="display:none;">
                 <label class="col-sm-3 col-form-label text-end">Untuk Kantor</label>
                 <div class="col-sm-9">
-                  <select class="form-select" name="kantor" disabled>
+                  <select class="form-select" name="kantor">
                     <option value="">-Pilih-</option>
                     <?php foreach ($kantor as $item) { ?>
-                      <option value="<?= $item['pc_fieldcd'] ?>" <?= $room['tbm_kantor'] == $item['pc_fieldcd'] ? 'selected' : '' ?>>
-                        <?= $item['pc_descrip'] ?>
+                      <option value="<?= $item['pb_shrtnm'] ?>" <?= $room['tbm_kantor'] == $item['pb_shrtnm'] ? 'selected' : '' ?>>
+                        <?= $item['pb_brnnm'] ?>
                       </option>
                     <?php } ?>
                   </select>
@@ -286,15 +273,12 @@
   function toggleVisibility() {
     var selectBox = document.getElementById("pilihBarang");
     var selectedOption = selectBox.options[selectBox.selectedIndex];
-    var jenisBarang = selectedOption ? selectedOption.getAttribute("data-jenis") : null;
-    var cabangField = document.querySelector('div[data-field="cabang"]');
+    var jenisBarang = selectedOption ? selectedOption.getAttribute("data-jenis") : null;    
     var kantorField = document.querySelector('div[data-field="kantor"]');
 
     if (jenisBarang === "NON - ATK") {
-      cabangField.style.display = "flex";
       kantorField.style.display = "flex";
     } else {
-      cabangField.style.display = "none";
       kantorField.style.display = "none";
     }
   }

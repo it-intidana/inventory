@@ -104,10 +104,10 @@
     var nip = document.getElementById('nip');
 
     if (tbJenis === "NON - ATK") {
-      endDate.setAttribute('required', 'required');
+      // endDate.setAttribute('required', 'required');
       nip.setAttribute('required', 'required');
     } else {
-      endDate.removeAttribute('required');
+      // endDate.removeAttribute('required');
       nip.removeAttribute('required');
     }
   });
