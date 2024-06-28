@@ -61,6 +61,11 @@ class TBarangInventaris extends Migration
                 'constraint' => 11,
                 'default' => 0
             ],
+            'tbi_active' => [
+                'type' => 'int',
+                'constraint' => 11,
+                'default' => 0
+            ],
             'tbi_status' => [
                 'type' => 'varchar',
                 'constraint' => 50

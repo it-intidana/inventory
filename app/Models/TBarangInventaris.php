@@ -14,7 +14,7 @@ class TBarangInventaris extends Model
     protected $returnType = 'array';
     protected $useSoftDeletes = false;
     protected $protectFields = true;
-    protected $allowedFields = ['tbi_id', 'tbi_tb_id', 'tbi_tbm_id', 'tbi_tbk_id', 'tbi_user_at', 'tbi_noinv', 'tbi_namainv', 'tbi_kondisi', 'tbi_noseri', 'tbi_nomor', 'tbi_progress', 'tbi_status'];
+    protected $allowedFields = ['tbi_id', 'tbi_tb_id', 'tbi_tbm_id', 'tbi_tbk_id', 'tbi_user_at', 'tbi_noinv', 'tbi_namainv', 'tbi_kondisi', 'tbi_noseri', 'tbi_nomor', 'tbi_progress', 'tbi_active', 'tbi_status'];
 
     public function getInvetarisBarang($id)
     {
