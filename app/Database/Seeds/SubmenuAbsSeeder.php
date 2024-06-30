@@ -32,18 +32,12 @@ class SubmenuAbsSeeder extends Seeder
                 'ms_url' => 'pinjam/setuju/ga',
                 'ms_menu_id' => 3,                       
                 'ms_order' => 4,
-            ],            
-            [
-                'ms_name' => 'Penerimaan Barang',
-                'ms_url' => 'pinjam/terima',
-                'ms_menu_id' => 3,                       
-                'ms_order' => 5,
-            ],     
+            ],                        
             [
                 'ms_name' => 'Laporan Peminjaman Barang',
                 'ms_url' => 'pinjam/laporan',
                 'ms_menu_id' => 3,                       
-                'ms_order' => 6,
+                'ms_order' => 5,
             ],     
             [
                 'ms_name' => 'Request Mutasi Barang',

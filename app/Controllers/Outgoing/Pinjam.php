@@ -424,12 +424,19 @@ class Pinjam extends BaseController
   public function approvalGA($id)
   {
     $peminjam = $this->tPeminjamBarang->findPeminjamRoom($id);
+    $tbi_ids = json_decode($peminjam['tbi_id'], true);
+
+    $inventaris = [];
+    if (!empty($tbi_ids)) {
+      $inventaris = $this->tBarangInv->whereIn('tbi_id', $tbi_ids)->findAll();
+    }
     $data = [
       'title' => $this->title,
       'peminjam' => $peminjam,
       'barang' => $this->tBarang->find($peminjam['tb_id']),
       'histories' => $this->tLogPeminjamBarang->getAllLog($id),
       'inventaris' => $this->tBarangInv->getReadyInventaris($peminjam['tb_id']),
+      'invenbarang' => $inventaris,
     ];
     return view('pages/outgoing/pinjam/ga/setuju', $data);
   }
@@ -474,7 +481,7 @@ class Pinjam extends BaseController
         $barang = $this->tBarang->find($peminjam['tb_id']);
         if ($barang['tb_jenis'] === 'NON - ATK') {
           $data = [
-            "tpb_progress" => 3,
+            "tpb_progress" => 2,
             "tpb_status" => "Proses",
           ];
 
@@ -491,7 +498,7 @@ class Pinjam extends BaseController
           }
         } else {
           $data = [
-            "tpb_progress" => 4,
+            "tpb_progress" => 3,
             "tpb_status" => "Selesai",
             "tpb_active" => 0,
           ];
@@ -604,7 +611,7 @@ class Pinjam extends BaseController
       $barang = $this->tBarang->find($peminjam['tb_id']);
       $message = ($action == 'A') ? 'Approve' : 'Reject';
       $data = [
-        "tpb_progress" => 4,
+        "tpb_progress" => 3,
         "tpb_status" => "Selesai",
         "tpb_active" => 0,
       ];

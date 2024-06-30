@@ -44,8 +44,11 @@
                       case 'Menunggu':
                         $color = 'warning';
                         break;
-                      case 'Disetujui':
-                        $color = 'success';
+                      case 'Disetujui Kadiv':
+                        $color = 'info';
+                        break;
+                        case 'Proses':
+                      $color = 'primary';
                         break;
                     }
                     ?>

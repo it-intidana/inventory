@@ -44,12 +44,12 @@
                       case 'Menunggu':
                         $color = 'warning';
                         break;
-                        case 'Disetujui':
-                        $color = 'success';
+                        case 'Disetujui Kadiv':
+                        $color = 'info';
                         break;
                         case 'Proses':
-                          $color = 'warning';
-                          break;
+                        $color = 'primary';
+                        break;
                     }
                     ?>
                     <span class="badge rounded-pill badge-soft-<?= $color ?>"><?= $status ?></span>
@@ -58,8 +58,11 @@
                   <?php if ($item['tpb_progress'] == 0) { ?>
                     <a class="btn btn-sm btn-primary" href="<?= base_url('pinjam/edit/' . $item['tpb_id']) ?>">Edit</a>
                     <?php } ?>
-                    <?php if ($item['tpb_progress'] == 1 || $item['tpb_progress'] == 2 || $item['tpb_progress'] == 3 && $item['tpb_active'] == 1) { ?>
+                    <?php if ($item['tpb_progress'] == 1  && $item['tpb_active'] == 1) { ?>
                     <a class="btn btn-sm btn-info" href="<?= base_url('pinjam/edit/' . $item['tpb_id']) ?>">Detail</a>
+                    <?php } ?>
+                    <?php if ($item['tpb_progress'] == 2  && $item['tpb_active'] == 1) { ?>
+                    <a class="btn btn-sm btn-info" href="<?= base_url('pinjam/terima/form/' . $item['tpb_id']) ?>">Review</a>
                     <?php } ?>
                   </td>
                 </tr>
