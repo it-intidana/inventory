@@ -18,6 +18,10 @@
                             <div class="col-md-6">
                                 <h6><b>Category Barang :</b> <?= $barang['tb_category'] ?></h6>
                                 <h6><b>Deskripsi Barang :</b> <?= $barang['tb_desc'] ?></h6>
+                                <?php if (!is_null($peminjam['user_update'] & $peminjam['tpb_updated_at'])): ?>
+                                <h6><b>Last Activity :</b> <?= $peminjam['user_update'] !== null ? $peminjam['user_update'] : '-'; ?> -
+                                <?=  date('d/m/Y', strtotime($peminjam['tpb_updated_at'])) ?></h6>
+                                <?php endif; ?>
                                 <?php if ($barang['tb_jenis'] == "NON - ATK") { ?>
                                 <h6><b>Detail Inventaris : </b><a class="text-warning" href="">Lihat</a></h6>
                                 <?php } ?>

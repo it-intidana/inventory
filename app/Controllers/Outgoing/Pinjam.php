@@ -289,6 +289,8 @@ class Pinjam extends BaseController
           "tpb_posisi" => $this->request->getVar('posisi'),
           "tpb_keperluan" => $this->request->getVar('keperluan'),
           "tpb_nip" => $this->request->getVar('nip'),
+          "tpb_userupde" => $this->userID,
+          "tpb_updated_at" => date('Y-m-d H:i:s')
         ];
         $this->tPeminjamBarang->update($id, $data);
   
@@ -306,6 +308,8 @@ class Pinjam extends BaseController
           "tpb_progress" => 0,
           "tpb_status" => 'Dibatalkan',
           "tpb_active" => 0,
+          "tpb_userupde" => $this->userID,
+          "tpb_updated_at" => date('Y-m-d H:i:s')
         ];
         $this->tPeminjamBarang->update($id, $data);
         $log = [
@@ -386,12 +390,16 @@ class Pinjam extends BaseController
         $data = [
           "tpb_progress" => 1,
           "tpb_status" => "Disetujui Kadiv",
+          "tpb_userupde" => $this->userID,
+          "tpb_updated_at" => date('Y-m-d H:i:s')
         ];
       } else {
         $data = [
           "tpb_progress" => 1,
           "tpb_status" => 'Reject',
           "tpb_active" => 0,
+          "tpb_userupde" => $this->userID,
+          "tpb_updated_at" => date('Y-m-d H:i:s')
         ];
       }
       $this->tPeminjamBarang->update($id, $data);
@@ -483,6 +491,8 @@ class Pinjam extends BaseController
           $data = [
             "tpb_progress" => 2,
             "tpb_status" => "Proses",
+            "tpb_userupde" => $this->userID,
+            "tpb_updated_at" => date('Y-m-d H:i:s')
           ];
 
           if (!empty($noinv)) {            
@@ -501,6 +511,8 @@ class Pinjam extends BaseController
             "tpb_progress" => 3,
             "tpb_status" => "Selesai",
             "tpb_active" => 0,
+            "tpb_userupde" => $this->userID,
+            "tpb_updated_at" => date('Y-m-d H:i:s')
           ];
           $new_stok = $barang['tb_stok'] - $peminjam['tpb_jumlah'];
           $this->tBarang->update($barang['tb_id'], ['tb_stok' => $new_stok]);
@@ -516,6 +528,8 @@ class Pinjam extends BaseController
           "tpb_progress" => 2,
           "tpb_status" => 'Reject',
           "tpb_active" => 0,
+          "tpb_userupde" => $this->userID,
+          "tpb_updated_at" => date('Y-m-d H:i:s')
         ];
       }
       $this->tPeminjamBarang->update($id, $data);
@@ -534,15 +548,6 @@ class Pinjam extends BaseController
       session()->setFlashdata('error', 'Gagal melakukan pemprosesan peminjaman barang');
       return redirect()->back();
     }
-  }
-
-  public function listTerima()
-  {
-    $data = [
-      'title' => $this->title,
-      'peminjam' => $this->tPeminjamBarang->listTerima($this->userID, $this->department)
-    ];
-    return view('pages/outgoing/pinjam/listTerima', $data);
   }
 
   public function formTerima($id)
@@ -614,6 +619,8 @@ class Pinjam extends BaseController
         "tpb_progress" => 3,
         "tpb_status" => "Selesai",
         "tpb_active" => 0,
+        "tpb_userupde" => $this->userID,
+        "tpb_updated_at" => date('Y-m-d H:i:s')
       ];
       $this->tPeminjamBarang->update($id, $data);
       $new_stok = $barang['tb_dipinjam'] + $peminjam['tpb_jumlah'];

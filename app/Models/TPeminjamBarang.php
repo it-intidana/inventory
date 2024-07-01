@@ -42,6 +42,8 @@ class TPeminjamBarang extends Model
             ->join('t_barang', 't_barang.tb_id = t_peminjam_barang.tb_id')
             ->join('p_common', 'p_common.pc_fieldcd = t_peminjam_barang.tpb_divisi')
             ->join('t_users', 't_users.tu_id = t_peminjam_barang.tpb_useride')
+            ->join('t_users as user', 'user.tu_id = t_peminjam_barang.tpb_userupde', 'left')
+            ->select('t_peminjam_barang.*, p_common.*, t_barang.*, t_users.*, user.tu_nama as user_update')
             ->orderBy('tpb_id', 'DESC')
             ->get()
             ->getRowArray();
@@ -56,6 +58,8 @@ class TPeminjamBarang extends Model
                 ->join('p_common', 'p_common.pc_fieldcd = t_peminjam_barang.tpb_divisi')
                 ->join('t_barang', 't_barang.tb_id = t_peminjam_barang.tb_id')
                 ->join('t_users', 't_users.tu_id = t_peminjam_barang.tpb_useride')
+                ->join('t_users as user', 'user.tu_id = t_peminjam_barang.tpb_userupde', 'left')
+                ->select('t_peminjam_barang.*, p_common.*, t_barang.*, t_users.*, user.tu_nama as user_update')
                 ->where('tpb_active', 1)
                 ->get()
                 ->getResultArray();
@@ -65,6 +69,8 @@ class TPeminjamBarang extends Model
                 ->join('p_common', 'p_common.pc_fieldcd = t_peminjam_barang.tpb_divisi')
                 ->join('t_barang', 't_barang.tb_id = t_peminjam_barang.tb_id')
                 ->join('t_users', 't_users.tu_id = t_peminjam_barang.tpb_useride')
+                ->join('t_users as user', 'user.tu_id = t_peminjam_barang.tpb_userupde', 'left')
+                ->select('t_peminjam_barang.*, p_common.*, t_barang.*, t_users.*, user.tu_nama as user_update')
                 ->where('tpb_active', 1)
                 ->where('tpb_useride', $id)
                 ->get()
@@ -80,6 +86,8 @@ class TPeminjamBarang extends Model
                 ->join('t_barang', 't_barang.tb_id = t_peminjam_barang.tb_id')
                 ->join('p_common', 'p_common.pc_fieldcd = t_peminjam_barang.tpb_divisi')
                 ->join('t_users', 't_users.tu_id = t_peminjam_barang.tpb_useride')
+                ->join('t_users as user', 'user.tu_id = t_peminjam_barang.tpb_userupde', 'left')
+                ->select('t_peminjam_barang.*, p_common.*, t_barang.*, t_users.*, user.tu_nama as user_update')
                 ->orderBy('tpb_id', 'DESC')
                 ->whereIn('tpb_progress', [$progress])
                 ->where('tb_jenis', "NON - ATK")
@@ -91,6 +99,8 @@ class TPeminjamBarang extends Model
                 ->join('t_barang', 't_barang.tb_id = t_peminjam_barang.tb_id')
                 ->join('p_common', 'p_common.pc_fieldcd = t_peminjam_barang.tpb_divisi')
                 ->join('t_users', 't_users.tu_id = t_peminjam_barang.tpb_useride')
+                ->join('t_users as user', 'user.tu_id = t_peminjam_barang.tpb_userupde', 'left')
+                ->select('t_peminjam_barang.*, p_common.*, t_barang.*, t_users.*, user.tu_nama as user_update')
                 ->orderBy('tpb_id', 'DESC')
                 ->where('tpb_divisi', $department)
                 ->whereIn('tpb_progress', [$progress])
@@ -109,6 +119,8 @@ class TPeminjamBarang extends Model
                 ->join('t_barang', 't_barang.tb_id = t_peminjam_barang.tb_id')
                 ->join('p_common', 'p_common.pc_fieldcd = t_peminjam_barang.tpb_divisi')
                 ->join('t_users', 't_users.tu_id = t_peminjam_barang.tpb_useride')
+                ->join('t_users as user', 'user.tu_id = t_peminjam_barang.tpb_userupde', 'left')
+                ->select('t_peminjam_barang.*, p_common.*, t_barang.*, t_users.*, user.tu_nama as user_update')
                 ->orderBy('tpb_id', 'DESC')                
                 ->groupStart()
                 ->groupStart()
@@ -126,34 +138,7 @@ class TPeminjamBarang extends Model
                 ->get()
                 ->getResultArray();
         }
-    }
-
-    public function listTerima($id, $department)
-    {
-        $pCommon = new PCommonModel();
-        if ($pCommon->checkBarangAccess($department)) {
-            return $this->db->table('t_peminjam_barang')
-                ->join('t_barang', 't_barang.tb_id = t_peminjam_barang.tb_id')
-                ->join('p_common', 'p_common.pc_fieldcd = t_peminjam_barang.tpb_divisi')
-                ->join('t_users', 't_users.tu_id = t_peminjam_barang.tpb_useride')
-                ->orderBy('tpb_id', 'DESC')
-                ->where('tpb_progress', 2)
-                ->Orwhere('tpb_active', 1)
-                ->get()
-                ->getResultArray();
-        } else {
-            return $this->db->table('t_peminjam_barang')
-                ->join('t_barang', 't_barang.tb_id = t_peminjam_barang.tb_id')
-                ->join('p_common', 'p_common.pc_fieldcd = t_peminjam_barang.tpb_divisi')
-                ->join('t_users', 't_users.tu_id = t_peminjam_barang.tpb_useride')
-                ->orderBy('tpb_id', 'DESC')
-                ->where('tpb_useride', $id)
-                ->where('tpb_progress', 2)
-                ->Orwhere('tpb_active', 1)
-                ->get()
-                ->getResultArray();
-        }
-    }
+    }    
 
     public function getLaporanPeminjamRoom($id, $department)
     {
@@ -162,7 +147,9 @@ class TPeminjamBarang extends Model
             return $this->db->table('t_peminjam_barang')
                 ->join('t_barang', 't_barang.tb_id = t_peminjam_barang.tb_id')
                 ->join('p_common', 'p_common.pc_fieldcd = t_peminjam_barang.tpb_divisi')
-                ->join('t_users', 't_users.tu_id = t_peminjam_barang.tpb_useride')                
+                ->join('t_users', 't_users.tu_id = t_peminjam_barang.tpb_useride')
+                ->join('t_users as user', 'user.tu_id = t_peminjam_barang.tpb_userupde', 'left')
+                ->select('t_peminjam_barang.*, p_common.*, t_barang.*, t_users.*, user.tu_nama as user_update')
                 ->where('tpb_active', 0)
                 ->orderBy('tpb_created_at', 'DESC')
                 ->get()
@@ -172,6 +159,8 @@ class TPeminjamBarang extends Model
                 ->join('t_barang', 't_barang.tb_id = t_peminjam_barang.tb_id')
                 ->join('p_common', 'p_common.pc_fieldcd = t_peminjam_barang.tpb_divisi')
                 ->join('t_users', 't_users.tu_id = t_peminjam_barang.tpb_useride')
+                ->join('t_users as user', 'user.tu_id = t_peminjam_barang.tpb_userupde', 'left')
+                ->select('t_peminjam_barang.*, p_common.*, t_barang.*, t_users.*, user.tu_nama as user_update')
                 ->where('tpb_useride', $id)                
                 ->where('tpb_active', 0)
                 ->orderBy('tpb_created_at', 'DESC')

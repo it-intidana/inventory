@@ -25,7 +25,11 @@
                 <h6><b>Tanggal Request Barang :</b> <?= $peminjam['tpb_start_date'] ?></h6>
                 <?php if (!is_null($peminjam['tpb_end_date'])): ?>
                   <h6><b>Tanggal Kembali Barang :</b> <?= $peminjam['tpb_end_date'] ?></h6>
-                <?php endif; ?>                
+                <?php endif; ?>
+                <?php if (!is_null($peminjam['user_update'] & $peminjam['tpb_updated_at'])): ?>
+                                <h6><b>Last Activity :</b> <?= $peminjam['user_update'] !== null ? $peminjam['user_update'] : '-'; ?> -
+                                <?=  date('d/m/Y', strtotime($peminjam['tpb_updated_at'])) ?></h6>
+                                <?php endif; ?>
                 <h6><b>Keperluan :</b> <?= $peminjam['tpb_keperluan'] ?></h6>
                 <?php if ($peminjam['tpb_progress'] === '2'): ?>
                   <h6><b>Detail Inventaris : </b><a class="text-warning" href="">Lihat</a></h6>

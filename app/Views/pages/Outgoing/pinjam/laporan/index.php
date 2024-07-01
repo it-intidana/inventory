@@ -18,7 +18,8 @@
                 <th>Jenis Barang</th>
                 <th>Dari Divisi</th>                
                 <th>Jumlah Request Barang</th>
-                <th>Tanggal Request</th>                
+                <th>Tanggal Request</th>
+                <th>Last Activity</th>
                 <th>Status</th>
                 <th>Aksi</th>
               </tr>
@@ -36,6 +37,8 @@
                   <td><?= $item['pc_descrip']; ?></td>
                   <td><?= $item['tpb_jumlah']; ?></td>                  
                   <td><?= $item['tu_nama'] . ' - '  ?><?= date('d/m/Y', strtotime($item['tpb_start_date'])) ?></td>
+                  <td><?= $item['user_update'] !== null ? $item['user_update'] : '-'; ?> -
+                  <?=  date('d/m/Y', strtotime($item['tpb_updated_at'])) ?></td>
                   <td>
                     <?php
                     $status = $item['tpb_status'];
