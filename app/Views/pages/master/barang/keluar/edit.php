@@ -16,7 +16,7 @@
               <div class="mb-3 row">
                 <label class="col-sm-3 col-form-label text-end">Pilih Barang</label>
                 <div class="col-sm-9">
-                  <select class="form-select select2" name="nama" id="pilih-barang">
+                  <select class="form-select select2" name="nama" id="pilih-barang" required>
                     <option selected disabled>-PILIH-</option>
                     <?php
                     $jenisBarang = [];
@@ -41,8 +41,15 @@
                   <input class="form-control" name="date" type="date" id="date" value="<?= $room['tbk_date'] ?>"
                     min="<?= date('Y-m-d') ?>">
                 </div>
-              </div>
-            </div>
+              </div>              
+              <div class="mb-3 row" id="sampaiTanggalContainer" style="display: none;">
+                <label class="col-sm-3 col-form-label text-end">Sampai Tanggal</label>
+                <div class="col-sm-9">
+                  <input class="form-control" name="dateselesai" type="date" id="dateselesai"
+                    value="<?= $room['tbk_selesai'] ?>" min="<?= date('Y-m-d') ?>">
+                </div>
+              </div>              
+            </div>            
             <div class="col-lg-6 mt-4">
               <div class="mb-3 row">
                 <label class="col-sm-3 col-form-label text-end">Jumlah Keluar Barang</label>
@@ -60,6 +67,7 @@
               </div>
             </div>
           </div>
+          <?php if ($barang['tb_jenis'] == "NON - ATK") { ?>
           <div class="container mt-5">
             <a id="addFormButton" class="btn btn-primary mb-3">+</a>
             <div id="formContainer">
@@ -104,6 +112,7 @@
               <?php endforeach; ?>
             </div>
           </div>
+          <?php } ?>
           <div class="col-sm-12 text-end">
             <button type="submit" class="btn btn-primary px-4 me-2">Simpan</button>
             <a href="<?= base_url('barang/keluar') ?>" class="btn btn-secondary px-4">Kembali</a>
@@ -137,6 +146,16 @@
     $('.select2').select2({
       placeholder: '-Pilih-',
       allowClear: true
+    });
+
+    $('#pilih-barang').on('change', function () {
+      var selectedOption = $(this).find('option:selected');
+      var jenis = selectedOption.data('jenis');
+      if (jenis === 'NON - ATK') {
+        $('#sampaiTanggalContainer').show();
+      } else {
+        $('#sampaiTanggalContainer').hide();
+      }
     });
   });
 </script>

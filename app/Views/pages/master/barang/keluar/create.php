@@ -44,11 +44,11 @@
                   <select class="form-select" name="merek" id="nama-merek">
                     <option selected disabled>-PILIH-</option>
                     <?php foreach ($merek as $item) { ?>
-    <option value="<?= $item['tbm_merek'] ?>" data-tb_id="<?= $item['tb_masuk'] ?>"
-        data-tbm_id="<?= $item['tbm_id'] ?>" <?= set_select('merek', $item['tbm_merek']) ?>>
-        <?= $item['tbm_merek'] ?>
-    </option>
-<?php } ?>
+                      <option value="<?= $item['tbm_merek'] ?>" data-tb_id="<?= $item['tb_masuk'] ?>"
+                        data-tbm_id="<?= $item['tbm_id'] ?>" <?= set_select('merek', $item['tbm_merek']) ?>>
+                        <?= $item['tbm_merek'] ?>
+                      </option>
+                    <?php } ?>
                   </select>
                 </div>
               </div>
@@ -64,15 +64,14 @@
               <div class="mb-3 row">
                 <label class="col-sm-3 col-form-label text-end">Tanggal Keluar Barang</label>
                 <div class="col-sm-9">
-                  <input class="form-control" name="date" type="date" id="date" value="<?= date('Y-m-d') ?>"
-                    >
+                  <input class="form-control" name="date" type="date" id="date" value="<?= date('Y-m-d') ?>">
                 </div>
               </div>
-              <div class="mb-3 row" id="sampaiTanggalContainer">
+              <div class="mb-3 row" id="sampaiTanggalContainer" style="display: none;">
                 <label class="col-sm-3 col-form-label text-end">Sampai Tanggal</label>
                 <div class="col-sm-9">
-                  <input class="form-control" name="dateselesai" type="date" id="dateselesai" value="<?= date('Y-m-d') ?>" min="<?= date('Y-m-d') ?>"
-                    required>
+                  <input class="form-control" name="dateselesai" type="date" id="dateselesai"
+                    value="<?= set_value('dateselesai') ?>" min="<?= date('Y-m-d') ?>">
                 </div>
               </div>
               <div class="mb-3 row">
@@ -140,6 +139,16 @@
       placeholder: '-Pilih-',
       allowClear: true
     });
+
+    $('#pilih-barang').on('change', function () {
+      var selectedOption = $(this).find('option:selected');
+      var jenis = selectedOption.data('jenis');
+      if (jenis === 'NON - ATK') {
+        $('#sampaiTanggalContainer').show();
+      } else {
+        $('#sampaiTanggalContainer').hide();
+      }
+    });
   });
 </script>
 <script>
@@ -195,7 +204,7 @@
               <select class="form-select select2" name="user_${number}" id="user-${number}" ${required}>
                 <option selected disabled>-PILIH-</option>
                 <?php foreach ($user as $item) { ?>
-                    <option value="<?= $item['tu_id'] ?>" <?= set_select('user', $item['tu_id']) ?>><?= $item['tu_nama'] ?></option>
+                        <option value="<?= $item['tu_id'] ?>" <?= set_select('user', $item['tu_id']) ?>><?= $item['tu_nama'] ?></option>
                 <?php } ?>
               </select>
             </div>

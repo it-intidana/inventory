@@ -128,20 +128,37 @@ class Keluar extends BaseController
                 session()->setFlashdata('error', 'Maaf stok barang tidak tercukupi.');
                 return redirect()->back()->withInput();
             }
-            $dataDocument = [
-                "tb_id" => $tb_id,
-                "tbk_keperluan" => $this->request->getVar('desc'),
-                "tbk_date" => $this->request->getVar('date'),
-                "tbk_selesai" => $this->request->getVar('dateselesai'),
-                "tbk_jumlahkeluar" => $jumlah_keluar,
-                "tbk_user" => $this->request->getVar('user'),
-                "tbk_useride" => $this->userID,
-                "tbk_status" => "Menunggu"
-            ];
-            $document = $this->tBarangKeluar->insert($dataDocument);
-            if (!$document) {
-                throw new \Exception('Gagal menambahkan request barang keluar.');
-            }
+            
+            if ($barang['tb_jenis'] === "NON - ATK") {
+                $dataDocument = [
+                    "tb_id" => $tb_id,
+                    "tbk_keperluan" => $this->request->getVar('desc'),
+                    "tbk_date" => $this->request->getVar('date'),
+                    "tbk_selesai" => $this->request->getVar('dateselesai'),
+                    "tbk_jumlahkeluar" => $jumlah_keluar,
+                    "tbk_user" => $this->request->getVar('user'),
+                    "tbk_useride" => $this->userID,
+                    "tbk_status" => "Menunggu"
+                ];
+                $document = $this->tBarangKeluar->insert($dataDocument);
+                if (!$document) {
+                    throw new \Exception('Gagal menambahkan request barang keluar.');
+                }
+            } else {
+                $dataDocument = [
+                    "tb_id" => $tb_id,
+                    "tbk_keperluan" => $this->request->getVar('desc'),
+                    "tbk_date" => $this->request->getVar('date'),                    
+                    "tbk_jumlahkeluar" => $jumlah_keluar,
+                    "tbk_user" => $this->request->getVar('user'),
+                    "tbk_useride" => $this->userID,
+                    "tbk_status" => "Menunggu"
+                ];
+                $document = $this->tBarangKeluar->insert($dataDocument);
+                if (!$document) {
+                    throw new \Exception('Gagal menambahkan request barang keluar.');
+                }
+            }        
 
             for ($i = 1; $i <= $jumlah_keluar; $i++) {
                 $no_inventaris = $this->request->getVar("no_inventaris_$i");
@@ -179,10 +196,12 @@ class Keluar extends BaseController
     {
         $inventaris = $this->tBarangInv->where('tbi_tbk_id', $id)->findAll();
         $allInventaris = $this->tBarangInv->findAll();
+        $barang = $this->tBarangKeluar->findBarangKeluar($id);
         $data = [
             'title' => $this->title,
             'histories' => $this->tLogBarangKeluar->getAllLog($id),
-            'room' => $this->tBarangKeluar->find($id),
+            'room' => $this->tBarangKeluar->findBarangKeluar($id),
+            'barang' => $this->tBarang->find($barang['tb_id']),
             'merek' => $this->tBarangMasuk->getBarangMasuk(),
             'category' => $this->tBarang->getAllBarang(),
             'user' => $this->tUser->getAllUser(),
@@ -250,6 +269,7 @@ class Keluar extends BaseController
                 "tbk_keperluan" => $this->request->getVar('desc'),
                 "tbk_jumlahkeluar" => $jumlah_keluar,
                 "tbk_date" => $this->request->getVar('date'),
+                "tbk_selesai" => $this->request->getVar('dateselesai'),
                 "tbk_userupde" => $this->userID,
                 "tbk_updated_at" => date('Y-m-d H:i:s'),
             ];
@@ -337,11 +357,11 @@ class Keluar extends BaseController
 
     public function approval($id)
     {
-        // $info = $this->tBarangKeluar->findBarangKeluar($id);
+        $info = $this->tBarangKeluar->findBarangKeluar($id);
         $inventaris = $this->tBarangInv->where('tbi_tbk_id', $id)->findAll();
         $data = [
             'title' => $this->title,
-            // 'barang' => $this->tBarang->getBarangInfoById($info['tb_id']),
+            'barang' => $this->tBarang->getBarangInfoById($info['tb_id']),
             'histories' => $this->tLogBarangKeluar->getAllLog($id),
             'room' => $this->tBarangKeluar->find($id),
             'category' => $this->tBarang->getAllBarang(),
@@ -484,7 +504,7 @@ class Keluar extends BaseController
 
         $data = [
             'title' => $this->title,
-            'barang' => $this->tBarang->find($info['tb_id']),
+            'barang' => $this->tBarang->getBarangInfoById($info['tb_id']),
             'histories' => $this->tLogBarangKeluar->getAllLog($id),
             'room' => $this->tBarangKeluar->find($id),
             'category' => $this->tBarang->getAllBarang(),
