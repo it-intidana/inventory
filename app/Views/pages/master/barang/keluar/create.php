@@ -74,6 +74,17 @@
                     value="<?= set_value('dateselesai') ?>" min="<?= date('Y-m-d') ?>">
                 </div>
               </div>
+              <div class="mb-3 row" id="pengguna" style="display: none;">
+              <label class="col-sm-3 col-form-label text-end">User Penerima Barang</label>
+              <div class="col-sm-9">
+                <select class="form-select select2" name="pengguna" id="pengguna">
+                  <option selected disabled>-PILIH-</option>
+                  <?php foreach ($user as $item) { ?>
+                          <option value="<?= $item['tu_id'] ?>" <?= set_select('pengguna', $item['tu_id']) ?>><?= $item['tu_nama'] ?></option>
+                  <?php } ?>
+                </select>
+              </div>
+            </div>
               <div class="mb-3 row">
                 <label class="col-sm-3 col-form-label text-end">Keperluan Barang</label>
                 <div class="col-sm-9">
@@ -147,6 +158,11 @@
         $('#sampaiTanggalContainer').show();
       } else {
         $('#sampaiTanggalContainer').hide();
+      }
+      if (jenis === 'ATK') {
+        $('#pengguna').show();
+      } else {
+        $('#pengguna').hide();
       }
     });
   });

@@ -48,8 +48,8 @@ class TBarangKeluar extends Migration
                 'constraint' => 50
             ],
             'tbk_user' => [
-                'type' => 'INT',
-                'constraint' => 11,
+                'type' => 'varchar',
+                'constraint' => 50,
                 'null' => true,
             ],
             'tbk_useride' => [

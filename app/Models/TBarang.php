@@ -49,6 +49,22 @@ class TBarang extends Model
             ->get()->getResultArray();
     }
 
+    public function getAllBarangATK()
+    {
+        return $this->db->table('t_barang')
+            ->where('tb_deleted_at', null)
+            ->where('tb_jenis', "ATK")
+            ->get()->getResultArray();
+    }
+
+    public function getAllBarangNONATK()
+    {
+        return $this->db->table('t_barang')
+            ->where('tb_deleted_at', null)
+            ->where('tb_jenis', "NON - ATK")
+            ->get()->getResultArray();
+    }
+
     public function getAllBarangStok()
     {
         return $this->db->table('t_barang')
