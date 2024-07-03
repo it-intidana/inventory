@@ -70,7 +70,7 @@
             <?php if ($room['tb_jenis'] == "ATK") { ?>
             <div class="col-md-6 mb-3">
               <label class="form-label">Jumlah</label>
-              <input class="form-control" type="text" name="jumlah" min="0" required>
+              <input class="form-control" type="text" name="jumlah" min="1" required>
             </div>
             <?php } ?>
             <div class="col-md-12 mb-3">
