@@ -71,7 +71,7 @@
               <div class="mb-3 row">
                 <label class="col-sm-3 col-form-label text-end">Jumlah Masuk Barang</label>
                 <div class="col-sm-9">
-                  <input class="form-control" type="number" value="<?= $room['tbm_jumlahmasuk'] ?>" name="jumlah"
+                  <input class="form-control" type="number" value="<?= $room['tbm_jumlahmasuk'] ?>" name="jumlah" min="0"
                     required>
                 </div>
               </div>

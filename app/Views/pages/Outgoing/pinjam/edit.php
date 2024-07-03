@@ -72,7 +72,7 @@
               <?php if ($barang['tb_jenis'] == "ATK") { ?>
               <div class="col-md-6 mb-3">
                 <label class="form-label">Jumlah</label>
-                <input class="form-control" type="text" name="jumlah" value="<?= $peminjam['tpb_jumlah'] ?>" required>
+                <input class="form-control" type="text" name="jumlah" min="0" value="<?= $peminjam['tpb_jumlah'] ?>" required>
               </div>
               <?php } ?>
               <div class="col-md-12 mb-3">

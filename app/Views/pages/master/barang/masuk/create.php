@@ -70,7 +70,7 @@
                 <label class="col-sm-3 col-form-label text-end">Jumlah Masuk Barang</label>
                 <div class="col-sm-9">
                   <input class="form-control" type="number" id="jumlahBarangMasuk" value="<?= set_value('jumlah') ?>"
-                    name="jumlah" required>
+                    name="jumlah" min="0" required>
                 </div>
               </div>
               <div class="mb-3 row">

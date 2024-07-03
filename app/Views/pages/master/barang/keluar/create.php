@@ -38,7 +38,7 @@
                   </select>
                 </div>
               </div>
-              <div class="mb-3 row">
+              <!-- <div class="mb-3 row">
                 <label class="col-sm-3 col-form-label text-end">Nama Merek Barang</label>
                 <div class="col-sm-9">
                   <select class="form-select" name="merek" id="nama-merek">
@@ -51,12 +51,12 @@
                     <?php } ?>
                   </select>
                 </div>
-              </div>
+              </div> -->
               <div class="mb-3 row">
                 <label class="col-sm-3 col-form-label text-end">Jumlah Keluar Barang</label>
                 <div class="col-sm-9">
                   <input class="form-control" type="number" value="<?= set_value('jumlah') ?>" id="jumlahBarangMasuk"
-                    name="jumlah" required>
+                    name="jumlah" min="0" required>
                 </div>
               </div>
             </div>
@@ -113,7 +113,7 @@
 <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
 <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
-<script>
+<!-- <script>
   $(document).ready(function () {
     $('#pilih-barang').change(function () {
       var selectedTbId = $(this).val();
@@ -129,7 +129,7 @@
       $('#nama-merek').val('');
     });
   });
-</script>
+</script> -->
 <script>
   $(document).ready(function () {
     $('input[name="satuan"]').on('input', function () {

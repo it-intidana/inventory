@@ -632,7 +632,6 @@ class Keluar extends BaseController
             $no_inventaris = $this->tBarangInv
                 ->where('tbi_tb_id', $tb_id)
                 ->where('tbi_progress', 2)
-                ->where('tbi_status', 'Tersedia')
                 ->findAll();
 
             return $this->response->setJSON($no_inventaris);
