@@ -17,7 +17,7 @@
           <div class="row">
             <div class="col-lg-6 mt-4">
               <div class="mb-3 row">
-                <label class="col-sm-3 col-form-label text-end">Pilih Barang</label>
+                <label class="col-sm-3 col-form-label text-end">Barang</label>
                 <div class="col-sm-9">
                   <select class="form-select select2" id="pilihBarang" name="nama" required
                     onchange="toggleVisibility()">
@@ -40,7 +40,7 @@
                 </div>
               </div>
               <div class="mb-3 row" data-field="kantor" style="display:none;">
-                <label class="col-sm-3 col-form-label text-end">Untuk Kantor</label>
+                <label class="col-sm-3 col-form-label text-end">Kantor</label>
                 <div class="col-sm-9">
                   <select class="form-select" name="kantor">
                     <option value="">-Pilih-</option>
@@ -74,7 +74,7 @@
                 </div>
               </div>
               <div class="mb-3 row">
-                <label class="col-sm-3 col-form-label text-end">No Order Barang</label>
+                <label class="col-sm-3 col-form-label text-end">No Invoice Barang</label>
                 <div class="col-sm-9">
                   <input class="form-control" type="text" value="<?= set_value('ref') ?>" name="ref" required>
                 </div>

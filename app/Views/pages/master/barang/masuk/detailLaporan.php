@@ -21,14 +21,12 @@
                             <div class="col-md-6">
                                 <h6><b>Nama Barang :</b> <?= $barang['tb_name'] ?></h6>
                                 <h6><b>Jenis Barang :</b> <?= $barang['tb_jenis'] ?></h6>
-                                <h6><b>Harga Satuan Barang :</b> Rp
-                                    <?= number_format($room['tbm_satuan'], 0, ',', '.') ?>
+                                <h6><b>Harga Satuan Barang :</b> <?= number_format($room['tbm_satuan'], 0, ',', '.') ?>
                                 </h6>
-                                <h6><b>Harga Jumlah Barang :</b> Rp
-                                    <?= number_format($room['tbm_jumlahharga'], 0, ',', '.') ?>
+                                <h6><b>Harga Jumlah Barang :</b> <?= number_format($room['tbm_jumlahharga'], 0, ',', '.') ?>
                                 </h6>
                                 <h6><b>Jumlah Masuk Barang :</b> <?= $room['tbm_jumlahmasuk'] ?> </h6>
-                                <h6><b>No Order :</b> <?= $room['tbm_noorder'] ?> </h6>
+                                <h6><b>No Invoice :</b> <?= $room['tbm_noorder'] ?> </h6>
                             </div>
                             <div class="col-md-6">
                                 <h6><b>Tanggal Masuk Barang :</b><?= $room['tbm_date'] ?></h6>

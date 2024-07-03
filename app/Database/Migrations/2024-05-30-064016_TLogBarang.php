@@ -25,6 +25,9 @@ class TLogBarang extends Migration
             ],
             'tlb_keterangan' => [
                 'type' => 'TEXT',
+            ],
+            'tlb_status' => [
+                'type' => 'TEXT',
             ],            
             'tlb_created_at' => [
                 'type' => 'DATETIME',

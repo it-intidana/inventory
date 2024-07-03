@@ -40,8 +40,8 @@
                                     <td><?= $item['tb_name']; ?></td>
                                     <td><?= $item['tb_jenis']; ?></td>
                                     <td><?= $item['tbm_jumlahmasuk']; ?></td>
-                                    <td>Rp <?= number_format($item['tbm_satuan'], 0, ',', '.'); ?></td>
-                                    <td>Rp <?= number_format($item['tbm_jumlahharga'], 0, ',', '.'); ?></td>
+                                    <td><?= number_format($item['tbm_satuan'], 0, ',', '.'); ?></td>
+                                    <td><?= number_format($item['tbm_jumlahharga'], 0, ',', '.'); ?></td>
                                     <td><?= date('d/m/Y', strtotime($item['tbm_date'])) ?></td>
                                     <td><?= $item['tbm_user'] . ' - ' ?><?= date('d/m/Y H:i:s', strtotime($item['tbm_created_at'])) ?>
                                     </td>
@@ -57,8 +57,8 @@
                                         }
                                         ?>
                                         <span class="badge rounded-pill badge-soft-<?= $color ?>"><?= $status ?></span>
-                                    </td>
-                                    <td>
+                                    </td>                                    
+                                    <td>                                    
                                         <div class="dropdown d-inline-block">
                                             <a class="dropdown-toggle arrow-none" id="dLabel11" data-bs-toggle="dropdown"
                                                 href="#" role="button" aria-haspopup="false" aria-expanded="false">
