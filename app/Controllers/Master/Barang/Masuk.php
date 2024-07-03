@@ -379,6 +379,7 @@ class Masuk extends BaseController
                         "tbi_kondisi" => $kondisi[$index],
                         "tbi_noseri" => $noseri[$index],
                         "tbi_nomor" => $newNumber,
+                        "tbi_status" => "Tunggu Persetujuan"
                     ];
 
                     $this->tBarangInv->insert($dataInventaris);
