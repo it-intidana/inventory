@@ -22,10 +22,10 @@
                                 <h6><b>Nama Barang :</b> <?= $barang['tb_name'] ?> </h6>
                                 <h6><b>Category Barang :</b> <?= $barang['tb_category'] ?> </h6>
                                 <h6><b>Jenis Barang :</b> <?= $barang['tb_jenis'] ?> </h6>
-                                <h6><b>Jumlah Keluar Barang :</b> <?= $room['tbk_jumlahkeluar'] ?> </h6>                                
-                            </div>
-                            <div class="col-md-6">                                                                
+                                <h6><b>Jumlah Keluar Barang :</b> <?= $room['tbk_jumlahkeluar'] ?> </h6>
                                 <h6><b>Keperluan Keluar :</b> <?= $room['tbk_keperluan'] ?></h6>
+                            </div>
+                            <div class="col-md-6">                                
                                 <?php
                                 $status = $room['tbk_status'];
                                 $color = '';
@@ -42,8 +42,8 @@
                                         <?= $status ?></span></h6>
                                 <h6><b>Tanggal Keluar Barang :</b><?= $room['tbk_date'] ?></h6>
                                 <?php if ($barang['tb_jenis'] === 'NON - ATK'): ?>
-                                <h6><b>Tanggal Janji Pengembalian Barang :</b><?= $room['tbk_selesai'] ?></h6>
-                                <h6><b>Detail Inventaris : </b><a class="text-warning" href="">Lihat</a></h6>
+                                    <h6><b>Tanggal Janji Pengembalian Barang :</b><?= $room['tbk_selesai'] ?></h6>
+                                    <h6><b>Detail Inventaris : </b><a class="text-warning" href="">Lihat</a></h6>
                                 <?php endif; ?>
                                 <div class="modal fade" id="documentModal" tabindex="-1"
                                     aria-labelledby="documentModalLabel" aria-hidden="true">
@@ -68,26 +68,36 @@
                                                                     <th>No Inventaris</th>
                                                                     <th>Kondisi</th>
                                                                     <th>No Seri</th>
+                                                                    <th>Pemakai</th>
                                                                 </tr>
                                                             </thead>
                                                             <tbody>
                                                                 <?php if (!empty($inventaris)): ?>
-                                                                    <?php $no = 1; foreach ($inventaris as $item): ?>
+                                                                    <?php $no = 1;
+                                                                    foreach ($inventaris as $index => $item): ?>
                                                                         <tr>
                                                                             <td class="text-center"><?= $no++; ?></td>
                                                                             <td><?= $item['tbi_namainv'] ?></td>
                                                                             <td><?= $item['tbi_noinv'] ?></td>
                                                                             <td><?= $item['tbi_kondisi'] ?></td>
                                                                             <td><?= $item['tbi_noseri'] ?></td>
+                                                                            <td>
+                                                                                <?php if (isset($user[$index])): ?>
+                                                                                    <?= $user[$index]['tu_nama']; ?>
+                                                                                <?php else: ?>
+                                                                                    Tidak ada pengguna
+                                                                                <?php endif; ?>
+                                                                            </td>
                                                                         </tr>
                                                                     <?php endforeach; ?>
                                                                 <?php else: ?>
                                                                     <tr>
-                                                                        <td colspan="4" class="text-center">Tidak ada data
+                                                                        <td colspan="6" class="text-center">Tidak ada data
                                                                             inventaris yang ditemukan.</td>
                                                                     </tr>
                                                                 <?php endif; ?>
                                                             </tbody>
+
                                                         </table>
                                                     </div>
                                                 </div>
