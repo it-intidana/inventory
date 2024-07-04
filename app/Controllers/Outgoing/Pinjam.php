@@ -4,7 +4,7 @@ namespace App\Controllers\Outgoing;
 
 use App\Controllers\BaseController;
 use App\Models\PCommonModel;
-use App\Models\TBarang;
+use App\Models\MBarang;
 use App\Models\TBarangInventaris;
 use App\Models\TBarangKeluar;
 use App\Models\TLogBarang;
@@ -520,8 +520,34 @@ class Pinjam extends BaseController
             'tb_id' => $barang['tb_id'],
             'tlb_username' => session()->get('user_name'),
             'tlb_keterangan' => "Barang Berhasil dikeluarkan dari request user sejumlah " . $new_stok,
+            'tlb_status' => "Dipinjamkan",
           ];
           $this->tLogBarang->insert($logBarang);
+          $tbk_selesai = is_null($peminjam['tpb_end_date']) ? null : $peminjam['tpb_end_date'];
+          $user = json_encode([$peminjam['tpb_useride']]);
+          $barang_keluar = [
+            'tb_id' => $barang['tb_id'],
+            'tbi_id' => $peminjam['tbi_id'],            
+            'tbk_date' => $peminjam['tpb_start_date'],
+            'tbk_selesai' => $tbk_selesai,
+            'tbk_jumlahkeluar' => $peminjam['tpb_jumlah'],
+            'tbk_keperluan' => $peminjam['tpb_keperluan'],
+            'tbk_progress' => 2,
+            'tbk_status' => 'Disetujui',
+            'tbk_user' => $user,
+            'tbk_useride' => session()->get('user_id'),
+            'tbk_userupde' => null,
+            'tbk_created_at' => date('Y-m-d H:i:s'),
+            'tbk_updated_at' => null,
+        ];
+        $barangKeluar = $this->tBarangKeluar->insert($barang_keluar);                      
+        $log = [
+            'tbk_id' => $barangKeluar,
+            'tlbk_username' => session()->get('user_name'),
+            'tlbk_keterangan' => "Barang dipinjamkan dari request user sejumlah " . $peminjam['tpb_jumlah'] . " dengan keterangan " . $peminjam['tpb_keperluan'],
+            'tlbk_status' => "Dipinjamkan",
+        ];
+        $this->tLogBarangKeluar->insert($log);
         }
       } else {
         $data = [
@@ -634,6 +660,7 @@ class Pinjam extends BaseController
         'tb_id' => $barang['tb_id'],
         'tlb_username' => session()->get('user_name'),
         'tlb_keterangan' => "Barang Berhasil dipinjamkan dari request user sejumlah " . $peminjam['tpb_jumlah'],
+        'tlb_status' => "Dipinjamkan",
       ];
       $this->tLogBarang->insert($logBarang);
       $log = [
@@ -641,8 +668,9 @@ class Pinjam extends BaseController
         'tlpb_username' => session()->get('user_name'),
         'tlpb_keterangan' => $this->request->getVar('keterangan'),
       ];
-      $this->tLogPeminjamBarang->insert($log);
-      $tbk_selesai = is_null($peminjam['tpb_end_date']) ? null : $peminjam['tpb_end_date'];
+        $this->tLogPeminjamBarang->insert($log);
+        $tbk_selesai = is_null($peminjam['tpb_end_date']) ? null : $peminjam['tpb_end_date'];
+        $user = json_encode([$peminjam['tpb_useride']]);
         $barang_keluar = [
             'tb_id' => $barang['tb_id'],
             'tbi_id' => $peminjam['tbi_id'],            
@@ -652,7 +680,7 @@ class Pinjam extends BaseController
             'tbk_keperluan' => $peminjam['tpb_keperluan'],
             'tbk_progress' => 2,
             'tbk_status' => 'Disetujui',
-            'tbk_user' => $peminjam['tpb_useride'],
+            'tbk_user' => $user,
             'tbk_useride' => session()->get('user_id'),
             'tbk_userupde' => null,
             'tbk_created_at' => date('Y-m-d H:i:s'),
@@ -668,6 +696,7 @@ class Pinjam extends BaseController
             'tbk_id' => $barangKeluar,
             'tlbk_username' => session()->get('user_name'),
             'tlbk_keterangan' => "Barang dipinjamkan dari request user sejumlah " . $peminjam['tpb_jumlah'] . " dengan keterangan " . $peminjam['tpb_keperluan'],
+            'tlbk_status' => "Dipinjamkan",
         ];
         $this->tLogBarangKeluar->insert($log);
       $db->transCommit(); // Commit transaction

@@ -56,11 +56,11 @@ class Barang extends BaseController
     }
 
     public function detail($id)
-    {        
+    {
         $data = [
             'title' => $this->title,
             'room' => $this->mBarang->getBarangInfoById($id),
-            'histories' => $this->tLogBarang->getAllLog($id),            
+            'histories' => $this->tLogBarang->getAllLog($id),
         ];
         return view('pages/master/barang/detail', $data);
     }
@@ -292,7 +292,7 @@ class Barang extends BaseController
             }
 
             $progressPeminjaman = [0, 1, 2, 3, 4];
-            $barang = $this->tBarang
+            $barang = $this->mBarang
                 ->select('m_barang.*')
                 ->join('t_peminjam_barang', 'm_barang.tb_id = t_peminjam_barang.tb_id')
                 ->whereIn('t_peminjam_barang.tpb_status', $progressPeminjaman)
@@ -318,7 +318,7 @@ class Barang extends BaseController
     public function laporan()
     {
         $progressPeminjaman = [0, 1, 2, 3, 4];
-        $barang = $this->tBarang
+        $barang = $this->mBarang
             ->select('m_barang.*')
             ->join('t_peminjam_barang', 'm_barang.tb_id = t_peminjam_barang.tb_id')
             ->whereIn('t_peminjam_barang.tpb_status', $progressPeminjaman)
@@ -344,7 +344,7 @@ class Barang extends BaseController
             'histories' => $this->tPeminjamBarang->peminjamByRoom($id),
         ];
         return view('pages/master/barang/detailLaporan', $data);
-    }    
+    }
 
     public function getInvetarisBarang($id)
     {
@@ -362,10 +362,10 @@ class Barang extends BaseController
     }
 
     public function listInventaris($id)
-    {        
+    {
         $data = [
             'title' => $this->title,
-            'room' => $this->mBarang->getBarangInfoById($id),            
+            'room' => $this->mBarang->getBarangInfoById($id),
             'inventaris' => $this->tBarangInv->getInventaris($id),
         ];
         return view('pages/master/barang/inventaris', $data);
@@ -421,18 +421,28 @@ class Barang extends BaseController
                 'category' => $this->pCommon->getAllCategoryBarang()
             ];
             session()->setFlashdata('error', 'Gagal melakukan pembaruan data inventaris barang.');
-            return view('pages/master/barang/editInventaris', $data);            
+            return view('pages/master/barang/editInventaris', $data);
         }
         try {
+            $tbi_noseri = $this->request->getVar('seri');
+            $existingNoseri = $this->tBarangInv->where('tbi_noseri', $tbi_noseri)
+                ->where('id !=', $id)
+                ->first();
+
+            if ($existingNoseri) {
+                session()->setFlashdata('error', 'Nomor seri ' . $tbi_noseri . ' sudah ada di database.');
+                return redirect()->to(base_url('barang/inventaris/edit/' . $id));
+            }
+
             $dataDocument = [
                 "tbi_namainv" => $this->request->getVar('name'),
                 "tbi_noinv" => $this->request->getVar('nomor'),
                 "tbi_kondisi" => $this->request->getVar('kondisi'),
-                "tbi_noseri" => $this->request->getVar('seri'),                
+                "tbi_noseri" => $tbi_noseri,
                 "tb_userupde" => $this->userID,
                 "tb_updated_at" => date('Y-m-d H:i:s'),
             ];
-            $document = $this->tBarangInv->update($id, $dataDocument);            
+            $document = $this->tBarangInv->update($id, $dataDocument);
             $data = [
                 'tb_id' => $id,
                 'tlb_username' => $this->userName,
