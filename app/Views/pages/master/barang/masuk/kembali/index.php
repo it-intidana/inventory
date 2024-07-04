@@ -58,7 +58,7 @@
                     <span class="badge rounded-pill badge-soft-<?= $color ?>"><?= $status ?></span>
                   </td>
                   <td>                  
-                    <a class="btn btn-sm btn-primary" href="<?= base_url('barang/masuk/pengembalian/' . $item['tbi_id']) ?>">Pengembalian</a>                                      
+                    <a class="btn btn-sm btn-primary" href="<?= base_url('barang/masuk/pengembalian/' . $item['barang_id']) ?>">Pengembalian</a>                                      
                   </td>
                 </tr>
               <?php } ?>

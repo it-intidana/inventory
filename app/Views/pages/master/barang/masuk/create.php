@@ -54,8 +54,15 @@
               </div>
               <div class="mb-3 row">
                 <label class="col-sm-3 col-form-label text-end">Nama Merek Barang</label>
-                <div class="col-sm-9">
-                  <input class="form-control" type="text" value="<?= set_value('merek') ?>" name="merek" required>
+                <div class="col-sm-9">                  
+                  <select class="form-select select2" name="merek">                    
+                  <option selected disabled>-PILIH-</option>
+                    <?php foreach ($merek as $item) { ?>
+                      <option value="<?= $item['pc_descrip'] ?>" <?= set_select('merek', $item['pc_descrip']) ?>>
+                        <?= $item['pc_descrip'] ?>
+                      </option>
+                    <?php } ?>
+                  </select>
                 </div>
               </div>
               <div class="mb-3 row">
@@ -74,7 +81,7 @@
                 </div>
               </div>
               <div class="mb-3 row">
-                <label class="col-sm-3 col-form-label text-end">No Invoice Barang</label>
+                <label class="col-sm-3 col-form-label text-end">No Invoice</label>
                 <div class="col-sm-9">
                   <input class="form-control" type="text" value="<?= set_value('ref') ?>" name="ref" required>
                 </div>
@@ -88,7 +95,7 @@
                 </div>
               </div>
               <div class="mb-3 row">
-                <label class="col-sm-3 col-form-label text-end">Notes Barang</label>
+                <label class="col-sm-3 col-form-label text-end">Catatan Barang</label>
                 <div class="col-sm-9">
                   <textarea class="form-control" type="text" value="<?= set_value('desc') ?>" name="desc"
                     rows="3"></textarea>

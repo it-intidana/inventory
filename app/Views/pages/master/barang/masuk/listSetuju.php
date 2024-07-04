@@ -27,7 +27,7 @@
                                 <th>Tanggal Masuk</th>
                                 <th>Data Entry</th>
                                 <th>Status Barang</th>
-                                <th>Aksi</th>
+                                <th class="text-center">Aksi</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -57,19 +57,13 @@
                                         }
                                         ?>
                                         <span class="badge rounded-pill badge-soft-<?= $color ?>"><?= $status ?></span>
-                                    </td>                                    
-                                    <td>                                    
-                                        <div class="dropdown d-inline-block">
-                                            <a class="dropdown-toggle arrow-none" id="dLabel11" data-bs-toggle="dropdown"
-                                                href="#" role="button" aria-haspopup="false" aria-expanded="false">
-                                                <i class="las la-ellipsis-v font-16 text-muted"></i>
-                                            </a>
-                                            <div class="dropdown-menu dropdown-menu-end" aria-labelledby="dLabel11">
-                                                <a class="dropdown-item"
-                                                    href="<?= base_url('barang/masuk/setuju/' . $item['tbm_id']) ?>">Review</a>
-                                                <a class="dropdown-item"
-                                                    href="<?= base_url('barang/masuk/edit/' . $item['tbm_id']) ?>">Edit</a>
-                                            </div>
+                                    </td>
+                                    <td class="row">
+                                        <div class="d-flex justify-content-between">
+                                            <a href="<?= base_url('barang/masuk/setuju/' . $item['tbm_id']) ?>"
+                                                class="btn btn-primary btn-sm me-2 mt-3">Review</a>
+                                            <a href="<?= base_url('barang/masuk/edit/' . $item['tbm_id']) ?>"
+                                                class="btn btn-info btn-sm me-2 mt-3">Edit</a>
                                         </div>
                                     </td>
                                 </tr>

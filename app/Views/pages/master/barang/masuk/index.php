@@ -25,10 +25,10 @@
                 <th>Jumlah Masuk Barang</th>
                 <th>Harga Satuan Barang</th>
                 <th>Jumlah Harga Barang</th>
-                <th>Tanggal Masuk</th>  
-                <th>Data Entry</th>              
-                <th>Status Barang</th>                
-                <th>Aksi</th>
+                <th>Tanggal Masuk</th>
+                <th>Data Entry</th>
+                <th>Status Barang</th>
+                <th class="text-center">Aksi</th>
               </tr>
             </thead>
             <tbody>
@@ -42,9 +42,9 @@
                   <td><?= $item['tb_jenis']; ?></td>
                   <td><?= $item['tbm_jumlahmasuk']; ?></td>
                   <td><?= number_format($item['tbm_satuan'], 0, ',', '.'); ?></td>
-                  <td><?= number_format($item['tbm_jumlahharga'], 0, ',', '.'); ?></td>                  
+                  <td><?= number_format($item['tbm_jumlahharga'], 0, ',', '.'); ?></td>
                   <td><?= date('d/m/Y', strtotime($item['tbm_date'])) ?></td>
-                  <td><?= $item['tbm_user'] . ' - '  ?><?= date('d/m/Y H:i:s', strtotime($item['tbm_created_at'])) ?></td>
+                  <td><?= $item['tbm_user'] . ' - ' ?><?= date('d/m/Y H:i:s', strtotime($item['tbm_created_at'])) ?></td>
                   <td>
                     <?php
                     $status = $item['tbm_status'];
@@ -58,27 +58,20 @@
                     ?>
                     <span class="badge rounded-pill badge-soft-<?= $color ?>"><?= $status ?></span>
                   </td>
-                  <td>
-                    <div class="dropdown d-inline-block">
-                      <a class="dropdown-toggle arrow-none" id="dLabel11" data-bs-toggle="dropdown" href="#" role="button"
-                        aria-haspopup="false" aria-expanded="false">
-                        <i class="las la-ellipsis-v font-16 text-muted"></i>
-                      </a>
-                      <div class="dropdown-menu dropdown-menu-end" aria-labelledby="dLabel11">
-                        <a class="dropdown-item"
-                          href="<?= base_url('barang/masuk/edit/' . $item['tbm_id']) ?>">Edit</a>
-                        <form action="<?= base_url('barang/masuk/delete/' . $item['tbm_id']) ?>" method="POST"
-                          id="formDelete<?= $item['tbm_id'] ?>">
-                          <?= csrf_field() ?>
-                          <input type="hidden" name="_method" value="DELETE">
+                  <td class="row">
+                    <div class="d-flex justify-content-start align-items-center">                      
+                        <a href="<?= base_url('barang/masuk/edit/' . $item['tbm_id']) ?>" class="btn btn-md">
+                          <i class="fas fa-edit text-primary"></i>
+                        </a>                      
+                      <form action="<?= base_url('barang/masuk/delete/' . $item['tbm_id']) ?>" method="POST"
+                        id="formDelete<?= $item['tbm_id'] ?>" class="d-inline-block">
+                        <?= csrf_field() ?>
+                        <input type="hidden" name="_method" value="DELETE">
                         </form>
-                        <li>
-                          <button type="button" onclick="konfirmasiHapus(<?= $item['tbm_id'] ?>)" id="konfirmasiHapus"
-                            class="dropdown-item text-danger">
-                            Hapus Data
-                          </button>
-                        </li>
-                      </div>
+                        <button type="button" onclick="konfirmasiHapus(<?= $item['tbm_id'] ?>)" id="konfirmasiHapus"
+                          class="btn btn-md text-danger">
+                          <i class="fas fa-trash-alt"></i>
+                        </button>                      
                     </div>
                   </td>
                 </tr>

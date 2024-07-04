@@ -16,8 +16,34 @@
       <div class="card">
         <div class="card-body">
           <div class="row">
-            <div class="col-lg-6 mt-4">
-              <div class="mb-3 row">
+            <div class="col-lg-6 mt-4">              
+              <?php if ($room['tb_jenis'] == 'ATK'): ?>
+                <div class="mb-3 row">
+                <label class="col-sm-3 col-form-label text-end">Pilih Barang</label>
+                <div class="col-sm-9">
+                  <select class="form-select select2" name="nama" id="pilihBarang" onchange="toggleVisibility()">
+                    <option selected disabled>-PILIH-</option>
+                    <?php
+                    $jenisBarang = [];
+                    foreach ($atk as $item) {
+                      $jenisBarang[$item['tb_jenis']][] = $item;
+                    }
+                    foreach ($jenisBarang as $jenis => $items): ?>
+                      <optgroup label="<?= $jenis ?>">
+                        <?php foreach ($items as $item): ?>
+                          <option value="<?= $item['tb_id'] ?>" <?= $room['tb_id'] == $item['tb_id'] ? 'selected' : '' ?>
+                            data-jenis="<?= $item['tb_jenis'] ?>">
+                            <?= $item['tb_name'] ?>
+                          </option>
+                        <?php endforeach; ?>
+                      </optgroup>
+                    <?php endforeach; ?>
+                  </select>
+                </div>
+              </div>
+              <?php endif; ?>
+              <?php if ($room['tb_jenis'] !== 'ATK'): ?>
+                <div class="mb-3 row">
                 <label class="col-sm-3 col-form-label text-end">Pilih Barang</label>
                 <div class="col-sm-9">
                   <select class="form-select select2" name="nama" id="pilihBarang" onchange="toggleVisibility()">
@@ -40,6 +66,7 @@
                   </select>
                 </div>
               </div>
+              <?php endif; ?>
               <div class="mb-3 row" data-field="kantor" style="display:none;">
                 <label class="col-sm-3 col-form-label text-end">Untuk Kantor</label>
                 <div class="col-sm-9">
@@ -56,7 +83,14 @@
               <div class="mb-3 row">
                 <label class="col-sm-3 col-form-label text-end">Nama Merek Barang</label>
                 <div class="col-sm-9">
-                  <input class="form-control" type="text" value="<?= $room['tbm_merek'] ?>" name="merek">
+                  <select class="form-select select2" name="merek">
+                    <option value="">-Pilih-</option>
+                    <?php foreach ($merek as $item) { ?>
+                      <option value="<?= $item['pc_descrip'] ?>" <?= $room['tbm_merek'] == $item['pc_descrip'] ? 'selected' : '' ?>>
+                        <?= $item['pc_descrip'] ?>
+                      </option>
+                    <?php } ?>
+                  </select>
                 </div>
               </div>
               <div class="mb-3 row">
@@ -71,8 +105,8 @@
               <div class="mb-3 row">
                 <label class="col-sm-3 col-form-label text-end">Jumlah Masuk Barang</label>
                 <div class="col-sm-9">
-                  <input class="form-control" type="number" value="<?= $room['tbm_jumlahmasuk'] ?>" name="jumlah" min="1"
-                    required>
+                  <input class="form-control" type="number" value="<?= $room['tbm_jumlahmasuk'] ?>" name="jumlah"
+                    min="1" required>
                 </div>
               </div>
               <div class="mb-3 row">
@@ -106,8 +140,8 @@
             </div>
           </div>
           <div class="container mt-5">
-          <?php if ($room['tb_jenis'] !== 'ATK'): ?>
-            <a id="addFormButton" class="btn btn-primary mb-3">+</a>
+            <?php if ($room['tb_jenis'] !== 'ATK'): ?>
+              <a id="addFormButton" class="btn btn-primary mb-3">+</a>
             <?php endif; ?>
             <div id="formContainer">
               <?php foreach ($inventaris as $index => $inv): ?>
@@ -273,7 +307,7 @@
   function toggleVisibility() {
     var selectBox = document.getElementById("pilihBarang");
     var selectedOption = selectBox.options[selectBox.selectedIndex];
-    var jenisBarang = selectedOption ? selectedOption.getAttribute("data-jenis") : null;    
+    var jenisBarang = selectedOption ? selectedOption.getAttribute("data-jenis") : null;
     var kantorField = document.querySelector('div[data-field="kantor"]');
 
     if (jenisBarang === "NON - ATK") {

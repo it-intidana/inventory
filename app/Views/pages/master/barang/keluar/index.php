@@ -56,29 +56,22 @@
                     ?>
                     <span class="badge rounded-pill badge-soft-<?= $color ?>"><?= $status ?></span>
                   </td>
-                  <td>
-                    <div class="dropdown d-inline-block">
-                      <a class="dropdown-toggle arrow-none" id="dLabel11" data-bs-toggle="dropdown" href="#" role="button"
-                        aria-haspopup="false" aria-expanded="false">
-                        <i class="las la-ellipsis-v font-16 text-muted"></i>
-                      </a>
-                      <div class="dropdown-menu dropdown-menu-end" aria-labelledby="dLabel11">
-                        <a class="dropdown-item"
-                          href="<?= base_url('barang/keluar/edit/' . $item['tbk_id']) ?>">Edit</a>
-                        <form action="<?= base_url('barang/keluar/delete/' . $item['tbk_id']) ?>" method="POST"
-                          id="formDelete<?= $item['tbk_id'] ?>">
-                          <?= csrf_field() ?>
-                          <input type="hidden" name="_method" value="DELETE">
+                  <td class="row">
+                    <div class="d-flex justify-content-start align-items-center">                      
+                        <a href="<?= base_url('barang/keluar/edit/' . $item['tbk_id']) ?>" class="btn btn-md">
+                          <i class="fas fa-edit text-primary"></i>
+                        </a>                      
+                      <form action="<?= base_url('barang/keluar/delete/' . $item['tbk_id']) ?>" method="POST"
+                        id="formDelete<?= $item['tbk_id'] ?>" class="d-inline-block">
+                        <?= csrf_field() ?>
+                        <input type="hidden" name="_method" value="DELETE">
                         </form>
-                        <li>
-                          <button type="button" onclick="konfirmasiHapus(<?= $item['tbk_id'] ?>)" id="konfirmasiHapus"
-                            class="dropdown-item text-danger">
-                            Hapus Data
-                          </button>
-                        </li>
-                      </div>
+                        <button type="button" onclick="konfirmasiHapus(<?= $item['tbk_id'] ?>)" id="konfirmasiHapus"
+                          class="btn btn-md text-danger">
+                          <i class="fas fa-trash-alt"></i>
+                        </button>                      
                     </div>
-                  </td>
+                  </td>                  
                 </tr>
               <?php } ?>
             </tbody>

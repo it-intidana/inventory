@@ -73,6 +73,7 @@
                 <th>No</th>
                 <th>User</th>
                 <th>Keterangan</th>
+                <th>Status</th>
                 <th>Data Entry</th>
               </tr>
             </thead>
@@ -84,6 +85,7 @@
                   <td><?= $no++ ?></td>
                   <td><?= $item['tlb_username'] ?></td>
                   <td><?= $item['tlb_keterangan'] ?></td>
+                  <td><?= $item['tlb_status'] ?></td>
                   <td><?= date('d/m/Y H:i:s', strtotime($item['tlb_created_at'])) ?></td>
                 </tr>
               <?php } ?>
