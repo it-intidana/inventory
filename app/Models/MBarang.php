@@ -4,10 +4,10 @@ namespace App\Models;
 
 use CodeIgniter\Model;
 
-class TBarang extends Model
+class MBarang extends Model
 {
     protected $DBGroup = 'default';
-    protected $table = 't_barang';
+    protected $table = 'm_barang';
     protected $primaryKey = 'tb_id';
     protected $useAutoIncrement = true;
     protected $insertID = 0;
@@ -33,9 +33,9 @@ class TBarang extends Model
 
     public function listBarang()
     {
-        return $this->db->table('t_barang')
-            ->join('t_users', 't_users.tu_id = t_barang.tb_useride')    
-            ->join('t_users as t_users2', 't_users2.tu_id = t_barang.tb_userupde', 'left')
+        return $this->db->table('m_barang')
+            ->join('t_users', 't_users.tu_id = m_barang.tb_useride')    
+            ->join('t_users as t_users2', 't_users2.tu_id = m_barang.tb_userupde', 'left')
             ->where('tb_deleted_at', null)
             ->select('tb_id, tb_name, tb_desc, tb_category, tb_kode, tb_jenis, tb_minstok, tb_stok, tb_dipinjam, tb_created_at, tb_updated_at, t_users.tu_nama AS tb_user, t_users2.tu_nama AS td_user_update, tb_deleted_at')
             ->orderBy('tb_id', 'DESC')
@@ -44,14 +44,14 @@ class TBarang extends Model
 
     public function getAllBarang()
     {
-        return $this->db->table('t_barang')
+        return $this->db->table('m_barang')
             ->where('tb_deleted_at', null)            
             ->get()->getResultArray();
     }
 
     public function getAllBarangATK()
     {
-        return $this->db->table('t_barang')
+        return $this->db->table('m_barang')
             ->where('tb_deleted_at', null)
             ->where('tb_jenis', "ATK")
             ->get()->getResultArray();
@@ -59,7 +59,7 @@ class TBarang extends Model
 
     public function getAllBarangNONATK()
     {
-        return $this->db->table('t_barang')
+        return $this->db->table('m_barang')
             ->where('tb_deleted_at', null)
             ->where('tb_jenis', "NON - ATK")
             ->get()->getResultArray();
@@ -67,7 +67,7 @@ class TBarang extends Model
 
     public function getAllBarangStok()
     {
-        return $this->db->table('t_barang')
+        return $this->db->table('m_barang')
             ->where('tb_stok >', 0)
             ->select('tb_id, tb_name')
             ->get()->getResultArray();
@@ -75,9 +75,9 @@ class TBarang extends Model
 
     public function getListStokBarang()
     {
-        return $this->db->table('t_barang')            
-            ->join('t_users', 't_users.tu_id = t_barang.tb_useride')
-            ->join('t_users as t_users2', 't_users2.tu_id = t_barang.tb_userupde', 'left')
+        return $this->db->table('m_barang')            
+            ->join('t_users', 't_users.tu_id = m_barang.tb_useride')
+            ->join('t_users as t_users2', 't_users2.tu_id = m_barang.tb_userupde', 'left')
             ->where('tb_stok >','tb_minstok')
             ->where('tb_deleted_at', null)
             ->select('tb_id, tb_name, tb_desc, tb_category, tb_kode, tb_jenis, tb_minstok, tb_stok, tb_dipinjam, tb_created_at, tb_updated_at, t_users.tu_nama AS tb_user, t_users2.tu_nama AS td_user_update, tb_deleted_at')
@@ -87,8 +87,8 @@ class TBarang extends Model
 
     public function getBarangInfoById($id)
     {
-        return $this->db->table('t_barang')
-            ->join('t_users', 't_users.tu_id = t_barang.tb_useride')            
+        return $this->db->table('m_barang')
+            ->join('t_users', 't_users.tu_id = m_barang.tb_useride')            
             ->select('tb_id, tb_name, tb_desc, tb_stok, tb_dipinjam, tb_minstok, tb_category, tb_kode, tb_jenis, tb_created_at, tb_updated_at, t_users.tu_nama AS tb_user')
             ->where('tb_id', $id)
             ->get()
@@ -97,9 +97,9 @@ class TBarang extends Model
 
     public function listBarangInventaris()
     {
-        return $this->db->table('t_barang')
-            ->join('t_users', 't_users.tu_id = t_barang.tb_useride')    
-            ->join('t_users as t_users2', 't_users2.tu_id = t_barang.tb_userupde', 'left')            
+        return $this->db->table('m_barang')
+            ->join('t_users', 't_users.tu_id = m_barang.tb_useride')    
+            ->join('t_users as t_users2', 't_users2.tu_id = m_barang.tb_userupde', 'left')            
             ->where('tb_deleted_at', null)
             ->where('tb_jenis', 'NON - ATK')
             ->select('tb_id, tb_name, tb_desc, tb_category, tb_kode, tb_jenis, tb_minstok, tb_stok, tb_dipinjam, tb_created_at, tb_updated_at, t_users.tu_nama AS tb_user, t_users2.tu_nama AS td_user_update, tb_deleted_at')

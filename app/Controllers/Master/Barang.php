@@ -7,7 +7,7 @@ use App\Models\PCommonModel;
 use App\Models\TBarangInventaris;
 use App\Models\TBarangKeluar;
 use App\Models\TBarangMasuk;
-use App\Models\tBarang;
+use App\Models\mBarang;
 use App\Models\TLogBarang;
 use App\Models\TPeminjamBarang;
 use App\Models\TUserModel;
@@ -20,7 +20,7 @@ class Barang extends BaseController
     protected $userID;
     protected $tUser;
     protected $pCommon;
-    protected $tBarang;
+    protected $mBarang;
     protected $tBarangMasuk;
     protected $tBarangKeluar;
     protected $tLogBarang;
@@ -30,7 +30,7 @@ class Barang extends BaseController
     public function __construct()
     {
         $this->pCommon = new PCommonModel();
-        $this->tBarang = new TBarang();
+        $this->mBarang = new Mbarang();
         $this->tBarangMasuk = new TBarangMasuk();
         $this->tBarangKeluar = new TBarangKeluar();
         $this->tLogBarang = new TLogBarang();
@@ -50,7 +50,7 @@ class Barang extends BaseController
     {
         $data = [
             'title' => $this->title,
-            'barang' => $this->tBarang->listBarang(),
+            'barang' => $this->mBarang->listBarang(),
         ];
         return view('pages/master/barang/index', $data);
     }
@@ -59,7 +59,7 @@ class Barang extends BaseController
     {        
         $data = [
             'title' => $this->title,
-            'room' => $this->tBarang->getBarangInfoById($id),
+            'room' => $this->mBarang->getBarangInfoById($id),
             'histories' => $this->tLogBarang->getAllLog($id),            
         ];
         return view('pages/master/barang/detail', $data);
@@ -143,7 +143,7 @@ class Barang extends BaseController
                 "tb_minstok" => $this->request->getVar('minstok'),
                 "tb_useride" => $this->userID,
             ];
-            $document = $this->tBarang->insert($dataDocument);
+            $document = $this->mBarang->insert($dataDocument);
             if (!$document) {
                 throw new \Exception('Gagal menambahkan barang baru.');
             }
@@ -167,7 +167,7 @@ class Barang extends BaseController
 
     public function edit($id)
     {
-        $room = $this->tBarang->find($id);
+        $room = $this->mBarang->find($id);
         $data = [
             'title' => $this->title,
             'room' => $room,
@@ -219,7 +219,7 @@ class Barang extends BaseController
             ],
         ]);
         if (!$validation) {
-            $room = $this->tBarang->find($id);
+            $room = $this->mBarang->find($id);
             $data = [
                 'title' => $this->title,
                 'room' => $room,
@@ -241,7 +241,7 @@ class Barang extends BaseController
                 "tb_userupde" => $this->userID,
                 "tb_updated_at" => date('Y-m-d H:i:s'),
             ];
-            $document = $this->tBarang->update($id, $dataDocument);
+            $document = $this->mBarang->update($id, $dataDocument);
             if (!$document) {
                 throw new \Exception('Gagal mengubah barang baru.');
             }
@@ -265,14 +265,14 @@ class Barang extends BaseController
 
     public function delete($id)
     {
-        $document = $this->tBarang->find($id);
+        $document = $this->mBarang->find($id);
         if (!$document) {
             session()->setFlashdata('error', 'Data tidak ditemukan');
             return redirect()->to(base_url('barang'));
         }
         $this->tBarangInv->where('tbi_tb_id', $id)->delete();
         $deletedDate = date('Y-m-d H:i:s');
-        $this->tBarang->update($id, ['tb_deleted_at' => $deletedDate]);
+        $this->mBarang->update($id, ['tb_deleted_at' => $deletedDate]);
 
         session()->setFlashdata('message', 'Data barang berhasil dihapus');
         return redirect()->to(base_url('barang'));
@@ -284,7 +284,7 @@ class Barang extends BaseController
             $category = $this->request->getVar('category');
             $barang = $this->request->getVar('barang');
 
-            $bookings = $this->tBarang->riwayatRuangan($barang, $category);
+            $bookings = $this->mBarang->riwayatRuangan($barang, $category);
 
             if (!$bookings) {
                 session()->setFlashdata('error', 'Laporan tidak ditemukan');
@@ -293,10 +293,10 @@ class Barang extends BaseController
 
             $progressPeminjaman = [0, 1, 2, 3, 4];
             $barang = $this->tBarang
-                ->select('t_barang.*')
-                ->join('t_peminjam_barang', 't_barang.tb_id = t_peminjam_barang.tb_id')
+                ->select('m_barang.*')
+                ->join('t_peminjam_barang', 'm_barang.tb_id = t_peminjam_barang.tb_id')
                 ->whereIn('t_peminjam_barang.tpb_status', $progressPeminjaman)
-                ->groupBy('t_barang.tb_id')
+                ->groupBy('m_barang.tb_id')
                 ->get()
                 ->getResultArray();
             if (empty($barang)) {
@@ -319,10 +319,10 @@ class Barang extends BaseController
     {
         $progressPeminjaman = [0, 1, 2, 3, 4];
         $barang = $this->tBarang
-            ->select('t_barang.*')
-            ->join('t_peminjam_barang', 't_barang.tb_id = t_peminjam_barang.tb_id')
+            ->select('m_barang.*')
+            ->join('t_peminjam_barang', 'm_barang.tb_id = t_peminjam_barang.tb_id')
             ->whereIn('t_peminjam_barang.tpb_status', $progressPeminjaman)
-            ->groupBy('t_barang.tb_id')
+            ->groupBy('m_barang.tb_id')
             ->get()
             ->getResultArray();
         if (empty($barang)) {
@@ -340,7 +340,7 @@ class Barang extends BaseController
     {
         $data = [
             'title' => $this->title,
-            'room' => $this->tBarang->getBarangInfoById($id),
+            'room' => $this->mBarang->getBarangInfoById($id),
             'histories' => $this->tPeminjamBarang->peminjamByRoom($id),
         ];
         return view('pages/master/barang/detailLaporan', $data);
@@ -356,7 +356,7 @@ class Barang extends BaseController
     {
         $data = [
             'title' => $this->title,
-            'barang' => $this->tBarang->listBarangInventaris(),
+            'barang' => $this->mBarang->listBarangInventaris(),
         ];
         return view('pages/master/barang/listInventaris', $data);
     }
@@ -365,7 +365,7 @@ class Barang extends BaseController
     {        
         $data = [
             'title' => $this->title,
-            'room' => $this->tBarang->getBarangInfoById($id),            
+            'room' => $this->mBarang->getBarangInfoById($id),            
             'inventaris' => $this->tBarangInv->getInventaris($id),
         ];
         return view('pages/master/barang/inventaris', $data);
@@ -377,7 +377,7 @@ class Barang extends BaseController
         $data = [
             'title' => $this->title,
             'room' => $barang,
-            'barang' => $this->tBarang->getBarangInfoById($barang['tbi_tb_id']),
+            'barang' => $this->mBarang->getBarangInfoById($barang['tbi_tb_id']),
             'category' => $this->pCommon->getAllCategoryBarang()
         ];
         return view('pages/master/barang/editInventaris', $data);
@@ -417,7 +417,7 @@ class Barang extends BaseController
             $data = [
                 'title' => $this->title,
                 'room' => $barang,
-                'barang' => $this->tBarang->getBarangInfoById($barang['tbi_tb_id']),
+                'barang' => $this->mBarang->getBarangInfoById($barang['tbi_tb_id']),
                 'category' => $this->pCommon->getAllCategoryBarang()
             ];
             session()->setFlashdata('error', 'Gagal melakukan pembaruan data inventaris barang.');

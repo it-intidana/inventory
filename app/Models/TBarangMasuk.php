@@ -22,9 +22,9 @@ class TBarangMasuk extends Model
         return $this->db->table('t_barang_masuk')
             ->join('t_users', 't_users.tu_id = t_barang_masuk.tbm_useride')
             ->join('t_users as t_users2', 't_users2.tu_id = t_barang_masuk.tbm_userupde', 'left')
-            ->join('t_barang', 't_barang.tb_id = t_barang_masuk.tb_id')
+            ->join('m_barang', 'm_barang.tb_id = t_barang_masuk.tb_id')
             ->where('tb_deleted_at', null)
-            ->select('tbm_id, t_barang.tb_id as tb_masuk, t_barang.tb_jenis, tb_name, tbm_date, tbm_kantor, tbm_jumlahmasuk, tbm_jumlahharga, tbm_satuan, tbm_keterangan, tbm_progress, tbm_status, tbm_created_at, tbm_updated_at, t_users.tu_nama AS tbm_user, t_users2.tu_nama AS td_user_update')
+            ->select('tbm_id, m_barang.tb_id as tb_masuk, m_barang.tb_jenis, tb_name, tbm_date, tbm_kantor, tbm_jumlahmasuk, tbm_jumlahharga, tbm_satuan, tbm_keterangan, tbm_progress, tbm_status, tbm_created_at, tbm_updated_at, t_users.tu_nama AS tbm_user, t_users2.tu_nama AS td_user_update')
             ->orderBy('tbm_id', 'DESC')
             ->whereIn('tbm_progress', [0])
             ->get()
@@ -36,9 +36,9 @@ class TBarangMasuk extends Model
         return $this->db->table('t_barang_masuk')
             ->join('t_users', 't_users.tu_id = t_barang_masuk.tbm_useride')
             ->join('t_users as t_users2', 't_users2.tu_id = t_barang_masuk.tbm_userupde', 'left')
-            ->join('t_barang', 't_barang.tb_id = t_barang_masuk.tb_id')
+            ->join('m_barang', 'm_barang.tb_id = t_barang_masuk.tb_id')
             ->where('tb_deleted_at', null)
-            ->select('tbm_id, t_barang.tb_id as tb_masuk, t_barang.tb_jenis, tb_name, tbm_date, tbm_kantor, tbm_jumlahmasuk, tbm_jumlahharga, tbm_satuan, tbm_keterangan, tbm_progress, tbm_status, tbm_created_at, tbm_updated_at, t_users.tu_nama AS tbm_user, t_users2.tu_nama AS td_user_update')
+            ->select('tbm_id, m_barang.tb_id as tb_masuk, m_barang.tb_jenis, tb_name, tbm_date, tbm_kantor, tbm_jumlahmasuk, tbm_jumlahharga, tbm_satuan, tbm_keterangan, tbm_progress, tbm_status, tbm_created_at, tbm_updated_at, t_users.tu_nama AS tbm_user, t_users2.tu_nama AS td_user_update')
             ->orderBy('tbm_id', 'DESC')
             ->whereIn('tbm_progress', [1,2])
             ->get()
@@ -49,9 +49,9 @@ class TBarangMasuk extends Model
     {
         return $this->db->table('t_barang_masuk')
             ->join('t_users', 't_users.tu_id = t_barang_masuk.tbm_useride')            
-            ->join('t_barang', 't_barang.tb_id = t_barang_masuk.tb_id')
+            ->join('m_barang', 'm_barang.tb_id = t_barang_masuk.tb_id')
             ->where('tbm_id', $id)                        
-            ->select('tbm_id, t_barang.tb_id, t_barang.tb_name, tbm_noorder, tbm_merek, tbm_date, tbm_kantor, tbm_jumlahmasuk, tbm_satuan, tbm_jumlahharga, tbm_keterangan, tbm_progress, tbm_status, tbm_created_at, tbm_updated_at, t_users.tu_nama AS tbm_user, tb_jenis')
+            ->select('tbm_id, m_barang.tb_id, m_barang.tb_name, tbm_noorder, tbm_merek, tbm_date, tbm_kantor, tbm_jumlahmasuk, tbm_satuan, tbm_jumlahharga, tbm_keterangan, tbm_progress, tbm_status, tbm_created_at, tbm_updated_at, t_users.tu_nama AS tbm_user, tb_jenis')
             ->get()
             ->getRowArray();
     }    
@@ -59,10 +59,10 @@ class TBarangMasuk extends Model
     public function riwayatRuangan($startDate, $endDate, $barang, $category, $status)
     {
         $query = $this->db->table('t_barang_masuk')
-        ->join('t_barang', 't_barang.tb_id = t_barang_masuk.tb_id')
+        ->join('m_barang', 'm_barang.tb_id = t_barang_masuk.tb_id')
         ->join('t_users', 't_users.tu_id = t_barang_masuk.tbm_useride')
         ->join('t_users as t_users2', 't_users2.tu_id = t_barang_masuk.tbm_userupde', 'left')
-        ->select('tbm_id, t_barang.tb_id as tb_masuk, tb_name, tbm_date, tbm_kantor, tb_category, tbm_jumlahmasuk, tbm_keterangan, tbm_progress, tbm_status, tbm_created_at, tbm_updated_at, t_users.tu_nama AS tbm_user, t_users2.tu_nama AS td_user_update');              
+        ->select('tbm_id, m_barang.tb_id as tb_masuk, tb_name, tbm_date, tbm_kantor, tb_category, tbm_jumlahmasuk, tbm_keterangan, tbm_progress, tbm_status, tbm_created_at, tbm_updated_at, t_users.tu_nama AS tbm_user, t_users2.tu_nama AS td_user_update');              
 
         if (!empty($startDate)) {
             $query->where('tbm_date >=', $startDate);
@@ -81,11 +81,11 @@ class TBarangMasuk extends Model
         }
 
         if (!empty($category) && $category != '0') {
-            $query->where('t_barang.tb_category', $category);
+            $query->where('m_barang.tb_category', $category);
         }
 
         if (!empty($barang) && $barang != '0') {
-            $query->where('t_barang.tb_name', $barang);
+            $query->where('m_barang.tb_name', $barang);
         }
 
         $query->orderBy('t_barang_masuk.tbm_updated_at', 'DESC');
@@ -95,8 +95,8 @@ class TBarangMasuk extends Model
     public function getBarangMasuk()
     {
         return $this->db->table('t_barang_masuk')            
-            ->join('t_barang', 't_barang.tb_id = t_barang_masuk.tb_id')
-            ->select('tbm_id, t_barang.tb_id as tb_masuk, t_barang.tb_jenis, tb_name, tbm_merek, tbm_date, tbm_kantor, tbm_jumlahmasuk, tbm_jumlahharga, tbm_satuan, tbm_keterangan, tbm_progress, tbm_status, tbm_created_at, tbm_updated_at')
+            ->join('m_barang', 'm_barang.tb_id = t_barang_masuk.tb_id')
+            ->select('tbm_id, m_barang.tb_id as tb_masuk, m_barang.tb_jenis, tb_name, tbm_merek, tbm_date, tbm_kantor, tbm_jumlahmasuk, tbm_jumlahharga, tbm_satuan, tbm_keterangan, tbm_progress, tbm_status, tbm_created_at, tbm_updated_at')
             ->where('tbm_progress', 2)                             
             ->get()
             ->getResultArray();

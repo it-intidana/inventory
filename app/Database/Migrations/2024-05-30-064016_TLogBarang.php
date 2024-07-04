@@ -27,7 +27,8 @@ class TLogBarang extends Migration
                 'type' => 'TEXT',
             ],
             'tlb_status' => [
-                'type' => 'TEXT',
+                'type' => 'VARCHAR',
+                'constraint' => 50
             ],            
             'tlb_created_at' => [
                 'type' => 'DATETIME',

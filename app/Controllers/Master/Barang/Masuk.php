@@ -8,7 +8,7 @@ use App\Models\PCommonModel;
 use App\Models\TBarangInventaris;
 use App\Models\TBarangKeluar;
 use App\Models\TBarangMasuk;
-use App\Models\tBarang;
+use App\Models\mBarang;
 use App\Models\TLogBarang;
 use App\Models\TLogBarangKeluar;
 use App\Models\TLogBarangMasuk;
@@ -23,7 +23,7 @@ class Masuk extends BaseController
     protected $tUser;
     protected $pCommon;
     protected $pBranch;
-    protected $tBarang;
+    protected $mBarang;
     protected $tBarangMasuk;
     protected $tLogBarang;
     protected $tLogBarangMasuk;
@@ -35,7 +35,7 @@ class Masuk extends BaseController
     {
         $this->pCommon = new PCommonModel();
         $this->pBranch = new PBranchModel();
-        $this->tBarang = new TBarang();
+        $this->mBarang = new Mbarang();
         $this->tBarangMasuk = new TBarangMasuk();
         $this->tLogBarang = new TLogBarang();
         $this->tLogBarangMasuk = new TLogBarangMasuk();
@@ -63,7 +63,7 @@ class Masuk extends BaseController
     {
         $data = [
             'title' => $this->title,
-            'category' => $this->tBarang->getAllBarang(),
+            'category' => $this->mBarang->getAllBarang(),
             'kantor' => $this->pBranch->getAllBranchCode(),
         ];
         return view('pages/master/barang/masuk/create', $data);
@@ -107,7 +107,7 @@ class Masuk extends BaseController
         if (!$validation) {
             $data = [
                 'title' => $this->title,
-                'category' => $this->tBarang->getAllBarang(),
+                'category' => $this->mBarang->getAllBarang(),
                 'kantor' => $this->pBranch->getAllBranchCode(),
                 'validation' => $this->validator,
             ];
@@ -119,7 +119,7 @@ class Masuk extends BaseController
             $tbm_satuan = str_replace('.', '', $this->request->getVar('satuan'));
             $tbm_jumlahharga = $tbm_jumlahmasuk * $tbm_satuan;
             $tb_id = $this->request->getVar('nama');
-            $barang = $this->tBarang->getBarangInfoById($tb_id);
+            $barang = $this->mBarang->getBarangInfoById($tb_id);
             if (!$barang) {
                 throw new \Exception('Barang tidak ditemukan.');
             }
@@ -247,10 +247,10 @@ class Masuk extends BaseController
         $inventaris = $this->tBarangInv->where('tbi_tbm_id', $id)->findAll();
         $data = [
             'title' => $this->title,
-            'barang' => $this->tBarang->getBarangInfoById($info['tb_id']),
+            'barang' => $this->mBarang->getBarangInfoById($info['tb_id']),
             'histories' => $this->tLogBarangMasuk->getAllLog($id),
             'room' => $this->tBarangMasuk->findBarangMasuk($id),
-            'category' => $this->tBarang->getAllBarang(),
+            'category' => $this->mBarang->getAllBarang(),
             'kantor' => $this->pBranch->getAllBranchCode(),
             'inventaris' => $inventaris,
         ];
@@ -297,10 +297,10 @@ class Masuk extends BaseController
             $inventaris = $this->tBarangInv->where('tbi_tbm_id', $id)->findAll();
             $data = [
                 'title' => $this->title,
-                'barang' => $this->tBarang->getBarangInfoById($info['tb_id']),
+                'barang' => $this->mBarang->getBarangInfoById($info['tb_id']),
                 'histories' => $this->tLogBarangMasuk->getAllLog($id),
                 'room' => $this->tBarangMasuk->find($id),
-                'category' => $this->tBarang->getAllBarang(),
+                'category' => $this->mBarang->getAllBarang(),
                 'kantor' => $this->pBranch->getAllBranchCode(),
                 'inventaris' => $inventaris,
                 'validation' => $this->validator,
@@ -367,7 +367,7 @@ class Masuk extends BaseController
                         $newNumber = $this->generateNextNumber($tbm_date);
                     }
 
-                    $barang = $this->tBarang->getBarangInfoById($this->request->getVar('nama'));
+                    $barang = $this->mBarang->getBarangInfoById($this->request->getVar('nama'));
                     $tb_kode = $barang['tb_kode'];
                     $newNoinv = "{$tbm_kantor}.{$tb_kode}.{$year}.{$newNumber}";
 
@@ -421,10 +421,10 @@ class Masuk extends BaseController
         $inventaris = $this->tBarangInv->where('tbi_tbm_id', $id)->findAll();
         $data = [
             'title' => $this->title,
-            'barang' => $this->tBarang->getBarangInfoById($info['tb_id']),
+            'barang' => $this->mBarang->getBarangInfoById($info['tb_id']),
             'histories' => $this->tLogBarangMasuk->getAllLog($id),
             'room' => $this->tBarangMasuk->findBarangMasuk($id),
-            'category' => $this->tBarang->getAllBarang(),
+            'category' => $this->mBarang->getAllBarang(),
             'inventaris' => $inventaris,
         ];
         return view('pages/master/barang/masuk/setuju', $data);
@@ -454,10 +454,10 @@ class Masuk extends BaseController
                 $inventaris = $this->tBarangInv->where('tbi_tbm_id', $id)->findAll();
                 $data = [
                     'title' => $this->title,
-                    'barang' => $this->tBarang->getBarangInfoById($info['tb_id']),
+                    'barang' => $this->mBarang->getBarangInfoById($info['tb_id']),
                     'histories' => $this->tLogBarangMasuk->getAllLog($id),
                     'room' => $this->tBarangMasuk->findBarangMasuk($id),
-                    'category' => $this->tBarang->getAllBarang(),
+                    'category' => $this->mBarang->getAllBarang(),
                     'inventaris' => $inventaris,
                     'validation' => $this->validator,
                 ];
@@ -468,12 +468,12 @@ class Masuk extends BaseController
                 $barangMasuk = $this->tBarangMasuk->find($id);
                 $barangId = $barangMasuk['tb_id'];
                 $jumlahMasuk = $barangMasuk['tbm_jumlahmasuk'];
-                $stokSaatIni = $this->tBarang->find($barangId)['tb_stok'];
+                $stokSaatIni = $this->mBarang->find($barangId)['tb_stok'];
                 $stokBaru = $stokSaatIni + $jumlahMasuk;
                 $barang = [
                     'tb_stok' => $stokBaru,
                 ];
-                $this->tBarang->update($barangId, $barang);
+                $this->mBarang->update($barangId, $barang);
                 $data = [
                     "tbm_status" => 'Disetujui',
                     "tbm_progress" => 2,
@@ -546,10 +546,10 @@ class Masuk extends BaseController
         $inventaris = $this->tBarangInv->where('tbi_tbm_id', $id)->findAll();
         $data = [
             'title' => $this->title,
-            'barang' => $this->tBarang->getBarangInfoById($info['tb_id']),
+            'barang' => $this->mBarang->getBarangInfoById($info['tb_id']),
             'histories' => $this->tLogBarangMasuk->getAllLog($id),
             'room' => $this->tBarangMasuk->findBarangMasuk($id),
-            'category' => $this->tBarang->getAllBarang(),
+            'category' => $this->mBarang->getAllBarang(),
             'inventaris' => $inventaris,
         ];
         return view('pages/master/barang/masuk/detailLaporan', $data);
@@ -590,7 +590,7 @@ class Masuk extends BaseController
         $info = $this->tBarangInv->getInventarisById($id);
         $data = [
             'title' => $this->title,
-            'barang' => $this->tBarang->getBarangInfoById($info['tbi_tb_id']),
+            'barang' => $this->mBarang->getBarangInfoById($info['tbi_tb_id']),
             'inventaris' => $this->tBarangInv->find($id),
             'info' => $info,
             'histories' => $this->tLogBarangKeluar->getAllLog($info['tbi_tbk_id']),
@@ -603,7 +603,7 @@ class Masuk extends BaseController
         helper(['form', 'url']);
         $action = $this->request->getVar('action');
         $peminjam = $this->tBarangInv->getInventarisById($id);
-        $barang = $this->tBarang->getBarangInfoById($peminjam['tbi_tb_id']);
+        $barang = $this->mBarang->getBarangInfoById($peminjam['tbi_tb_id']);
         if (!$peminjam) {
             session()->setFlashdata('error', 'pengembalian barang tidak ditemukan');
             return redirect()->back();
@@ -621,7 +621,7 @@ class Masuk extends BaseController
                 $info = $this->tBarangInv->getInventarisById($id);
                 $data = [
                     'title' => $this->title,
-                    'barang' => $this->tBarang->getBarangInfoById($info['tbi_tb_id']),
+                    'barang' => $this->mBarang->getBarangInfoById($info['tbi_tb_id']),
                     'info' => $info,
                     'histories' => $this->tLogBarangKeluar->getAllLog($info['tbi_tbk_id']),
                     'validation' => $this->validator,
@@ -650,13 +650,13 @@ class Masuk extends BaseController
                 'tb_stok' => $stok,
                 'tb_dipinjam' => $dipinjam,
             ];
-            $this->tBarang->update($barang, $dataBarang);
+            $this->mBarang->update($barang, $dataBarang);
             $log = [
                 'tb_id' => $barang,
                 'tlb_username' => session()->get('user_name'),
                 'tlb_keterangan' => $this->request->getVar('keterangan'),
             ];
-            $this->tBarang->insert($log);
+            $this->mBarang->insert($log);
             $db->transCommit(); // Commit transaction
             session()->setFlashdata('message', 'Berhasil melakukan ' . $message . ' pengembalian barang');
             return redirect()->to(base_url('barang/masuk/pengembalian'));

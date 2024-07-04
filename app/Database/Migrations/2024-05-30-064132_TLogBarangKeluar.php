@@ -25,7 +25,11 @@ class TLogBarangKeluar extends Migration
             ],
             'tlbk_keterangan' => [
                 'type' => 'TEXT',
-            ],            
+            ],
+            'tlbk_status' => [
+                'type' => 'VARCHAR',
+                'constraint' => 50
+            ],
             'tlbk_created_at' => [
                 'type' => 'DATETIME',
                 'default' => new RawSql('CURRENT_TIMESTAMP')

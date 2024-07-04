@@ -20,7 +20,7 @@ class Pinjam extends BaseController
   protected $title;
   protected $department;
   protected $tUser;
-  protected $tBarang;
+  protected $mBarang;
   protected $tLogBarang;
   protected $tPeminjamBarang;
   protected $tLogPeminjamBarang;
@@ -31,7 +31,7 @@ class Pinjam extends BaseController
   public function __construct()
   {
     $this->pCommon = new PCommonModel();
-    $this->tBarang = new TBarang();
+    $this->mBarang = new Mbarang();
     $this->tLogBarang = new TLogBarang();
     $this->tPeminjamBarang = new TPeminjamBarang();
     $this->tLogPeminjamBarang = new TLogPeminjamBarang();
@@ -48,7 +48,7 @@ class Pinjam extends BaseController
   {
     $data = [
       'title' => $this->title,
-      'barang' => $this->tBarang->getListStokBarang(),
+      'barang' => $this->mBarang->getListStokBarang(),
     ];
 
     return view('pages/outgoing/pinjam/index', $data);
@@ -58,7 +58,7 @@ class Pinjam extends BaseController
   {
     $data = [
       'title' => $this->title,
-      'room' => $this->tBarang->getBarangInfoById($id),
+      'room' => $this->mBarang->getBarangInfoById($id),
     ];
     return view('pages/outgoing/pinjam/request', $data);
   }
@@ -103,7 +103,7 @@ class Pinjam extends BaseController
     if (!$validation) {
       $data = [
         'title' => $this->title,
-        'room' => $this->tBarang->getBarangInfoById($id),
+        'room' => $this->mBarang->getBarangInfoById($id),
         'validation' => $this->validator,
       ];
       session()->setFlashdata('error', 'Gagal melakukan peminjaman barang');
@@ -122,7 +122,7 @@ class Pinjam extends BaseController
     //   return redirect()->back();
     // }
 
-    $room = $this->tBarang->find($id);
+    $room = $this->mBarang->find($id);
     if (!$room) {
       session()->setFlashdata('error', 'Barang tidak dapat ditemukan');
       return redirect()->back();
@@ -197,7 +197,7 @@ class Pinjam extends BaseController
     $data = [
       'title' => $this->title,
       'peminjam' => $peminjam,
-      'barang' => $this->tBarang->find($peminjam['tb_id']),
+      'barang' => $this->mBarang->find($peminjam['tb_id']),
       'histories' => $this->tLogPeminjamBarang->getAllLog($id),
     ];
     return view('pages/outgoing/pinjam/edit', $data);
@@ -252,7 +252,7 @@ class Pinjam extends BaseController
       $data = [
         'title' => $this->title,
         'peminjam' => $peminjam,
-        'barang' => $this->tBarang->find($peminjam['tb_id']),
+        'barang' => $this->mBarang->find($peminjam['tb_id']),
         'histories' => $this->tLogPeminjamBarang->getAllLog($id),
         'validation' => $this->validator,
       ];
@@ -274,7 +274,7 @@ class Pinjam extends BaseController
       //   session()->setFlashdata('error', 'Tanggal akhir harus lebih besar dari tanggal mulai');
       //   return redirect()->back();
       // }
-      $barang = $this->tBarang->find($peminjam['tb_id']);
+      $barang = $this->mBarang->find($peminjam['tb_id']);
       $jumlah_keluar = $this->request->getVar('jumlah');
       if ($jumlah_keluar > $barang['tb_stok']) {
         session()->setFlashdata('error', 'Maaf stok barang tidak tercukupi.');
@@ -345,7 +345,7 @@ class Pinjam extends BaseController
     $data = [
       'title' => $this->title,
       'peminjam' => $peminjam,
-      'barang' => $this->tBarang->find($peminjam['tb_id']),
+      'barang' => $this->mBarang->find($peminjam['tb_id']),
       'histories' => $this->tLogPeminjamBarang->getAllLog($id),
     ];
     return view('pages/outgoing/pinjam/kadiv/setuju', $data);
@@ -374,7 +374,7 @@ class Pinjam extends BaseController
         $data = [
           'title' => $this->title,
           'peminjam' => $peminjam,
-          'barang' => $this->tBarang->find($peminjam['tb_id']),
+          'barang' => $this->mBarang->find($peminjam['tb_id']),
           'histories' => $this->tLogPeminjamBarang->getAllLog($id),
           'validation' => $this->validator,
         ];
@@ -441,7 +441,7 @@ class Pinjam extends BaseController
     $data = [
       'title' => $this->title,
       'peminjam' => $peminjam,
-      'barang' => $this->tBarang->find($peminjam['tb_id']),
+      'barang' => $this->mBarang->find($peminjam['tb_id']),
       'histories' => $this->tLogPeminjamBarang->getAllLog($id),
       'inventaris' => $this->tBarangInv->getReadyInventaris($peminjam['tb_id']),
       'invenbarang' => $inventaris,
@@ -473,7 +473,7 @@ class Pinjam extends BaseController
         $data = [
           'title' => $this->title,
           'peminjam' => $peminjam,
-          'barang' => $this->tBarang->find($peminjam['tb_id']),
+          'barang' => $this->mBarang->find($peminjam['tb_id']),
           'histories' => $this->tLogPeminjamBarang->getAllLog($id),
           'validation' => $this->validator,
         ];
@@ -486,7 +486,7 @@ class Pinjam extends BaseController
       $db->transBegin();
       $message = ($action == 'A') ? 'Approve' : 'Reject';
       if ($action == 'A') {
-        $barang = $this->tBarang->find($peminjam['tb_id']);
+        $barang = $this->mBarang->find($peminjam['tb_id']);
         if ($barang['tb_jenis'] === 'NON - ATK') {
           $data = [
             "tpb_progress" => 2,
@@ -515,7 +515,7 @@ class Pinjam extends BaseController
             "tpb_updated_at" => date('Y-m-d H:i:s')
           ];
           $new_stok = $barang['tb_stok'] - $peminjam['tpb_jumlah'];
-          $this->tBarang->update($barang['tb_id'], ['tb_stok' => $new_stok]);
+          $this->mBarang->update($barang['tb_id'], ['tb_stok' => $new_stok]);
           $logBarang = [
             'tb_id' => $barang['tb_id'],
             'tlb_username' => session()->get('user_name'),
@@ -563,7 +563,7 @@ class Pinjam extends BaseController
     $data = [
       'title' => $this->title,
       'peminjam' => $peminjam,
-      'barang' => $this->tBarang->find($peminjam['tb_id']),
+      'barang' => $this->mBarang->find($peminjam['tb_id']),
       'histories' => $this->tLogPeminjamBarang->getAllLog($id),
       'inventaris' => $inventaris,
     ];
@@ -601,7 +601,7 @@ class Pinjam extends BaseController
         $data = [
           'title' => $this->title,
           'peminjam' => $peminjam,
-          'barang' => $this->tBarang->find($peminjam['tb_id']),
+          'barang' => $this->mBarang->find($peminjam['tb_id']),
           'histories' => $this->tLogPeminjamBarang->getAllLog($id),
           'inventaris' => $inventaris,
           'validation' => $this->validator,
@@ -613,7 +613,7 @@ class Pinjam extends BaseController
     try {
       $db = \Config\Database::connect();
       $db->transBegin();
-      $barang = $this->tBarang->find($peminjam['tb_id']);
+      $barang = $this->mBarang->find($peminjam['tb_id']);
       $message = ($action == 'A') ? 'Approve' : 'Reject';
       $data = [
         "tpb_progress" => 3,
@@ -629,7 +629,7 @@ class Pinjam extends BaseController
         'tb_stok' => $stok,
         'tb_dipinjam' => $new_stok
       ];
-      $this->tBarang->update($barang['tb_id'], $stokBarang);
+      $this->mBarang->update($barang['tb_id'], $stokBarang);
       $logBarang = [
         'tb_id' => $barang['tb_id'],
         'tlb_username' => session()->get('user_name'),
@@ -716,7 +716,7 @@ class Pinjam extends BaseController
 
   //     $data = [
   //       'title' => $this->title,
-  //       'rooms' => $this->tBarang->findAll(),
+  //       'rooms' => $this->mBarang->findAll(),
   //       'peminjams' => $bookings,
   //     ];
   //     session()->setFlashdata('message', 'Berhasil barang telah ditemukan');
@@ -739,7 +739,7 @@ class Pinjam extends BaseController
     $data = [
       'title' => $this->title,
       'peminjam' => $peminjam,
-      'barang' => $this->tBarang->find($peminjam['tb_id']),
+      'barang' => $this->mBarang->find($peminjam['tb_id']),
       'histories' => $this->tLogPeminjamBarang->getAllLog($id),
       'inventaris' => $inventaris,
     ];

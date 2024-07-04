@@ -71,11 +71,11 @@ class TBarang extends Migration
             ],
         ]);
         $this->forge->addPrimaryKey('tb_id');
-        $this->forge->createTable('t_barang');
+        $this->forge->createTable('m_barang');
     }
 
     public function down()
     {
-        $this->forge->dropTable('t_barang');
+        $this->forge->dropTable('m_barang');
     }
 }
