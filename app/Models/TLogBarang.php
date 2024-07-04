@@ -14,7 +14,7 @@ class TLogBarang extends Model
     protected $returnType       = 'array';
     protected $useSoftDeletes   = false;
     protected $protectFields    = true;
-    protected $allowedFields    = ['tlb_id', 'tb_id', 'tlb_username', 'tlb_keterangan', 'tlb_created_at'];
+    protected $allowedFields    = ['tlb_id', 'tb_id', 'tlb_username', 'tlb_keterangan', 'tlb_status', 'tlb_created_at'];
     public function getAllLog($id)
     {
         return $this->db->table('t_log_barang')

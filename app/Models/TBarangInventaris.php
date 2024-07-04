@@ -95,7 +95,7 @@ class TBarangInventaris extends Model
             ->join('p_common as dept', 'dept.pc_fieldcd = t_users.tu_department_id', 'left')
             ->join('p_common as level', 'level.pc_fieldcd = t_users.tu_level', 'left')
             ->where('tbi_progress', 4)
-            ->select('t_barang_inventaris.*, m_barang.*, t_users.*, t_barang_keluar.*, dept.pc_descrip as department_name, level.pc_descrip as level_name')
+            ->select('t_barang_inventaris.*, t_barang_inventaris.tbi_id AS barang_id, m_barang.*, t_users.*, t_barang_keluar.*, dept.pc_descrip as department_name, level.pc_descrip as level_name')
             ->get()
             ->getResultArray();
     }

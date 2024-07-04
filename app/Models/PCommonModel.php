@@ -41,6 +41,14 @@ class PCommonModel extends Model
             ->get()->getResultArray();
     }
 
+    public function getAllMerekBarang()
+    {
+        return $this->db->table('p_common')
+            ->select('pc_descrip, pc_fieldcd')
+            ->where('pc_fieldnm', 'MEREK')
+            ->get()->getResultArray();
+    }
+
     public function getAllKodeBarang()
     {
         return $this->db->table('p_common')
