@@ -104,6 +104,12 @@ class Masuk extends BaseController
                     'required' => 'Satuan harga barang harus diisi.'
                 ]
             ],
+            'desc' => [
+                'rules' => 'required',
+                'errors' => [
+                    'required' => 'Catatan barang masuk harus diisi.'
+                ]
+            ],
         ]);
         if (!$validation) {
             $data = [
@@ -155,7 +161,6 @@ class Masuk extends BaseController
                 $namainv = [];
                 $kondisi = [];
                 $noseri = [];
-
                 foreach ($all_noinv as $key => $value) {
                     if (strpos($key, 'noinv-') === 0) {
                         $noinv[] = $value;
@@ -170,15 +175,21 @@ class Masuk extends BaseController
                         $noseri[] = $value;
                     }
                 }
-
                 if (count($noinv) == count($namainv) && count($namainv) == count($kondisi) && count($kondisi) == count($noseri)) {
                     $noseriUnique = array_unique($noseri);
                     if (count($noseri) != count($noseriUnique)) {
                         session()->setFlashdata('error', 'Data nomor seri tidak boleh ada yang sama.');
-                        return redirect()->back();
+                        session()->setFlashdata('form_data', $this->request->getPost());
+                        return redirect()->back()->withInput();
                     }
     
                     foreach ($noinv as $index => $value) {
+                        if ($this->tBarangInv->where('tbi_noseri', $noseri[$index])->first()) {
+                            session()->setFlashdata('error', 'Nomor seri ' . $noseri[$index] . ' sudah ada di database.');
+                            session()->setFlashdata('form_data', $this->request->getPost());
+                            return redirect()->back()->withInput();
+                        }
+    
                         if (!empty($value)) {
                             $newNumber = $this->extractNumberFromNoinv($value);
                         } else {
@@ -188,12 +199,6 @@ class Masuk extends BaseController
     
                             $newNumber = $this->generateNextNumber($tbm_date);
                             $value = "{$tbm_kantor}.{$tb_kode}.{$year}.{$newNumber}";
-                        }
-                            
-                        $existingNoseri = $this->tBarangInv->where('tbi_noseri', $noseri[$index])->first();
-                        if ($existingNoseri) {
-                            session()->setFlashdata('error', 'Nomor seri ' . $noseri[$index] . ' sudah ada di database.');
-                            return redirect()->back();
                         }
     
                         $dataInventaris = [
@@ -210,7 +215,8 @@ class Masuk extends BaseController
                     }
                 } else {
                     session()->setFlashdata('error', 'Data inventaris tidak lengkap.');
-                    return redirect()->back();
+                    session()->setFlashdata('form_data', $this->request->getPost());
+                    return redirect()->back()->withInput();
                 }
             } else {
                 session()->setFlashdata('error', 'Data inventaris tidak tersedia.');
@@ -300,6 +306,12 @@ class Masuk extends BaseController
                     'required' => 'Notes barang harus diisi.'
                 ]
             ],
+            'satuan' => [
+                'rules' => 'required',
+                'errors' => [
+                    'required' => 'Satuan harga barang harus diisi.'
+                ]
+            ],
             'jumlah' => [
                 'rules' => 'required',
                 'errors' => [
@@ -309,17 +321,19 @@ class Masuk extends BaseController
         ]);
         if (!$validation) {
             $info = $this->tBarangMasuk->findBarangMasuk($id);
-            $inventaris = $this->tBarangInv->where('tbi_tbm_id', $id)->findAll();
-            $data = [
-                'title' => $this->title,
-                'barang' => $this->mBarang->getBarangInfoById($info['tb_id']),
-                'histories' => $this->tLogBarangMasuk->getAllLog($id),
-                'room' => $this->tBarangMasuk->find($id),
-                'merek' => $this->pCommon->getAllMerekBarang(),
-                'category' => $this->mBarang->getAllBarang(),
-                'kantor' => $this->pBranch->getAllBranchCode(),
-                'inventaris' => $inventaris,
-                'validation' => $this->validator,
+        $inventaris = $this->tBarangInv->where('tbi_tbm_id', $id)->findAll();
+        $data = [
+            'title' => $this->title,
+            'barang' => $this->mBarang->getBarangInfoById($info['tb_id']),
+            'histories' => $this->tLogBarangMasuk->getAllLog($id),
+            'room' => $this->tBarangMasuk->findBarangMasuk($id),
+            'merek' => $this->pCommon->getAllMerekBarang(),
+            'atk' => $this->mBarang->getAllBarangATK(),
+            'nonatk' => $this->mBarang->getAllBarangNONATK(),
+            'category' => $this->mBarang->getAllBarang(),
+            'kantor' => $this->pBranch->getAllBranchCode(),
+            'inventaris' => $inventaris,
+            'validation' => $this->validator,
             ];
             session()->setFlashdata('error', 'Gagal melakukan pembaruan barang.');
             return view('pages/master/barang/masuk/edit', $data);
@@ -374,51 +388,48 @@ class Masuk extends BaseController
                     if (strpos($key, 'noseri-') === 0) {
                         $noseri[] = $value;
                     }
-                }
-
-                if (count($noinv) == count($namainv) && count($namainv) == count($kondisi) && count($kondisi) == count($noseri)) {
-                    $noseriUnique = array_unique($noseri);
-                    if (count($noseri) != count($noseriUnique)) {
-                        session()->setFlashdata('error', 'Data nomor seri tidak boleh ada yang sama.');
-                        return redirect()->back();
+                }                                    
+                
+                $dataDocument = [
+                    "tb_id" => $this->request->getVar('nama'),
+                    "tbm_keterangan" => $this->request->getVar('desc'),
+                    "tbm_merek" => $this->request->getVar('merek'),
+                    "tbm_kantor" => $tbm_kantor,
+                    "tbm_jumlahmasuk" => $tbm_jumlahmasuk,
+                    "tbm_jumlahharga" => $tbm_jumlahharga,
+                    "tbm_noorder" => $this->request->getVar('ref'),
+                    "tbm_date" => $tbm_date,
+                    "tbm_satuan" => $tbm_satuan,
+                    "tbm_userupde" => $this->userID,
+                    "tbm_updated_at" => date('Y-m-d H:i:s'),
+                ];
+                $document = $this->tBarangMasuk->update($id, $dataDocument);
+                    
+                $this->tBarangInv->where('tbi_tbm_id', $id)->delete();
+    
+                foreach ($noinv as $index => $value) {
+                    if (!empty($value)) {
+                        $newNumber = $this->extractNumberFromNoinv($value);
+                    } else {
+                        $newNumber = $this->generateNextNumber($tbm_date);
                     }
     
-                    foreach ($noseri as $index => $noseriValue) {
-                        // Check for existing tbi_noseri in the database
-                        $existingNoseri = $this->tBarangInv->where('tbi_noseri', $noseriValue)->first();
-                        if ($existingNoseri) {
-                            session()->setFlashdata('error', 'Nomor seri ' . $noseriValue . ' sudah ada di database.');
-                            return redirect()->back();
-                        }
-                    }
+                    $barang = $this->mBarang->getBarangInfoById($this->request->getVar('nama'));
+                    $tb_kode = $barang['tb_kode'];
+                    $newNoinv = "{$tbm_kantor}.{$tb_kode}.{$year}.{$newNumber}";
     
-                    foreach ($noinv as $index => $value) {
-                        if (!empty($value)) {
-                            $newNumber = $this->extractNumberFromNoinv($value);
-                        } else {
-                            $tbm_date = $this->request->getVar('date');
-                            $newNumber = $this->generateNextNumber($tbm_date);
-                        }
+                    $dataInventaris = [
+                        "tbi_tb_id" => $this->request->getVar('nama'),
+                        "tbi_tbm_id" => $id,
+                        "tbi_noinv" => $newNoinv,
+                        "tbi_namainv" => $namainv[$index],
+                        "tbi_kondisi" => $kondisi[$index],
+                        "tbi_noseri" => $noseri[$index],
+                        "tbi_nomor" => $newNumber,
+                        "tbi_status" => "Tunggu Persetujuan"
+                    ];
     
-                        $tbm_kantor = $this->request->getVar('kantor');
-                        $barang = $this->mBarang->getBarangInfoById($this->request->getVar('nama'));
-                        $tb_kode = $barang['tb_kode'];
-                        $year = date('y', strtotime($tbm_date));
-                        $newNoinv = "{$tbm_kantor}.{$tb_kode}.{$year}.{$newNumber}";
-    
-                        $dataInventaris = [
-                            "tbi_tb_id" => $this->request->getVar('nama'),
-                            "tbi_tbm_id" => $id,
-                            "tbi_noinv" => $newNoinv,
-                            "tbi_namainv" => $namainv[$index],
-                            "tbi_kondisi" => $kondisi[$index],
-                            "tbi_noseri" => $noseri[$index],
-                            "tbi_nomor" => $newNumber,
-                            "tbi_status" => "Tunggu Persetujuan"
-                        ];
-    
-                        $this->tBarangInv->insert($dataInventaris);
-                    }
+                    $this->tBarangInv->insert($dataInventaris);                                    
                 }
             } else {
                 session()->setFlashdata('error', 'Data inventaris tidak lengkap.');
@@ -525,7 +536,7 @@ class Masuk extends BaseController
                 $logBarang = [
                     'tb_id' => $barangMasuk['tb_id'],
                     'tlb_username' => session()->get('user_name'),
-                    'tlb_keterangan' => "Barang Berhasil dimasukkan sejumlah " . $jumlahMasuk . "dengan invoice" . $invoice,
+                    'tlb_keterangan' => "Barang Berhasil dimasukkan sejumlah " . $jumlahMasuk . " dengan invoice " . $invoice,
                     "tlb_status" => "Masuk",
                 ];
                 $this->tLogBarang->insert($logBarang);

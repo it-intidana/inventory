@@ -59,9 +59,9 @@
                     <span class="badge rounded-pill badge-soft-<?= $color ?>"><?= $status ?></span>
                   </td>
                   <td class="row">
-                    <div class="d-flex justify-content-start align-items-center">                      
-                        <a href="<?= base_url('barang/masuk/edit/' . $item['tbm_id']) ?>" class="btn btn-md">
-                          <i class="fas fa-edit text-primary"></i>
+                    <div class="d-flex justify-content-between">                      
+                        <a href="<?= base_url('barang/masuk/edit/' . $item['tbm_id']) ?>" class="btn btn-primary btn-sm me-2">
+                          Edit
                         </a>                      
                       <form action="<?= base_url('barang/masuk/delete/' . $item['tbm_id']) ?>" method="POST"
                         id="formDelete<?= $item['tbm_id'] ?>" class="d-inline-block">
@@ -69,8 +69,8 @@
                         <input type="hidden" name="_method" value="DELETE">
                         </form>
                         <button type="button" onclick="konfirmasiHapus(<?= $item['tbm_id'] ?>)" id="konfirmasiHapus"
-                          class="btn btn-md text-danger">
-                          <i class="fas fa-trash-alt"></i>
+                          class="btn btn-danger btn-sm me-2">
+                          Delete
                         </button>                      
                     </div>
                   </td>

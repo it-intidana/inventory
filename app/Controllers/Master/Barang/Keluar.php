@@ -390,14 +390,11 @@ class Keluar extends BaseController
     public function approval($id)
     {
         $info = $this->tBarangKeluar->findBarangKeluar($id);
-        $inventaris = $this->tBarangInv->where('tbi_tbk_id', $id)->findAll();
         $data = [
             'title' => $this->title,
             'barang' => $this->mBarang->getBarangInfoById($info['tb_id']),
             'histories' => $this->tLogBarangKeluar->getAllLog($id),
             'room' => $this->tBarangKeluar->find($id),
-            'category' => $this->mBarang->getAllBarang(),
-            'inventaris' => $inventaris,
         ];
         return view('pages/master/barang/keluar/setuju', $data);
     }
@@ -422,15 +419,12 @@ class Keluar extends BaseController
                 return redirect()->back();
             }
             if (!$validation) {
-                $info = $this->tBarangKeluar->findBarangKeluar($id);
-                $inventaris = $this->tBarangInv->where('tbi_tbk_id', $id)->findAll();
+                $info = $this->tBarangKeluar->findBarangKeluar($id);                
                 $data = [
                     'title' => $this->title,
                     'barang' => $this->mBarang->getBarangInfoById($info['tb_id']),
                     'histories' => $this->tLogBarangKeluar->getAllLog($id),
-                    'room' => $this->tBarangKeluar->find($id),
-                    'category' => $this->mBarang->getAllBarang(),
-                    'inventaris' => $inventaris,
+                    'room' => $this->tBarangKeluar->find($id),                    
                     'validation' => $this->validator,
                 ];
                 session()->setFlashdata('error', 'Gagal melakukan penyutujuan barang keluar');
@@ -464,20 +458,20 @@ class Keluar extends BaseController
                     $this->tBarangKeluar->update($id, $data);
                     $updateData = [
                         'tbi_progress' => 4,
-                        'tbi_status' => 'Dipinjamkan'
+                        'tbi_status' => "Dipinjam"
                     ];
                     $this->tBarangInv->where('tbi_tbk_id', $id)->set($updateData)->update();
                     $log = [
                         'tbk_id' => $id,
                         'tlbk_username' => session()->get('user_name'),
                         'tlbk_keterangan' => $this->request->getVar('keterangan'),
-                        'tlbk_status' => "Dipinjamkan",
+                        'tlbk_status' => "Dipinjam"
                     ];
                     $this->tLogBarangKeluar->insert($log);
                     $logBarang = [
                         'tb_id' => $barangMasuk['tb_id'],
                         'tlb_username' => session()->get('user_name'),
-                        'tlb_keterangan' => "Barang Berhasil dikeluarkan sejumlah " . $jumlahMasuk,
+                        'tlb_keterangan' => "Barang berhasil dikeluarkan sejumlah " . $jumlahMasuk . " oleh " . session()->get('user_name'),
                         'tlb_status' => "Dipinjamkan",
                     ];
                     $this->tLogBarang->insert($logBarang);
