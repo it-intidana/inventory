@@ -70,7 +70,7 @@ class Keluar extends BaseController
         $data = [
             'title' => $this->title,
             'merek' => $merek,
-            'category' => $this->mBarang->getAllBarang(),
+            'category' => $this->mBarang->getAllBarangStok(),
             'user' => $this->tUser->getAllUser(),
         ];
         return view('pages/master/barang/keluar/create', $data);
@@ -109,7 +109,7 @@ class Keluar extends BaseController
             $data = [
                 'title' => $this->title,
                 'merek' => $this->tBarangMasuk->getBarangMasuk(),
-                'category' => $this->mBarang->getAllBarang(),
+                'category' => $this->mBarang->getAllBarangStok(),
                 'user' => $this->tUser->getAllUser(),
                 'validation' => $this->validator,
             ];
@@ -458,14 +458,14 @@ class Keluar extends BaseController
                     $this->tBarangKeluar->update($id, $data);
                     $updateData = [
                         'tbi_progress' => 4,
-                        'tbi_status' => "Dipinjam"
+                        'tbi_status' => "Dipinjamkan"
                     ];
                     $this->tBarangInv->where('tbi_tbk_id', $id)->set($updateData)->update();
                     $log = [
                         'tbk_id' => $id,
                         'tlbk_username' => session()->get('user_name'),
                         'tlbk_keterangan' => $this->request->getVar('keterangan'),
-                        'tlbk_status' => "Dipinjam"
+                        'tlbk_status' => "Dipinjamkan"
                     ];
                     $this->tLogBarangKeluar->insert($log);
                     $logBarang = [

@@ -45,7 +45,7 @@ class MBarang extends Model
     public function getAllBarang()
     {
         return $this->db->table('m_barang')
-            ->where('tb_deleted_at', null)            
+            ->where('tb_deleted_at', null)
             ->get()->getResultArray();
     }
 
@@ -69,7 +69,7 @@ class MBarang extends Model
     {
         return $this->db->table('m_barang')
             ->where('tb_stok >', 0)
-            ->select('tb_id, tb_name')
+            ->where('tb_deleted_at', null)            
             ->get()->getResultArray();
     }
 

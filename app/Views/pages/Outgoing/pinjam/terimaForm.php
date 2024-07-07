@@ -107,7 +107,7 @@
                                 class="btn btn-success px-4 me-2">Terima</button>
                             <!-- <button type="submit" name="action" value="B" class="btn btn-danger px-4 me-2"
                                 id="cancel-btn">Tidak Sesuai</button> -->
-                            <a href="<?= base_url('pinjam/terima') ?>" class="btn btn-secondary px-4">Kembali</a>
+                            <a href="<?= base_url('pinjam/list') ?>" class="btn btn-secondary px-4">Kembali</a>
                         </div>
                     </div>
                 </form>

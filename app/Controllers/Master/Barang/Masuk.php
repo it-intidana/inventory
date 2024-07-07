@@ -704,9 +704,9 @@ class Masuk extends BaseController
                 'tb_id' => $barang,
                 'tlb_username' => session()->get('user_name'),
                 'tlb_keterangan' => $this->request->getVar('keterangan'),
-                "tlb_status" => "Masuk",
+                "tlb_status" => "Pengembalian",
             ];
-            $this->mBarang->insert($log);
+            $this->tLogBarang->insert($log);
             $db->transCommit(); // Commit transaction
             session()->setFlashdata('message', 'Berhasil melakukan ' . $message . ' pengembalian barang');
             return redirect()->to(base_url('barang/masuk/pengembalian'));
