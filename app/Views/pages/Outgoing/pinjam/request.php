@@ -47,6 +47,7 @@
               <div class="col-md-6 mb-3">
                 <label class="form-label">Tanggal Pengembalian Barang</label>
                 <input class="form-control" name="end_date" type="date" id="end_date" min="<?= date('Y-m-d') ?>">
+                <small class="text-danger mt-2">* Notes :</small><small class="text-muted mt-2"> Diisi jika untuk pemakaian jangka pendek</small>
               </div>
             <?php } ?>
             <div class="col-md-6 mb-3">

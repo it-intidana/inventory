@@ -424,9 +424,10 @@ class Barang extends BaseController
             return view('pages/master/barang/editInventaris', $data);
         }
         try {
+            $barang = $this->tBarangInv->find($id);
             $tbi_noseri = $this->request->getVar('seri');
             $existingNoseri = $this->tBarangInv->where('tbi_noseri', $tbi_noseri)
-                ->where('id !=', $id)
+                ->where('tbi_id !=', $id)
                 ->first();
 
             if ($existingNoseri) {
@@ -434,17 +435,29 @@ class Barang extends BaseController
                 return redirect()->to(base_url('barang/inventaris/edit/' . $id));
             }
 
+            $tbi_noinv = $this->request->getVar('nomor');
+            $tbi_nomor = $this->extractNumberFromNoinv($tbi_noinv);
+            $existingNoInv = $this->tBarangInv->where('tbi_noinv', $tbi_noinv)
+                ->where('tbi_id !=', $id)
+                ->first();
+
+            if ($existingNoInv) {
+                session()->setFlashdata('error', 'Nomor inventaris ' . $tbi_noinv . ' sudah ada di database.');
+                return redirect()->to(base_url('barang/inventaris/edit/' . $id));
+            }
+
             $dataDocument = [
                 "tbi_namainv" => $this->request->getVar('name'),
-                "tbi_noinv" => $this->request->getVar('nomor'),
+                "tbi_noinv" => $tbi_noinv,
                 "tbi_kondisi" => $this->request->getVar('kondisi'),
                 "tbi_noseri" => $tbi_noseri,
+                "tbi_nomor" => $tbi_nomor,
                 "tb_userupde" => $this->userID,
                 "tb_updated_at" => date('Y-m-d H:i:s'),
             ];
             $document = $this->tBarangInv->update($id, $dataDocument);
             $data = [
-                'tb_id' => $id,
+                'tb_id' => $barang['tbi_tb_id'],
                 'tlb_username' => $this->userName,
                 'tlb_keterangan' => 'Berhasil mengubah data inventaris barang ' . $this->request->getVar('name'),
             ];
@@ -452,13 +465,18 @@ class Barang extends BaseController
             if (!$log) {
                 throw new \Exception('Gagal mengubah log barang baru.');
             }
-            session()->setFlashdata('message', 'Berhasil memperbarui barang.');
+            session()->setFlashdata('message', 'Berhasil memperbarui data inventaris barang.');
             return redirect()->to(base_url('barang/inventaris/edit/' . $id));
         } catch (\Exception $e) {
             log_message('error', $e->getMessage());
             session()->setFlashdata('error', 'Gagal memperbarui barang.');
             return redirect()->back();
         }
+    }
+
+    private function extractNumberFromNoinv($noinv)
+    {
+        return substr($noinv, -4);
     }
 
 }

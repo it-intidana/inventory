@@ -101,7 +101,7 @@ class MBarang extends Model
             ->join('t_users', 't_users.tu_id = m_barang.tb_useride')    
             ->join('t_users as t_users2', 't_users2.tu_id = m_barang.tb_userupde', 'left')            
             ->where('tb_deleted_at', null)
-            ->where('tb_dipinjam', !0)
+            ->where('tb_stok !=', 0)
             ->where('tb_jenis', 'NON - ATK')
             ->select('tb_id, tb_name, tb_desc, tb_category, tb_kode, tb_jenis, tb_minstok, tb_stok, tb_dipinjam, tb_created_at, tb_updated_at, t_users.tu_nama AS tb_user, t_users2.tu_nama AS td_user_update, tb_deleted_at')
             ->orderBy('tb_id', 'DESC')

@@ -693,6 +693,7 @@ class Masuk extends BaseController
             } else {
             }
             $this->tBarangInv->update($id, $data);
+            $info = $this->tBarangInv->getInventarisById($id);
             $dipinjam = $barang['tb_dipinjam'] - 1;
             $stok = $barang['tb_stok'] + 1;
             $dataBarang = [
@@ -701,9 +702,9 @@ class Masuk extends BaseController
             ];
             $this->mBarang->update($barang, $dataBarang);
             $log = [
-                'tb_id' => $barang,
-                'tlb_username' => session()->get('user_name'),
-                'tlb_keterangan' => $this->request->getVar('keterangan'),
+                "tb_id" => $info['tbi_tb_id'],
+                "tlb_username" => session()->get('user_name'),
+                "tlb_keterangan" => $this->request->getVar('keterangan'),
                 "tlb_status" => "Pengembalian",
             ];
             $this->tLogBarang->insert($log);

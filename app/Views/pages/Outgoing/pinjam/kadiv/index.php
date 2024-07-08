@@ -1,11 +1,11 @@
 <?= $this->extend('layout/main') ?>
 <?= $this->section('content') ?>
 <div class="row mt-4">
-<div class="col-12">
+  <div class="col-12">
     <div class="card">
       <div class="card-header">
-        <h4 class="card-title">List Penyutujuan</h4>        
-      </div>      
+        <h4 class="card-title">List Penyutujuan</h4>
+      </div>
       <div class="card-body">
         <div class="table-responsive">
           <table class="table" id="list_booking">
@@ -15,7 +15,7 @@
                 <th>Nama Peminjam</th>
                 <th>Barang Direquest</th>
                 <th>Jenis Barang</th>
-                <th>Dari Divisi</th>                
+                <th>Dari Divisi</th>
                 <th>Jumlah Request Barang</th>
                 <th>Tanggal Request</th>
                 <th>Last Activity</th>
@@ -34,10 +34,14 @@
                   <td><?= $item['tb_name']; ?></td>
                   <td><?= $item['tb_jenis']; ?></td>
                   <td><?= $item['pc_descrip']; ?></td>
-                  <td><?= $item['tpb_jumlah']; ?></td>                  
-                  <td><?= $item['tu_nama'] . ' - '  ?><?= date('d/m/Y', strtotime($item['tpb_start_date'])) ?></td>
-                  <td><?= $item['user_update'] !== null ? $item['user_update'] : '-'; ?> -
-                  <?=  date('d/m/Y', strtotime($item['tpb_updated_at']))  ?></td>
+                  <td><?= $item['tpb_jumlah']; ?></td>
+                  <td><?= $item['tu_nama'] . ' - ' ?><?= date('d/m/Y', strtotime($item['tpb_start_date'])) ?></td>
+                  <td> <?php if ($item['user_update'] !== null && $item['tpb_updated_at'] !== null): ?>
+                      <?= $item['user_update']; ?> - <?= date('d/m/Y', strtotime($item['tpb_updated_at'])); ?>
+                    <?php else: ?>
+                      -
+                    <?php endif; ?>
+                  </td>
                   <td>
                     <?php
                     $status = $item['tpb_status'];
@@ -51,7 +55,8 @@
                     ?>
                     <span class="badge rounded-pill badge-soft-<?= $color ?>"><?= $status ?></span>
                   </td>
-                  <td><a class="btn btn-sm btn-primary" href="<?= base_url('pinjam/setuju/kadiv/form/' . $item['tpb_id']) ?>">Setujui</a></td>
+                  <td><a class="btn btn-sm btn-primary"
+                      href="<?= base_url('pinjam/setuju/kadiv/form/' . $item['tpb_id']) ?>">Setujui</a></td>
                 </tr>
               <?php } ?>
             </tbody>
@@ -59,7 +64,7 @@
         </div>
       </div>
     </div>
-  </div>  
+  </div>
 </div>
 <?= $this->endSection() ?>
 <?= $this->section('script') ?>

@@ -519,8 +519,8 @@ class Pinjam extends BaseController
           $logBarang = [
             'tb_id' => $barang['tb_id'],
             'tlb_username' => session()->get('user_name'),
-            'tlb_keterangan' => "Barang Berhasil dikeluarkan dari request user sejumlah " . $new_stok,
-            'tlb_status' => "Dipinjamkan",
+            'tlb_keterangan' => "Barang Berhasil dikeluarkan dari request user sejumlah " . $peminjam['tpb_jumlah'],
+            'tlb_status' => "Diminta",
           ];
           $this->tLogBarang->insert($logBarang);
           $tbk_selesai = is_null($peminjam['tpb_end_date']) ? null : $peminjam['tpb_end_date'];

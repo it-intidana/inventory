@@ -1,3 +1,4 @@
+
 <?= $this->extend('layout/main') ?>
 <?= $this->section('content') ?>
 <?= $this->include('layout/listErrors') ?>
@@ -27,8 +28,12 @@
                   <h6><b>Tanggal Kembali Barang :</b> <?= $peminjam['tpb_end_date'] ?></h6>
                 <?php endif; ?>
                 <?php if (!is_null($peminjam['user_update'] & $peminjam['tpb_updated_at'])): ?>
-                                <h6><b>Last Activity :</b> <?= $peminjam['user_update'] !== null ? $peminjam['user_update'] : '-'; ?> -
-                                <?=  date('d/m/Y', strtotime($peminjam['tpb_updated_at'])) ?></h6>
+                                <h6><b>Last Activity :</b> <?php if ($peminjam['user_update'] !== null && $peminjam['tpb_updated_at'] !== null): ?>
+                      <?= $peminjam['user_update']; ?> - <?= date('d/m/Y', strtotime($peminjam['tpb_updated_at'])); ?>
+                    <?php else: ?>
+                      -
+                    <?php endif; ?>
+                              </h6>
                                 <?php endif; ?>
                 <h6><b>Keperluan :</b> <?= $peminjam['tpb_keperluan'] ?></h6>
                 <?php if ($peminjam['tpb_progress'] === '2'): ?>

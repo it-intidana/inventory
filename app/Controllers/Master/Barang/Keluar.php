@@ -106,11 +106,23 @@ class Keluar extends BaseController
             ],
         ]);
         if (!$validation) {
-            $data = [
-                'title' => $this->title,
-                'merek' => $this->tBarangMasuk->getBarangMasuk(),
-                'category' => $this->mBarang->getAllBarangStok(),
-                'user' => $this->tUser->getAllUser(),
+            $merekData = $this->tBarangMasuk->getBarangMasuk();
+
+        $uniqueMerek = [];
+        $merek = [];
+
+        foreach ($merekData as $item) {
+            if (!in_array($item['tbm_merek'], $uniqueMerek)) {
+                $uniqueMerek[] = $item['tbm_merek'];
+                $merek[] = $item;
+            }
+        }
+
+        $data = [
+            'title' => $this->title,
+            'merek' => $merek,
+            'category' => $this->mBarang->getAllBarangStok(),
+            'user' => $this->tUser->getAllUser(),
                 'validation' => $this->validator,
             ];
             session()->setFlashdata('error', 'Gagal melakukan pengeluaran barang. Mohon mengisi form dengan penuh');
