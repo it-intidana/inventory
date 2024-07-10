@@ -719,42 +719,41 @@ class Pinjam extends BaseController
     return view('pages/outgoing/pinjam/laporan/index', $data);
   }
 
-  // public function riwayatFind()
-  // {
-  //   try {
-  //     $startDate = $this->request->getVar('start_date');
-  //     $endDate = $this->request->getVar('end_date');
-  //     $status = $this->request->getVar('status');
-  //     $category = $this->request->getVar('category');
-  //     $divisi = $this->request->getVar('divisi');
+  public function riwayatFind()
+  {
+    try {
+      $startDate = $this->request->getVar('start_date');
+      $endDate = $this->request->getVar('end_date');
+      $status = $this->request->getVar('status');
+      $jenis = $this->request->getVar('jenis');
+      $divisi = $this->request->getVar('divisi');
 
-  //     $convStart = date("Y-m-d", strtotime(str_replace('/', '-', $startDate)));
-  //     $convEnd = date("Y-m-d", strtotime(str_replace('/', '-', $endDate)));
+      $convStart = date("Y-m-d", strtotime(str_replace('/', '-', $startDate)));
+      $convEnd = date("Y-m-d", strtotime(str_replace('/', '-', $endDate)));
 
-  //     if ($convStart >= $convEnd) {
-  //       session()->setFlashdata('error', 'Tanggal akhir harus lebih besar dari tanggal mulai');
-  //       return redirect()->back();
-  //     }
+      if ($convStart >= $convEnd) {
+        session()->setFlashdata('error', 'Tanggal akhir harus lebih besar dari tanggal mulai');
+        return redirect()->back();
+      }
 
-  //     $bookings = $this->tPeminjamBarang->riwayatRuangan($convStart, $convEnd, $divisi, $category, $status, $this->userID, $this->department);
+      $laporan = $this->tPeminjamBarang->riwayatPinjam($convStart, $convEnd, $divisi, $jenis, $status, $this->userID, $this->department);
 
-  //     if (!$bookings) {
-  //       session()->setFlashdata('error', 'Laporan tidak ditemukan');
-  //       return redirect()->back();
-  //     }
+      if (!$laporan) {
+        session()->setFlashdata('error', 'Laporan tidak ditemukan');
+        return redirect()->back();
+      }
 
-  //     $data = [
-  //       'title' => $this->title,
-  //       'rooms' => $this->mBarang->findAll(),
-  //       'peminjams' => $bookings,
-  //     ];
-  //     session()->setFlashdata('message', 'Berhasil barang telah ditemukan');
-  //     return view('pages/booking/document/laporan_peminjaman/index', $data);
-  //   } catch (\Exception $e) {
-  //     session()->setFlashdata('error', $e->getMessage());
-  //     return redirect()->back();
-  //   }
-  // }
+      $data = [
+        'title' => $this->title,        
+        'peminjam' => $laporan,
+      ];
+      session()->setFlashdata('message', 'Berhasil laporan peminjaman barang telah ditemukan');
+      return view('pages/outgoing/pinjam/laporan/index', $data);
+    } catch (\Exception $e) {
+      session()->setFlashdata('error', $e->getMessage());
+      return redirect()->back();
+    }
+  }
 
   public function detailLaporan($id)
   {

@@ -55,8 +55,9 @@
               <input class="form-control" type="text" name="nama" value="<?= session()->get('user_name') ?>" required>
             </div>
             <div class="col-md-6 mb-3">
-              <label class="form-label">Posisi</label>
+              <label class="form-label">Posisi Karyawan</label>
               <input class="form-control" type="text" name="posisi" required>
+              <small class="text-danger mt-2">* Notes :</small><small class="text-muted mt-2"> Untuk posisi jabatan karyawan </small>
             </div>
             <?php if ($room['tb_jenis'] == "NON - ATK") { ?>
               <div class="col-md-6 mb-3">

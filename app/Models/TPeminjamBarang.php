@@ -121,7 +121,7 @@ class TPeminjamBarang extends Model
                 ->join('t_users', 't_users.tu_id = t_peminjam_barang.tpb_useride')
                 ->join('t_users as user', 'user.tu_id = t_peminjam_barang.tpb_userupde', 'left')
                 ->select('t_peminjam_barang.*, p_common.*, m_barang.*, t_users.*, user.tu_nama as user_update')
-                ->orderBy('tpb_id', 'DESC')                
+                ->orderBy('tpb_id', 'DESC')
                 ->groupStart()
                 ->groupStart()
                 ->where('tb_jenis', "ATK")
@@ -138,7 +138,7 @@ class TPeminjamBarang extends Model
                 ->get()
                 ->getResultArray();
         }
-    }    
+    }
 
     public function getLaporanPeminjamRoom($id, $department)
     {
@@ -161,7 +161,7 @@ class TPeminjamBarang extends Model
                 ->join('t_users', 't_users.tu_id = t_peminjam_barang.tpb_useride')
                 ->join('t_users as user', 'user.tu_id = t_peminjam_barang.tpb_userupde', 'left')
                 ->select('t_peminjam_barang.*, p_common.*, m_barang.*, t_users.*, user.tu_nama as user_update')
-                ->where('tpb_useride', $id)                
+                ->where('tpb_useride', $id)
                 ->where('tpb_active', 0)
                 ->orderBy('tpb_created_at', 'DESC')
                 ->get()
@@ -169,14 +169,19 @@ class TPeminjamBarang extends Model
         }
     }
 
-    public function riwayatRuangan($startDate, $endDate, $divisi, $category, $status, $id, $department)
+    public function riwayatPinjam($startDate, $endDate, $divisi, $jenis, $status, $id, $department)
     {
         $pCommon = new PCommonModel();
         if ($pCommon->checkBarangAccess($department)) {
             $query = $this->db->table('t_peminjam_barang')
                 ->join('m_barang', 'm_barang.tb_id = t_peminjam_barang.tb_id')
                 ->join('p_common', 'p_common.pc_fieldcd = t_peminjam_barang.tpb_divisi')
-                ->whereNotIn('tpb_status', ['Dipakai', 'Menunggu']);
+                ->join('t_users', 't_users.tu_id = t_peminjam_barang.tpb_useride')
+                ->join('t_users as user', 'user.tu_id = t_peminjam_barang.tpb_userupde', 'left')
+                ->select('t_peminjam_barang.*, p_common.*, m_barang.*, t_users.*, user.tu_nama as user_update')
+                ->where('tpb_active', 0)
+                ->orderBy('tpb_created_at', 'DESC')
+                ->whereNotIn('tpb_status', ['Proses', 'Menunggu', 'Disetujui Kadiv']);
 
             if (!empty($startDate)) {
                 $query->where('tpb_start_date >=', $startDate);
@@ -194,8 +199,12 @@ class TPeminjamBarang extends Model
                 }
             }
 
-            if (!empty($category) && $category != '0') {
-                $query->where('m_barang.tb_category', $category);
+            if (!empty($jenis)) {
+                if ($jenis === 'Semua') {
+                    $query = $query->whereIn('m_barang.tb_jenis', ['ATK', 'NON - ATK']);
+                } else {
+                    $query->where('m_barang.tb_jenis', $jenis);
+                }
             }
 
             if (!empty($divisi) && $divisi != '0') {
@@ -207,8 +216,13 @@ class TPeminjamBarang extends Model
         } else {
             $query = $this->db->table('t_peminjam_barang')
                 ->join('m_barang', 'm_barang.tb_id = t_peminjam_barang.tb_id')
-                ->where('tpb_divisi', $department)
-                ->whereNotIn('tpb_status', ['Dipakai', 'Menunggu']);
+                ->join('p_common', 'p_common.pc_fieldcd = t_peminjam_barang.tpb_divisi')
+                ->join('t_users', 't_users.tu_id = t_peminjam_barang.tpb_useride')
+                ->join('t_users as user', 'user.tu_id = t_peminjam_barang.tpb_userupde', 'left')
+                ->select('t_peminjam_barang.*, p_common.*, m_barang.*, t_users.*, user.tu_nama as user_update')
+                ->where('tpb_useride', $id)
+                ->where('tpb_active', 0)
+                ->whereNotIn('tpb_status', ['Proses', 'Menunggu', 'Disetujui Kadiv']);
 
             if (!empty($startDate)) {
                 $query->where('tpb_start_date >=', $startDate);
@@ -226,8 +240,12 @@ class TPeminjamBarang extends Model
                 }
             }
 
-            if (!empty($category) && $category != '0') {
-                $query->where('m_barang.tb_category', $category);
+            if (!empty($jenis)) {
+                if ($jenis === 'Semua') {
+                    $query = $query->whereIn('m_barang.tb_jenis', ['ATK', 'NON - ATK']);
+                } else {
+                    $query->where('m_barang.tb_jenis', $jenis);
+                }
             }
 
             $query->orderBy('t_peminjam_barang.tpb_updated_at', 'DESC');

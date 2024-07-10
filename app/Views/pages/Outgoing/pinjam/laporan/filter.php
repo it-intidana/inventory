@@ -4,7 +4,7 @@
       <div class="card-header">
         <h4 class="card-title">Cari Laporan <?= $title ?></h4>
       </div>
-      <form action="<?= base_url('document/laporan-peminjaman') ?>" method="POST">
+      <form action="<?= base_url('pinjam/laporan') ?>" method="POST">
         <?= csrf_field(); ?>
         <div class="card-body">
           <div class="row">
@@ -23,9 +23,20 @@
                     id="end_date" name="end_date">
                 </div>
               </div>
-              
+
             </div>
             <div class="col-lg-6 mt-4">
+              <div class="mb-3 row">
+                <label for="jenis" class="col-sm-3 col-form-label text-end">Jenis Barang</label>
+                <div class="col-sm-9">
+                  <select class="form-select" name="jenis" id="jenis">
+                    <option selected disabled>Pilih</option>
+                    <option value="Semua" <?= set_select('jenis', 'Semua') ?>>Semua</option>
+                    <option value="ATK" <?= set_select('jenis', 'ATK') ?>>ATK</option>
+                    <option value="NON - ATK" <?= set_select('jenis', 'NON - ATK') ?>>NON - ATK</option>
+                  </select>
+                </div>
+              </div>
               <div class="mb-3 row">
                 <label for="status" class="col-sm-3 col-form-label text-end">Status</label>
                 <div class="col-sm-9">
@@ -38,7 +49,7 @@
                   </select>
                 </div>
               </div>
-              
+
             </div>
           </div>
           <div class="col-sm-12 text-end my-3">
