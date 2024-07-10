@@ -33,6 +33,24 @@ class PCommonModel extends Model
         return false;
     }
 
+    public function kadivAkses($level)
+    {
+        $accessList = $this->db->table('p_common')
+            ->select('pc_descrip')
+            ->where('pc_fieldnm', 'AKSESKADIV')
+            ->get()
+            ->getRowArray();
+
+        if ($accessList) {
+            $accessArray = json_decode($accessList['pc_descrip'], true);
+            if (in_array($level, $accessArray)) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
     public function getAllCategoryBarang()
     {
         return $this->db->table('p_common')

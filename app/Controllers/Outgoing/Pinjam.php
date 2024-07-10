@@ -27,6 +27,7 @@ class Pinjam extends BaseController
   protected $tBarangKeluar;
   protected $tLogBarangKeluar;
   protected $tBarangInv;
+  protected $level;
 
   public function __construct()
   {
@@ -42,6 +43,7 @@ class Pinjam extends BaseController
     $this->userID = session()->get('user_id');
     $this->title = "Peminjaman Barang";
     $this->department = session()->get('user_department');
+    $this->level = session()->get('tu_level');
   }
 
   public function listBarang()
@@ -714,7 +716,7 @@ class Pinjam extends BaseController
   {
     $data = [
       'title' => $this->title,
-      'peminjam' => $this->tPeminjamBarang->getLaporanPeminjamRoom($this->userID, $this->department),
+      'peminjam' => $this->tPeminjamBarang->getLaporanPeminjamRoom($this->userID, $this->department, $this->level),
     ];
     return view('pages/outgoing/pinjam/laporan/index', $data);
   }

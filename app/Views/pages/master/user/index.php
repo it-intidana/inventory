@@ -31,6 +31,7 @@
                 <th>Employee ID</th>
                 <th>Cabang</th>
                 <th>Divisi</th>
+                <th>Level</th>
                 <th>Aksi</th>
               </tr>
             </thead>
@@ -43,7 +44,8 @@
                   <td><?= $item['tu_email'] ?></td>
                   <td><?= $item['tu_employee_id'] ?></td>
                   <td><?= $item['pb_brnnm'] ?></td>
-                  <td><?= $item['pc_descrip'] ?></td>
+                  <td><?= $item['department_name'] ?></td>
+                  <td><?= $item['level_name'] ?></td>
                   <td>
                     <a href="<?= base_url('user/edit/' . $item['tu_id']) ?>" class="btn btn-sm btn-warning">Ubah Password</a>
                     <a href="<?= base_url('user/profile/' . $item['tu_id']) ?>" class="btn btn-sm btn-info">Profile</a>

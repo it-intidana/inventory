@@ -19,8 +19,9 @@ class TUserModel extends Model
     {
         return $this->db->table('t_users')
             ->join('p_branch', 'p_branch.pb_brncd = t_users.tu_kode_cabang')
-            ->join('p_common', 'p_common.pc_fieldcd = t_users.tu_department_id')
-            ->select('tu_id, tu_department_id, tu_nama, tu_email, pb_brnnm, pc_descrip, tu_employee_id, tu_level')
+            ->join('p_common AS department', 'department.pc_fieldcd = t_users.tu_department_id')
+            ->join('p_common AS level', 'level.pc_fieldcd = t_users.tu_level')
+            ->select('tu_id, tu_department_id, tu_nama, tu_email, pb_brnnm, tu_employee_id, level.pc_descrip as level_name, department.pc_descrip as department_name')
             ->get()->getResultArray();
     }    
 

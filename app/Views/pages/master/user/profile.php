@@ -51,6 +51,17 @@
                   </select>
                 </div>
               </div>
+              <div class="mb-3 row">
+                <label class="col-sm-3 col-form-label text-end">Level</label>
+                <div class="col-sm-9">
+                  <select class="form-select" name="level">
+                    <option selected disabled>-PILIH-</option>
+                    <?php foreach ($level as $item) { ?>
+                      <option value="<?= $item['pc_fieldcd'] ?>" <?= $user['tu_level'] == $item['pc_fieldcd'] ? 'selected' : '' ?>><?= $item['pc_descrip'] ?></option>
+                    <?php } ?>
+                  </select>
+                </div>
+              </div>
               <div class="mb-4 row">
                 <label for="employee" class="col-sm-3 col-form-label text-end">Employee ID</label>
                 <div class="col-sm-8">
@@ -63,6 +74,7 @@
       </div>
       <div class="col-sm-12 text-end">
         <button class="btn btn-primary px-4" type="submit">Simpan</button>
+        <a href="<?= base_url('user') ?>" class="btn btn-secondary px-4">Kembali</a>
       </div>
   </form>
 </div>

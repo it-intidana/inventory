@@ -40,7 +40,7 @@ class User extends BaseController
     $this->tPermission = new TPermission();
     $this->mMenu = new MMenuModel();
     $this->msMenu = new MSubMenuModel();
-    $this->mDepartLevel = new ModuleDepartLevel();
+    $this->mDepartLevel = new ModuleDepartLevel();    
     $this->title = "User";
     $this->department = "Department";
     $this->akses = "Akses";
@@ -71,6 +71,7 @@ class User extends BaseController
       'title' => $this->title,
       'department' => $this->tDepartment->getAllDepartment(),
       'branch' => $this->pBranch->getAllBranchName(),
+      'level' => $this->tDepartment->getAllLevel(),
     ];
 
     return view('pages/master/user/register', $data);
@@ -105,6 +106,12 @@ class User extends BaseController
         ]
       ],
       'department' => 'required',
+      'level' => [
+        'rules' => 'required',
+        'errors' => [
+          'required' => 'Masukkan level user.',
+        ]
+      ],
     ];
 
     if ($this->validate($rules)) {
@@ -115,6 +122,7 @@ class User extends BaseController
         'tu_password' => password_hash($this->request->getVar('password'), PASSWORD_DEFAULT),
         'tu_department_id' => $this->request->getVar('department'),
         'tu_kode_cabang' => $this->request->getVar('cabang'),
+        'tu_level' => $this->request->getVar('level'),
       ];
 
       $this->tUser->save($data);
@@ -182,7 +190,8 @@ class User extends BaseController
         'user' => $this->tUser->find($id),
         'department' => $this->tDepartment->getAllDepartment(),
         'title' => $this->title,
-        'cabang' => $this->pBranch->getAllBranchName()
+        'cabang' => $this->pBranch->getAllBranchName(),
+        'level' => $this->tDepartment->getAllLevel(),
       );
       return view('pages/master/user/profile', $data);
     }
@@ -222,6 +231,12 @@ class User extends BaseController
           'required' => 'Masukkan Employee ID'
         ]
       ],
+      'level' => [
+        'rules' => 'required',
+        'errors' => [
+          'required' => 'Masukkan level user.',
+        ]
+      ],
     ];
 
     if (!$validation) {
@@ -237,6 +252,7 @@ class User extends BaseController
         'tu_department_id' => $this->request->getVar('department'),
         'tu_employee_id' => $this->request->getVar('employee'),
         'tu_kode_cabang' => $this->request->getVar('cabang'),
+        'tu_level' => $this->request->getVar('level'),
       ];
 
       $this->tUser->update($id, $data);

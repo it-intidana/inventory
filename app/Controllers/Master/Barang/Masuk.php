@@ -652,7 +652,16 @@ class Masuk extends BaseController
         helper(['form', 'url']);
         $action = $this->request->getVar('action');
         $peminjam = $this->tBarangInv->getInventarisById($id);
-        $barang = $this->mBarang->getBarangInfoById($peminjam['tbi_tb_id']);
+        $info = $this->tBarangInv->getInventarisById($id); 
+        $barang = $this->mBarang->getBarangInfoById($info['tbi_tb_id']);
+        $nama_barang = $barang['tb_name'];
+        $tbi_noinv = $info['tbi_noinv'];
+        $nama_user_peminjam = $info['tu_nama']; // nama user peminjam dari join t_users
+        $user_approve_pengembalian = session()->get('user_name');
+        $alasan = $this->request->getVar('keterangan');
+        
+        $keterangan = "$nama_barang dengan inventaris $tbi_noinv telah dikembalikan oleh $nama_user_peminjam kepada $user_approve_pengembalian dengan keterangan $alasan";
+    
         if (!$peminjam) {
             session()->setFlashdata('error', 'pengembalian barang tidak ditemukan');
             return redirect()->back();
@@ -704,7 +713,7 @@ class Masuk extends BaseController
             $log = [
                 "tb_id" => $info['tbi_tb_id'],
                 "tlb_username" => session()->get('user_name'),
-                "tlb_keterangan" => $this->request->getVar('keterangan'),
+                "tlb_keterangan" => $keterangan,
                 "tlb_status" => "Pengembalian",
             ];
             $this->tLogBarang->insert($log);
