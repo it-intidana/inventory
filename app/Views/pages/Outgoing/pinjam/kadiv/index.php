@@ -13,12 +13,11 @@
               <tr>
                 <th>No</th>
                 <th>Nama Peminjam</th>
+                <th>Barang</th>
                 <th>Barang Direquest</th>
-                <th>Jenis Barang</th>
-                <th>Dari Divisi</th>
-                <th>Jumlah Request Barang</th>
-                <th>Tanggal Request</th>
-                <th>Last Activity</th>
+                <th>Divisi</th>
+                <th>Jumlah</th>
+                <th>Tanggal Request</th>                
                 <th>Status</th>
                 <th>Aksi</th>
               </tr>
@@ -31,17 +30,11 @@
                 <tr class="text-center">
                   <td><?= $no++; ?></td>
                   <td><?= $item['tpb_nama']; ?></td>
-                  <td><?= $item['tb_name']; ?></td>
                   <td><?= $item['tb_jenis']; ?></td>
+                  <td><?= $item['tb_name']; ?></td>
                   <td><?= $item['pc_descrip']; ?></td>
                   <td><?= $item['tpb_jumlah']; ?></td>
-                  <td><?= $item['tu_nama'] . ' - ' ?><?= date('d/m/Y', strtotime($item['tpb_start_date'])) ?></td>
-                  <td> <?php if ($item['user_update'] !== null && $item['tpb_updated_at'] !== null): ?>
-                      <?= $item['user_update']; ?> - <?= date('d/m/Y', strtotime($item['tpb_updated_at'])); ?>
-                    <?php else: ?>
-                      -
-                    <?php endif; ?>
-                  </td>
+                  <td><?= date('d/m/Y', strtotime($item['tpb_start_date'])) ?></td>                  
                   <td>
                     <?php
                     $status = $item['tpb_status'];

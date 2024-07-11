@@ -12,10 +12,9 @@
                     <div class="col-md-12 ">
                         <div class="row">
                             <div class="col-md-6">
-                                <h6><b>Nama Pengguna :</b> <?= $peminjam['tpb_nama'] ?></h6>
-                                <h6><b>Posisi :</b> <?= $peminjam['tpb_posisi'] ?></h6>
+                                <h6><b>Nama Peminjam :</b> <?= $peminjam['tpb_nama'] ?></h6>                                
                                 <h6><b>Barang Direquest :</b> <?= $barang['tb_name'] ?></h6>
-                                <h6><b>Jenis Barang :</b> <?= $barang['tb_jenis'] ?></h6>
+                                <h6><b>Barang :</b> <?= $barang['tb_jenis'] ?></h6>
                                 <h6><b>Jumlah Barang :</b> <?= $peminjam['tpb_jumlah'] ?></h6>
                             </div>
                             <div class="col-md-6">

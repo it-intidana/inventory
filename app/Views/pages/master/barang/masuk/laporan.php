@@ -18,7 +18,7 @@
               <tr>
                 <th>No</th>
                 <th>Nama Barang</th>
-                <th>Jenis Barang</th>
+                <th>Barang</th>
                 <th>Jumlah Masuk Barang</th>
                 <th>Harga Satuan Barang</th>
                 <th>Jumlah Harga Barang</th>

@@ -18,7 +18,7 @@
               <tr>
                 <th>No</th>
                 <th>Nama Barang</th>
-                <th>Jenis Barang</th>
+                <th>Barang</th>
                 <th>Category Barang</th>                                
                 <th>Jumlah Stok</th>
                 <th>Min Stok</th>

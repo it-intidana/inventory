@@ -656,7 +656,7 @@ class Masuk extends BaseController
         $barang = $this->mBarang->getBarangInfoById($info['tbi_tb_id']);
         $nama_barang = $barang['tb_name'];
         $tbi_noinv = $info['tbi_noinv'];
-        $nama_user_peminjam = $info['tu_nama']; // nama user peminjam dari join t_users
+        $nama_user_peminjam = $info['tu_nama'];
         $user_approve_pengembalian = session()->get('user_name');
         $alasan = $this->request->getVar('keterangan');
         

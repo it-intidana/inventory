@@ -21,7 +21,7 @@
                             <div class="col-md-6">
                                 <h6><b>Nama Barang :</b> <?= $barang['tb_name'] ?> </h6>
                                 <h6><b>Category Barang :</b> <?= $barang['tb_category'] ?> </h6>
-                                <h6><b>Jenis Barang :</b> <?= $barang['tb_jenis'] ?> </h6>
+                                <h6><b>Barang :</b> <?= $barang['tb_jenis'] ?> </h6>
                                 <h6><b>Stok Barang Tersisa :</b> <?= $barang['tb_stok'] ?> </h6>
                             </div>
                             <div class="col-md-6">                                

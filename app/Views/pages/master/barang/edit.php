@@ -65,10 +65,13 @@
               <div class="mb-3 row">
                 <label class="col-sm-3 col-form-label text-end">Pilih Barang</label>
                 <div class="col-sm-9">
-                  <select class="form-select" name="jenis" for="jenis" required>
+                <select class="form-select" name="jenis" required>
                     <option value="">-Pilih-</option>
-                    <option <?= set_select('jenis', 'ATK', $room['tb_jenis'] == 'ATK') ?>>ATK</option>
-                    <option <?= set_select('jenis', 'NON - ATK', $room['tb_jenis'] == 'NON - ATK') ?>>NON - ATK</option>                    
+                    <?php foreach ($jenis as $item) { ?>
+                      <option value="<?= $item['pc_descrip'] ?>" <?= $room['tb_jenis'] == $item['pc_descrip'] ? 'selected' : '' ?>>
+                        <?= $item['pc_descrip'] ?>
+                      </option>
+                    <?php } ?>
                   </select>
                 </div>
               </div>

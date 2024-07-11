@@ -11,14 +11,13 @@
           <table class="table" id="list_booking">
             <thead class="thead-light">
               <tr>
-                <th>No</th>
+              <th>No</th>
                 <th>Nama Peminjam</th>
+                <th>Barang</th>
                 <th>Barang Direquest</th>
-                <th>Jenis Barang</th>
-                <th>Dari Divisi</th>
-                <th>Jumlah Request Barang</th>
+                <th>Divisi</th>
+                <th>Jumlah</th>
                 <th>Tanggal Request</th>
-                <th>Last Activity</th>
                 <th>Status</th>
                 <th>Aksi</th>
               </tr>
@@ -31,18 +30,11 @@
                 <tr class="text-center">
                   <td><?= $no++; ?></td>
                   <td><?= $item['tpb_nama']; ?></td>
-                  <td><?= $item['tb_name']; ?></td>
                   <td><?= $item['tb_jenis']; ?></td>
+                  <td><?= $item['tb_name']; ?></td>
                   <td><?= $item['pc_descrip']; ?></td>
-                  <td><?= $item['tpb_jumlah']; ?></td>
-                  <td><?= $item['tu_nama'] . ' - ' ?><?= date('d/m/Y', strtotime($item['tpb_start_date'])) ?></td>
-                  <td>
-                    <?php if ($item['user_update'] !== null && $item['tpb_updated_at'] !== null): ?>
-                      <?= $item['user_update']; ?> - <?= date('d/m/Y', strtotime($item['tpb_updated_at'])); ?>
-                    <?php else: ?>
-                      -
-                    <?php endif; ?>
-                  </td>
+                  <td><?= $item['tpb_jumlah']; ?></td>                 
+                  <td><?= date('d/m/Y', strtotime($item['tpb_start_date'])) ?></td>        
                   <td>
                     <?php
                     $status = $item['tpb_status'];
@@ -71,7 +63,7 @@
                     <?php } ?>
                     <?php if ($item['tpb_progress'] == 2 && $item['tpb_active'] == 1) { ?>
                       <a class="btn btn-sm btn-info"
-                        href="<?= base_url('pinjam/terima/form/' . $item['tpb_id']) ?>">Review</a>
+                        href="<?= base_url('pinjam/terima/form/' . $item['tpb_id']) ?>">Proses</a>
                     <?php } ?>
                   </td>
                 </tr>

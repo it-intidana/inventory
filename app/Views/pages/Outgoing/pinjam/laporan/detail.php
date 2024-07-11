@@ -13,13 +13,13 @@
                         <div class="row">
                             <div class="col-md-6">
                                 <h6><b>Nama Barang :</b> <?= $barang['tb_name'] ?></h6>
-                                <h6><b>Jenis Barang :</b> <?= $barang['tb_jenis'] ?></h6>
+                                <h6><b>Barang :</b> <?= $barang['tb_jenis'] ?></h6>
                             </div>
                             <div class="col-md-6">
                                 <h6><b>Category Barang :</b> <?= $barang['tb_category'] ?></h6>
                                 <h6><b>Deskripsi Barang :</b> <?= $barang['tb_desc'] ?></h6>
                                 <?php if (!is_null($peminjam['user_update'] & $peminjam['tpb_updated_at'])): ?>
-                                <h6><b>Last Activity :</b> <?= $peminjam['user_update'] !== null ? $peminjam['user_update'] : '-'; ?> -
+                                <h6><b>Proses :</b> <?= $peminjam['user_update'] !== null ? $peminjam['user_update'] : '-'; ?> -
                                 <?=  date('d/m/Y', strtotime($peminjam['tpb_updated_at'])) ?></h6>
                                 <?php endif; ?>
                                 <?php if ($barang['tb_jenis'] == "NON - ATK") { ?>
@@ -111,12 +111,7 @@
                             <label class="form-label">Nama Peminjam</label>
                             <input class="form-control" type="text" name="nama" value="<?= $peminjam['tpb_nama'] ?>"
                                 disabled>
-                        </div>
-                        <div class="col-md-6 mb-3">
-                            <label class="form-label">Posisi</label>
-                            <input class="form-control" type="text" name="posisi" value="<?= $peminjam['tpb_posisi'] ?>"
-                                disabled>
-                        </div>
+                        </div>                        
                         <?php if ($barang['tb_jenis'] == "NON - ATK") { ?>
                             <div class="col-md-6 mb-3">
                                 <label class="form-label">NIP</label>

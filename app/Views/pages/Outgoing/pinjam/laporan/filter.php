@@ -27,12 +27,12 @@
             </div>
             <div class="col-lg-6 mt-4">
               <div class="mb-3 row">
-                <label for="jenis" class="col-sm-3 col-form-label text-end">Jenis Barang</label>
+                <label for="jenis" class="col-sm-3 col-form-label text-end">Barang</label>
                 <div class="col-sm-9">
                   <select class="form-select" name="jenis" id="jenis">
                     <option selected disabled>Pilih</option>
                     <option value="Semua" <?= set_select('jenis', 'Semua') ?>>Semua</option>
-                    <option value="ATK" <?= set_select('jenis', 'ATK') ?>>ATK</option>
+                    <option value="ATK - ART" <?= set_select('jenis', 'ATK') ?>>ATK</option>
                     <option value="NON - ATK" <?= set_select('jenis', 'NON - ATK') ?>>NON - ATK</option>
                   </select>
                 </div>

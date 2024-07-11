@@ -13,7 +13,7 @@
             <div class="row">
               <div class="col-md-6">
                 <h6><b>Nama Barang :</b> <?= $barang['tb_name'] ?></h6>
-                <h6><b>Jenis Barang :</b> <?= $barang['tb_jenis'] ?></h6>
+                <h6><b>Barang :</b> <?= $barang['tb_jenis'] ?></h6>
               </div>
               <div class="col-md-6">
                 <h6><b>Category Barang :</b> <?= $barang['tb_category'] ?></h6>
@@ -55,11 +55,7 @@
               <div class="col-md-6 mb-3">
                 <label class="form-label">Nama Peminjam</label>
                 <input class="form-control" type="text" name="nama" value="<?= $peminjam['tpb_nama'] ?>" required>
-              </div>
-              <div class="col-md-6 mb-3">
-                <label class="form-label">Posisi</label>
-                <input class="form-control" type="text" name="posisi" value="<?= $peminjam['tpb_posisi'] ?>" required>
-              </div>
+              </div>              
               <?php if ($barang['tb_jenis'] == "NON - ATK") { ?>
                 <div class="col-md-6 mb-3">
                   <label class="form-label">NIP</label>
@@ -70,7 +66,7 @@
                 <input class="form-control" type="text" name="jumlah" value="1" readonly>
               </div>
               <?php } ?>
-              <?php if ($barang['tb_jenis'] == "ATK") { ?>
+              <?php if ($barang['tb_jenis'] == "ATK - ART") { ?>
               <div class="col-md-6 mb-3">
                 <label class="form-label">Jumlah</label>
                 <input class="form-control" type="text" name="jumlah" min="1" value="<?= $peminjam['tpb_jumlah'] ?>" required>
@@ -111,11 +107,7 @@
               <div class="col-md-6 mb-3">
                 <label class="form-label">Nama Peminjam</label>
                 <input class="form-control" type="text" name="nama" value="<?= $peminjam['tpb_nama'] ?>" disabled>
-              </div>
-              <div class="col-md-6 mb-3">
-                <label class="form-label">Posisi</label>
-                <input class="form-control" type="text" name="posisi" value="<?= $peminjam['tpb_posisi'] ?>" disabled>
-              </div>
+              </div>              
               <?php if ($barang['tb_jenis'] == "NON - ATK") { ?>
                 <div class="col-md-6 mb-3">
                   <label class="form-label">NIP</label>

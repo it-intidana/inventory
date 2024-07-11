@@ -81,13 +81,7 @@ class Pinjam extends BaseController
         'errors' => [
           'required' => 'Nama pengguna harus diisi.'
         ]
-      ],
-      'posisi' => [
-        'rules' => 'required',
-        'errors' => [
-          'required' => 'Posisi pengguna harus diisi.'
-        ]
-      ],
+      ],      
       'jumlah' => [
         'rules' => 'required',
         'errors' => [
@@ -144,8 +138,7 @@ class Pinjam extends BaseController
         'tpb_nama' => $this->request->getVar('nama'),
         'tpb_divisi' => $this->department,
         "tpb_nip" => $this->request->getVar('nip'),
-        "tpb_jumlah" => $jumlah_keluar,
-        "tpb_posisi" => $this->request->getVar('posisi'),
+        "tpb_jumlah" => $jumlah_keluar,        
         "tpb_keperluan" => $this->request->getVar('keperluan'),
         "tpb_progress" => 0,
         "tpb_useride" => $this->userID,
@@ -221,13 +214,7 @@ class Pinjam extends BaseController
         'errors' => [
           'required' => 'Nama pengguna harus diisi.'
         ]
-      ],
-      'posisi' => [
-        'rules' => 'required',
-        'errors' => [
-          'required' => 'Posisi pengguna harus diisi.'
-        ]
-      ],
+      ],      
       'jumlah' => [
         'rules' => 'required',
         'errors' => [
@@ -287,8 +274,7 @@ class Pinjam extends BaseController
           "tpb_start_date" => $start_date,
           "tpb_end_date" => $end_date,
           'tpb_nama' => $this->request->getVar('nama'),
-          'tpb_jumlah' => $jumlah_keluar,
-          "tpb_posisi" => $this->request->getVar('posisi'),
+          'tpb_jumlah' => $jumlah_keluar,          
           "tpb_keperluan" => $this->request->getVar('keperluan'),
           "tpb_nip" => $this->request->getVar('nip'),
           "tpb_userupde" => $this->userID,

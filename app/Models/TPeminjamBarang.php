@@ -19,8 +19,7 @@ class TPeminjamBarang extends Model
         'tb_id',
         'tbi_id',
         'tpb_divisi',
-        'tpb_nama',
-        'tpb_posisi',
+        'tpb_nama',        
         'tpb_jumlah',
         'tpb_keperluan',
         'tpb_start_date',
@@ -124,7 +123,7 @@ class TPeminjamBarang extends Model
                 ->orderBy('tpb_id', 'DESC')
                 ->groupStart()
                 ->groupStart()
-                ->where('tb_jenis', "ATK")
+                ->where('tb_jenis', "ATK - ART")
                 ->where('tpb_progress', 0)
                 ->where('tpb_active', 1)
                 ->groupEnd()

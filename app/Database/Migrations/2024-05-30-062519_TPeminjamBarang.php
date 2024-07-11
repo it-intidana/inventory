@@ -36,11 +36,7 @@ class TPeminjamBarang extends Migration
             'tpb_divisi' => [
                 'type' => 'varchar',
                 'constraint' => 30,
-            ],
-            'tpb_posisi' => [
-                'type' => 'varchar',
-                'constraint' => 50,
-            ],
+            ],            
             'tpb_jumlah' => [
                 'type' => 'int',
                 'constraint' => 11,

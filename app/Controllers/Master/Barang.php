@@ -70,6 +70,7 @@ class Barang extends BaseController
         $data = [
             'title' => $this->title,
             'category' => $this->pCommon->getAllCategoryBarang(),
+            'jenis' => $this->pCommon->getAllJenisBarang(),
             'kode' => $this->pCommon->getAllKodeBarang(),
         ];
         return view('pages/master/barang/create', $data);
@@ -126,6 +127,7 @@ class Barang extends BaseController
             $data = [
                 'title' => $this->title,
                 'category' => $this->pCommon->getAllCategoryBarang(),
+                'jenis' => $this->pCommon->getAllJenisBarang(),
                 'kode' => $this->pCommon->getAllKodeBarang(),
                 'validation' => $this->validator,
             ];
@@ -172,6 +174,7 @@ class Barang extends BaseController
             'title' => $this->title,
             'room' => $room,
             'category' => $this->pCommon->getAllCategoryBarang(),
+            'jenis' => $this->pCommon->getAllJenisBarang(),
             'kode' => $this->pCommon->getAllKodeBarang(),
         ];
         return view('pages/master/barang/edit', $data);
@@ -225,6 +228,7 @@ class Barang extends BaseController
                 'room' => $room,
                 'category' => $this->pCommon->getAllCategoryBarang(),
                 'kode' => $this->pCommon->getAllKodeBarang(),
+                'jenis' => $this->pCommon->getAllJenisBarang(),
                 'validation' => $this->validator,
             ];
             session()->setFlashdata('error', 'Gagal melakukan pembaruan barang.');

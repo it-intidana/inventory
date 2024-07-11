@@ -13,7 +13,7 @@
         <div class="card-body">
           <div class="row">
             <div class="col-lg-6 mt-4">
-            <?php if ($barang['tb_jenis'] == "ATK") { ?>
+            <?php if ($barang['tb_jenis'] == "ATK - ART") { ?>
               <div class="mb-3 row">
                 <label class="col-sm-3 col-form-label text-end">Pilih Barang</label>
                 <div class="col-sm-9">
@@ -79,7 +79,7 @@
                 </div>
               </div>
               <?php } ?>
-              <?php if ($barang['tb_jenis'] == "ATK") { ?>
+              <?php if ($barang['tb_jenis'] == "ATK - ART") { ?>
               <div class="mb-3 row" id="pengguna">
               <label class="col-sm-3 col-form-label text-end">User Penerima Barang</label>
               <div class="col-sm-9">

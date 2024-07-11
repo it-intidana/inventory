@@ -13,7 +13,7 @@
             <div class="row">
               <div class="col-md-6">
                 <h6><b>Nama Barang :</b> <?= $room['tb_name'] ?></h6>
-                <h6><b>Jenis Barang :</b> <?= $room['tb_jenis'] ?></h6>
+                <h6><b>Barang :</b> <?= $room['tb_jenis'] ?></h6>
               </div>
               <div class="col-md-6">
                 <h6><b>Category Barang :</b> <?= $room['tb_category'] ?></h6>
@@ -51,14 +51,9 @@
               </div>
             <?php } ?>
             <div class="col-md-6 mb-3">
-              <label class="form-label">Nama Pengguna</label>
+              <label class="form-label">Nama Peminjam</label>
               <input class="form-control" type="text" name="nama" value="<?= session()->get('user_name') ?>" required>
-            </div>
-            <div class="col-md-6 mb-3">
-              <label class="form-label">Posisi Karyawan</label>
-              <input class="form-control" type="text" name="posisi" required>
-              <small class="text-danger mt-2">* Notes :</small><small class="text-muted mt-2"> Untuk posisi jabatan karyawan </small>
-            </div>
+            </div>            
             <?php if ($room['tb_jenis'] == "NON - ATK") { ?>
               <div class="col-md-6 mb-3">
                 <label class="form-label">NIP</label>
@@ -69,7 +64,7 @@
               <input class="form-control" type="text" name="jumlah" value="1" readonly>
             </div>
             <?php } ?>
-            <?php if ($room['tb_jenis'] == "ATK") { ?>
+            <?php if ($room['tb_jenis'] == "ATK - ART") { ?>
             <div class="col-md-6 mb-3">
               <label class="form-label">Jumlah</label>
               <input class="form-control" type="text" name="jumlah" min="1" required>

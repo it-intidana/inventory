@@ -29,7 +29,7 @@
               <tr>
                 <th>No</th>
                 <th>Nama Penghilang</th>
-                <th>Dari Divisi</th>
+                <th>Divisi</th>
                 <th>No Memo</th>
                 <th>No Inventaris</th>
                 <th>Nama Inventaris</th>

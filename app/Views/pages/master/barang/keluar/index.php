@@ -21,7 +21,7 @@
               <tr>
                 <th>No</th>
                 <th>Nama Barang</th>
-                <th>Jenis Barang</th>
+                <th>Barang</th>
                 <th>Jumlah Keluar Barang</th>
                 <th>Keperluan Barang</th>
                 <th>Tanggal Keluar</th>  

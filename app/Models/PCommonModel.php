@@ -51,6 +51,14 @@ class PCommonModel extends Model
         return false;
     }
 
+    public function getAllJenisBarang()
+    {
+        return $this->db->table('p_common')
+            ->select('pc_descrip, pc_fieldcd')
+            ->where('pc_fieldnm', 'JENISBARANG')
+            ->get()->getResultArray();
+    }
+
     public function getAllCategoryBarang()
     {
         return $this->db->table('p_common')

@@ -13,7 +13,7 @@
               <tr>
                 <th class="text-center">No</th>
                 <th class="text-center">Nama Barang</th>
-                <th class="text-center">Jenis Barang</th>
+                <th class="text-center">Barang</th>
                 <th class="text-center">Category Barang</th>
                 <th class="text-center">Deskripsi Barang</th>
                 <th class="text-center">Aksi</th>

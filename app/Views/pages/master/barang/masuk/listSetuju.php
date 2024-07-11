@@ -20,7 +20,7 @@
                             <tr>
                                 <th>No</th>
                                 <th>Nama Barang</th>
-                                <th>Jenis Barang</th>
+                                <th>Barang</th>
                                 <th>Jumlah Masuk Barang</th>
                                 <th>Harga Satuan Barang</th>
                                 <th>Jumlah Harga Barang</th>
@@ -61,7 +61,7 @@
                                     <td class="row">
                                         <div class="d-flex justify-content-between">
                                             <a href="<?= base_url('barang/masuk/setuju/' . $item['tbm_id']) ?>"
-                                                class="btn btn-primary btn-sm me-2 mt-3">Review</a>
+                                                class="btn btn-primary btn-sm me-2 mt-3">Proses</a>
                                             <a href="<?= base_url('barang/masuk/edit/' . $item['tbm_id']) ?>"
                                                 class="btn btn-info btn-sm me-2 mt-3">Edit</a>
                                         </div>

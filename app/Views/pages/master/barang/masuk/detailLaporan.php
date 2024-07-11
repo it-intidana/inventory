@@ -20,7 +20,7 @@
                         <div class="row">
                             <div class="col-md-6">
                                 <h6><b>Nama Barang :</b> <?= $barang['tb_name'] ?></h6>
-                                <h6><b>Jenis Barang :</b> <?= $barang['tb_jenis'] ?></h6>
+                                <h6><b>Barang :</b> <?= $barang['tb_jenis'] ?></h6>
                                 <h6><b>Harga Satuan Barang :</b> <?= number_format($room['tbm_satuan'], 0, ',', '.') ?>
                                 </h6>
                                 <h6><b>Harga Jumlah Barang :</b> <?= number_format($room['tbm_jumlahharga'], 0, ',', '.') ?>

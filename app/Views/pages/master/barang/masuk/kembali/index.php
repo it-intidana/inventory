@@ -14,9 +14,9 @@
               <tr>
                 <th>No</th>
                 <th>Nama Peminjam</th>
-                <th>Dari Divisi</th>
+                <th>Divisi</th>
                 <th>Barang Direquest</th>
-                <th>Jenis Barang</th>
+                <th>Barang</th>
                 <th>No Inventaris</th>
                 <th>Nama Inventaris</th>
                 <th>Tanggal Request</th>
