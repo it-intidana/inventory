@@ -37,21 +37,7 @@
                     <?php endforeach; ?>
                   </select>
                 </div>
-              </div>
-              <!-- <div class="mb-3 row">
-                <label class="col-sm-3 col-form-label text-end">Nama Merek Barang</label>
-                <div class="col-sm-9">
-                  <select class="form-select" name="merek" id="nama-merek">
-                    <option selected disabled>-PILIH-</option>
-                    <?php foreach ($merek as $item) { ?>
-                      <option value="<?= $item['tbm_merek'] ?>" data-tb_id="<?= $item['tb_masuk'] ?>"
-                        data-tbm_id="<?= $item['tbm_id'] ?>" <?= set_select('merek', $item['tbm_merek']) ?>>
-                        <?= $item['tbm_merek'] ?>
-                      </option>
-                    <?php } ?>
-                  </select>
-                </div>
-              </div> -->
+              </div>              
               <div class="mb-3 row">
                 <label class="col-sm-3 col-form-label text-end">Jumlah Keluar Barang</label>
                 <div class="col-sm-9">
@@ -113,23 +99,6 @@
 <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
 <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
-<!-- <script>
-  $(document).ready(function () {
-    $('#pilih-barang').change(function () {
-      var selectedTbId = $(this).val();
-
-      $('#nama-merek option').each(function () {
-        var option = $(this);
-        if (option.data('tb_id') == selectedTbId) {
-          option.show();
-        } else {
-          option.hide();
-        }
-      });
-      $('#nama-merek').val('');
-    });
-  });
-</script> -->
 <script>
   $(document).ready(function () {
     $('input[name="satuan"]').on('input', function () {
@@ -159,7 +128,7 @@
       } else {
         $('#sampaiTanggalContainer').hide();
       }
-      if (jenis === 'ATK') {
+      if (jenis === 'ATK - ART') {
         $('#pengguna').show();
       } else {
         $('#pengguna').hide();
@@ -188,7 +157,7 @@
       let tb_jenis = selectedOption.getAttribute('data-jenis');
       let jumlah = parseInt(jumlahBarangMasuk.value) || 0;
 
-      if (tb_jenis !== 'ATK') {
+      if (tb_jenis !== 'ATK - ART') {
         for (let i = 1; i <= jumlah; i++) {
           formContainer.insertAdjacentHTML('beforeend', createInventarisForm(i, tb_jenis));
           fetchInventarisOptions(tb_id, i);
@@ -197,7 +166,7 @@
     }
 
     function createInventarisForm(number, tb_jenis) {
-      let required = tb_jenis !== 'ATK' ? 'required' : '';
+      let required = tb_jenis !== 'ATK - ART' ? 'required' : '';
       return `
       <div class="card mb-3" id="form-${number}">
         <div class="card-header">

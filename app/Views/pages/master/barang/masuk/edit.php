@@ -17,7 +17,7 @@
         <div class="card-body">
           <div class="row">
             <div class="col-lg-6 mt-4">              
-              <?php if ($room['tb_jenis'] == 'ATK'): ?>
+              <?php if ($room['tb_jenis'] == 'ATK - ART'): ?>
                 <div class="mb-3 row">
                 <label class="col-sm-3 col-form-label text-end">Pilih Barang</label>
                 <div class="col-sm-9">
@@ -42,7 +42,7 @@
                 </div>
               </div>
               <?php endif; ?>
-              <?php if ($room['tb_jenis'] !== 'ATK'): ?>
+              <?php if ($room['tb_jenis'] !== 'ATK - ART'): ?>
                 <div class="mb-3 row">
                 <label class="col-sm-3 col-form-label text-end">Pilih Barang</label>
                 <div class="col-sm-9">
@@ -140,7 +140,7 @@
             </div>
           </div>
           <div class="container mt-5">
-            <?php if ($room['tb_jenis'] !== 'ATK'): ?>
+            <?php if ($room['tb_jenis'] !== 'ATK - ART'): ?>
               <a id="addFormButton" class="btn btn-primary mb-3">+</a>
             <?php endif; ?>
             <div id="formContainer">

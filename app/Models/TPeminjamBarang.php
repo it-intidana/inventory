@@ -212,7 +212,7 @@ class TPeminjamBarang extends Model
 
             if (!empty($jenis)) {
                 if ($jenis === 'Semua') {
-                    $query = $query->whereIn('m_barang.tb_jenis', ['ATK', 'NON - ATK']);
+                    $query = $query->whereIn('m_barang.tb_jenis', ['ATK - ART', 'NON - ATK']);
                 } else {
                     $query->where('m_barang.tb_jenis', $jenis);
                 }
@@ -253,7 +253,7 @@ class TPeminjamBarang extends Model
 
             if (!empty($jenis)) {
                 if ($jenis === 'Semua') {
-                    $query = $query->whereIn('m_barang.tb_jenis', ['ATK', 'NON - ATK']);
+                    $query = $query->whereIn('m_barang.tb_jenis', ['ATK - ART', 'NON - ATK']);
                 } else {
                     $query->where('m_barang.tb_jenis', $jenis);
                 }

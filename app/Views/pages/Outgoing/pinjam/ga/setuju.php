@@ -152,7 +152,7 @@
       <div class="card-header">
         <div class="row align-items-center">
           <div class="col">
-            <?php if ($barang['tb_jenis'] === 'ATK'): ?>
+            <?php if ($barang['tb_jenis'] === 'ATK - ART'): ?>
               <h4 class="card-title">Konfirmasi Request Barang</h4>
             <?php endif; ?>
             <?php if ($barang['tb_jenis'] === 'NON - ATK'): ?>

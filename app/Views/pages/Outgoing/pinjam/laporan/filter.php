@@ -32,7 +32,7 @@
                   <select class="form-select" name="jenis" id="jenis">
                     <option selected disabled>Pilih</option>
                     <option value="Semua" <?= set_select('jenis', 'Semua') ?>>Semua</option>
-                    <option value="ATK - ART" <?= set_select('jenis', 'ATK') ?>>ATK</option>
+                    <option value="ATK - ART" <?= set_select('jenis', 'ATK - ART') ?>>ATK</option>
                     <option value="NON - ATK" <?= set_select('jenis', 'NON - ATK') ?>>NON - ATK</option>
                   </select>
                 </div>

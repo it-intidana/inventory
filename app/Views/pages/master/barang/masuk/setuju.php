@@ -30,7 +30,7 @@
                                 <h6><b>Tanggal Masuk Barang :</b><?= $room['tbm_date'] ?></h6>
                                 <h6><b>Note :</b> <?= $room['tbm_keterangan'] ?></h6>
                                 <h6><b>Input Data Oleh :</b> <?= $room['tbm_user'] ?></h6>
-                                <?php if ($room['tb_jenis'] !== 'ATK'): ?>
+                                <?php if ($room['tb_jenis'] !== 'ATK - ART'): ?>
                                     <h6><b>Detail Inventaris : </b><a class="text-warning" href="#">Lihat</a></h6>
                                 <?php endif; ?>
                                 <!-- Modal -->
