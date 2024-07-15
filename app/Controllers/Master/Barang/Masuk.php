@@ -12,7 +12,7 @@ use App\Models\mBarang;
 use App\Models\TLogBarang;
 use App\Models\TLogBarangKeluar;
 use App\Models\TLogBarangMasuk;
-use App\Models\TLogInventaris;
+use App\Models\HLogInventaris;
 use App\Models\TUserModel;
 
 class Masuk extends BaseController
@@ -31,7 +31,7 @@ class Masuk extends BaseController
     protected $tBarangKeluar;
     protected $tLogBarangKeluar;
     protected $tBarangInv;
-    protected $tLogInventaris;
+    protected $hLogInventaris;
 
     public function __construct()
     {
@@ -44,7 +44,7 @@ class Masuk extends BaseController
         $this->tBarangKeluar = new TBarangKeluar();
         $this->tLogBarangKeluar = new TLogBarangKeluar();
         $this->tBarangInv = new TBarangInventaris();
-        $this->tLogInventaris = new TLogInventaris();
+        $this->hLogInventaris = new HLogInventaris();
         $this->userID = session()->get('user_id');
         $this->userName = session()->get('user_name');
         $this->title = "Barang Masuk";
@@ -179,20 +179,7 @@ class Masuk extends BaseController
                         }
                     }
                     if (count($noinv) == count($namainv) && count($namainv) == count($kondisi) && count($kondisi) == count($noseri)) {
-                        $noseriUnique = array_unique($noseri);
-                        if (count($noseri) != count($noseriUnique)) {
-                            session()->setFlashdata('error', 'Data nomor seri tidak boleh ada yang sama.');
-                            session()->setFlashdata('form_data', $this->request->getPost());
-                            return redirect()->back()->withInput();
-                        }
-
-                        foreach ($noinv as $index => $value) {
-                            if ($this->tBarangInv->where('tbi_noseri', $noseri[$index])->first()) {
-                                session()->setFlashdata('error', 'Nomor seri ' . $noseri[$index] . ' sudah ada di database.');
-                                session()->setFlashdata('form_data', $this->request->getPost());
-                                return redirect()->back()->withInput();
-                            }
-
+                        foreach ($noinv as $index => $value) {                            
                             if (!empty($value)) {
                                 $newNumber = $this->extractNumberFromNoinv($value);
                             } else {
@@ -539,7 +526,7 @@ class Masuk extends BaseController
                 $logBarang = [
                     'tb_id' => $barangMasuk['tb_id'],
                     'tlb_username' => session()->get('user_name'),
-                    'tlb_keterangan' => "Barang Berhasil dimasukkan sejumlah " . $jumlahMasuk . " dengan invoice " . $invoice,
+                    'tlb_keterangan' => $this->request->getVar('keterangan'),
                     "tlb_status" => "Masuk",
                 ];
                 $this->tLogBarang->insert($logBarang);
@@ -554,10 +541,10 @@ class Masuk extends BaseController
                 foreach ($tBarangInv as $item) {
                     $logInventaris = [
                         'tbi_id' => $item['tbi_id'],
-                        'tli_username' => $this->userName,
-                        'tli_keterangan' => $this->request->getVar('keterangan'),
+                        'hli_username' => session()->get('user_name'),
+                        'hli_keterangan' => "Masuk",
                     ];
-                    $this->tLogInventaris->insert($logInventaris);
+                    $this->hLogInventaris->insert($logInventaris);
                 }
 
                 $this->tBarangMasuk->db->transCommit();
@@ -725,17 +712,17 @@ class Masuk extends BaseController
             $log = [
                 "tb_id" => $info['tbi_tb_id'],
                 "tlb_username" => session()->get('user_name'),
-                "tlb_keterangan" => $keterangan,
+                "tlb_keterangan" => $this->request->getVar('keterangan'),
                 "tlb_status" => "Pengembalian",
             ];
             $this->tLogBarang->insert($log);
 
             $logInventaris = [
                 'tbi_id' => $id,
-                'tli_username' => $this->userName,
-                'tli_keterangan' => $this->request->getVar('keterangan'),
+                'hli_username' =>  session()->get('user_name'),
+                'hli_keterangan' => "Pengembalian",
             ];
-            $this->tLogInventaris->insert($logInventaris);
+            $this->hLogInventaris->insert($logInventaris);
             $db->transCommit(); // Commit transaction
             session()->setFlashdata('message', 'Berhasil melakukan ' . $message . ' pengembalian barang');
             return redirect()->to(base_url('barang/masuk/pengembalian'));

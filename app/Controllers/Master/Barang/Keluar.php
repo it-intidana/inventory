@@ -10,7 +10,7 @@ use App\Models\mBarang;
 use App\Models\TBarangMasuk;
 use App\Models\TLogBarang;
 use App\Models\TLogBarangKeluar;
-use App\Models\TLogInventaris;
+use App\Models\HLogInventaris;
 use App\Models\TUserModel;
 
 class Keluar extends BaseController
@@ -27,7 +27,7 @@ class Keluar extends BaseController
     protected $tLogBarang;
     protected $tLogBarangKeluar;
     protected $tBarangInv;
-    protected $tLogInventaris;
+    protected $hLogInventaris;
 
     public function __construct()
     {
@@ -38,7 +38,7 @@ class Keluar extends BaseController
         $this->tLogBarang = new TLogBarang();
         $this->tLogBarangKeluar = new TLogBarangKeluar();
         $this->tBarangInv = new TBarangInventaris();
-        $this->tLogInventaris = new TLogInventaris();
+        $this->hLogInventaris = new HLogInventaris();
         $this->userID = session()->get('user_id');
         $this->userName = session()->get('user_name');
         $this->title = "Barang Keluar";
@@ -461,17 +461,17 @@ class Keluar extends BaseController
                     $logBarang = [
                         'tb_id' => $barangMasuk['tb_id'],
                         'tlb_username' => session()->get('user_name'),
-                        'tlb_keterangan' => "Barang berhasil dikeluarkan sejumlah " . $jumlahMasuk,
+                        'tlb_keterangan' => $this->request->getVar('keterangan'),
                         'tlb_status' => "Dipinjamkan",
                     ];
                     $this->tLogBarang->insert($logBarang);
                     foreach ($tbiIds as $tbiId) {
                         $logInventaris = [
                             'tbi_id' => $tbiId,
-                            'tli_username' => $this->userName,
-                            'tli_keterangan' => $this->request->getVar('keterangan'),                           
+                            'hli_username' => session()->get('user_name'),
+                            'hli_keterangan' => "Dipinjamkan",                           
                         ];
-                        $this->tLogInventaris->insert($logInventaris);
+                        $this->hLogInventaris->insert($logInventaris);
                     }
                 } else {
                     $barang = [
@@ -493,7 +493,7 @@ class Keluar extends BaseController
                     $logBarang = [
                         'tb_id' => $barangMasuk['tb_id'],
                         'tlb_username' => session()->get('user_name'),
-                        'tlb_keterangan' => "Barang Berhasil dikeluarkan sejumlah " . $jumlahMasuk,
+                        'tlb_keterangan' => $this->request->getVar('keterangan'),
                         'tlb_status' => "Diminta",
                     ];
                     $this->tLogBarang->insert($logBarang);

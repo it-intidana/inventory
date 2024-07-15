@@ -5,12 +5,12 @@ namespace App\Database\Migrations;
 use CodeIgniter\Database\Migration;
 use CodeIgniter\Database\RawSql;
 
-class TLogInventaris extends Migration
+class HLogInventaris extends Migration
 {
     public function up()
     {
         $this->forge->addField([
-           'tli_id' => [
+           'hli_id' => [
             'type' => 'INT',
             'constraint' => 11,            
             'auto_increment' => true
@@ -19,25 +19,25 @@ class TLogInventaris extends Migration
             'type' => 'INT',
             'constraint' => 11,
            ],
-           'tli_keterangan' => [
+           'hli_keterangan' => [
             'type' => 'VARCHAR',
             'constraint' => 255,
            ],
-           'tli_username' => [
+           'hli_username' => [
             'type' => 'VARCHAR',
             'constraint' => 255,
            ],
-           'tli_created_at' => [
+           'hli_created_at' => [
             'type' => 'datetime',
             'default' => new RawSql('CURRENT_TIMESTAMP'),
            ],
         ]);
-        $this->forge->addPrimaryKey('tli_id');
-        $this->forge->createTable('t_log_inventaris');
+        $this->forge->addPrimaryKey('hli_id');
+        $this->forge->createTable('h_log_inventaris');
     }
 
     public function down()
     {
-        $this->forge->dropTable('t_log_inventaris');
+        $this->forge->dropTable('h_log_inventaris');
     }
 }
