@@ -210,6 +210,7 @@ $routes->group('barang/masuk', ['filter' => 'auth'], function ($routes) {
 
 $routes->get('getBarangInv/(:segment)', 'Master\Barang\Masuk::getInvetarisById/$1');
 $routes->get('getBarang/(:segment)', 'Master\Barang::getInvetarisBarang/$1');
+$routes->get('getLaporanInventaris/(:segment)', 'Master\Barang::getLaporanInventaris/$1');
 $routes->post('getInventarisDetail', 'Outgoing\Pinjam::getInventarisDetail');
 $routes->post('getNoInventarisOptions', 'Master\Barang\Keluar::getNoInventarisOptions');
 $routes->post('getNoInventarisOptionsEdit', 'Master\Barang\Keluar::getNoInventarisOptionsEdit');

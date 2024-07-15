@@ -9,6 +9,7 @@ use App\Models\TBarangInventaris;
 use App\Models\TBarangKeluar;
 use App\Models\TLogBarang;
 use App\Models\TLogBarangKeluar;
+use App\Models\TLogInventaris;
 use App\Models\TLogPeminjamBarang;
 use App\Models\TPeminjamBarang;
 use App\Models\TUserModel;
@@ -28,6 +29,7 @@ class Pinjam extends BaseController
   protected $tLogBarangKeluar;
   protected $tBarangInv;
   protected $level;
+  protected $tLogInventaris;
 
   public function __construct()
   {
@@ -39,6 +41,7 @@ class Pinjam extends BaseController
     $this->tBarangKeluar = new TBarangKeluar();
     $this->tLogBarangKeluar = new TLogBarangKeluar();
     $this->tBarangInv = new TBarangInventaris();
+    $this->tLogInventaris = new TLogInventaris();
     $this->tUser = new TUserModel();
     $this->userID = session()->get('user_id');
     $this->title = "Peminjaman Barang";
@@ -155,7 +158,7 @@ class Pinjam extends BaseController
 
       $log = [
         'tpb_id' => $tpb_id,
-        'tlpb_username' => session()->get('user_name'),
+        'tlpb_username' => $this->request->getVar('nama'),
         'tlpb_keterangan' => 'Request Peminjaman Barang',
       ];
 
@@ -284,7 +287,7 @@ class Pinjam extends BaseController
   
         $log = [
           'tpb_id' => $id,
-          'tlpb_username' => session()->get('user_name'),
+          'tlpb_username' => $this->request->getVar('nama'),
           'tlpb_keterangan' => 'Update Request Peminjaman Barang',
         ];
         $this->tLogPeminjamBarang->insert($log);
@@ -302,7 +305,7 @@ class Pinjam extends BaseController
         $this->tPeminjamBarang->update($id, $data);
         $log = [
           'tpb_id' => $id,
-          'tlpb_username' => session()->get('user_name'),
+          'tlpb_username' => $this->request->getVar('nama'),
           'tlpb_keterangan' => 'Pembatalan Peminjaman Barang',
         ];
         $this->tLogPeminjamBarang->insert($log);
@@ -506,8 +509,8 @@ class Pinjam extends BaseController
           $this->mBarang->update($barang['tb_id'], ['tb_stok' => $new_stok]);
           $logBarang = [
             'tb_id' => $barang['tb_id'],
-            'tlb_username' => session()->get('user_name'),
-            'tlb_keterangan' => "Barang Berhasil dikeluarkan dari request user sejumlah " . $peminjam['tpb_jumlah'],
+            'tlb_username' => $peminjam['tpb_nama'],
+            'tlb_keterangan' => "Barang Berhasil dikeluarkan sejumlah " . $peminjam['tpb_jumlah'],
             'tlb_status' => "Diminta",
           ];
           $this->tLogBarang->insert($logBarang);
@@ -531,9 +534,9 @@ class Pinjam extends BaseController
         $barangKeluar = $this->tBarangKeluar->insert($barang_keluar);                      
         $log = [
             'tbk_id' => $barangKeluar,
-            'tlbk_username' => session()->get('user_name'),
-            'tlbk_keterangan' => "Barang dipinjamkan dari request user sejumlah " . $peminjam['tpb_jumlah'] . " dengan keterangan " . $peminjam['tpb_keperluan'],
-            'tlbk_status' => "Dipinjamkan",
+            'tlbk_username' => $peminjam['tpb_nama'],
+            'tlbk_keterangan' => "Barang diminta dari request user sejumlah " . $peminjam['tpb_jumlah'] . " dengan keterangan " . $peminjam['tpb_keperluan'],
+            'tlbk_status' => "Diminta",
         ];
         $this->tLogBarangKeluar->insert($log);
         }
@@ -646,7 +649,7 @@ class Pinjam extends BaseController
       $this->mBarang->update($barang['tb_id'], $stokBarang);
       $logBarang = [
         'tb_id' => $barang['tb_id'],
-        'tlb_username' => session()->get('user_name'),
+        'tlb_username' => $peminjam['tpb_nama'],
         'tlb_keterangan' => "Barang Berhasil dipinjamkan dari request user sejumlah " . $peminjam['tpb_jumlah'],
         'tlb_status' => "Dipinjamkan",
       ];
@@ -678,11 +681,19 @@ class Pinjam extends BaseController
         
         foreach ($tbi_ids as $tbi_id) {
             $this->tBarangInv->update($tbi_id, ['tbi_tbk_id' => $barangKeluar]);
+            
+            $logInventaris = [
+              'tbi_id' => $tbi_id,
+              'tli_username' => $peminjam['tpb_nama'],
+              'tli_keterangan' => "Barang dengan ID $tbi_id dipinjamkan.",
+              'tli_status' => "Dipinjamkan",
+          ];
+          $this->tLogInventaris->insert($logInventaris);
         }
         
         $log = [
             'tbk_id' => $barangKeluar,
-            'tlbk_username' => session()->get('user_name'),
+            'tlbk_username' => $peminjam['tpb_nama'],
             'tlbk_keterangan' => "Barang dipinjamkan dari request user sejumlah " . $peminjam['tpb_jumlah'] . " dengan keterangan " . $peminjam['tpb_keperluan'],
             'tlbk_status' => "Dipinjamkan",
         ];

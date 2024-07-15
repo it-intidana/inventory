@@ -9,6 +9,7 @@ use App\Models\TBarangKeluar;
 use App\Models\TBarangMasuk;
 use App\Models\mBarang;
 use App\Models\TLogBarang;
+use App\Models\TLogInventaris;
 use App\Models\TPeminjamBarang;
 use App\Models\TUserModel;
 
@@ -26,6 +27,7 @@ class Barang extends BaseController
     protected $tLogBarang;
     protected $tPeminjamBarang;
     protected $tBarangInv;
+    protected $tLogInventaris;
 
     public function __construct()
     {
@@ -36,6 +38,7 @@ class Barang extends BaseController
         $this->tLogBarang = new TLogBarang();
         $this->tPeminjamBarang = new TPeminjamBarang();
         $this->tBarangInv = new TBarangInventaris();
+        $this-> tLogInventaris = new TLogInventaris();
         $this->userID = session()->get('user_id');
         $this->userName = session()->get('user_name');
         $this->title = "Barang";
@@ -60,6 +63,7 @@ class Barang extends BaseController
         $data = [
             'title' => $this->title,
             'room' => $this->mBarang->getBarangInfoById($id),
+            'inventaris' => $this->tBarangInv->getInvetarisBarang($id),
             'histories' => $this->tLogBarang->getAllLog($id),
         ];
         return view('pages/master/barang/detail', $data);
@@ -356,6 +360,12 @@ class Barang extends BaseController
         return $this->response->setJSON($documents);
     }
 
+    public function getLaporanInventaris($id)
+    {
+        $documents = $this->tLogInventaris->getAllInventarisId($id);
+        return $this->response->setJSON($documents);
+    }
+
     public function listBarang()
     {
         $data = [
@@ -481,6 +491,11 @@ class Barang extends BaseController
     private function extractNumberFromNoinv($noinv)
     {
         return substr($noinv, -4);
+    }
+
+    public function detailInventaris($id)
+    {
+        
     }
 
 }

@@ -57,7 +57,7 @@ class TBarangInventaris extends Model
     public function getInventarisByIds($tbiIds)
     {
         return $this->db->table('t_barang_inventaris')
-            ->join('t_users', 't_users.tu_id = t_barang_inventaris.tbi_user_at')
+            ->join('t_users', 't_users.tu_id = t_barang_inventaris.tbi_user_at', 'left')
             ->whereIn('tbi_id', $tbiIds)
             ->get()
             ->getResultArray();
@@ -67,7 +67,7 @@ class TBarangInventaris extends Model
     {
         return $this->db->table('t_barang_inventaris')
             ->select('t_barang_inventaris.*, t_users.tu_nama, t_barang_keluar.tbk_user')
-            ->join('t_users', 't_users.tu_id = t_barang_inventaris.tbi_user_at')
+            ->join('t_users', 't_users.tu_id = t_barang_inventaris.tbi_user_at', 'left')
             ->join('t_barang_keluar', 't_barang_keluar.tbk_id = t_barang_inventaris.tbi_tbk_id')
             ->where('t_barang_keluar.tbk_id', $id)
             ->get()
@@ -113,5 +113,5 @@ class TBarangInventaris extends Model
             ->get()
             ->getRowArray();
         return $result;
-    }
+    }    
 }
