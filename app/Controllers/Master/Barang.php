@@ -156,7 +156,7 @@ class Barang extends BaseController
             $data = [
                 'tb_id' => $document,
                 'tlb_username' => $this->userName,
-                'tlb_keterangan' => 'Barang baru telah ditambahkan'
+                'tlb_keterangan' => 'Master barang telah ditambahkan'
             ];
             $log = $this->tLogBarang->insert($data);
             if (!$log) {

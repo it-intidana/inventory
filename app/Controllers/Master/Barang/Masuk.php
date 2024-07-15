@@ -50,7 +50,6 @@ class Masuk extends BaseController
         $this->title = "Barang Masuk";
         $this->route = "barang";
         $this->tUser = new TUserModel();
-        $this->userID = session('user_id');
     }
 
     public function index()
@@ -519,13 +518,13 @@ class Masuk extends BaseController
                 $this->tBarangMasuk->update($id, $data);
                 $log = [
                     'tbm_id' => $id,
-                    'tlbm_username' => session()->get('user_name'),
+                    'tlbm_username' => $this->userName,
                     'tlbm_keterangan' => $this->request->getVar('keterangan'),
                 ];
                 $this->tLogBarangMasuk->insert($log);
                 $logBarang = [
                     'tb_id' => $barangMasuk['tb_id'],
-                    'tlb_username' => session()->get('user_name'),
+                    'tlb_username' => $this->userName,
                     'tlb_keterangan' => $this->request->getVar('keterangan'),
                     "tlb_status" => "Masuk",
                 ];
@@ -541,7 +540,7 @@ class Masuk extends BaseController
                 foreach ($tBarangInv as $item) {
                     $logInventaris = [
                         'tbi_id' => $item['tbi_id'],
-                        'hli_username' => session()->get('user_name'),
+                        'hli_username' => $this->userName,
                         'hli_keterangan' => "Masuk",
                     ];
                     $this->hLogInventaris->insert($logInventaris);
@@ -558,7 +557,7 @@ class Masuk extends BaseController
                 $this->tBarangMasuk->update($id, $data);
                 $log = [
                     'tbm_id' => $id,
-                    'tlbm_username' => session()->get('user_name'),
+                    'tlbm_username' => $this->userName,
                     'tlbm_keterangan' => $this->request->getVar('keterangan'),
                 ];
                 $this->tLogBarangMasuk->insert($log);
@@ -711,7 +710,7 @@ class Masuk extends BaseController
             $this->mBarang->update($barang, $dataBarang);
             $log = [
                 "tb_id" => $info['tbi_tb_id'],
-                "tlb_username" => session()->get('user_name'),
+                "tlb_username" => $this->userName,
                 "tlb_keterangan" => $this->request->getVar('keterangan'),
                 "tlb_status" => "Pengembalian",
             ];
@@ -719,7 +718,7 @@ class Masuk extends BaseController
 
             $logInventaris = [
                 'tbi_id' => $id,
-                'hli_username' =>  session()->get('user_name'),
+                'hli_username' =>  $this->userName,
                 'hli_keterangan' => "Pengembalian",
             ];
             $this->hLogInventaris->insert($logInventaris);

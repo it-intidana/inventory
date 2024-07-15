@@ -14,7 +14,7 @@ class HLogInventaris extends Model
     protected $returnType       = 'array';
     protected $useSoftDeletes   = false;
     protected $protectFields    = true;
-    protected $allowedFields    = ['hli_id', 'tbi_id',' hli_username', 'hli_keterangan', 'hli_created_at'];
+    protected $allowedFields    = ['hli_id', 'tbi_id','hli_username', 'hli_keterangan', 'hli_created_at'];
 
     public function getAllInventarisId($id)
     {
