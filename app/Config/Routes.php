@@ -230,6 +230,7 @@ $routes->group('barang/keluar', ['filter' => 'auth'], function ($routes) {
 	$routes->get('laporan', 'Master\Barang\Keluar::laporan');
 	$routes->post('laporan', 'Master\Barang\Keluar\Barang\Keluar::riwayatFind');	
 	$routes->get('detailLaporan/(:segment)', 'Master\Barang\Keluar::detailLaporan/$1');
+	$routes->get('detail/(:segment)', 'Master\Barang\Keluar::detail/$1');
 });
 
 /*

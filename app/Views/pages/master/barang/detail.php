@@ -20,10 +20,7 @@
               </div>
               <div class="col-md-6">
                 <h6><b>Stok Barang Yang Tersisa :</b> <?= $room['tb_stok'] ?></h6>
-                <h6><b>Minimum Stok :</b> <?= $room['tb_minstok'] ?></h6>
-                <?php if ($room['tb_jenis'] !== 'ATK - ART'): ?>
-                  <h6><b>Detail Inventaris : </b><a class="text-warning" href="#">Lihat</a></h6>
-                <?php endif; ?>
+                <h6><b>Minimum Stok :</b> <?= $room['tb_minstok'] ?></h6>                
                 <h6><b>Data Di input Oleh :</b> <?= $room['tb_user'] ?></h6>
                 <!-- Modal -->
                 <div class="modal fade" id="documentModal" tabindex="-1" aria-labelledby="documentModalLabel"
@@ -96,42 +93,6 @@
   </div>
 </div>
 
-<div class="row">
-  <div class="col-lg-12">
-    <div class="card">
-      <div class="card-header">
-        <h4 class="card-title">History Barang</h4>
-      </div>
-      <div class="card-body">
-        <div class="table-responsive">
-          <table class="table" id="history">
-            <thead class="thead-light">
-              <tr>
-                <th>No</th>
-                <th>Status</th>
-                <th>Keterangan</th>
-                <th>Proses</th>
-              </tr>
-            </thead>
-            <tbody>
-              <?php
-              $no = 1;
-              foreach ($histories as $item) { ?>
-                <tr>
-                  <td><?= $no++ ?></td>
-                  <td><?= $item['tlb_status'] ?></td>
-                  <td><?= $item['tlb_keterangan'] ?></td>
-                  <td><?= $item['tlb_username'] ?> - <?= date('d/m/Y H:i:s', strtotime($item['tlb_created_at'])) ?></td>
-                </tr>
-              <?php } ?>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-
 <?= $this->endSection() ?>
 <?= $this->section('script') ?>
 <script src="<?= base_url(''); ?>/assets/plugins/datatables/simple-datatables.js"></script>
@@ -140,13 +101,6 @@
     // Remove any non-numeric characters and the decimal point
     input.value = input.value.replace(/[^0-9]/g, '');
   }
-</script>
-<script>
-  const list_booking = new simpleDatatables.DataTable("#list_booking", {
-    searchable: true,
-    fixedWidth: true,
-    sortable: false,
-  })
 </script>
 <script>
   const history = new simpleDatatables.DataTable("#history", {

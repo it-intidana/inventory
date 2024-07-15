@@ -1,81 +1,72 @@
 <?= $this->extend('layout/main') ?>
 <?= $this->section('content') ?>
-<div class="row">
-  <div class="col-sm-12">
-    <div class="page-title-box">
-      <h4 class="page-title">Managemen <?= $title ?></h4>
-    </div>
-  </div>
-</div>
 <?= $this->include('layout/listErrors') ?>
-<div class="row">
+<div class="row mt-3">
   <div class="col-lg-12">
-  <div class="card">
-  <div class="card-header">
-    <div class="row align-items-center">
-      <div class="col">
-        <h4 class="card-title">Informasi Form Barang</h4>
+    <div class="card">
+      <div class="card-header">
+        <h4 class="card-title">Informasi Barang</h4>
       </div>
-    </div>
-  </div>
-  <div class="card-body">
-    <div class="row mb-3">
-      <div class="col-md-4 mb-3">
-      <label class="form-label">Nama Barang</label>
-        <input class="form-control" type="text"  name="jumlah" readonly>
-      </div>      
-      <div class="col-md-4 mb-3">
-        <label class="form-label">Stok Minimum Barang</label>
-        <input class="form-control" type="number" name="ref" readonly>
-      </div>                            
-      <div class="col-md-4 mb-3">
-        <label class="form-label">Stok Minimum Barang</label>
-        <input class="form-control" type="number" name="ref" readonly>
-      </div>                            
-      <div class="col-md-4 mb-3">
-        <label class="form-label">Stok Barang</label>
-        <input class="form-control" type="number"  readonly>
-      </div>                            
-      <div class="col-md-4 mb-3">
-        <label class="form-label">User Input Barang</label>
-        <input class="form-control" name="nama_peminjam"  readonly>
-      </div>                            
-      <div class="col-md-4 mb-3">
-        <label class="form-label">Deskripsi Barang</label>
-        <textarea class="form-control" type="text" name="desc" rows="2" readonly></textarea>
-      </div>
-    </div>          
-    <div class="col-sm-12 mt-2 text-end ">
-        <div class="col-sm-12 text-end">
-        <a href="<?= base_url('barang/laporan') ?>" class="btn btn-secondary px-4">Kembali</a>
-    </div>
-    </div>
-  </div>  
-</div>
-  </div>  
-</div>
-<div class="row">  
-  <div class="col-lg-12">
-  <div class="card">
-          <div class="card-header">
-            <h4 class="card-title">History Barang</h4>
-          </div>
-          <div class="card-body">
-            <div class="table-responsive">
-              <table class="table" id="history">
-                <thead class="thead-light">
-                  <tr>
-                    <th>No</th>
-                    <th>User</th>
-                    <th>Keterangan</th>
-                    <th>Data Entry</th>
-                  </tr>
-                </thead>
-                
-              </table>
+      <div class="card-body">
+        <div class="row">
+          <div class="col-md-12 ">
+            <div class="row">
+              <div class="col-md-6">
+                <h6><b>Nama Barang :</b> <?= $room['tb_name'] ?></h6>
+                <h6><b>Deskripsi Barang :</b> <?= $room['tb_desc'] ?></h6>
+                <h6><b>Category Barang :</b> <?= $room['tb_category'] ?></h6>
+                <h6><b>Kode Barang :</b> <?= $room['tb_kode'] ?></h6>
+                <h6><b>Barang :</b> <?= $room['tb_jenis'] ?></h6>
+              </div>
+              <div class="col-md-6">
+                <h6><b>Stok Barang Yang Tersisa :</b> <?= $room['tb_stok'] ?></h6>
+                <h6><b>Minimum Stok :</b> <?= $room['tb_minstok'] ?></h6>                
+                <h6><b>Data Di input Oleh :</b> <?= $room['tb_user'] ?></h6>                                
+              </div>
             </div>
           </div>
         </div>
+      </div>
+      <div class="col-sm-12 text-end mb-3 mr-3">
+        <a href="<?= base_url('barang') ?>" class="btn btn-secondary px-4">Kembali</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col-lg-12">
+    <div class="card">
+      <div class="card-header">
+        <h4 class="card-title">History Barang</h4>
+      </div>
+      <div class="card-body">
+        <div class="table-responsive">
+          <table class="table" id="history">
+            <thead class="thead-light">
+              <tr>
+                <th>No</th>
+                <th>Status</th>
+                <th>Keterangan</th>
+                <th>Proses</th>
+              </tr>
+            </thead>
+            <tbody>
+              <?php
+              $no = 1;
+              foreach ($histories as $item) { ?>
+                <tr>
+                  <td><?= $no++ ?></td>
+                  <td><?= $item['tlb_status'] ?></td>
+                  <td><?= $item['tlb_keterangan'] ?></td>
+                  <td><?= $item['tlb_username'] ?> - <?= date('d/m/Y H:i:s', strtotime($item['tlb_created_at'])) ?></td>
+                </tr>
+              <?php } ?>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -89,7 +80,7 @@
   }
 </script>
 <script>
-  const list_booking = new simpleDatatables.DataTable("#list_booking", {
+  const history = new simpleDatatables.DataTable("#history", {
     searchable: true,
     fixedWidth: true,
     sortable: false,

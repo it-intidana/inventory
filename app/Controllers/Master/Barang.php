@@ -325,21 +325,9 @@ class Barang extends BaseController
 
     public function laporan()
     {
-        $progressPeminjaman = [0, 1, 2, 3, 4];
-        $barang = $this->mBarang
-            ->select('m_barang.*')
-            ->join('t_peminjam_barang', 'm_barang.tb_id = t_peminjam_barang.tb_id')
-            ->whereIn('t_peminjam_barang.tpb_status', $progressPeminjaman)
-            ->groupBy('m_barang.tb_id')
-            ->get()
-            ->getResultArray();
-        if (empty($barang)) {
-            return view('pages/master/barang/laporan', ['title' => $this->title, 'barang' => []]);
-        }
         $data = [
             'title' => $this->title,
-            'barang' => $barang,
-            'category' => $barang,
+            'barang' => $this->mBarang->listBarang(),
         ];
         return view('pages/master/barang/laporan', $data);
     }
@@ -349,7 +337,8 @@ class Barang extends BaseController
         $data = [
             'title' => $this->title,
             'room' => $this->mBarang->getBarangInfoById($id),
-            'histories' => $this->tPeminjamBarang->peminjamByRoom($id),
+            'inventaris' => $this->tBarangInv->getInvetarisBarang($id),
+            'histories' => $this->tLogBarang->getAllLog($id),
         ];
         return view('pages/master/barang/detailLaporan', $data);
     }
