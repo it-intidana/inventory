@@ -351,8 +351,11 @@ class Barang extends BaseController
 
     public function getLaporanInventaris($id)
     {
-        $documents = $this->hLogInventaris->getAllInventarisId($id);
-        return $this->response->setJSON($documents);
+        $data = [
+            'histories' =>$this->hLogInventaris->getHistoriesInventaris($id),
+            'inventaris' => $this->tBarangInv->find($id),
+        ];
+        return $this->response->setJSON($data);
     }
 
     public function listBarang()
