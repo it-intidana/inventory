@@ -20,11 +20,10 @@
               </div>
               <div class="col-md-6">
                 <h6><b>Stok Barang Yang Tersisa :</b> <?= $room['tb_stok'] ?></h6>
-                <h6><b>Minimum Stok :</b> <?= $room['tb_minstok'] ?></h6>                
+                <h6><b>Minimum Stok :</b> <?= $room['tb_minstok'] ?></h6>
                 <h6><b>Data Di input Oleh :</b> <?= $room['tb_user'] ?></h6>
                 <!-- Modal -->
-                <div class="modal fade" id="documentModal" tabindex="-1" aria-labelledby="documentModalLabel"
-                  aria-hidden="true">
+                <div class="modal fade" id="documentModal" tabindex="-1" aria-labelledby="documentModalLabel" aria-hidden="true">
                   <div class="modal-dialog modal-lg">
                     <div class="modal-content">
                       <div class="modal-header">
@@ -32,7 +31,7 @@
                         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                       </div>
                       <div class="modal-body">
-                        <div class="card" id="documentList">                          
+                        <div class="card" id="documentList">
                         </div>
                       </div>
                     </div>
@@ -42,9 +41,9 @@
             </div>
           </div>
         </div>
-      </div>
-      <div class="col-sm-12 text-end mb-3 mr-3">
-        <a href="<?= base_url('barang') ?>" class="btn btn-secondary px-4">Kembali</a>
+        <div class="col-sm-12 text-end mb-3 mr-3">
+          <a href="<?= base_url('barang') ?>" class="btn btn-secondary px-4">Kembali</a>
+        </div>
       </div>
     </div>
   </div>
@@ -76,49 +75,12 @@
               foreach ($inventaris as $item) { ?>
                 <tr>
                   <td><?= $no++ ?></td>
-                  <td><a href="#" class="text-warning text-decoration-underline"
-                      data-id="<?= $item['tbi_id'] ?>"><?= $item['tbi_noinv'] ?></a></td>
+                  <td><a href="#" class="text-warning text-decoration-underline" data-id="<?= $item['tbi_id'] ?>"><?= $item['tbi_noinv'] ?></a></td>
                   <td><?= $item['tbi_namainv'] ?></td>
                   <td><?= $item['tbi_kondisi'] ?></td>
                   <td><?= $item['tbi_noseri'] ?></td>
                   <td><?= $item['tbi_status'] ?></td>
                   <td><?= $item['tu_nama'] ?? "-" ?></td>
-                </tr>
-              <?php } ?>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-
-<div class="row">
-  <div class="col-lg-12">
-    <div class="card">
-      <div class="card-header">
-        <h4 class="card-title">History Barang</h4>
-      </div>
-      <div class="card-body">
-        <div class="table-responsive">
-          <table class="table" id="historyBarang">
-            <thead class="thead-light">
-              <tr>
-                <th>No</th>
-                <th>Status</th>
-                <th>Keterangan</th>
-                <th>Proses</th>
-              </tr>
-            </thead>
-            <tbody>
-              <?php
-              $no = 1;
-              foreach ($histories as $item) { ?>
-                <tr>
-                  <td><?= $no++ ?></td>
-                  <td><?= $item['tlb_status'] ?></td>
-                  <td><?= $item['tlb_keterangan'] ?></td>
-                  <td><?= $item['tlb_username'] ?> - <?= date('d/m/Y H:i:s', strtotime($item['tlb_created_at'])) ?></td>
                 </tr>
               <?php } ?>
             </tbody>
@@ -146,17 +108,10 @@
   })
 </script>
 <script>
-  const historyBarang = new simpleDatatables.DataTable("#historyBarang", {
-    searchable: true,
-    fixedWidth: true,
-    sortable: false,
-  })
-</script>
-<script>
-  document.addEventListener("DOMContentLoaded", function () {
+  document.addEventListener("DOMContentLoaded", function() {
     const linksDetail = document.querySelectorAll('.text-warning');
     linksDetail.forEach(link => {
-      link.addEventListener('click', function (e) {
+      link.addEventListener('click', function(e) {
         e.preventDefault();
         const tbi_id = this.getAttribute('data-id');
         fetch(`/getLaporanInventaris/${tbi_id}`)
@@ -166,47 +121,59 @@
             documentList.innerHTML = '';
 
             const cardElement = document.createElement('div');
-            cardElement.classList.add('card', 'mb-3');
+            cardElement.classList.add('card', 'mb-3', 'border', 'shadow-none');
             cardElement.innerHTML = `
               <div class="card-header">
-                <h4 class="card-title">Detail Inventaris</h4>
+                <h4 class="card-title">Informasi Inventaris</h4>
               </div>
               <div class="card-body">
                 <div class="row">
                   <div class="col-md-6">
-                    <h6><b>No. Inventaris :</b> ${data[0].tbi_noinv}</h6>
-                    <h6><b>Nama :</b> ${data[0].tbi_namainv}</h6>
+                    <h6><b>No. Inventaris :</b> ${data.inventaris.tbi_noinv}</h6>
+                    <h6><b>Nama :</b> ${data.inventaris.tbi_namainv}</h6>
                   </div>
                   <div class="col-md-6">
-                    <h6><b>Kondisi :</b> ${data[0].tbi_kondisi}</h6>
-                    <h6><b>No. Seri :</b> ${data[0].tbi_noseri}</h6>
+                    <h6><b>Kondisi :</b> ${data.inventaris.tbi_kondisi}</h6>
+                    <h6><b>No. Seri :</b> ${data.inventaris.tbi_noseri}</h6>
                   </div>
                 </div>
               </div>
             `;
+            const divTable = document.createElement('div');
+            divTable.classList.add('card', 'mb-3', 'border', 'shadow-none');
 
+            // Create card header
+            const cardHeader = document.createElement('div');
+            cardHeader.classList.add('card-header');
+            cardHeader.innerHTML = `<h4 class="card-title">Riwayat Inventaris</h4>`;
+            divTable.appendChild(cardHeader);
+
+            // Create card body
+            const cardBody = document.createElement('div');
+            cardBody.classList.add('card-body');
+            divTable.appendChild(cardBody);
+
+            // Create table and append to card body
             const tableElement = document.createElement('table');
             tableElement.classList.add('table', 'table-bordered');
             tableElement.setAttribute('id', 'list_booking');
+            cardBody.appendChild(tableElement);
 
             const theadElement = document.createElement('thead');
             theadElement.innerHTML = `
-              <h4 class="card-title">
-                <th colspan="3">Riwayat Inventaris</th>
-              </h4>
-              <tr>
-                <th>No</th>
-                <th>Status</th>
-                <th>Proses</th>
-              </tr>
+                <tr>
+                    <th>No</th>
+                    <th>Status</th>
+                    <th>Proses</th>
+                </tr>
             `;
             tableElement.appendChild(theadElement);
 
             const tbodyElement = document.createElement('tbody');
-
-            if (data.length > 0 && data[0].hli_username && data[0].hli_keterangan && data[0].hli_created_at) {
-              data.forEach((doc, index) => {
-                const formattedDate = new Date(doc.hli_created_at).toLocaleString('id-ID', {
+            tableElement.appendChild(tbodyElement);
+            if (data.histories.length) {
+              data.histories.forEach((history, index) => {
+                const formattedDate = new Date(history.hli_created_at).toLocaleString('id-ID', {
                   day: '2-digit',
                   month: '2-digit',
                   year: 'numeric',
@@ -217,8 +184,8 @@
                 const rowElement = document.createElement('tr');
                 rowElement.innerHTML = `
                   <td>${index + 1}</td>
-                  <td>${doc.hli_keterangan}</td>
-                  <td>${doc.hli_username} - ${formattedDate}</td>
+                  <td>${history.hli_keterangan}</td>
+                  <td>${history.hli_username} - ${formattedDate}</td>
                 `;
                 tbodyElement.appendChild(rowElement);
               });
@@ -232,7 +199,7 @@
 
             documentList.appendChild(cardElement);
             tableElement.appendChild(tbodyElement);
-            documentList.appendChild(tableElement);
+            documentList.appendChild(divTable);
           });
         var documentModal = new bootstrap.Modal(document.getElementById('documentModal'));
         documentModal.show();

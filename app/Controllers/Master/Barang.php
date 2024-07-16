@@ -64,7 +64,6 @@ class Barang extends BaseController
             'title' => $this->title,
             'room' => $this->mBarang->getBarangInfoById($id),
             'inventaris' => $this->tBarangInv->getInvetarisBarang($id),
-            'histories' => $this->tLogBarang->getAllLog($id),
         ];
         return view('pages/master/barang/detail', $data);
     }
@@ -351,8 +350,11 @@ class Barang extends BaseController
 
     public function getLaporanInventaris($id)
     {
-        $documents = $this->hLogInventaris->getAllInventarisId($id);
-        return $this->response->setJSON($documents);
+        $data = [
+            'histories' =>$this->hLogInventaris->getHistoriesInventaris($id),
+            'inventaris' => $this->tBarangInv->find($id),
+        ];
+        return $this->response->setJSON($data);
     }
 
     public function listBarang()
