@@ -26,4 +26,13 @@ class HLogInventaris extends Model
             ->get()
             ->getResultArray();
     }
+
+    public function getHistoriesInventaris($id)
+    {
+        return $this->db->table('h_log_inventaris')                        
+            ->where('h_log_inventaris.tbi_id', $id)
+            ->orderBy('h_log_inventaris.hli_created_at', 'DESC')
+            ->get()
+            ->getResultArray();
+    } 
 }
