@@ -37,7 +37,7 @@
                   <td><?= $item['tb_jenis']; ?></td>
                   <td><?= $item['tbi_noinv']; ?></td>
                   <td><?= $item['tbi_namainv']; ?></td>
-                  <td><?= date('d/m/Y', strtotime($item['tbk_date'])) ?></td>
+                  <td><?= date('d/m/Y', strtotime($item['tbk_date'])) ?? "-" ?></td>
                   <td>
                     <?php
                     $status = $item['tbi_status'];

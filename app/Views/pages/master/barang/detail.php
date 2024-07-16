@@ -49,6 +49,7 @@
   </div>
 </div>
 
+<?php if ($room['tb_jenis'] === 'NON - ATK'): ?>
 <div class="row">
   <div class="col-lg-12">
     <div class="card">
@@ -90,6 +91,47 @@
     </div>
   </div>
 </div>
+<?php endif; ?>
+
+<?php if ($room['tb_jenis'] !== 'NON - ATK'): ?>
+<div class="row">
+  <div class="col-lg-12">
+    <div class="card">
+      <div class="card-header">
+        <h4 class="card-title">Laporan Pengambilan ATK</h4>
+      </div>
+      <div class="card-body">
+        <div class="table-responsive">
+          <table class="table" id="list_booking">
+            <thead class="thead-light">
+              <tr>
+                <th>No</th>
+                <th>User Request</th>
+                <th>Jumlah</th>                
+                <th>Keperluan</th>
+                <th>User Approve</th>                
+              </tr>
+            </thead>
+            <tbody>
+              <?php
+              $no = 1;
+              foreach ($atk as $item) { ?>
+                <tr>
+                  <td><?= $no++ ?></td>                  
+                  <td><?= $item['tu_nama'] . " - " . date('d-m-Y H:i:s', strtotime($item['tpb_created_at'])) ?></td>
+                  <td><?= $item['tpb_jumlah'] ?></td>
+                  <td><?= $item['tpb_keperluan'] ?></td>
+                  <td><?= $item['user_update']. " - " . date('d-m-Y H:i:s', strtotime($item['tpb_updated_at'])) ?></td>                  
+                </tr>
+              <?php } ?>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<?php endif; ?> 
 
 <?= $this->endSection() ?>
 <?= $this->section('script') ?>

@@ -48,6 +48,22 @@ class TPeminjamBarang extends Model
             ->getRowArray();
     }
 
+    public function findATK($id)
+    {
+        return $this->db->table('t_peminjam_barang')
+            ->where('m_barang.tb_id', $id)
+            ->where('m_barang.tb_jenis', "ATK - ART")
+            ->where('tpb_progress', 3)
+            ->join('m_barang', 'm_barang.tb_id = t_peminjam_barang.tb_id')
+            ->join('p_common', 'p_common.pc_fieldcd = t_peminjam_barang.tpb_divisi')
+            ->join('t_users', 't_users.tu_id = t_peminjam_barang.tpb_useride')
+            ->join('t_users as user', 'user.tu_id = t_peminjam_barang.tpb_userupde', 'left')
+            ->select('t_peminjam_barang.*, p_common.*, m_barang.*, t_users.*, user.tu_nama as user_update')
+            ->orderBy('tpb_id', 'DESC')
+            ->get()
+            ->getResultArray();
+    }
+
     public function getAllPeminjamRoom($id, $department)
     {
         $pCommon = new PCommonModel();
