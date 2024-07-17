@@ -118,7 +118,7 @@
               foreach ($atk as $item) { ?>
                 <tr>
                   <td><?= $no++ ?></td>                  
-                  <td><?= $item['tu_nama'] . " - " . date('d-m-Y H:i:s', strtotime($item['tpb_created_at'])) ?></td>
+                  <td><?= $item['tpb_nama'] . " - " . date('d-m-Y H:i:s', strtotime($item['tpb_created_at'])) ?></td>
                   <td><?= $item['tpb_jumlah'] ?></td>
                   <td><?= $item['tpb_keperluan'] ?></td>
                   <td><?= $item['user_update']. " - " . date('d-m-Y H:i:s', strtotime($item['tpb_updated_at'])) ?></td>                  
@@ -215,7 +215,7 @@
             tableElement.appendChild(tbodyElement);
             if (data.histories.length) {
               data.histories.forEach((history, index) => {
-                const formattedDate = new Date(history.hli_created_at).toLocaleString('id-ID', {
+                const formattedDate = new Date(history.hi_created_at).toLocaleString('id-ID', {
                   day: '2-digit',
                   month: '2-digit',
                   year: 'numeric',
@@ -226,8 +226,8 @@
                 const rowElement = document.createElement('tr');
                 rowElement.innerHTML = `
                   <td>${index + 1}</td>
-                  <td>${history.hli_keterangan}</td>
-                  <td>${history.hli_username} - ${formattedDate}</td>
+                  <td>${history.hi_keterangan}</td>
+                  <td>${history.hi_username} - ${formattedDate}</td>
                 `;
                 tbodyElement.appendChild(rowElement);
               });
