@@ -24,15 +24,15 @@ SET time_zone = "+00:00";
 -- --------------------------------------------------------
 
 --
--- Struktur dari tabel `h_log_inventaris`
+-- Struktur dari tabel `h_inventaris`
 --
 
-CREATE TABLE `h_log_inventaris` (
-  `hli_id` int(11) NOT NULL,
+CREATE TABLE `h_inventaris` (
+  `hi_id` int(11) NOT NULL,
   `tbi_id` int(11) NOT NULL,
-  `hli_keterangan` varchar(255) NOT NULL,
-  `hli_username` varchar(255) NOT NULL,
-  `hli_created_at` datetime NOT NULL DEFAULT current_timestamp()
+  `hi_keterangan` varchar(255) NOT NULL,
+  `hi_username` varchar(255) NOT NULL,
+  `hi_created_at` datetime NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
 
 -- --------------------------------------------------------
@@ -636,10 +636,10 @@ INSERT INTO `t_users` (`tu_id`, `tu_password`, `tu_nama`, `tu_employee_id`, `tu_
 --
 
 --
--- Indeks untuk tabel `h_log_inventaris`
+-- Indeks untuk tabel `h_inventaris`
 --
-ALTER TABLE `h_log_inventaris`
-  ADD PRIMARY KEY (`hli_id`);
+ALTER TABLE `h_inventaris`
+  ADD PRIMARY KEY (`hi_id`);
 
 --
 -- Indeks untuk tabel `migrations`
@@ -748,10 +748,10 @@ ALTER TABLE `t_users`
 --
 
 --
--- AUTO_INCREMENT untuk tabel `h_log_inventaris`
+-- AUTO_INCREMENT untuk tabel `h_inventaris`
 --
-ALTER TABLE `h_log_inventaris`
-  MODIFY `hli_id` int(11) NOT NULL AUTO_INCREMENT;
+ALTER TABLE `h_inventaris`
+  MODIFY `hi_id` int(11) NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT untuk tabel `migrations`

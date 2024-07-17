@@ -10,7 +10,7 @@ use App\Models\mBarang;
 use App\Models\TBarangMasuk;
 use App\Models\TLogBarang;
 use App\Models\TLogBarangKeluar;
-use App\Models\HLogInventaris;
+use App\Models\HInventaris;
 use App\Models\TUserModel;
 
 class Keluar extends BaseController
@@ -27,7 +27,7 @@ class Keluar extends BaseController
     protected $tLogBarang;
     protected $tLogBarangKeluar;
     protected $tBarangInv;
-    protected $hLogInventaris;
+    protected $hInventaris;
 
     public function __construct()
     {
@@ -38,7 +38,7 @@ class Keluar extends BaseController
         $this->tLogBarang = new TLogBarang();
         $this->tLogBarangKeluar = new TLogBarangKeluar();
         $this->tBarangInv = new TBarangInventaris();
-        $this->hLogInventaris = new HLogInventaris();
+        $this->hInventaris = new HInventaris();
         $this->userID = session()->get('user_id');
         $this->userName = session()->get('user_name');
         $this->title = "Barang Keluar";
@@ -468,10 +468,10 @@ class Keluar extends BaseController
                     foreach ($tbiIds as $tbiId) {
                         $logInventaris = [
                             'tbi_id' => $tbiId,
-                            'hli_username' => session()->get('user_name'),
-                            'hli_keterangan' => "Dipinjamkan",                           
+                            'hi_username' => session()->get('user_name'),
+                            'hi_keterangan' => "Dipinjamkan",                           
                         ];
-                        $this->hLogInventaris->insert($logInventaris);
+                        $this->hInventaris->insert($logInventaris);
                     }
                 } else {
                     $barang = [

@@ -9,7 +9,7 @@ use App\Models\TBarangInventaris;
 use App\Models\TBarangKeluar;
 use App\Models\TLogBarang;
 use App\Models\TLogBarangKeluar;
-use App\Models\HLogInventaris;
+use App\Models\HInventaris;
 use App\Models\TLogPeminjamBarang;
 use App\Models\TPeminjamBarang;
 use App\Models\TUserModel;
@@ -29,7 +29,7 @@ class Pinjam extends BaseController
   protected $tLogBarangKeluar;
   protected $tBarangInv;
   protected $level;
-  protected $hLogInventaris;
+  protected $hInventaris;
 
   public function __construct()
   {
@@ -41,7 +41,7 @@ class Pinjam extends BaseController
     $this->tBarangKeluar = new TBarangKeluar();
     $this->tLogBarangKeluar = new TLogBarangKeluar();
     $this->tBarangInv = new TBarangInventaris();
-    $this->hLogInventaris = new HLogInventaris();
+    $this->hInventaris = new HInventaris();
     $this->tUser = new TUserModel();
     $this->userID = session()->get('user_id');
     $this->title = "Peminjaman Barang";
@@ -684,10 +684,10 @@ class Pinjam extends BaseController
             
             $logInventaris = [
               'tbi_id' => $tbi_id,
-              'hli_username' => $peminjam['tpb_nama'],
-              'hli_keterangan' => "Dipinjamkan",              
+              'hi_username' => $peminjam['tpb_nama'],
+              'hi_keterangan' => "Dipinjamkan",              
           ];
-          $this->hLogInventaris->insert($logInventaris);
+          $this->hInventaris->insert($logInventaris);
         }
         
         $log = [

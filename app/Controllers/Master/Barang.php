@@ -9,7 +9,7 @@ use App\Models\TBarangKeluar;
 use App\Models\TBarangMasuk;
 use App\Models\mBarang;
 use App\Models\TLogBarang;
-use App\Models\HLogInventaris;
+use App\Models\HInventaris;
 use App\Models\TPeminjamBarang;
 use App\Models\TUserModel;
 
@@ -27,7 +27,7 @@ class Barang extends BaseController
     protected $tLogBarang;
     protected $tPeminjamBarang;
     protected $tBarangInv;
-    protected $hLogInventaris;
+    protected $hInventaris;
 
     public function __construct()
     {
@@ -38,7 +38,7 @@ class Barang extends BaseController
         $this->tLogBarang = new TLogBarang();
         $this->tPeminjamBarang = new TPeminjamBarang();
         $this->tBarangInv = new TBarangInventaris();
-        $this-> hLogInventaris = new HLogInventaris();
+        $this->hInventaris = new HInventaris();
         $this->userID = session()->get('user_id');
         $this->userName = session()->get('user_name');
         $this->title = "Barang";
@@ -352,7 +352,7 @@ class Barang extends BaseController
     public function getLaporanInventaris($id)
     {
         $data = [
-            'histories' =>$this->hLogInventaris->getHistoriesInventaris($id),
+            'histories' =>$this->hInventaris->getHistoriesInventaris($id),
             'inventaris' => $this->tBarangInv->find($id),
         ];
         return $this->response->setJSON($data);
