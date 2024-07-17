@@ -77,7 +77,7 @@
                 <label class="col-sm-3 col-form-label text-end">Jumlah Masuk Barang</label>
                 <div class="col-sm-9">
                   <input class="form-control" type="number" id="jumlahBarangMasuk" value="<?= set_value('jumlah') ?>"
-                    name="jumlah" min="1" required>
+                    name="jumlah" id="jumlahInput" min="1" max="100" required>
                 </div>
               </div>
               <div class="mb-3 row">
@@ -228,4 +228,14 @@
     }
   }
 </script>
+<script>
+    document.getElementById('jumlahInput').addEventListener('input', function (event) {
+      const value = parseInt(event.target.value);
+      if (value < 1) {
+        event.target.value = 1;
+      } else if (value > 100) {
+        event.target.value = 100;
+      }
+    });
+  </script>
 <?= $this->endSection() ?>c

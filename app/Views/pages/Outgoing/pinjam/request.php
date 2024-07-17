@@ -67,7 +67,7 @@
             <?php if ($room['tb_jenis'] == "ATK - ART") { ?>
             <div class="col-md-6 mb-3">
               <label class="form-label">Jumlah</label>
-              <input class="form-control" type="text" name="jumlah" min="1" required>
+              <input class="form-control" id="jumlahInput" type="number" name="jumlah" min="1" max="100" required>
             </div>
             <?php } ?>
             <div class="col-md-12 mb-3">
@@ -115,4 +115,14 @@
     }
   });
 </script>
+<script>
+    document.getElementById('jumlahInput').addEventListener('input', function (event) {
+      const value = parseInt(event.target.value);
+      if (value < 1) {
+        event.target.value = 1;
+      } else if (value > 100) {
+        event.target.value = 100;
+      }
+    });
+  </script>
 <?= $this->endSection() ?>
