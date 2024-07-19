@@ -514,6 +514,8 @@ class Masuk extends BaseController
                 $data = [
                     "tbm_status" => 'Disetujui',
                     "tbm_progress" => 2,
+                    "tbm_userupde" => $this->userID,
+                    "tbm_updated_at" => date('Y-m-d H:i:s'),
                 ];
                 $this->tBarangMasuk->update($id, $data);
                 $log = [
@@ -553,6 +555,8 @@ class Masuk extends BaseController
                 $data = [
                     "tbm_progress" => 1,
                     "tbm_status" => 'Reject',
+                    "tbm_userupde" => $this->userID,
+                    "tbm_updated_at" => date('Y-m-d H:i:s'),
                 ];
                 $this->tBarangMasuk->update($id, $data);
                 $log = [

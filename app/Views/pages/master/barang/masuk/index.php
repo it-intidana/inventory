@@ -21,13 +21,13 @@
               <tr>
                 <th>No</th>
                 <th>Nama Barang</th>
-                <th>Barang</th>
-                <th>Jumlah Masuk Barang</th>
-                <th>Harga Satuan Barang</th>
-                <th>Jumlah Harga Barang</th>
-                <th>Tanggal Masuk</th>
+                <th>Jumlah Masuk</th>
+                <th>Harga Satuan</th>
+                <th>Jumlah Harga</th>
+                <th>No Memo</th>
+                <th>Vendor</th>
                 <th>Data Entry</th>
-                <th>Status Barang</th>
+                <th>Status</th>
                 <th class="text-center">Aksi</th>
               </tr>
             </thead>
@@ -38,12 +38,12 @@
                 ?>
                 <tr class="text-center">
                   <td><?= $no++; ?></td>
-                  <td><?= $item['tb_name']; ?></td>
-                  <td><?= $item['tb_jenis']; ?></td>
+                  <td><?= $item['tb_name']; ?></td>                  
                   <td><?= $item['tbm_jumlahmasuk']; ?></td>
                   <td><?= number_format($item['tbm_satuan'], 0, ',', '.'); ?></td>
-                  <td><?= number_format($item['tbm_jumlahharga'], 0, ',', '.'); ?></td>
-                  <td><?= date('d/m/Y', strtotime($item['tbm_date'])) ?></td>
+                  <td><?= number_format($item['tbm_jumlahharga'], 0, ',', '.'); ?></td>                  
+                  <td><?= $item['tbm_noorder']; ?></td>
+                  <td><?= $item['tbm_vendor']; ?></td>
                   <td><?= $item['tbm_user'] . ' - ' ?><?= date('d/m/Y H:i:s', strtotime($item['tbm_created_at'])) ?></td>
                   <td>
                     <?php

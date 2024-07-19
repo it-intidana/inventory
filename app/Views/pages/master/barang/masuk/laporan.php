@@ -18,15 +18,17 @@
               <tr>
                 <th>No</th>
                 <th>Nama Barang</th>
-                <th>Barang</th>
+                <!-- <th>Barang</th> -->
                 <th>Jumlah Masuk Barang</th>
                 <th>Harga Satuan Barang</th>
                 <th>Jumlah Harga Barang</th>
                 <th>No Memo</th>
-                <th>Tanggal Masuk</th>  
-                <th>Data Entry</th>              
-                <th>Status Barang</th>                
-                <th>Aksi</th>
+                <th>Vendor</th>
+                <th>No Inventaris</th>
+                <th>User Entry</th>
+                <th>User Approve</th>
+                <!-- <th>Status</th>                
+                <th>Aksi</th> -->
               </tr>
             </thead>
             <tbody>
@@ -37,14 +39,16 @@
                 <tr class="text-center">
                   <td><?= $no++; ?></td>
                   <td><?= $item['tb_name']; ?></td>
-                  <td><?= $item['tb_jenis']; ?></td>
+                  <!-- <td><?= $item['tb_jenis']; ?></td> -->
                   <td><?= $item['tbm_jumlahmasuk']; ?></td>
                   <td><?= number_format($item['tbm_satuan'], 0, ',', '.'); ?></td>
                   <td><?= number_format($item['tbm_jumlahharga'], 0, ',', '.'); ?></td>
                   <td><?= $item['tbm_noorder']; ?></td>
-                  <td><?= date('d/m/Y', strtotime($item['tbm_date'])) ?></td>
+                  <td><?= $item['tbm_vendor']; ?></td>
+                  <td><?= $item['tbm_vendor']; ?></td>
                   <td><?= $item['tbm_user'] . ' - '  ?><?= date('d/m/Y H:i:s', strtotime($item['tbm_created_at'])) ?></td>
-                  <td>
+                  <td><?= $item['td_user_update'] . ' - '  ?><?= date('d/m/Y H:i:s', strtotime($item['tbm_updated_at'])) ?></td>
+                  <!-- <td>
                     <?php
                     $status = $item['tbm_status'];
                     $color = '';
@@ -61,7 +65,7 @@
                   </td>
                   <td>
                   <a href="<?= base_url('barang/masuk/detailLaporan/' . $item['tbm_id']) ?>" class="btn btn-sm btn-primary">Detail</a>
-                  </td>
+                  </td> -->
                 </tr>
               <?php } ?>
             </tbody>

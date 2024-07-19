@@ -26,7 +26,7 @@
                 <th>Keperluan Barang</th>
                 <th>Tanggal Keluar</th>  
                 <th>Data Entry</th>                
-                <th>Status Barang</th>                
+                <th>Status</th>                
                 <th class="text-center">Aksi</th>
               </tr>
             </thead>

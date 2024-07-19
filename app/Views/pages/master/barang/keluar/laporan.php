@@ -23,7 +23,7 @@
                 <th>Keperluan Barang</th>
                 <th>Tanggal Keluar</th>
                 <th>User Request Entry</th>
-                <th>Status Barang</th>
+                <th>Status</th>
                 <th>Aksi</th>
               </tr>
             </thead>

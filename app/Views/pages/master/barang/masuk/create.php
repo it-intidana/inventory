@@ -238,4 +238,4 @@
       }
     });
   </script>
-<?= $this->endSection() ?>c
+<?= $this->endSection() ?>
