@@ -22,7 +22,7 @@
                 <th>Jumlah Masuk Barang</th>
                 <th>Harga Satuan Barang</th>
                 <th>Jumlah Harga Barang</th>
-                <th>Invoice Barang</th>
+                <th>No Memo</th>
                 <th>Tanggal Masuk</th>  
                 <th>Data Entry</th>              
                 <th>Status Barang</th>                

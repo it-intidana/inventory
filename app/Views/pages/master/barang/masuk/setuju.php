@@ -26,7 +26,7 @@
                                 <h6><b>Jumlah Masuk Barang :</b> <?= $room['tbm_jumlahmasuk'] ?> </h6>
                             </div>
                             <div class="col-md-6">
-                                <h6><b>No Invoice :</b> <?= $room['tbm_noorder'] ?> </h6>
+                                <h6><b>No Memo :</b> <?= $room['tbm_noorder'] ?> </h6>
                                 <h6><b>Tanggal Masuk Barang :</b><?= $room['tbm_date'] ?></h6>
                                 <h6><b>Note :</b> <?= $room['tbm_keterangan'] ?></h6>
                                 <h6><b>Input Data Oleh :</b> <?= $room['tbm_user'] ?></h6>

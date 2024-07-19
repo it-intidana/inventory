@@ -81,7 +81,7 @@
                 </div>
               </div>
               <div class="mb-3 row">
-                <label class="col-sm-3 col-form-label text-end">No Invoice</label>
+                <label class="col-sm-3 col-form-label text-end">No Memo</label>
                 <div class="col-sm-9">
                   <input class="form-control" type="text" value="<?= set_value('ref') ?>" name="ref" required>
                 </div>

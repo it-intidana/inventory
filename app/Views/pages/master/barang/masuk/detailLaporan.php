@@ -26,7 +26,7 @@
                                 <h6><b>Harga Jumlah Barang :</b> <?= number_format($room['tbm_jumlahharga'], 0, ',', '.') ?>
                                 </h6>
                                 <h6><b>Jumlah Masuk Barang :</b> <?= $room['tbm_jumlahmasuk'] ?> </h6>
-                                <h6><b>No Invoice :</b> <?= $room['tbm_noorder'] ?> </h6>
+                                <h6><b>No Memo :</b> <?= $room['tbm_noorder'] ?> </h6>
                             </div>
                             <div class="col-md-6">
                                 <h6><b>Tanggal Masuk Barang :</b><?= $room['tbm_date'] ?></h6>

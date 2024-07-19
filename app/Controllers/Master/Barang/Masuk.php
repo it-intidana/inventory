@@ -85,7 +85,7 @@ class Masuk extends BaseController
             'ref' => [
                 'rules' => 'required',
                 'errors' => [
-                    'required' => 'No Invoice barang harus diisi.'
+                    'required' => 'No Memo barang harus diisi.'
                 ]
             ],
             'date' => [
@@ -280,7 +280,7 @@ class Masuk extends BaseController
             'ref' => [
                 'rules' => 'required',
                 'errors' => [
-                    'required' => 'No Invoice barang harus diisi.'
+                    'required' => 'No Memo barang harus diisi.'
                 ]
             ],
             'date' => [

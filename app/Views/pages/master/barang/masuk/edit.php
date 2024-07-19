@@ -121,7 +121,7 @@
               </div>
               <?php endif; ?>
               <div class="mb-3 row">
-                <label class="col-sm-3 col-form-label text-end">No Invoice Barang</label>
+                <label class="col-sm-3 col-form-label text-end">No No Memo</label>
                 <div class="col-sm-9">
                   <input class="form-control" type="text" value="<?= $room['tbm_noorder'] ?>" name="ref" required>
                 </div>
