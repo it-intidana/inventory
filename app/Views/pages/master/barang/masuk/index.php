@@ -20,12 +20,13 @@
             <thead class="thead-light">
               <tr>
                 <th>No</th>
+                <th>Tanggal</th>
                 <th>Nama Barang</th>
-                <th>Jumlah Masuk</th>
+                <th>Jumlah</th>
                 <th>Harga Satuan</th>
                 <th>Jumlah Harga</th>
                 <th>No Memo</th>
-                <th>Vendor</th>
+                <th>Vendor</th>                
                 <th>Data Entry</th>
                 <th>Status</th>
                 <th class="text-center">Aksi</th>
@@ -38,7 +39,8 @@
                 ?>
                 <tr class="text-center">
                   <td><?= $no++; ?></td>
-                  <td><?= $item['tb_name']; ?></td>                  
+                  <td><?= date('d/m/Y', strtotime($item['tbm_date'])) ?></td>
+                  <td><?= $item['tb_name']; ?></td>
                   <td><?= $item['tbm_jumlahmasuk']; ?></td>
                   <td><?= number_format($item['tbm_satuan'], 0, ',', '.'); ?></td>
                   <td><?= number_format($item['tbm_jumlahharga'], 0, ',', '.'); ?></td>                  
