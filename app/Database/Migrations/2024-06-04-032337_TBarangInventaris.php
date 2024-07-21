@@ -50,7 +50,8 @@ class TBarangInventaris extends Migration
             ],
             'tbi_noseri' => [
                 'type' => 'varchar',
-                'constraint' => 50,                
+                'constraint' => 50,
+                'default' => "-"
             ],
             'tbi_nomor' => [
                 'type' => 'varchar',

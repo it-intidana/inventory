@@ -75,6 +75,22 @@ class PCommonModel extends Model
             ->get()->getResultArray();
     }
 
+    public function getAllVendor()
+    {
+        return $this->db->table('p_common')
+            ->select('pc_descrip, pc_fieldcd')
+            ->where('pc_fieldnm', 'VENDOR')
+            ->get()->getResultArray();
+    }
+
+    public function getLimit()
+    {
+        return $this->db->table('p_common')
+            ->select('pc_descrip, pc_fieldcd')
+            ->where('pc_fieldnm', 'LIMIT')
+            ->get()->getResultArray();
+    }
+
     public function getAllKodeBarang()
     {
         return $this->db->table('p_common')
@@ -107,68 +123,12 @@ class PCommonModel extends Model
             ->get()->getResultArray();
     }
 
-    public function getAllCategoryDokumen()
-    {
-        return $this->db->table('p_common')
-            ->select('pc_descrip, pc_fieldcd')
-            ->where('pc_fieldnm', 'CATEGORYDOC')
-            ->get()->getResultArray();
-    }
-
     public function getAllLevel()
     {
         return $this->db->table('p_common')
             ->select('pc_descrip, pc_fieldcd')
             ->where('pc_fieldnm', 'LEVEL')
             ->orderBy('pc_fieldcd', 'ASC')
-            ->get()->getResultArray();
-    }
-
-    public function getAllJenisUsaha()
-    {
-        return $this->db->table('p_common')
-            ->select('pc_descrip, pc_fieldcd')
-            ->where('pc_fieldnm', 'JENIS_USAHA')
-            ->get()->getResultArray();
-    }
-
-    public function getAllStatusCredit()
-    {
-        return $this->db->table('p_common')
-            ->select('pc_descrip, pc_fieldcd')
-            ->where('pc_fieldnm', 'STATUS_CREDIT')
-            ->get()->getResultArray();
-    }
-
-    public function getAllKota()
-    {
-        return $this->db->table('p_common')
-            ->select('pc_descrip, pc_fieldcd')
-            ->where('pc_fieldnm', 'KOTA')
-            ->get()->getResultArray();
-    }
-
-    public function getAllGender()
-    {
-        return $this->db->table('p_common')
-            ->select('pc_descrip, pc_fieldcd')
-            ->where('pc_fieldnm', 'JENIS_KELAMIN')
-            ->get()->getResultArray();
-    }
-
-    public function getAllJenisNasabah()
-    {
-        return $this->db->table('p_common')
-            ->select('pc_descrip, pc_fieldcd')
-            ->where('pc_fieldnm', 'JENIS_NASABAH')
-            ->get()->getResultArray();
-    }
-
-    public function getAllPlan()
-    {
-        return $this->db->table('p_common')
-            ->select('pc_descrip, pc_fieldcd')
-            ->where('pc_fieldnm', 'PLAN')
             ->get()->getResultArray();
     }
 }

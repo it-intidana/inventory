@@ -173,8 +173,8 @@ class SubmenuAbsSeeder extends Seeder
                 'ms_order' => 2,
             ],
             [
-                'ms_name' => 'Pengembalian Barang',
-                'ms_url' => 'barang/masuk/pengembalian',
+                'ms_name' => 'Penomoran Inventaris',
+                'ms_url' => 'barang/masuk/inventaris',
                 'ms_menu_id' => 8,                       
                 'ms_order' => 3,
             ],
@@ -183,6 +183,12 @@ class SubmenuAbsSeeder extends Seeder
                 'ms_url' => 'barang/masuk/laporan',
                 'ms_menu_id' => 8,
                 'ms_order' => 4,           
+            ],
+            [
+                'ms_name' => 'Pengembalian Barang',
+                'ms_url' => 'barang/masuk/pengembalian',
+                'ms_menu_id' => 8,                       
+                'ms_order' => 5,
             ],
             [
                 'ms_name' => 'List Barang Keluar',
