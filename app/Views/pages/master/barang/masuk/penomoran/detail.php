@@ -1,0 +1,87 @@
+<?= $this->extend('layout/main') ?>
+<?= $this->section('content') ?>
+<?= $this->include('layout/listErrors') ?>
+<div class="row mt-3">
+    <div class="col-lg-12">
+        <div class="card">
+            <div class="card-header">
+                <h4 class="card-title">Informasi Request Pemasukan Barang</h4>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-12 ">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <h6><b>Nama Barang :</b> <?= $barang['tb_name'] ?></h6>
+                                <h6><b>Barang :</b> <?= $barang['tb_jenis'] ?></h6>
+                                <h6><b>Harga Satuan Barang :</b> <?= number_format($room['tbm_satuan'], 0, ',', '.') ?>
+                                </h6>
+                                <h6><b>Harga Jumlah Barang :</b>
+                                    <?= number_format($room['tbm_jumlahharga'], 0, ',', '.') ?> </h6>
+                                <h6><b>Jumlah Masuk Barang :</b> <?= $room['tbm_jumlahmasuk'] ?> </h6>
+                            </div>
+                            <div class="col-md-6">
+                                <h6><b>No Memo :</b> <?= $room['tbm_noorder'] ?> </h6>
+                                <h6><b>Vendor :</b> <?= $room['tbm_vendor'] ?> </h6>
+                                <h6><b>Tanggal Masuk Barang :</b><?= date('d/m/Y', strtotime($room['tbm_date'])) ?></h6>
+                                <h6><b>Note :</b> <?= $room['tbm_keterangan'] ?></h6>
+                                <h6><b>Proses :</b>
+                                    <?= $room['tbm_user'] . ' - ' . date('d/m/Y H:i:s', strtotime($room['tbm_created_at'])) ?>
+                                </h6>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <form action="<?= base_url('barang/masuk/penomoran/setuju/' . $room['tbm_id']) ?>" method="post"
+        enctype="multipart/form-data">
+        <?php for ($i = 0; $i < $room['tbm_jumlahmasuk']; $i++): ?>
+        <div class="card mb-3" id="form">
+            <div class="card-header">
+                <div class="row align-items-center">
+                    <div class="col">
+                        <h4 class="card-title">Input Data Inventaris <?= $i + 1 ?> </h4>
+                    </div>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">No Inventaris</label>
+                        <input class="form-control" type="text" name="noinv[]">
+                        <small class="text-danger mt-2">* Notes :</small><small class="text-muted mt-2"> Jika tidak
+                            diisi maka sistem akan generate nomor inventaris</small>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Nama Inventaris</label>
+                        <input class="form-control" type="text" name="namainv[]" required>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Kondisi</label>
+                        <select class="form-select" name="kondisi[]" required>
+                            <option selected disabled>-PILIH-</option>
+                            <option value="Baru">Baru</option>
+                            <option value="Bekas">Bekas</option>
+                        </select>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">No Seri</label>
+                        <input class="form-control" type="text" name="noseri[]">
+                    </div>
+                </div>
+            </div>
+        </div>
+        <?php endfor; ?>
+        <div class="col-sm-12 text-end">
+            <button type="submit" class="btn btn-primary px-4 me-2">Simpan</button>
+            <a href="<?= base_url('barang/masuk') ?>" class="btn btn-secondary px-4">Kembali</a>
+        </div>
+    </form>
+</div>
+
+<?= $this->endSection() ?>
+<?= $this->section('script') ?>
+
+<?= $this->endSection() ?>
