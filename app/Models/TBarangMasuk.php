@@ -46,7 +46,7 @@ class TBarangMasuk extends Model
             ->where('tbm_progress', $progress)
             ->get()
             ->getResultArray();
-    }    
+    }
 
     public function findBarangMasuk($id)
     {
@@ -59,13 +59,17 @@ class TBarangMasuk extends Model
             ->getRowArray();
     }
 
-    public function riwayatRuangan($startDate, $endDate, $barang, $category, $status)
+    public function riwayatRuangan($startDate, $endDate, $barang, $vendor)
     {
         $query = $this->db->table('t_barang_masuk')
-            ->join('m_barang', 'm_barang.tb_id = t_barang_masuk.tb_id')
-            ->join('t_users', 't_users.tu_id = t_barang_masuk.tbm_useride')
-            ->join('t_users as t_users2', 't_users2.tu_id = t_barang_masuk.tbm_userupde', 'left')
-            ->select('tbm_id, m_barang.tb_id as tb_masuk, tb_name, tbm_vendor, tbm_date, tbm_kantor, tb_category, tbm_jumlahmasuk, tbm_keterangan, tbm_progress, tbm_status, tbm_created_at, tbm_updated_at, t_users.tu_nama AS tbm_user, t_users2.tu_nama AS td_user_update');
+        ->join('t_users', 't_users.tu_id = t_barang_masuk.tbm_useride')
+        ->join('t_users as t_users2', 't_users2.tu_id = t_barang_masuk.tbm_userupde', 'left')
+        ->join('m_barang', 'm_barang.tb_id = t_barang_masuk.tb_id')
+        ->join('p_common', 'p_common.pc_descrip = t_barang_masuk.tbm_vendor', 'left')
+        ->where('tb_deleted_at', null)
+        ->where('tbm_progress', 3)
+        ->orderBy('tbm_id', 'DESC')
+        ->select('tbm_id, m_barang.tb_id as tb_masuk, m_barang.tb_jenis, tb_name, tbm_vendor, tbm_date, tbm_kantor, tbm_jumlahmasuk, tbm_jumlahharga, tbm_satuan, tbm_keterangan, tbm_progress, tbm_status, tbm_created_at, tbm_updated_at, t_users.tu_nama AS tbm_user, t_users2.tu_nama AS td_user_update, tbm_noorder');
 
         if (!empty($startDate)) {
             $query->where('tbm_date >=', $startDate);
@@ -75,20 +79,12 @@ class TBarangMasuk extends Model
             $query->where('tbm_date <=', $endDate);
         }
 
-        if (!empty($status)) {
-            if ($status === 'Semua') {
-                $query = $query->whereIn('tbm_status', ['Disetujui', 'Reject']);
-            } else {
-                $query->where('tbm_status', $status);
-            }
-        }
-
-        if (!empty($category) && $category != '0') {
-            $query->where('m_barang.tb_category', $category);
+        if (!empty($vendor) && $vendor != '0') {
+            $query->where('tbm_vendor', $vendor);
         }
 
         if (!empty($barang) && $barang != '0') {
-            $query->where('m_barang.tb_name', $barang);
+            $query->where('t_barang_masuk.tb_id', $barang);
         }
 
         $query->orderBy('t_barang_masuk.tbm_updated_at', 'DESC');

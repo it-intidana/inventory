@@ -204,7 +204,7 @@ $routes->group('barang/masuk', ['filter' => 'auth'], function ($routes) {
 	$routes->post('penomoran/setuju/(:segment)', 'Master\Barang\Masuk::penomoran/$1');
 	$routes->delete('delete/(:num)', 'Master\Barang\Masuk::delete/$1');
 	$routes->get('laporan', 'Master\Barang\Masuk::laporan');
-	$routes->post('laporan', 'Master\Barang\Masuk\Barang\Masuk::riwayatFind');	
+	$routes->post('laporan', 'Master\Barang\Masuk::riwayatFind');	
 	$routes->get('detailLaporan/(:segment)', 'Master\Barang\Masuk::detailLaporan/$1');
 	$routes->get('pengembalian', 'Master\Barang\Masuk::listPengembalian');
 	$routes->get('pengembalian/(:segment)', 'Master\Barang\Masuk::pengembalian/$1');
