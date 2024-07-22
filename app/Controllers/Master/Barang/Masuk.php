@@ -641,6 +641,8 @@ class Masuk extends BaseController
       $data = [
         'title' => $this->title,        
         'barang' => $laporan,
+        'category' => $this->mBarang->getAllBarang(),
+        'vendor' => $this->pCommon->getAllVendor(),
       ];
       session()->setFlashdata('message', 'Berhasil laporan peminjaman barang telah ditemukan');
       return view('pages/master/barang/masuk/laporan/index', $data);

@@ -70,6 +70,18 @@
 <?= $this->endSection() ?>
 <?= $this->section('script') ?>
 <script src="<?= base_url(''); ?>/assets/plugins/datatables/simple-datatables.js"></script>
+<script src="<?= base_url(''); ?>/assets/pages/datatable.init.js"></script>
+<script src="<?= base_url(''); ?>/assets/plugins/datepicker/datepicker-full.min.js"></script>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://code.jquery.com/ui/1.12.1/jquery-ui.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+<script>
+  $(function() {
+    $(".datepicker").datepicker({
+      dateFormat: "dd/mm/yy"
+    });
+  });
+</script>
 <script>
   const list_booking = new simpleDatatables.DataTable("#list_booking", {
     searchable: true,

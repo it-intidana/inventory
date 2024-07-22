@@ -80,7 +80,7 @@ class TBarangMasuk extends Model
         }
 
         if (!empty($vendor) && $vendor != '0') {
-            $query->where('tbm_vendor', $vendor);
+            $query->where('t_barang_masuk.tbm_vendor', $vendor);
         }
 
         if (!empty($barang) && $barang != '0') {
