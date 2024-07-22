@@ -45,10 +45,8 @@
                                 }
                                 ?>
                                 <h6><b>Status Laporan : </b> <span class="badge rounded badge-soft-<?= $color ?>">
-                                        <?= $status ?></span></h6>
-                                <?php if ($room['tb_jenis'] !== 'ATK - ART'): ?>
-                                    <h6><b>Detail Inventaris : </b><a class="text-warning" href="#">Lihat</a></h6>
-                                <?php endif; ?>
+                                        <?= $status ?></span></h6>                                
+                                    <h6><b>Detail Inventaris : </b><a class="text-warning" href="#">Lihat</a></h6>                                
                                 <!-- Modal -->
                                 <div class="modal fade" id="documentModal" tabindex="-1"
                                     aria-labelledby="documentModalLabel" aria-hidden="true">

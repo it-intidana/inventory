@@ -1,15 +1,11 @@
 <?= $this->extend('layout/main') ?>
 <?= $this->section('content') ?>
-<div class="row">
-  <div class="page-title-box">
-    <h4 class="page-title">Laporan <?= $title ?></h4>
-  </div>
-</div>
-<div class="row">
+<?= $this->include('pages/master/barang/masuk/laporan/filter') ?>
+<div class="row mt-3">
   <div class="col-12">
     <div class="card">
       <div class="card-header">
-        <h4 class="card-title">List <?= $title ?></h4>
+        <h4 class="card-title">List Laporan <?= $title ?></h4>
       </div>
       <div class="card-body">
         <div class="table-responsive">
@@ -19,7 +15,6 @@
                 <th>No</th>
                 <th>Tanggal</th>
                 <th>Nama Barang</th>
-                <!-- <th>Barang</th> -->
                 <th>Jumlah</th>
                 <th>Harga Satuan</th>
                 <th>Jumlah Harga</th>
@@ -28,7 +23,7 @@
                 <th>No Inventaris</th>
                 <th>User Entry</th>
                 <th>User Approve</th>
-                <th>Status</th>                
+                <th>Status</th>
                 <th>Aksi</th>
               </tr>
             </thead>
@@ -41,37 +36,54 @@
                   <td><?= $no++; ?></td>
                   <td><?= date('d/m/Y', strtotime($item['tbm_date'])) ?></td>
                   <td><?= $item['tb_name']; ?></td>
-                  <!-- <td><?= $item['tb_jenis']; ?></td> -->
                   <td><?= $item['tbm_jumlahmasuk']; ?></td>
                   <td><?= number_format($item['tbm_satuan'], 0, ',', '.'); ?></td>
                   <td><?= number_format($item['tbm_jumlahharga'], 0, ',', '.'); ?></td>
                   <td><?= $item['tbm_noorder']; ?></td>
                   <td><?= $item['tbm_vendor']; ?></td>
-                  <td><?= $item['tbm_vendor']; ?></td>
-                  <td><?= $item['tbm_user'] . ' - '  ?><?= date('d/m/Y H:i:s', strtotime($item['tbm_created_at'])) ?></td>
-                  <td><?= $item['td_user_update'] . ' - '  ?><?= date('d/m/Y H:i:s', strtotime($item['tbm_updated_at'])) ?></td>
+                  <td><a class="text-warning text-decoration-underline lihat-detail"
+                      data-tbm-id="<?= $item['tbm_id']; ?>">Lihat</a></td>
+                  <td><?= $item['tbm_user'] . ' - ' ?><?= date('d/m/Y H:i:s', strtotime($item['tbm_created_at'])) ?></td>
+                  <td><?= $item['td_user_update'] . ' - ' ?><?= date('d/m/Y H:i:s', strtotime($item['tbm_updated_at'])) ?>
+                  </td>
                   <td>
                     <?php
                     $status = $item['tbm_status'];
-                    $color = '';
-
-                    switch ($status) {
-                        case 'Reject':
-                          $color = 'danger';
-                          break;
-                        default:
-                          $color = 'success';
-                      }
+                    $color = ($status === 'Reject') ? 'danger' : 'success';
                     ?>
                     <span class="badge rounded-pill badge-soft-<?= $color ?>"><?= $status ?></span>
                   </td>
                   <td>
-                  <a href="<?= base_url('barang/masuk/detailLaporan/' . $item['tbm_id']) ?>" class="btn btn-sm btn-primary">Detail</a>
+                    <a href="<?= base_url('barang/masuk/detailLaporan/' . $item['tbm_id']) ?>"
+                      class="btn btn-sm btn-primary">Detail</a>
                   </td>
                 </tr>
               <?php } ?>
             </tbody>
+
           </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- Modal -->
+<div class="modal fade" id="documentModal" tabindex="-1" aria-labelledby="documentModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="documentModalLabel">Detail Inventaris</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <div class="card">
+          <div class="card-header">
+            <h4 class="card-title">Isi Data Inventaris</h4>
+          </div>
+          <div class="card-body">
+            <div class="row" id="documentList">
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -81,6 +93,24 @@
 <?= $this->section('script') ?>
 <script src="<?= base_url(''); ?>/assets/plugins/datatables/simple-datatables.js"></script>
 <script src="<?= base_url(''); ?>/assets/pages/datatable.init.js"></script>
+<script src="<?= base_url(''); ?>/assets/plugins/datepicker/datepicker-full.min.js"></script>
+<link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+<script>
+  $(function() {
+    $(".datepicker").datepicker({
+      dateFormat: "dd/mm/yy"
+    });
+  });
+</script>
+<script>
+  $(document).ready(function () {
+    $('.select2').select2({
+      placeholder: '-Pilih-',
+      allowClear: true
+    });
+  });
+</script>
 <script>
   function konfirmasiHapus(id) {
     Swal.fire({
@@ -97,5 +127,61 @@
       }
     });
   }
+</script>
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const linkDetails = document.querySelectorAll('.lihat-detail');
+
+    linkDetails.forEach(link => {
+      link.addEventListener('click', function (e) {
+        e.preventDefault();
+        const tbmId = this.getAttribute('data-tbm-id');
+
+        fetch(`/getBarangInv/${tbmId}`)
+          .then(response => response.json())
+          .then(data => {
+            const documentList = document.getElementById('documentList');
+            documentList.innerHTML = '';
+
+            if (data.length === 0) {
+              documentList.innerHTML = '<p>Tidak ada data no inventaris</p>';
+              return;
+            }
+
+            const tableElement = document.createElement('table');
+            tableElement.classList.add('table', 'table-striped', 'table-bordered');
+            tableElement.innerHTML = `
+            <thead>
+              <tr>
+                <th>No</th>
+                <th>No Inventaris</th>
+                <th>Nama Inventaris</th>
+                <th>Kondisi</th>
+                <th>No Seri</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          `;
+            const tbodyElement = tableElement.querySelector('tbody');
+            data.forEach((doc, index) => {
+              const rowElement = document.createElement('tr');
+              rowElement.innerHTML = `
+              <td>${index + 1}</td>
+              <td>${doc.tbi_noinv}</td>
+              <td>${doc.tbi_namainv}</td>
+              <td>${doc.tbi_kondisi}</td>
+              <td>${doc.tbi_noseri}</td>
+            `;
+              tbodyElement.appendChild(rowElement);
+            });
+            documentList.appendChild(tableElement);
+          });
+
+        const documentModal = new bootstrap.Modal(document.getElementById('documentModal'));
+        documentModal.show();
+      });
+    });
+  });
+
 </script>
 <?= $this->endSection() ?>
