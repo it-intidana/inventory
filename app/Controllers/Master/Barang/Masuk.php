@@ -461,12 +461,17 @@ class Masuk extends BaseController
     public function formPenomoran($id)
     {
         $info = $this->tBarangMasuk->findBarangMasuk($id);
+        $limit = $this->pCommon->getLimit();
+        $jumlahMasuk = $info['tbm_jumlahmasuk'];
+
         $data = [
             'title' => $this->title,
             'barang' => $this->mBarang->getBarangInfoById($info['tb_id']),
             'histories' => $this->tLogBarangMasuk->getAllLog($id),
-            'room' => $this->tBarangMasuk->findBarangMasuk($id),
+            'room' => $info,
             'category' => $this->mBarang->getAllBarang(),
+            'limit' => $limit,
+            'shouldApplyToAll' => $jumlahMasuk >= $limit,
         ];
         return view('pages/master/barang/masuk/penomoran/detail', $data);
     }
@@ -491,12 +496,16 @@ class Masuk extends BaseController
 
         if (!$validation) {
             $info = $this->tBarangMasuk->findBarangMasuk($id);
+            $limit = $this->pCommon->getLimit();
+            $jumlahMasuk = $info['tbm_jumlahmasuk'];
             $data = [
                 'title' => $this->title,
                 'barang' => $this->mBarang->getBarangInfoById($info['tb_id']),
                 'histories' => $this->tLogBarangMasuk->getAllLog($id),
-                'room' => $this->tBarangMasuk->findBarangMasuk($id),
+                'room' => $info,
                 'category' => $this->mBarang->getAllBarang(),
+                'limit' => $limit,
+                'shouldApplyToAll' => $jumlahMasuk >= $limit,
                 'validation' => $this->validator,
             ];
             session()->setFlashdata('error', 'Gagal melakukan penomoran barang. Mohon mengisi form dengan penuh');
@@ -511,7 +520,7 @@ class Masuk extends BaseController
             if (!$barang) {
                 throw new \Exception('Barang tidak ditemukan.');
             }
-            $tb_kode = $barang['tb_kode'];
+            $tb_kode = $barang['tb_kode'];            
 
             $dataDocument = [
                 "tbm_progress" => 3,
@@ -525,19 +534,20 @@ class Masuk extends BaseController
             $all_namainv = $this->request->getPost('namainv');
             $all_kondisi = $this->request->getPost('kondisi');
             $all_noseri = $this->request->getPost('noseri');
-            if ($jumlahMasuk >= 15) {                
+            $shouldApplyToAll = $this->request->getPost('apply_to_all');
+            if ($shouldApplyToAll) {
                 $namainv = $all_namainv[0];
                 $kondisi = $all_kondisi[0];
                 $noseri = $all_noseri[0];
-    
+
                 for ($i = 0; $i < $jumlahMasuk; $i++) {
                     $tbm_kantor = $info['tbm_kantor'];
                     $tbm_date = $info['tbm_date'];
                     $year = date('y', strtotime($tbm_date));
-                    
+
                     $newNumber = $this->generateNextNumber($tbm_date);
                     $noinv = "{$tbm_kantor}.{$tb_kode}.{$year}.{$newNumber}";
-    
+
                     $dataInventaris = [
                         "tbi_tb_id" => $barang_id,
                         "tbi_tbm_id" => $id,
@@ -551,7 +561,7 @@ class Masuk extends BaseController
                     ];
                     $this->tBarangInv->insert($dataInventaris);
                 }
-            } else {                
+            } else {
                 if (!empty($all_noinv) && !empty($all_namainv) && !empty($all_kondisi) && !empty($all_noseri)) {
                     foreach ($all_noinv as $index => $value) {
                         if (!empty($value)) {
@@ -560,11 +570,11 @@ class Masuk extends BaseController
                             $tbm_kantor = $info['tbm_kantor'];
                             $tbm_date = $info['tbm_date'];
                             $year = date('y', strtotime($tbm_date));
-    
+
                             $newNumber = $this->generateNextNumber($tbm_date);
                             $value = "{$tbm_kantor}.{$tb_kode}.{$year}.{$newNumber}";
                         }
-    
+
                         $dataInventaris = [
                             "tbi_tb_id" => $barang_id,
                             "tbi_tbm_id" => $id,
@@ -578,12 +588,12 @@ class Masuk extends BaseController
                         ];
                         $this->tBarangInv->insert($dataInventaris);
                     }
-            } else {
-                session()->setFlashdata('error', 'Data inventaris tidak lengkap.');
-                session()->setFlashdata('form_data', $this->request->getPost());
-                return redirect()->back()->withInput();
+                } else {
+                    session()->setFlashdata('error', 'Data inventaris tidak lengkap.');
+                    session()->setFlashdata('form_data', $this->request->getPost());
+                    return redirect()->back()->withInput();
+                }
             }
-        }
 
             $data = [
                 'tbm_id' => $id,
@@ -616,41 +626,41 @@ class Masuk extends BaseController
     }
 
     public function riwayatFind()
-  {
-    try {
-      $startDate = $this->request->getVar('start_date');
-      $endDate = $this->request->getVar('end_date');      
-      $barang = $this->request->getVar('nama');
-      $vendor = $this->request->getVar('vendor');
+    {
+        try {
+            $startDate = $this->request->getVar('start_date');
+            $endDate = $this->request->getVar('end_date');
+            $barang = $this->request->getVar('nama');
+            $vendor = $this->request->getVar('vendor');
 
-      $convStart = date("Y-m-d", strtotime(str_replace('/', '-', $startDate)));
-      $convEnd = date("Y-m-d", strtotime(str_replace('/', '-', $endDate)));
+            $convStart = date("Y-m-d", strtotime(str_replace('/', '-', $startDate)));
+            $convEnd = date("Y-m-d", strtotime(str_replace('/', '-', $endDate)));
 
-      if ($convStart >= $convEnd) {
-        session()->setFlashdata('error', 'Tanggal akhir harus lebih besar dari tanggal mulai');
-        return redirect()->back();
-      }
+            if ($convStart >= $convEnd) {
+                session()->setFlashdata('error', 'Tanggal akhir harus lebih besar dari tanggal mulai');
+                return redirect()->back();
+            }
 
-      $laporan = $this->tBarangMasuk->riwayatRuangan($convStart, $convEnd, $barang, $vendor,);
+            $laporan = $this->tBarangMasuk->riwayatRuangan($convStart, $convEnd, $barang, $vendor, );
 
-      if (!$laporan) {
-        session()->setFlashdata('error', 'Laporan tidak ditemukan');
-        return redirect()->back();
-      }
+            if (!$laporan) {
+                session()->setFlashdata('error', 'Laporan tidak ditemukan');
+                return redirect()->back();
+            }
 
-      $data = [
-        'title' => $this->title,        
-        'barang' => $laporan,
-        'category' => $this->mBarang->getAllBarang(),
-        'vendor' => $this->pCommon->getAllVendor(),
-      ];
-      session()->setFlashdata('message', 'Berhasil laporan peminjaman barang telah ditemukan');
-      return view('pages/master/barang/masuk/laporan/index', $data);
-    } catch (\Exception $e) {
-      session()->setFlashdata('error', $e->getMessage());
-      return redirect()->back();
+            $data = [
+                'title' => $this->title,
+                'barang' => $laporan,
+                'category' => $this->mBarang->getAllBarang(),
+                'vendor' => $this->pCommon->getAllVendor(),
+            ];
+            session()->setFlashdata('message', 'Berhasil laporan peminjaman barang telah ditemukan');
+            return view('pages/master/barang/masuk/laporan/index', $data);
+        } catch (\Exception $e) {
+            session()->setFlashdata('error', $e->getMessage());
+            return redirect()->back();
+        }
     }
-  }
 
     public function detailLaporan($id)
     {

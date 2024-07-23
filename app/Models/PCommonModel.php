@@ -13,7 +13,7 @@ class PCommonModel extends Model
     protected $allowedFields = ['pc_fieldnm', 'pc_fieldcd', 'pc_descrip', 'pc_useride', 'pc_updatedte'];
     protected $useTimestamps = true;
     protected $createdField = 'pc_update_dte';
-    protected $updatedField = 'pc_update_dte';    
+    protected $updatedField = 'pc_update_dte';
 
     public function checkBarangAccess($userDepartment)
     {
@@ -85,11 +85,14 @@ class PCommonModel extends Model
 
     public function getLimit()
     {
-        return $this->db->table('p_common')
-            ->select('pc_descrip, pc_fieldcd')
+        $result = $this->db->table('p_common')
+            ->select('pc_descrip')
             ->where('pc_fieldnm', 'LIMIT')
-            ->get()->getResultArray();
+            ->get()->getRowArray();
+
+        return isset($result['pc_descrip']) ? (int) $result['pc_descrip'] : 0;
     }
+
 
     public function getAllKodeBarang()
     {
