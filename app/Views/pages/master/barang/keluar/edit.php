@@ -15,7 +15,7 @@
             <div class="col-lg-6 mt-4">
             <?php if ($barang['tb_jenis'] == "ATK - ART") { ?>
               <div class="mb-3 row">
-                <label class="col-sm-3 col-form-label text-end">Pilih Barang</label>
+                <label class="col-sm-3 col-form-label text-end">Barang</label>
                 <div class="col-sm-9">
                   <select class="form-select select2" name="nama" id="pilih-barang" required>
                     <option selected disabled>-PILIH-</option>
@@ -40,7 +40,7 @@
               <?php } ?>
               <?php if ($barang['tb_jenis'] == "NON - ATK") { ?>
                 <div class="mb-3 row">
-                <label class="col-sm-3 col-form-label text-end">Pilih Barang</label>
+                <label class="col-sm-3 col-form-label text-end">Barang</label>
                 <div class="col-sm-9">
                   <select class="form-select select2" name="nama" id="pilih-barang" required>
                     <option selected disabled>-PILIH-</option>
@@ -64,7 +64,7 @@
               </div>
               <?php } ?>
               <div class="mb-3 row">
-                <label class="col-sm-3 col-form-label text-end">Tanggal Keluar Barang</label>
+                <label class="col-sm-3 col-form-label text-end">Tanggal Keluar</label>
                 <div class="col-sm-9">
                   <input class="form-control" name="date" type="date" id="date" value="<?= $room['tbk_date'] ?>"
                     min="<?= date('Y-m-d') ?>">
@@ -98,7 +98,7 @@
             <div class="col-lg-6 mt-4">
             <?php if ($barang['tb_jenis'] == "ATK - ART") { ?>
             <div class="mb-3 row">
-                <label class="col-sm-3 col-form-label text-end">Jumlah Keluar Barang</label>
+                <label class="col-sm-3 col-form-label text-end">Jumlah Keluar</label>
                 <div class="col-sm-9">
                   <input class="form-control" type="number" value="<?= $room['tbk_jumlahkeluar'] ?>" name="jumlah" min="1" max="100"
                     required>
@@ -107,7 +107,7 @@
               <?php } ?>
             <?php if ($barang['tb_jenis'] == "NON - ATK") { ?>
               <div class="mb-3 row">
-                <label class="col-sm-3 col-form-label text-end">Jumlah Keluar Barang</label>
+                <label class="col-sm-3 col-form-label text-end">Jumlah Keluar</label>
                 <div class="col-sm-9">
                   <input class="form-control" type="number" id="jumlahInput" value="<?= $room['tbk_jumlahkeluar'] ?>" name="jumlah" min="1" max="100"
                     readonly>
@@ -115,7 +115,7 @@
               </div>
               <?php } ?>
               <div class="mb-3 row">
-                <label class="col-sm-3 col-form-label text-end">Keperluan Barang</label>
+                <label class="col-sm-3 col-form-label text-end">Keperluan</label>
                 <div class="col-sm-9">
                   <textarea class="form-control" type="text" name="desc"
                     rows="3"><?= $room['tbk_keperluan'] ?></textarea>

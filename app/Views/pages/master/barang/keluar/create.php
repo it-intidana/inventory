@@ -1,23 +1,19 @@
 <?= $this->extend('layout/main') ?>
 <?= $this->section('content') ?>
-<div class="row">
-  <div class="col-sm-12">
-    <div class="page-title-box">
-      <h4 class="page-title">Tambah Barang Keluar</h4>
-    </div>
-  </div>
-</div>
 <?= $this->include('layout/listErrors') ?>
-<div class="row">
+<div class="row mt-3">
   <form action="<?= base_url('barang/keluar/save') ?>" class="mb-4" method="POST" enctype="multipart/form-data">
     <?= csrf_field() ?>
     <div class="col-lg-12">
       <div class="card">
+        <div class="card-header">
+          <div class="card-title">Tambah Barang Keluar</div>
+        </div>
         <div class="card-body">
           <div class="row">
             <div class="col-lg-6 mt-4">
               <div class="mb-3 row">
-                <label class="col-sm-3 col-form-label text-end">Pilih Barang</label>
+                <label class="col-sm-3 col-form-label text-end">Barang</label>
                 <div class="col-sm-9">
                   <select class="form-select select2" name="nama" id="pilih-barang" required>
                     <option selected disabled>-PILIH-</option>
@@ -39,7 +35,7 @@
                 </div>
               </div>              
               <div class="mb-3 row">
-                <label class="col-sm-3 col-form-label text-end">Jumlah Keluar Barang</label>
+                <label class="col-sm-3 col-form-label text-end">Jumlah Keluar</label>
                 <div class="col-sm-9">
                   <input class="form-control" type="number" value="<?= set_value('jumlah') ?>" id="jumlahBarangMasuk"
                     name="jumlah" min="1" max="100" required>
@@ -48,7 +44,7 @@
             </div>
             <div class="col-lg-6 mt-4">
               <div class="mb-3 row">
-                <label class="col-sm-3 col-form-label text-end">Tanggal Keluar Barang</label>
+                <label class="col-sm-3 col-form-label text-end">Tanggal Keluar</label>
                 <div class="col-sm-9">
                   <input class="form-control" name="date" type="date" id="date" value="<?= date('Y-m-d') ?>">
                 </div>
@@ -63,7 +59,7 @@
               <div class="mb-3 row" id="pengguna" style="display: none;">
               <label class="col-sm-3 col-form-label text-end">User Penerima Barang</label>
               <div class="col-sm-9">
-                <select class="form-select select2" name="pengguna" id="pengguna">
+                <select class="form-select select2" name="pengguna">
                   <option selected disabled>-PILIH-</option>
                   <?php foreach ($user as $item) { ?>
                           <option value="<?= $item['tu_id'] ?>" <?= set_select('pengguna', $item['tu_id']) ?>><?= $item['tu_nama'] ?></option>
@@ -72,7 +68,7 @@
               </div>
             </div>
               <div class="mb-3 row">
-                <label class="col-sm-3 col-form-label text-end">Keperluan Barang</label>
+                <label class="col-sm-3 col-form-label text-end">Keperluan</label>
                 <div class="col-sm-9">
                   <textarea class="form-control" type="text" value="<?= set_value('desc') ?>" name="desc"
                     rows="3"></textarea>

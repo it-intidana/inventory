@@ -20,11 +20,10 @@
             <thead class="thead-light">
               <tr>
                 <th>No</th>
-                <th>Nama Barang</th>
-                <th>Barang</th>
-                <th>Jumlah Keluar Barang</th>
-                <th>Keperluan Barang</th>
-                <th>Tanggal Keluar</th>  
+                <th>Tanggal</th>
+                <th>Nama Barang</th>                
+                <th>Jumlah</th>
+                <th>Keperluan</th>
                 <th>Data Entry</th>                
                 <th>Status</th>                
                 <th class="text-center">Aksi</th>
@@ -37,11 +36,10 @@
                 ?>
                 <tr class="text-center">
                   <td><?= $no++; ?></td>
-                  <td><?= $item['tb_name']; ?></td>
-                  <td><?= $item['tb_jenis']; ?></td>
-                  <td><?= $item['tbk_jumlahkeluar']; ?></td>
-                  <td><?= $item['tbk_keperluan']; ?></td>
                   <td><?= date('d/m/Y', strtotime($item['tbk_date'])) ?></td>
+                  <td><?= $item['tb_name']; ?></td>                  
+                  <td><?= $item['tbk_jumlahkeluar']; ?></td>
+                  <td><?= $item['tbk_keperluan']; ?></td>                  
                   <td><?= $item['tbk_user'] . ' - '  ?><?= date('d/m/Y H:i:s', strtotime($item['tbk_created_at'])) ?></td>
                   <td>
                     <?php
@@ -57,7 +55,7 @@
                     <span class="badge rounded-pill badge-soft-<?= $color ?>"><?= $status ?></span>
                   </td>                  
                   <td class="row">
-                    <div class="d-flex justify-content-between">                      
+                    <div class="d-flex ">                      
                         <a href="<?= base_url('barang/keluar/edit/' . $item['tbk_id']) ?>" class="btn btn-primary btn-sm me-2">
                           Edit
                         </a>                      

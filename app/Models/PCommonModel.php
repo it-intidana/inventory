@@ -72,6 +72,7 @@ class PCommonModel extends Model
         return $this->db->table('p_common')
             ->select('pc_descrip, pc_fieldcd')
             ->where('pc_fieldnm', 'MEREK')
+            ->orderBy('pc_fieldcd', 'ASC')
             ->get()->getResultArray();
     }
 

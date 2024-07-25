@@ -17,12 +17,12 @@
             <thead class="thead-light">
               <tr>
                 <th>No</th>
-                <th>Nama Barang</th>
-                <th>Barang</th>
-                <th>Jumlah Keluar Barang</th>
-                <th>Keperluan Barang</th>
-                <th>Tanggal Keluar</th>
-                <th>User Request Entry</th>
+                <th>Tanggal</th>
+                <th>Nama Barang</th>                
+                <th>Jumlah</th>
+                <th>Keperluan</th>                
+                <th>User Entry</th>
+                <th>User Approve</th>
                 <th>Status</th>
                 <th>Aksi</th>
               </tr>
@@ -34,12 +34,12 @@
                 ?>
                 <tr class="text-center">
                   <td><?= $no++; ?></td>
-                  <td><?= $item['tb_name']; ?></td>
-                  <td><?= $item['tb_jenis']; ?></td>
-                  <td><?= $item['tbk_jumlahkeluar']; ?></td>
-                  <td><?= $item['tbk_keperluan']; ?></td>
                   <td><?= date('d/m/Y', strtotime($item['tbk_date'])) ?></td>
+                  <td><?= $item['tb_name']; ?></td>                  
+                  <td><?= $item['tbk_jumlahkeluar']; ?></td>
+                  <td><?= $item['tbk_keperluan']; ?></td>                  
                   <td><?= $item['tbk_user'] . ' - ' ?><?= date('d/m/Y H:i:s', strtotime($item['tbk_created_at'])) ?>
+                  <td><?= $item['td_user_update'] . ' - ' ?><?= date('d/m/Y H:i:s', strtotime($item['tbk_updated_at'])) ?>
                   </td>
                   <td>
                     <?php

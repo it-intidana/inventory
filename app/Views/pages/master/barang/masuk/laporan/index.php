@@ -41,8 +41,14 @@
                   <td><?= number_format($item['tbm_jumlahharga'], 0, ',', '.'); ?></td>
                   <td><?= $item['tbm_noorder']; ?></td>
                   <td><?= $item['tbm_vendor']; ?></td>
-                  <td><a class="text-warning text-decoration-underline lihat-detail"
-                      data-tbm-id="<?= $item['tbm_id']; ?>">Lihat</a></td>
+                  <td>
+                    <?php if ($item['tbm_jumlahharga'] >= 500000): ?>
+                      <a class="text-warning text-decoration-underline lihat-detail"
+                        data-tbm-id="<?= $item['tbm_id']; ?>">Lihat</a>
+                    <?php else: ?>
+                      -
+                    <?php endif; ?>
+                  </td>
                   <td><?= $item['tbm_user'] . ' - ' ?><?= date('d/m/Y H:i:s', strtotime($item['tbm_created_at'])) ?></td>
                   <td><?= $item['td_user_update'] . ' - ' ?><?= date('d/m/Y H:i:s', strtotime($item['tbm_updated_at'])) ?>
                   </td>
@@ -99,7 +105,7 @@
 <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
 <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
 <script>
-  $(function() {
+  $(function () {
     $(".datepicker").datepicker({
       dateFormat: "dd/mm/yy"
     });
