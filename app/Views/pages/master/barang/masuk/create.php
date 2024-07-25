@@ -44,7 +44,7 @@
                 <div class="mb-3 row">
                   <label class="col-sm-3 col-form-label text-end">Barang</label>
                   <div class="col-sm-9">
-                    <select class="form-select " name="nama[]" required>
+                    <select class="form-select select2" name="nama[]" required>
                       <option selected disabled>-PILIH-</option>
                       <?php
                       $jenisBarang = [];
@@ -66,7 +66,7 @@
                 <div class="mb-3 row">
                   <label class="col-sm-3 col-form-label text-end">Kantor</label>
                   <div class="col-sm-9">
-                    <select class="form-select " name="kantor[]">                      
+                    <select class="form-select select2" name="kantor[]">                      
                       <option selected disabled>-PILIH-</option>
                       <?php foreach ($kantor as $item) { ?>
                         <option value="<?= $item['pb_shrtnm'] ?>" <?= set_select('kantor', $item['pb_shrtnm']) ?>>
@@ -79,7 +79,7 @@
                 <div class="mb-3 row">
                   <label class="col-sm-3 col-form-label text-end">Merek</label>
                   <div class="col-sm-9">
-                    <select class="form-select " name="merek[]">
+                    <select class="form-select select2" name="merek[]">
                       <option selected disabled>-PILIH-</option>
                       <?php foreach ($merek as $item) { ?>
                         <option value="<?= $item['pc_descrip'] ?>" <?= set_select('merek', $item['pc_descrip']) ?>>
@@ -92,7 +92,7 @@
                 <div class="mb-3 row">
                   <label class="col-sm-3 col-form-label text-end">Vendor</label>
                   <div class="col-sm-9">
-                    <select class="form-select " name="vendor[]">
+                    <select class="form-select select2" name="vendor[]">
                       <option selected disabled>-PILIH-</option>
                       <?php foreach ($vendor as $item) { ?>
                         <option value="<?= $item['pc_descrip'] ?>" <?= set_select('vendor', $item['pc_descrip']) ?>>
@@ -185,23 +185,34 @@
     var container = document.getElementById('dataBarangContainer');
     var newForm = container.querySelector('.data-barang').cloneNode(true);
     newForm.querySelectorAll('input').forEach(input => input.value = '');
-    newForm.querySelectorAll('textarea').forEach(textarea => textarea.value = '');    
-    newForm.querySelectorAll('select').forEach(select => select.selectedIndex = 0);    
-    $(newForm).ready(function () {
-    $('input[name="satuan[]"]').on('input', function () {
-      var num = $(this).val().replace(/\./g, '');
-      if (num != '' && !isNaN(num)) {
-        $(this).val(formatNumber(num));
-      }
+    newForm.querySelectorAll('textarea').forEach(textarea => textarea.value = '');        
+    newForm.querySelectorAll('select').forEach(select => {
+      select.selectedIndex = 0;
+      $(select).removeClass('select2-hidden-accessible');
+      $(select).next('.select2-container').remove();
+      $(select).addClass('select2 form-select');
+      $(select).select2({
+        placeholder: '-PILIH-',
+        allowClear: true
+      });
     });
-  });
-
-  function formatNumber(num) {
-    return num.toString().replace(/(\d)(?=(\d{3})+(?!\d))/g, '$1.');
-  }
+    
+    $(newForm).ready(function () {
+      $('input[name="satuan[]"]').on('input', function () {
+        var num = $(this).val().replace(/\./g, '');
+        if (num != '' && !isNaN(num)) {
+          $(this).val(formatNumber(num));
+        }
+      });
+    });
+    
+    function formatNumber(num) {
+      return num.toString().replace(/(\d)(?=(\d{3})+(?!\d))/g, '$1.');
+    }
+    
     container.appendChild(newForm);
   }
-
+  
   function removeForm(button) {
     var container = document.getElementById('dataBarangContainer');
     if (container.querySelectorAll('.data-barang').length > 1) {
