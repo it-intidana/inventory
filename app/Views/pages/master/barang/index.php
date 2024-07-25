@@ -25,7 +25,7 @@
                 <th>Category Barang</th>
                 <th>Jumlah Stok</th>
                 <th>Min Stok</th>
-                <th>Stok Barang Dipinjam</th>
+                <!-- <th>Barang Keluar</th> -->
                 <th>Deskripsi Barang</th>
                 <th>Entry Barang</th>
                 <th>Update Barang</th>
@@ -45,7 +45,7 @@
                   <td><?= $item['tb_stok'] !== null ? $item['tb_stok'] : '-'; ?>
                   </td>
                   <td><?= $item['tb_minstok'] !== null ? $item['tb_minstok'] : '-'; ?></td>
-                  <td><?= $item['tb_dipinjam'] !== null ? $item['tb_dipinjam'] : '-'; ?></td>
+                  <!-- <td><?= $item['tb_dipinjam'] !== null ? $item['tb_dipinjam'] : '-'; ?></td> -->
                   <td><?= $item['tb_desc']; ?></td>
                   <td>
                     <?php

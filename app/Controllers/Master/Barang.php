@@ -108,12 +108,6 @@ class Barang extends BaseController
                     'required' => 'Kode barang harus diisi.'
                 ]
             ],
-            'desc' => [
-                'rules' => 'required',
-                'errors' => [
-                    'required' => 'Deskripsi barang harus diisi.'
-                ]
-            ],
             'stok' => [
                 'rules' => 'required',
                 'errors' => [
@@ -210,12 +204,6 @@ class Barang extends BaseController
                 'rules' => 'required',
                 'errors' => [
                     'required' => 'Kode barang harus diisi.'
-                ]
-            ],
-            'desc' => [
-                'rules' => 'required',
-                'errors' => [
-                    'required' => 'Deskripsi barang harus diisi.'
                 ]
             ],
             'minstok' => [

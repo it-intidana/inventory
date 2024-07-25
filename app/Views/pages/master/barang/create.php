@@ -72,7 +72,7 @@
               <div class="mb-3 row">
                 <label class="col-sm-3 col-form-label text-end">Deskripsi Barang</label>
                 <div class="col-sm-9">
-                  <textarea class="form-control" type="text" value="<?= set_value('desc') ?>" name="desc" rows="3" required></textarea>
+                  <textarea class="form-control" type="text" value="<?= set_value('desc') ?>" name="desc" rows="3"></textarea>
                 </div>
               </div>           
             </div>
