@@ -5,7 +5,7 @@
     <div class="col-lg-12">
         <div class="card">
             <div class="card-header">
-                <h4 class="card-title">Informasi Request Pemasukan Barang</h4>
+                <h4 class="card-title">Informasi Barang Masuk</h4>
             </div>
             <div class="card-body">
                 <div class="row">
