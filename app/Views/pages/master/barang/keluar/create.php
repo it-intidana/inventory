@@ -59,10 +59,10 @@
               <div class="mb-3 row" id="pengguna" style="display: none;">
               <label class="col-sm-3 col-form-label text-end">User Penerima Barang</label>
               <div class="col-sm-9">
-                <select class="form-select select2" name="pengguna">
+                <select class="form-select select2" name="pengguna" style="width: 100%">
                   <option selected disabled>-PILIH-</option>
                   <?php foreach ($user as $item) { ?>
-                          <option value="<?= $item['tu_id'] ?>" <?= set_select('pengguna', $item['tu_id']) ?>><?= $item['tu_nama'] ?></option>
+                          <option value="<?= $item['tu_id'] ?>" <?= set_select('pengguna', $item['tu_id']) ?>><?= $item['tu_nama'] ?> - <?= $item['department_name'] ?></option>
                   <?php } ?>
                 </select>
               </div>
@@ -110,8 +110,8 @@
   }
 </script>
 <script>
-  $(document).ready(function () {
-    $('.select2').select2({
+  $(document).ready(function () {    
+    $('.select2').select2({      
       placeholder: '-Pilih-',
       allowClear: true
     });
@@ -158,6 +158,7 @@
           formContainer.insertAdjacentHTML('beforeend', createInventarisForm(i, tb_jenis));
           fetchInventarisOptions(tb_id, i);
         }
+        initializeSelect2();
       }
     }
 
@@ -185,7 +186,7 @@
               <select class="form-select select2" name="user_${number}" id="user-${number}" ${required}>
                 <option selected disabled>-PILIH-</option>
                 <?php foreach ($user as $item) { ?>
-                        <option value="<?= $item['tu_id'] ?>" <?= set_select('user', $item['tu_id']) ?>><?= $item['tu_nama'] ?></option>
+                        <option value="<?= $item['tu_id'] ?>" <?= set_select('user', $item['tu_id']) ?>><?= $item['tu_nama'] ?> - <?= $item['department_name'] ?></option>
                 <?php } ?>
               </select>
             </div>
@@ -206,14 +207,24 @@
             options += `<option value="${item.tbi_id}">${item.tbi_noinv}</option>`;
           });
           document.getElementById(`no-inventaris-${formNumber}`).innerHTML = options;
+          $(`#no-inventaris-${formNumber}`).select2();
         },
         error: function () {
           document.getElementById(`no-inventaris-${formNumber}`).innerHTML = '<option selected disabled>Error loading options</option>';
         }
       });
     }
+
+    function initializeSelect2() {
+      setTimeout(() => {
+        $('.select2').select2();
+      }, 0);
+    }
+
+    initializeSelect2();
   });
 </script>
+
 <script>
     document.getElementById('jumlahBarangMasuk').addEventListener('input', function (event) {
       const value = parseInt(event.target.value);

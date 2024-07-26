@@ -87,7 +87,7 @@
                 <option selected disabled>-PILIH-</option>
                   <?php foreach ($user as $item) { ?>
                 <option value="<?= $item['tu_id'] ?>" <?= in_array($item['tu_id'], $tbk_users) ? 'selected' : '' ?>>
-                    <?= $item['tu_nama'] ?>
+                <?= $item['tu_nama'] ?> - <?= $item['department_name'] ?>
                 </option>
                   <?php } ?>
               </select>
@@ -159,7 +159,7 @@
                             <option selected disabled>-PILIH-</option>
                             <?php foreach ($user as $item) { ?>
                               <option value="<?= $item['tu_id'] ?>" <?= $item['tu_id'] == $inv['tbi_user_at'] ? 'selected' : '' ?>>
-                                <?= $item['tu_nama'] ?>
+                                <?= $item['tu_nama'] ?> - <?= $item['department_name'] ?>
                               </option>
                             <?php } ?>
                           </select>

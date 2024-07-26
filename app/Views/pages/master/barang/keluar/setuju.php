@@ -163,7 +163,7 @@
                             <th>Nama Inventaris</th>
                             <th>Kondisi</th>
                             <th>No Seri</th>
-                            <th>User Peminjam</th>
+                            <th>User Pemakai</th>
                         </tr>
                     </thead>
                     <tbody>
