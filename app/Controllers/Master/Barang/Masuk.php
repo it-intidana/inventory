@@ -623,6 +623,17 @@ class Masuk extends BaseController
                 throw new \Exception('Gagal menambahkan log barang baru.');
             }
 
+            $tBarangInv = $this->tBarangInv->where('tbi_tbm_id', $id)->findAll();
+
+                foreach ($tBarangInv as $item) {
+                    $logInventaris = [
+                        'tbi_id' => $item['tbi_id'],
+                        'hi_username' => $this->userName,
+                        'hi_keterangan' => "Masuk",
+                    ];
+                    $this->hInventaris->insert($logInventaris);
+                }
+
             session()->setFlashdata('message', 'Berhasil menambahkan request barang masuk.');
             return redirect()->to(base_url('barang/masuk/laporan'));
         } catch (\Exception $e) {
