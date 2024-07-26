@@ -188,6 +188,7 @@
     newForm.querySelectorAll('textarea').forEach(textarea => textarea.value = '');        
     newForm.querySelectorAll('select').forEach(select => {
       select.selectedIndex = 0;
+      select.style.width = '100%';
       $(select).removeClass('select2-hidden-accessible');
       $(select).next('.select2-container').remove();
       $(select).addClass('select2 form-select');

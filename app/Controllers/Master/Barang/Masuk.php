@@ -539,15 +539,27 @@ class Masuk extends BaseController
                 $namainv = $all_namainv[0];
                 $kondisi = $all_kondisi[0];
                 $noseri = $all_noseri[0];
-
+    
+                $tbm_kantor = $info['tbm_kantor'];
+                $tbm_date = $info['tbm_date'];
+                $year = date('y', strtotime($tbm_date));
+    
+                $noinv = $all_noinv[0];
+                $newNumber = $this->extractNumberFromNoinv($noinv);
+    
                 for ($i = 0; $i < $jumlahMasuk; $i++) {
-                    $tbm_kantor = $info['tbm_kantor'];
-                    $tbm_date = $info['tbm_date'];
-                    $year = date('y', strtotime($tbm_date));
+                    if ($i > 0) {
+                        $newNumber++;
+                        $newNumber = str_pad($newNumber, 4, '0', STR_PAD_LEFT);
+                        $noinv = "{$tbm_kantor}.{$tb_kode}.{$year}.{$newNumber}";
+                    }
 
-                    $newNumber = $this->generateNextNumber($tbm_date);
-                    $noinv = "{$tbm_kantor}.{$tb_kode}.{$year}.{$newNumber}";
-
+                    if ($this->tBarangInv->where('tbi_noinv', $noinv)->first()) {
+                        session()->setFlashdata('error', "Maaf nomor inventaris ini ({$noinv}) sudah ada di database.");
+                        return redirect()->to(base_url('barang/masuk/penomoran/' . $id))
+                        ->withInput();
+                    }
+    
                     $dataInventaris = [
                         "tbi_tb_id" => $barang_id,
                         "tbi_tbm_id" => $id,
@@ -573,6 +585,12 @@ class Masuk extends BaseController
 
                             $newNumber = $this->generateNextNumber($tbm_date);
                             $value = "{$tbm_kantor}.{$tb_kode}.{$year}.{$newNumber}";
+                        }
+
+                        if ($this->tBarangInv->where('tbi_noinv', $value)->first()) {
+                            session()->setFlashdata('error', "Maaf nomor inventaris ini ({$value}) sudah ada di database.");
+                            return redirect()->to(base_url('barang/masuk/penomoran/' . $id))
+                            ->withInput();
                         }
 
                         $dataInventaris = [
