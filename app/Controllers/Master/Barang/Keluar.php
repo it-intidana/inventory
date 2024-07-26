@@ -57,9 +57,9 @@ class Keluar extends BaseController
     }
 
     public function create()
-    {        
+    {
         $data = [
-            'title' => $this->title,            
+            'title' => $this->title,
             'category' => $this->mBarang->getAllBarangStok(),
             'user' => $this->tUser->getAllUser(),
         ];
@@ -97,10 +97,10 @@ class Keluar extends BaseController
         ]);
         if (!$validation) {
 
-        $data = [
-            'title' => $this->title,            
-            'category' => $this->mBarang->getAllBarangStok(),
-            'user' => $this->tUser->getAllUser(),
+            $data = [
+                'title' => $this->title,
+                'category' => $this->mBarang->getAllBarangStok(),
+                'user' => $this->tUser->getAllUser(),
                 'validation' => $this->validator,
             ];
             session()->setFlashdata('error', 'Gagal melakukan pengeluaran barang. Mohon mengisi form dengan penuh');
@@ -409,12 +409,12 @@ class Keluar extends BaseController
                 return redirect()->back();
             }
             if (!$validation) {
-                $info = $this->tBarangKeluar->findBarangKeluar($id);                
+                $info = $this->tBarangKeluar->findBarangKeluar($id);
                 $data = [
                     'title' => $this->title,
                     'barang' => $this->mBarang->getBarangInfoById($info['tb_id']),
                     'histories' => $this->tLogBarangKeluar->getAllLog($id),
-                    'room' => $this->tBarangKeluar->find($id),                    
+                    'room' => $this->tBarangKeluar->find($id),
                     'validation' => $this->validator,
                 ];
                 session()->setFlashdata('error', 'Gagal melakukan penyutujuan barang keluar');
@@ -429,7 +429,7 @@ class Keluar extends BaseController
             $tbDipinjamSaatIni = $barangInfo['tb_dipinjam'];
             $stokBaru = $stokSaatIni - $jumlahMasuk;
             $tbDipinjamBaru = $tbDipinjamSaatIni + $jumlahMasuk;
-            if ($action == 'A') {                
+            if ($action == 'A') {
                 if ($barangInfo['tb_jenis'] === "NON - ATK") {
                     $barang = [
                         'tb_stok' => $stokBaru,
@@ -469,13 +469,13 @@ class Keluar extends BaseController
                         $logInventaris = [
                             'tbi_id' => $tbiId,
                             'hi_username' => session()->get('user_name'),
-                            'hi_keterangan' => "Dipinjamkan",                           
+                            'hi_keterangan' => "Dipinjamkan",
                         ];
                         $this->hInventaris->insert($logInventaris);
                     }
                 } else {
                     $barang = [
-                        'tb_stok' => $stokBaru,                        
+                        'tb_stok' => $stokBaru,
                     ];
                     $this->mBarang->update($barangId, $barang);
                     $data = [
@@ -497,7 +497,7 @@ class Keluar extends BaseController
                         'tlb_status' => "Diminta",
                     ];
                     $this->tLogBarang->insert($logBarang);
-                }                
+                }
                 $this->tBarangKeluar->db->transCommit();
                 session()->setFlashdata('message', 'Berhasil melakukan penyutujuan data barang keluar');
                 return redirect()->to(base_url('barang/keluar/setuju'));
@@ -634,7 +634,6 @@ class Keluar extends BaseController
         return (json_last_error() == JSON_ERROR_NONE);
     }
 
-
     public function getNoInventarisOptions()
     {
         if ($this->request->isAJAX()) {
@@ -662,4 +661,29 @@ class Keluar extends BaseController
         }
     }
 
+    public function getUserKeluar($tbk_id)
+    {
+        $barangKeluar = $this->tBarangKeluar->find($tbk_id);
+        if (!$barangKeluar) {
+            return $this->response->setJSON([]);
+        }
+
+        $userIds = json_decode($barangKeluar['tbk_user'], true);
+        $tbiIds = json_decode($barangKeluar['tbi_id'], true);
+
+        if (json_last_error() !== JSON_ERROR_NONE) {
+            return $this->response->setJSON([]);
+        }
+
+        $users = $this->tUser->getUsersByIds($userIds);
+        $inventaris = $this->tBarangInv->getInventarisByIds($tbiIds);
+
+        $result = [];
+        $count = min(count($users), count($inventaris));
+        for ($i = 0; $i < $count; $i++) {
+            $result[] = array_merge($users[$i], ['tbi_noinv' => $inventaris[$i]['tbi_noinv']]);
+        }
+
+        return $this->response->setJSON($result);
+    }
 }

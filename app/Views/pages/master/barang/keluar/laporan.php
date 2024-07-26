@@ -20,7 +20,8 @@
                 <th>Tanggal</th>
                 <th>Nama Barang</th>                
                 <th>Jumlah</th>
-                <th>Keperluan</th>                
+                <th>Keperluan</th>
+                <th>User Pemakai</th>
                 <th>User Entry</th>
                 <th>User Approve</th>
                 <th>Status</th>
@@ -38,6 +39,10 @@
                   <td><?= $item['tb_name']; ?></td>                  
                   <td><?= $item['tbk_jumlahkeluar']; ?></td>
                   <td><?= $item['tbk_keperluan']; ?></td>                  
+                  <td>
+                    <a class="text-warning text-decoration-underline lihat-detail"
+                      data-tbk-id="<?= $item['tbk_id']; ?>">Lihat</a>
+                  </td>
                   <td><?= $item['tbk_user'] . ' - ' ?><?= date('d/m/Y H:i:s', strtotime($item['tbk_created_at'])) ?>
                   <td><?= $item['td_user_update'] . ' - ' ?><?= date('d/m/Y H:i:s', strtotime($item['tbk_updated_at'])) ?>
                   </td>
@@ -69,6 +74,28 @@
     </div>
   </div>
 </div>
+<!-- Modal -->
+<div class="modal fade" id="documentModal" tabindex="-1" aria-labelledby="documentModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <!-- <h5 class="modal-title" id="documentModalLabel">Detail User</h5> -->
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <div class="card">
+          <div class="card-header">
+            <h4 class="card-title">Detail User Pemakai</h4>
+          </div>
+          <div class="card-body">
+            <div class="row" id="documentList">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
 <?= $this->endSection() ?>
 <?= $this->section('script') ?>
 <script src="<?= base_url(''); ?>/assets/plugins/datatables/simple-datatables.js"></script>
@@ -89,5 +116,58 @@
       }
     });
   }
+</script>
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const linkDetails = document.querySelectorAll('.lihat-detail');
+
+    linkDetails.forEach(link => {
+      link.addEventListener('click', function (e) {
+        e.preventDefault();
+        const tbkId = this.getAttribute('data-tbk-id');
+
+        fetch(`/getUserKeluar/${tbkId}`)
+          .then(response => response.json())
+          .then(data => {
+            const documentList = document.getElementById('documentList');
+            documentList.innerHTML = '';
+
+            if (data.length === 0) {
+              documentList.innerHTML = '<p>Tidak ada data inventaris</p>';
+              return;
+            }
+
+            const tableElement = document.createElement('table');
+            tableElement.classList.add('table', 'table-striped', 'table-bordered');
+            tableElement.innerHTML = `
+              <thead>
+                <tr>
+                  <th>No</th>
+                  <th>Nama User</th>
+                  <th>Divisi</th>
+                  <th>No Inventaris</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            `;
+            const tbodyElement = tableElement.querySelector('tbody');
+            data.forEach((doc, index) => {
+              const rowElement = document.createElement('tr');
+              rowElement.innerHTML = `
+                <td>${index + 1}</td>
+                <td>${doc.tu_nama}</td>
+                <td>${doc.department_name}</td>
+                <td>${doc.tbi_noinv}</td>
+              `;
+              tbodyElement.appendChild(rowElement);
+            });
+            documentList.appendChild(tableElement);
+          });
+
+        const documentModal = new bootstrap.Modal(document.getElementById('documentModal'));
+        documentModal.show();
+      });
+    });
+  });
 </script>
 <?= $this->endSection() ?>
