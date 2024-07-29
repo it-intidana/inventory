@@ -15,40 +15,46 @@ class MenuAbsSeeder extends Seeder
                 'm_icon' => 'ti ti-device-desktop-analytics',   
                 'm_module_id' => 'MD1'                                        
             ],           
-            [
-                'm_name' => 'Permintaan Barang',
-                'm_url' => 'minta',
-                'm_icon' => 'ti ti-truck',  
-                'm_module_id' => 'MD3'                                         
-            ],
+            // [
+            //     'm_name' => 'Permintaan Barang',
+            //     'm_url' => 'minta',
+            //     'm_icon' => 'ti ti-truck',  
+            //     'm_module_id' => 'MD3'                                         
+            // ],
             [
                 'm_name' => 'Peminjaman Barang',
                 'm_url' => 'pinjam',
                 'm_icon' => 'ti ti-package',                                           
                 'm_module_id' => 'MD4'
             ],
-            [
-                'm_name' => 'Mutasi Barang',
-                'm_url' => 'mutasi',
-                'm_icon' => 'ti ti-package',                                           
-                'm_module_id' => 'MD4'
-            ],
-            [
-                'm_name' => 'Pemusnahan Barang',
-                'm_url' => 'musnah',
-                'm_icon' => 'ti ti-package',                                           
-                'm_module_id' => 'MD4'
-            ],
-            [
-                'm_name' => 'Kehilangan Barang',
-                'm_url' => 'hilang',
-                'm_icon' => 'ti ti-package',                                           
-                'm_module_id' => 'MD5'
-            ],
+            // [
+            //     'm_name' => 'Mutasi Barang',
+            //     'm_url' => 'mutasi',
+            //     'm_icon' => 'ti ti-package',                                           
+            //     'm_module_id' => 'MD4'
+            // ],
+            // [
+            //     'm_name' => 'Pemusnahan Barang',
+            //     'm_url' => 'musnah',
+            //     'm_icon' => 'ti ti-package',                                           
+            //     'm_module_id' => 'MD4'
+            // ],
+            // [
+            //     'm_name' => 'Kehilangan Barang',
+            //     'm_url' => 'hilang',
+            //     'm_icon' => 'ti ti-package',                                           
+            //     'm_module_id' => 'MD5'
+            // ],
             [
                 'm_name' => 'Managemen Barang',
                 'm_url' => 'barang',
                 'm_icon' => 'ti ti-package',                                           
+                'm_module_id' => 'MD2'
+            ],
+            [
+                'm_name' => 'Nomor Inventaris',
+                'm_url' => 'barang/inventaris',
+                'm_icon' => 'ti ti-book',                                           
                 'm_module_id' => 'MD2'
             ],
             [
@@ -61,6 +67,12 @@ class MenuAbsSeeder extends Seeder
                 'm_name' => 'Barang Keluar',
                 'm_url' => 'barangkeluar',
                 'm_icon' => 'ti ti-package',                                           
+                'm_module_id' => 'MD2'
+            ],
+            [
+                'm_name' => 'Laporan Barang',
+                'm_url' => 'laporan',
+                'm_icon' => 'ti ti-folder',
                 'm_module_id' => 'MD2'
             ],
             [
