@@ -41,6 +41,7 @@ class TBarangInventaris extends Model
             ->Orwhere('tbi_progress', 3)
             ->Orwhere('tbi_progress', 4)
             ->groupEnd()
+            ->orderBy('tbi_noinv', 'asc')
             ->get()
             ->getResultArray();
     }

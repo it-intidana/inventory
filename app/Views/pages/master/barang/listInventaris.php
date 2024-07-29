@@ -1,11 +1,6 @@
 <?= $this->extend('layout/main') ?>
 <?= $this->section('content') ?>
-<div class="row">
-  <div class="page-title-box">
-    <h4 class="page-title"><?= $title ?></h4>
-  </div>
-</div>
-<div class="row">
+<div class="row mt-3">
   <div class="col-12">
     <div class="card">
       <div class="card-header">

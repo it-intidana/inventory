@@ -34,7 +34,7 @@ class MBarang extends Model
     public function listBarang()
     {
         return $this->db->table('m_barang')
-            ->join('t_users', 't_users.tu_id = m_barang.tb_useride')    
+            ->join('t_users', 't_users.tu_id = m_barang.tb_useride')
             ->join('t_users as t_users2', 't_users2.tu_id = m_barang.tb_userupde', 'left')
             ->where('tb_deleted_at', null)
             ->select('tb_id, tb_name, tb_desc, tb_category, tb_kode, tb_jenis, tb_minstok, tb_stok, tb_dipinjam, tb_created_at, tb_updated_at, t_users.tu_nama AS tb_user, t_users2.tu_nama AS td_user_update, tb_deleted_at')
@@ -69,16 +69,16 @@ class MBarang extends Model
     {
         return $this->db->table('m_barang')
             ->where('tb_stok >', 0)
-            ->where('tb_deleted_at', null)            
+            ->where('tb_deleted_at', null)
             ->get()->getResultArray();
     }
 
     public function getListStokBarang()
     {
-        return $this->db->table('m_barang')            
+        return $this->db->table('m_barang')
             ->join('t_users', 't_users.tu_id = m_barang.tb_useride')
             ->join('t_users as t_users2', 't_users2.tu_id = m_barang.tb_userupde', 'left')
-            ->where('tb_stok >','tb_minstok')
+            ->where('tb_stok >', 'tb_minstok')
             ->where('tb_deleted_at', null)
             ->select('tb_id, tb_name, tb_desc, tb_category, tb_kode, tb_jenis, tb_minstok, tb_stok, tb_dipinjam, tb_created_at, tb_updated_at, t_users.tu_nama AS tb_user, t_users2.tu_nama AS td_user_update, tb_deleted_at')
             ->orderBy('tb_id', 'DESC')
@@ -88,7 +88,7 @@ class MBarang extends Model
     public function getBarangInfoById($id)
     {
         return $this->db->table('m_barang')
-            ->join('t_users', 't_users.tu_id = m_barang.tb_useride')            
+            ->join('t_users', 't_users.tu_id = m_barang.tb_useride')
             ->select('tb_id, tb_name, tb_desc, tb_stok, tb_dipinjam, tb_minstok, tb_category, tb_kode, tb_jenis, tb_created_at, tb_updated_at, t_users.tu_nama AS tb_user')
             ->where('tb_id', $id)
             ->get()
@@ -98,12 +98,14 @@ class MBarang extends Model
     public function listBarangInventaris()
     {
         return $this->db->table('m_barang')
-            ->join('t_users', 't_users.tu_id = m_barang.tb_useride')    
-            ->join('t_users as t_users2', 't_users2.tu_id = m_barang.tb_userupde', 'left')            
-            ->where('tb_deleted_at', null)
-            ->where('tb_stok !=', 0)
-            ->select('tb_id, tb_name, tb_desc, tb_category, tb_kode, tb_jenis, tb_minstok, tb_stok, tb_dipinjam, tb_created_at, tb_updated_at, t_users.tu_nama AS tb_user, t_users2.tu_nama AS td_user_update, tb_deleted_at')
-            ->orderBy('tb_id', 'DESC')
+            ->join('t_users', 't_users.tu_id = m_barang.tb_useride')
+            ->join('t_users as t_users2', 't_users2.tu_id = m_barang.tb_userupde', 'left')
+            ->join('t_barang_inventaris', 't_barang_inventaris.tbi_tb_id = m_barang.tb_id')
+            ->where('m_barang.tb_deleted_at', null)
+            ->where('m_barang.tb_stok !=', 0)
+            ->groupBy('tb_id')
+            ->select('m_barang.tb_id, m_barang.tb_name, m_barang.tb_desc, m_barang.tb_category, m_barang.tb_kode, m_barang.tb_jenis, m_barang.tb_minstok, m_barang.tb_stok, m_barang.tb_dipinjam, m_barang.tb_created_at, m_barang.tb_updated_at, t_users.tu_nama AS tb_user, t_users2.tu_nama AS td_user_update, m_barang.tb_deleted_at')
+            ->orderBy('m_barang.tb_id', 'DESC')
             ->get()->getResultArray();
     }
 }
