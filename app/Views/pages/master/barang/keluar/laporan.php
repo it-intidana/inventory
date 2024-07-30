@@ -1,5 +1,6 @@
 <?= $this->extend('layout/main') ?>
 <?= $this->section('content') ?>
+<?= $this->include('pages/master/barang/keluar/filter') ?>
 <div class="row">
   <div class="page-title-box">
     <h4 class="page-title">Laporan <?= $title ?></h4>
@@ -100,22 +101,25 @@
 <?= $this->section('script') ?>
 <script src="<?= base_url(''); ?>/assets/plugins/datatables/simple-datatables.js"></script>
 <script src="<?= base_url(''); ?>/assets/pages/datatable.init.js"></script>
+<script src="<?= base_url(''); ?>/assets/plugins/datepicker/datepicker-full.min.js"></script>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://code.jquery.com/ui/1.12.1/jquery-ui.min.js"></script>
+<link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
 <script>
-  function konfirmasiHapus(id) {
-    Swal.fire({
-      title: 'Apakah anda yakin?',
-      text: "Data ini akan dihapus",
-      icon: 'warning',
-      showCancelButton: true,
-      confirmButtonColor: '#3085d6',
-      cancelButtonColor: '#d33',
-      confirmButtonText: 'Ya'
-    }).then((result) => {
-      if (result.isConfirmed) {
-        $('#formDelete' + id).submit();
-      }
+  $(function () {
+    $(".datepicker").datepicker({
+      dateFormat: "dd/mm/yy"
     });
-  }
+  });
+</script>
+<script>
+  $(document).ready(function () {
+    $('.select2').select2({
+      placeholder: '-Pilih-',
+      allowClear: true
+    });
+  });
 </script>
 <script>
   document.addEventListener("DOMContentLoaded", function () {

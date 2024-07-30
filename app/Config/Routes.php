@@ -232,7 +232,7 @@ $routes->group('barang/keluar', ['filter' => 'auth'], function ($routes) {
 	$routes->post('setujui/(:segment)', 'Master\Barang\Keluar::approve/$1');	
 	$routes->delete('delete/(:num)', 'Master\Barang\Keluar::delete/$1');
 	$routes->get('laporan', 'Master\Barang\Keluar::laporan');
-	$routes->post('laporan', 'Master\Barang\Keluar\Barang\Keluar::riwayatFind');	
+	$routes->post('laporan', 'Master\Barang\Keluar::riwayatFind');	
 	$routes->get('detailLaporan/(:segment)', 'Master\Barang\Keluar::detailLaporan/$1');
 	$routes->get('detail/(:segment)', 'Master\Barang\Keluar::detail/$1');
 });

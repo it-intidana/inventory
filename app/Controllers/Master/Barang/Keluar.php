@@ -443,7 +443,9 @@ class Keluar extends BaseController
                     $data = [
                         "tbk_status" => 'Disetujui',
                         "tbk_progress" => 2,
-                        "tbi_id" => $tbiIdValue
+                        "tbi_id" => $tbiIdValue,
+                        "tbk_userupde" => $this->userID,
+                        "tbk_updated_at" => date('Y-m-d H:i:s'),
                     ];
                     $this->tBarangKeluar->update($id, $data);
                     $updateData = [
@@ -552,8 +554,44 @@ class Keluar extends BaseController
         $data = [
             'title' => $this->title,
             'barang' => $this->tBarangKeluar->list_laporan(),
+            'category' => $this->mBarang->getAllBarang(),
         ];
         return view('pages/master/barang/keluar/laporan', $data);
+    }
+
+    public function riwayatFind()
+    {
+        try {
+            $startDate = $this->request->getVar('start_date');
+            $endDate = $this->request->getVar('end_date');
+            $barang = $this->request->getVar('nama');            
+
+            $convStart = date("Y-m-d", strtotime(str_replace('/', '-', $startDate)));
+            $convEnd = date("Y-m-d", strtotime(str_replace('/', '-', $endDate)));
+
+            if ($convStart >= $convEnd) {
+                session()->setFlashdata('error', 'Tanggal akhir harus lebih besar dari tanggal mulai');
+                return redirect()->back();
+            }
+
+            $laporan = $this->tBarangKeluar->riwayatRuangan($convStart, $convEnd, $barang);
+
+            if (!$laporan) {
+                session()->setFlashdata('error', 'Laporan tidak ditemukan');
+                return redirect()->back();
+            }
+
+            $data = [
+                'title' => $this->title,
+                'barang' => $laporan,
+                'category' => $this->mBarang->getAllBarang(),
+            ];
+            session()->setFlashdata('message', 'Berhasil laporan barang keluar telah ditemukan');
+            return view('pages/master/barang/keluar/laporan', $data);
+        } catch (\Exception $e) {
+            session()->setFlashdata('error', $e->getMessage());
+            return redirect()->back();
+        }
     }
 
     public function detailLaporan($id)

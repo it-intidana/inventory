@@ -57,4 +57,31 @@ class TBarangKeluar extends Model
             ->getRowArray();
     }
 
+    public function riwayatRuangan($startDate, $endDate, $barang)
+    {
+        $query = $this->db->table('t_barang_keluar')
+        ->join('t_users', 't_users.tu_id = t_barang_keluar.tbk_useride')
+            ->join('t_users as t_users2', 't_users2.tu_id = t_barang_keluar.tbk_userupde', 'left')
+            ->join('m_barang', 'm_barang.tb_id = t_barang_keluar.tb_id')
+            ->where('tb_deleted_at', null)
+            ->orderBy('tbk_id', 'DESC')
+            ->whereIn('tbk_progress', [1,2])
+            ->select('tbk_id, m_barang.tb_id as tb_masuk, tb_jenis, tb_name, tbk_date, tb_category, tbk_jumlahkeluar, tbk_keperluan, tbk_progress, tbk_status, tbk_created_at, tbk_updated_at, t_users.tu_nama AS tbk_user, t_users2.tu_nama AS td_user_update');            
+
+        if (!empty($startDate)) {
+            $query->where('tbk_date >=', $startDate);
+        }
+
+        if (!empty($endDate)) {
+            $query->where('tbk_date <=', $endDate);
+        }    
+
+        if (!empty($barang) && $barang != '0') {
+            $query->where('t_barang_keluar.tb_id', $barang);
+        }
+
+        $query->orderBy('t_barang_keluar.tbk_updated_at', 'DESC');
+        return $query->get()->getResultArray();
+    }
+
 }
