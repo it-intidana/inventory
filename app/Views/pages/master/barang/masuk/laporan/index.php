@@ -120,23 +120,6 @@
   });
 </script>
 <script>
-  function konfirmasiHapus(id) {
-    Swal.fire({
-      title: 'Apakah anda yakin?',
-      text: "Data ini akan dihapus",
-      icon: 'warning',
-      showCancelButton: true,
-      confirmButtonColor: '#3085d6',
-      cancelButtonColor: '#d33',
-      confirmButtonText: 'Ya'
-    }).then((result) => {
-      if (result.isConfirmed) {
-        $('#formDelete' + id).submit();
-      }
-    });
-  }
-</script>
-<script>
   document.addEventListener("DOMContentLoaded", function () {
     const linkDetails = document.querySelectorAll('.lihat-detail');
 

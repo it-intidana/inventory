@@ -15,18 +15,17 @@
             </div>
             <div class="card-body">
                 <div class="table-responsive">
-                    <table class="table" id="datatable_1">
+                    <table class="table" id="list_booking">
                         <thead class="thead-light">
                             <tr>
                                 <th>No</th>
+                                <th>Tanggal</th>
                                 <th>Nama Barang</th>
-                                <th>Barang</th>
-                                <th>Jumlah Keluar Barang</th>
-                                <th>Keperluan Barang</th>
-                                <th>Tanggal Keluar</th>
+                                <th>Jumlah</th>
+                                <th>Keperluan</th>
                                 <th>Data Entry</th>
                                 <th>Status</th>
-                                <th>Aksi</th>
+                                <th class="text-center">Aksi</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -36,11 +35,10 @@
                                 ?>
                                 <tr class="text-center">
                                     <td><?= $no++; ?></td>
+                                    <td><?= date('d/m/Y', strtotime($item['tbk_date'])) ?></td>
                                     <td><?= $item['tb_name']; ?></td>
-                                    <td><?= $item['tb_jenis']; ?></td>
                                     <td><?= $item['tbk_jumlahkeluar']; ?></td>
                                     <td><?= $item['tbk_keperluan']; ?></td>
-                                    <td><?= date('d/m/Y', strtotime($item['tbk_date'])) ?></td>
                                     <td><?= $item['tbk_user'] . ' - ' ?><?= date('d/m/Y H:i:s', strtotime($item['tbk_created_at'])) ?>
                                     </td>
                                     <td>
@@ -59,9 +57,9 @@
                                     <td class="row">
                                         <div class="d-flex justify-content-between">
                                             <a href="<?= base_url('barang/keluar/setuju/' . $item['tbk_id']) ?>"
-                                                class="btn btn-primary btn-sm me-2 mt-3">Proses</a>
+                                                class="btn btn-primary btn-sm me-2">Proses</a>
                                             <a href="<?= base_url('barang/keluar/edit/' . $item['tbk_id']) ?>"
-                                                class="btn btn-info btn-sm me-2 mt-3">Edit</a>
+                                                class="btn btn-info btn-sm me-2">Edit</a>
                                         </div>
                                     </td>
                                 </tr>

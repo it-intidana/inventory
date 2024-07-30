@@ -15,7 +15,6 @@
                 <th>No</th>
                 <th>Nama Peminjam</th>
                 <th>Divisi</th>
-                <th>Barang Direquest</th>
                 <th>Barang</th>
                 <th>No Inventaris</th>
                 <th>Nama Inventaris</th>
@@ -34,7 +33,6 @@
                   <td><?= $item['tu_nama']; ?></td>
                   <td><?= $item['department_name']; ?></td>
                   <td><?= $item['tb_name']; ?></td>
-                  <td><?= $item['tb_jenis']; ?></td>
                   <td><?= $item['tbi_noinv']; ?></td>
                   <td><?= $item['tbi_namainv']; ?></td>
                   <td><?= date('d/m/Y', strtotime($item['tbk_date'])) ?? "-" ?></td>

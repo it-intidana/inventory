@@ -15,7 +15,7 @@
             </div>
             <div class="card-body">
                 <div class="table-responsive">
-                    <table class="table" id="datatable_1">
+                    <table class="table" id="list_booking">
                         <thead class="thead-light">
                             <tr>
                                 <th>No</th>
