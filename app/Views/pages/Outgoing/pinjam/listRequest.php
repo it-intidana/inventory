@@ -1,6 +1,9 @@
 <?= $this->extend('layout/main') ?>
 <?= $this->section('content') ?>
 <div class="row mt-4">
+<div class="align-self-center mb-3">
+<td><a class="btn btn-sm btn-primary" href="<?= base_url('pinjam/form') ?>">Request Peminjaman</a></td>
+</div>
   <div class="col-12">
     <div class="card">
       <div class="card-header">

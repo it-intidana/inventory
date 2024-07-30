@@ -83,8 +83,8 @@ $routes->get('getSub/(:segment)', 'Master\User::getSub/$1');;
 // Peminjaman Barang
 $routes->group('pinjam', ['filter' => 'auth'], function ($routes) {
 	$routes->get('listBarang', 'Outgoing\Pinjam::listBarang');
-	$routes->get('form/(:segment)', 'Outgoing\Pinjam::request/$1');
-	$routes->post('form/save/(:segment)', 'Outgoing\Pinjam::formRequest/$1');
+	$routes->get('form', 'Outgoing\Pinjam::request');
+	$routes->post('form/save', 'Outgoing\Pinjam::formRequest');
 	$routes->get('list', 'Outgoing\Pinjam::listPeminjaman');
 	$routes->get('edit/(:segment)', 'Outgoing\Pinjam::edit/$1');		
 	$routes->post('update/(:segment)', 'Outgoing\Pinjam::update/$1');	

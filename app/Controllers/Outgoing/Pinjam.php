@@ -59,16 +59,16 @@ class Pinjam extends BaseController
     return view('pages/outgoing/pinjam/index', $data);
   }
 
-  public function request($id)
+  public function request()
   {
     $data = [
       'title' => $this->title,
-      'room' => $this->mBarang->getBarangInfoById($id),
+      'category' => $this->mBarang->getAllBarang(),
     ];
     return view('pages/outgoing/pinjam/request', $data);
   }
 
-  public function formRequest($id)
+  public function formRequest()
   {
     helper(['form', 'url']);
 
@@ -102,7 +102,7 @@ class Pinjam extends BaseController
     if (!$validation) {
       $data = [
         'title' => $this->title,
-        'room' => $this->mBarang->getBarangInfoById($id),
+        'category' => $this->mBarang->getAllBarang(),
         'validation' => $this->validator,
       ];
       session()->setFlashdata('error', 'Gagal melakukan peminjaman barang');
@@ -115,13 +115,11 @@ class Pinjam extends BaseController
       $end_date = date("Y-m-d", strtotime(str_replace('/', '-', $end_date_input)));
     } else {
       $end_date = null;
-    }
-    // if ($start_date >= $end_date) {
-    //   session()->setFlashdata('error', 'Tanggal akhir harus lebih besar dari tanggal mulai');
-    //   return redirect()->back();
-    // }
+    }    
 
-    $room = $this->mBarang->find($id);
+    $selected_barang_id = $this->request->getVar('barang');
+  
+    $room = $this->mBarang->find($selected_barang_id);
     if (!$room) {
       session()->setFlashdata('error', 'Barang tidak dapat ditemukan');
       return redirect()->back();
@@ -134,21 +132,36 @@ class Pinjam extends BaseController
         session()->setFlashdata('error', 'Maaf stok barang tidak tercukupi.');
         return redirect()->back()->withInput();
       }
-      $data = [
-        "tb_id" => $room['tb_id'],
-        "tpb_start_date" => $start_date,
-        "tpb_end_date" => $end_date,
-        'tpb_nama' => $this->request->getVar('nama'),
-        'tpb_divisi' => $this->department,
-        "tpb_nip" => $this->request->getVar('nip'),
-        "tpb_jumlah" => $jumlah_keluar,        
-        "tpb_keperluan" => $this->request->getVar('keperluan'),
-        "tpb_progress" => 0,
-        "tpb_useride" => $this->userID,
-        'tpb_status' => 'Menunggu',
-        'tpb_active' => 1,
-      ];
 
+      if ($room['tb_jenis'] === 'NON - ATK') {
+        $data = [
+            "tb_id" => $room['tb_id'],
+            "tpb_start_date" => $start_date,
+            "tpb_end_date" => $end_date,
+            'tpb_nama' => $this->request->getVar('nama'),
+            'tpb_divisi' => $this->department,
+            "tpb_nip" => $this->request->getVar('nip'),
+            "tpb_jumlah" => $this->request->getVar('jumlahReadonly'),
+            "tpb_keperluan" => $this->request->getVar('keperluan'),
+            "tpb_progress" => 0,
+            "tpb_useride" => $this->userID,
+            'tpb_status' => 'Menunggu',
+            'tpb_active' => 1,
+        ];
+    } else {
+        $data = [
+            "tb_id" => $room['tb_id'],
+            "tpb_start_date" => $start_date,
+            'tpb_nama' => $this->request->getVar('nama'),
+            'tpb_divisi' => $this->department,
+            "tpb_jumlah" => $jumlah_keluar,
+            "tpb_keperluan" => $this->request->getVar('keperluan'),
+            "tpb_progress" => 0,
+            "tpb_useride" => $this->userID,
+            'tpb_status' => 'Menunggu',
+            'tpb_active' => 1,
+        ];
+    }
 
       $tpb_id = $this->tPeminjamBarang->insert($data);
 
