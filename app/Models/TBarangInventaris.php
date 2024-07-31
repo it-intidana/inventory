@@ -114,5 +114,15 @@ class TBarangInventaris extends Model
             ->get()
             ->getRowArray();
         return $result;
-    }    
+    }
+    
+    public function getInventarisByTbmId($id)
+    {
+        return $this->db->table('t_barang_inventaris')            
+            ->join('t_barang_masuk', 't_barang_masuk.tbm_id = t_barang_inventaris.tbi_tbm_id', 'left')
+            ->whereIn('tbi_tbm_id', $id)
+            ->orderBy('tbi_noinv', 'asc')
+            ->get()
+            ->getResultArray();
+    }
 }

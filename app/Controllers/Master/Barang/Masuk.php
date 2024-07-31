@@ -723,7 +723,7 @@ class Masuk extends BaseController
 
     public function getInvetarisById($id)
     {
-        $documents = $this->tBarangInv->where('tbi_tbm_id', $id)->findAll();
+        $documents = $this->tBarangInv->where('tbi_tbm_id', $id)->orderBy('tbi_tbm_id')->findAll();
         return $this->response->setJSON($documents);
     }
 

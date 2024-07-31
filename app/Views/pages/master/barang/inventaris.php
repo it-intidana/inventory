@@ -37,7 +37,7 @@
     <div class="col-12">
         <div class="card">
             <div class="card-header">
-                <h4 class="card-title">List Barang</h4>
+                <h4 class="card-title">Penomoran Inventaris</h4>
             </div>
             <div class="card-body">
                 <div class="table-responsive">
@@ -45,15 +45,13 @@
                         <thead class="thead-light">
                             <tr>
                                 <th>No</th>
-                                <th>Tanggal</th>
-                                <th>Nama Barang</th>
+                                <th>Tanggal</th>                                
                                 <th>Jumlah</th>
                                 <th>Harga Satuan</th>
                                 <th>Jumlah Harga</th>
                                 <th>No Memo</th>
                                 <th>Vendor</th>
-                                <th>Data Entry</th>
-                                <th>Status</th>
+                                <th>Data Entry</th>                                
                                 <th>Aksi</th>
                             </tr>
                         </thead>
@@ -64,28 +62,14 @@
                                 ?>
                                 <tr>
                                     <td><?= $no++; ?></td>
-                                    <td><?= date('d/m/Y', strtotime($item['tbm_date'])) ?></td>
-                                    <td><?= $item['tb_name']; ?></td>                                    
+                                    <td><?= date('d/m/Y', strtotime($item['tbm_date'])) ?></td>                                                               
                                     <td><?= $item['tbm_jumlahmasuk']; ?></td>
                                     <td><?= number_format($item['tbm_satuan'], 0, ',', '.'); ?></td>
                                     <td><?= number_format($item['tbm_jumlahharga'], 0, ',', '.'); ?></td>
                                     <td><?= $item['tbm_noorder']; ?></td>
                                     <td><?= $item['tbm_vendor']; ?></td>
                                     <td><?= $item['tbm_user'] . ' - ' ?><?= date('d/m/Y H:i:s', strtotime($item['tbm_created_at'])) ?>                                    
-                                    </td>
-                                    <td>
-                                        <?php
-                                        $status = $item['tbm_status'];
-                                        $color = '';
-
-                                        switch ($status) {
-                                            case 'Butuh Penomoran':
-                                                $color = 'warning';
-                                                break;
-                                        }
-                                        ?>
-                                        <span class="badge rounded-pill badge-soft-<?= $color ?>"><?= $status ?></span>
-                                    </td>                                    
+                                    </td>                                                                     
                                     <td class="row">
                                         <div class="d-flex justify-content-between">
                                             <a href="<?= base_url('barang/masuk/penomoran/' . $item['tbm_id']) ?>"

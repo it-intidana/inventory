@@ -100,7 +100,7 @@ class MBarang extends Model
         return $this->db->table('m_barang')
             ->join('t_users', 't_users.tu_id = m_barang.tb_useride')
             ->join('t_users as t_users2', 't_users2.tu_id = m_barang.tb_userupde', 'left')
-            ->join('t_barang_inventaris', 't_barang_inventaris.tbi_tb_id = m_barang.tb_id')
+            ->join('t_barang_inventaris', 't_barang_inventaris.tbi_tb_id = m_barang.tb_id', 'left')
             ->where('m_barang.tb_deleted_at', null)
             ->where('m_barang.tb_stok !=', 0)
             ->groupBy('tb_id')
