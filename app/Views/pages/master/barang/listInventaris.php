@@ -28,14 +28,13 @@
                 <?php
                 $no = 1;
                 foreach ($barang as $item) {
-                  $tbi_noinv = $item['tbi_noinv'] ?? null;
-                  $tbi_noinv_class = $tbi_noinv ? 'text-warning text-decoration-underline' : '';
+                  $tbi_noinv = $item['tbi_noinv'] ?? null;                  
                   $edit_button = $tbi_noinv ? '<a href="' . base_url('barang/inventaris/edit/' . $item['tbi_id']) . '" class="btn btn-sm btn-primary">Edit</a>' : '';
                   $proses_link = !$tbi_noinv ? '<a href="' . base_url('barang/masuk/penomoran/' . $item['tbm_id']) . '" class="btn btn-primary btn-sm me-2">Proses</a>' : '';
                   ?>
                   <tr>
                     <td><?= $no++ ?></td>
-                    <td class="<?= $tbi_noinv_class ?>"><?= $tbi_noinv ?? '-' ?></td>
+                    <td><?= $tbi_noinv ?? '-' ?></td>
                     <td><?= $item['tb_name'] ?? '-' ?></td>
                     <td><?= $item['tbm_merek'] ?? '-' ?></td>
                     <td><?= $item['tbi_namainv'] ?? '-' ?></td>
@@ -60,6 +59,26 @@
 <?= $this->section('script') ?>
 <script src="<?= base_url(''); ?>/assets/plugins/datatables/simple-datatables.js"></script>
 <script src="<?= base_url(''); ?>/assets/pages/datatable.init.js"></script>
+<script src="<?= base_url(''); ?>/assets/plugins/datepicker/datepicker-full.min.js"></script>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://code.jquery.com/ui/1.12.1/jquery-ui.min.js"></script>
+<link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+<script>
+  $(function () {
+    $(".datepicker").datepicker({
+      dateFormat: "dd/mm/yy"
+    });
+  });
+</script>
+<script>
+  $(document).ready(function () {
+    $('.select2').select2({
+      placeholder: '-Pilih-',
+      allowClear: true
+    });
+  });
+</script>
 <script>
   const list_booking = new simpleDatatables.DataTable("#datatable_1", {
     searchable: true,

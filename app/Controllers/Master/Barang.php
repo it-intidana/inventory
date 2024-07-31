@@ -349,11 +349,49 @@ class Barang extends BaseController
     public function listBarang()
     {
         $data = [
-            'title' => $this->title,
-            'inventaris' => $this->tBarangInv->getAllInventaris(),
+            'title' => $this->title,            
             'barang' => $this->tBarangMasuk->list_process(2),
+            'category' => $this->mBarang->getAllBarang(),
+            'merek' => $this->pCommon->getAllMerekBarang(),
         ];
         return view('pages/master/barang/listInventaris', $data);
+    }
+
+    public function inventarisFind()
+    {
+        try {
+            $startDate = $this->request->getVar('start_date');
+            $endDate = $this->request->getVar('end_date');
+            $barang = $this->request->getVar('nama');
+            $vendor = $this->request->getVar('vendor');
+
+            $convStart = date("Y-m-d", strtotime(str_replace('/', '-', $startDate)));
+            $convEnd = date("Y-m-d", strtotime(str_replace('/', '-', $endDate)));
+
+            if ($convStart >= $convEnd) {
+                session()->setFlashdata('error', 'Tanggal akhir harus lebih besar dari tanggal mulai');
+                return redirect()->back();
+            }
+
+            $laporan = $this->tBarangMasuk->riwayatRuangan($convStart, $convEnd, $barang, $vendor, );
+
+            if (!$laporan) {
+                session()->setFlashdata('error', 'Laporan tidak ditemukan');
+                return redirect()->back();
+            }
+
+            $data = [
+                'title' => $this->title,
+                'barang' => $laporan,
+                'category' => $this->mBarang->getAllBarang(),
+                'vendor' => $this->pCommon->getAllVendor(),
+            ];
+            session()->setFlashdata('message', 'Berhasil laporan barang masuk telah ditemukan');
+            return view('pages/master/barang/masuk/laporan/index', $data);
+        } catch (\Exception $e) {
+            session()->setFlashdata('error', $e->getMessage());
+            return redirect()->back();
+        }
     }
 
     public function listInventaris($id)
