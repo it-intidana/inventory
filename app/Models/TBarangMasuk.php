@@ -40,10 +40,16 @@ class TBarangMasuk extends Model
             ->join('t_users', 't_users.tu_id = t_barang_masuk.tbm_useride')
             ->join('t_users as t_users2', 't_users2.tu_id = t_barang_masuk.tbm_userupde', 'left')
             ->join('m_barang', 'm_barang.tb_id = t_barang_masuk.tb_id')
+            ->join('t_barang_inventaris', 't_barang_inventaris.tbi_tbm_id = t_barang_masuk.tbm_id', 'left')
             ->where('tb_deleted_at', null)
-            ->select('tbm_id, m_barang.tb_id as tb_masuk, m_barang.tb_jenis, tb_name, tbm_vendor, tbm_date, tbm_kantor, tbm_jumlahmasuk, tbm_jumlahharga, tbm_satuan, tbm_keterangan, tbm_progress, tbm_status, tbm_created_at, tbm_updated_at, t_users.tu_nama AS tbm_user, t_users2.tu_nama AS td_user_update, tbm_noorder')
-            ->orderBy('tbm_id', 'DESC')
+            ->select('t_barang_inventaris.*, tbm_id, m_barang.tb_id as tb_masuk, m_barang.tb_jenis, tb_name, tbm_vendor, tbm_merek, tbm_date, tbm_kantor, tbm_jumlahmasuk, tbm_jumlahharga, tbm_satuan, tbm_keterangan, tbm_progress, tbm_status, tbm_created_at, tbm_updated_at, t_users.tu_nama AS tbm_user, t_users2.tu_nama AS td_user_update, tbm_noorder')
+            ->orderBy('tbi_noinv', 'asc')
+            ->groupStart()
             ->where('tbm_progress', $progress)
+            ->orWhere('tbi_progress', 2)
+            ->orWhere('tbi_progress', 3)
+            ->orWhere('tbi_progress', 4)            
+            ->groupEnd()
             ->get()
             ->getResultArray();
     }

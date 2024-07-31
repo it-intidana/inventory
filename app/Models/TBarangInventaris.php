@@ -19,12 +19,14 @@ class TBarangInventaris extends Model
     public function getAllInventaris()
     {
         return $this->db->table('t_barang_inventaris')
-            ->select('t_barang_inventaris.*, t_users.tu_nama')
-            ->join('t_users', 't_users.tu_id = t_barang_inventaris.tbi_user_at', 'left')            
+            ->select('t_barang_inventaris.*, t_users.tu_nama, m_barang.tb_name, t_barang_masuk.tbm_merek')
+            ->join('t_users', 't_users.tu_id = t_barang_inventaris.tbi_user_at', 'left')
+            ->join('t_barang_masuk', 't_barang_masuk.tbm_id = t_barang_inventaris.tbi_tbm_id', 'left')
+            ->join('m_barang', 'm_barang.tb_id = t_barang_inventaris.tbi_tb_id', 'left')
             ->groupStart()
             ->where('tbi_progress', 2)
-            ->Orwhere('tbi_progress', 3)
-            ->Orwhere('tbi_progress', 4)
+            ->orWhere('tbi_progress', 3)
+            ->orWhere('tbi_progress', 4)            
             ->groupEnd()
             ->orderBy('tbi_noinv', 'asc')
             ->get()
@@ -50,6 +52,9 @@ class TBarangInventaris extends Model
         return $this->db->table('t_barang_inventaris')
             ->select('t_barang_inventaris.*, t_users.tu_nama')
             ->join('t_users', 't_users.tu_id = t_barang_inventaris.tbi_user_at', 'left')
+            ->join('t_barang_masuk', 't_barang_masuk.tbm_id = t_barang_inventaris.tbi_tbm_id', 'left')
+            ->join('m_barang', 'm_barang.tb_id = t_barang_masuk.tb_id', 'left')
+            ->where('tbm_progress', 2)
             ->where('tbi_tb_id', $id)
             ->groupStart()
             ->where('tbi_progress', 2)
@@ -130,10 +135,10 @@ class TBarangInventaris extends Model
             ->getRowArray();
         return $result;
     }
-    
+
     public function getInventarisByTbmId($id)
     {
-        return $this->db->table('t_barang_inventaris')            
+        return $this->db->table('t_barang_inventaris')
             ->join('t_barang_masuk', 't_barang_masuk.tbm_id = t_barang_inventaris.tbi_tbm_id', 'left')
             ->whereIn('tbi_tbm_id', $id)
             ->orderBy('tbi_noinv', 'asc')
