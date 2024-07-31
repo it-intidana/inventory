@@ -2,11 +2,6 @@
 <?= $this->section('content') ?>
 <?= $this->include('pages/master/barang/keluar/filter') ?>
 <div class="row">
-  <div class="page-title-box">
-    <h4 class="page-title">Laporan <?= $title ?></h4>
-  </div>
-</div>
-<div class="row">
   <div class="col-12">
     <div class="card">
       <div class="card-header">
