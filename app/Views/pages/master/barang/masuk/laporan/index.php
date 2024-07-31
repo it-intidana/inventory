@@ -141,6 +141,7 @@
 
             const tableElement = document.createElement('table');
             tableElement.classList.add('table', 'table-striped', 'table-bordered');
+            tableElement.id
             tableElement.innerHTML = `
             <thead>
               <tr>

@@ -45,10 +45,7 @@ class TBarangMasuk extends Model
             ->select('t_barang_inventaris.*, tbm_id, m_barang.tb_id as tb_masuk, m_barang.tb_jenis, tb_name, tbm_vendor, tbm_merek, tbm_date, tbm_kantor, tbm_jumlahmasuk, tbm_jumlahharga, tbm_satuan, tbm_keterangan, tbm_progress, tbm_status, tbm_created_at, tbm_updated_at, t_users.tu_nama AS tbm_user, t_users2.tu_nama AS td_user_update, tbm_noorder')
             ->orderBy('tbi_noinv', 'asc')
             ->groupStart()
-            ->where('tbm_progress', $progress)
-            ->orWhere('tbi_progress', 2)
-            ->orWhere('tbi_progress', 3)
-            ->orWhere('tbi_progress', 4)
+            ->where('tbm_progress', $progress)            
             ->groupEnd()
             ->get()
             ->getResultArray();
@@ -150,6 +147,26 @@ class TBarangMasuk extends Model
 
         $query->orderBy('t_barang_inventaris.tbi_noinv', 'asc');
         return $query->get()->getResultArray();
+    }
+
+    public function nomorInventaris()
+    {
+        return $this->db->table('t_barang_masuk')
+            ->join('t_users', 't_users.tu_id = t_barang_masuk.tbm_useride')
+            ->join('t_users as t_users2', 't_users2.tu_id = t_barang_masuk.tbm_userupde', 'left')
+            ->join('m_barang', 'm_barang.tb_id = t_barang_masuk.tb_id')
+            ->join('t_barang_inventaris', 't_barang_inventaris.tbi_tbm_id = t_barang_masuk.tbm_id', 'left')
+            ->where('tb_deleted_at', null)
+            ->select('t_barang_inventaris.*, tbm_id, m_barang.tb_id as tb_masuk, m_barang.tb_jenis, tb_name, tbm_vendor, tbm_merek, tbm_date, tbm_kantor, tbm_jumlahmasuk, tbm_jumlahharga, tbm_satuan, tbm_keterangan, tbm_progress, tbm_status, tbm_created_at, tbm_updated_at, t_users.tu_nama AS tbm_user, t_users2.tu_nama AS td_user_update, tbm_noorder')
+            ->orderBy('tbi_noinv', 'asc')
+            ->groupStart()
+            ->where('tbm_progress', 2)
+            ->orWhere('tbi_progress', 2)
+            ->orWhere('tbi_progress', 3)
+            ->orWhere('tbi_progress', 4)
+            ->groupEnd()
+            ->get()
+            ->getResultArray();
     }
 
     public function getBarangMasuk()

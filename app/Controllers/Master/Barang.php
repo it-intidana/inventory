@@ -350,7 +350,7 @@ class Barang extends BaseController
     {
         $data = [
             'title' => $this->title,
-            'barang' => $this->tBarangMasuk->list_process(2),
+            'barang' => $this->tBarangMasuk->nomorInventaris(),
             'category' => $this->mBarang->getAllBarang(),
             'merek' => $this->pCommon->getAllMerekBarang(),
             'vendor' => $this->pCommon->getAllVendor(),
