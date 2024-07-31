@@ -63,7 +63,7 @@
                                     <td class="row">
                                         <div class="d-flex justify-content-between">
                                             <a href="<?= base_url('barang/masuk/penomoran/' . $item['tbm_id']) ?>"
-                                                class="btn btn-primary btn-sm me-2 mt-3">Proses</a>
+                                                class="btn btn-primary btn-sm me-2">Proses</a>
                                         </div>
                                     </td>
                                 </tr>
