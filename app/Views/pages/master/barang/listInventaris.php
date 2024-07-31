@@ -16,6 +16,7 @@
                   <th>No</th>
                   <th>No Inventaris</th>
                   <th>Nama Barang</th>
+                  <th>Vendor</th>
                   <th>Merek</th>
                   <th>Nama Inventaris</th>
                   <th>Kondisi</th>
@@ -28,14 +29,19 @@
                 <?php
                 $no = 1;
                 foreach ($barang as $item) {
-                  $tbi_noinv = $item['tbi_noinv'] ?? null;                  
+                  $tbi_noinv = $item['tbi_noinv'] ?? null;
                   $edit_button = $tbi_noinv ? '<a href="' . base_url('barang/inventaris/edit/' . $item['tbi_id']) . '" class="btn btn-sm btn-primary">Edit</a>' : '';
                   $proses_link = !$tbi_noinv ? '<a href="' . base_url('barang/masuk/penomoran/' . $item['tbm_id']) . '" class="btn btn-primary btn-sm me-2">Proses</a>' : '';
+                  $status_message = !$tbi_noinv ? '<span class="badge rounded-pill badge-soft-warning">Butuh Penomoran</span>' : '';
                   ?>
                   <tr>
                     <td><?= $no++ ?></td>
-                    <td><?= $tbi_noinv ?? '-' ?></td>
+                    <td>
+                      <?= $tbi_noinv ?>
+                      <?= $status_message ?>
+                    </td>
                     <td><?= $item['tb_name'] ?? '-' ?></td>
+                    <td><?= $item['tbm_vendor'] ?? '-' ?></td>
                     <td><?= $item['tbm_merek'] ?? '-' ?></td>
                     <td><?= $item['tbi_namainv'] ?? '-' ?></td>
                     <td><?= $item['tbi_kondisi'] ?? '-' ?></td>

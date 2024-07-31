@@ -340,7 +340,7 @@ class Barang extends BaseController
     public function getLaporanInventaris($id)
     {
         $data = [
-            'histories' =>$this->hInventaris->getHistoriesInventaris($id),
+            'histories' => $this->hInventaris->getHistoriesInventaris($id),
             'inventaris' => $this->tBarangInv->find($id),
         ];
         return $this->response->setJSON($data);
@@ -349,10 +349,11 @@ class Barang extends BaseController
     public function listBarang()
     {
         $data = [
-            'title' => $this->title,            
+            'title' => $this->title,
             'barang' => $this->tBarangMasuk->list_process(2),
             'category' => $this->mBarang->getAllBarang(),
             'merek' => $this->pCommon->getAllMerekBarang(),
+            'vendor' => $this->pCommon->getAllVendor(),
         ];
         return view('pages/master/barang/listInventaris', $data);
     }
@@ -360,20 +361,18 @@ class Barang extends BaseController
     public function inventarisFind()
     {
         try {
-            $startDate = $this->request->getVar('start_date');
-            $endDate = $this->request->getVar('end_date');
+            $startYear = $this->request->getVar('start_year');
+            $endYear = $this->request->getVar('end_year');
             $barang = $this->request->getVar('nama');
             $vendor = $this->request->getVar('vendor');
+            $merek = $this->request->getVar('merek');
 
-            $convStart = date("Y-m-d", strtotime(str_replace('/', '-', $startDate)));
-            $convEnd = date("Y-m-d", strtotime(str_replace('/', '-', $endDate)));
-
-            if ($convStart >= $convEnd) {
-                session()->setFlashdata('error', 'Tanggal akhir harus lebih besar dari tanggal mulai');
+            if ($startYear > $endYear) {
+                session()->setFlashdata('error', 'Tahun akhir harus lebih besar dari tahun mulai');
                 return redirect()->back();
             }
 
-            $laporan = $this->tBarangMasuk->riwayatRuangan($convStart, $convEnd, $barang, $vendor, );
+            $laporan = $this->tBarangMasuk->cariInventaris($startYear, $endYear, $barang, $vendor, $merek);
 
             if (!$laporan) {
                 session()->setFlashdata('error', 'Laporan tidak ditemukan');
@@ -384,10 +383,11 @@ class Barang extends BaseController
                 'title' => $this->title,
                 'barang' => $laporan,
                 'category' => $this->mBarang->getAllBarang(),
+                'merek' => $this->pCommon->getAllMerekBarang(),
                 'vendor' => $this->pCommon->getAllVendor(),
             ];
-            session()->setFlashdata('message', 'Berhasil laporan barang masuk telah ditemukan');
-            return view('pages/master/barang/masuk/laporan/index', $data);
+            session()->setFlashdata('message', 'Berhasil nomor inventaris telah ditemukan');
+            return view('pages/master/barang/listInventaris', $data);
         } catch (\Exception $e) {
             session()->setFlashdata('error', $e->getMessage());
             return redirect()->back();
@@ -515,7 +515,7 @@ class Barang extends BaseController
 
     public function detailInventaris($id)
     {
-        
+
     }
 
 }
