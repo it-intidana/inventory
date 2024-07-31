@@ -55,7 +55,7 @@
                                         <span class="badge rounded-pill badge-soft-<?= $color ?>"><?= $status ?></span>
                                     </td>
                                     <td class="row">
-                                        <div class="d-flex justify-content-between">
+                                        <div class="d-flex">
                                             <a href="<?= base_url('barang/keluar/setuju/' . $item['tbk_id']) ?>"
                                                 class="btn btn-primary btn-sm me-2">Proses</a>
                                             <a href="<?= base_url('barang/keluar/edit/' . $item['tbk_id']) ?>"

@@ -64,7 +64,6 @@
                     }
                     ?>
                   </td>
-
                   <td>
                     <div class="dropdown d-inline-block">
                       <a class="dropdown-toggle arrow-none" id="dLabel11" data-bs-toggle="dropdown" href="#" role="button"
