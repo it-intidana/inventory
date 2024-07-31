@@ -29,12 +29,12 @@
                 <th>Aksi</th>
               </tr>
             </thead>
-            <tbody class="text-center">
+            <tbody>
               <?php
               $no = 1;
               foreach ($barang as $item) {
                 ?>
-                <tr class="text-center">
+                <tr>
                   <td><?= $no++; ?></td>
                   <td><?= date('d/m/Y', strtotime($item['tbk_date'])) ?></td>
                   <td><?= $item['tb_name']; ?></td>                  

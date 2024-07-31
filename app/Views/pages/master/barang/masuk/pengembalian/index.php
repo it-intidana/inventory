@@ -28,7 +28,7 @@
               $no = 1;
               foreach ($inventaris as $item) {
                 ?>
-                <tr class="text-center">
+                <tr>
                   <td><?= $no++; ?></td>
                   <td><?= $item['tu_nama']; ?></td>
                   <td><?= $item['department_name']; ?></td>

@@ -54,7 +54,7 @@
                                                                 <?php if (!empty($inventaris)): ?>
                                                                     <?php $no = 1; foreach ($inventaris as $item): ?>
                                                                         <tr>
-                                                                            <td class="text-center"><?= $no++; ?></td>
+                                                                            <td><?= $no++; ?></td>
                                                                             <td><?= $item['tbi_namainv'] ?></td>
                                                                             <td><?= $item['tbi_noinv'] ?></td>
                                                                             <td><?= $item['tbi_kondisi'] ?></td>

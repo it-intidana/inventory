@@ -54,7 +54,7 @@
                                 <th>Vendor</th>
                                 <th>Data Entry</th>
                                 <th>Status</th>
-                                <th class="text-center">Aksi</th>
+                                <th>Aksi</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -62,7 +62,7 @@
                             $no = 1;
                             foreach ($barang as $item) {
                                 ?>
-                                <tr class="text-center">
+                                <tr>
                                     <td><?= $no++; ?></td>
                                     <td><?= date('d/m/Y', strtotime($item['tbm_date'])) ?></td>
                                     <td><?= $item['tb_name']; ?></td>                                    
@@ -121,7 +121,7 @@
                 <th>Aksi</th>
               </tr>
             </thead>
-            <tbody class="text-center">
+            <tbody>
               <?php
               $no = 1;
               foreach ($inventaris as $item) { ?>

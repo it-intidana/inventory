@@ -29,17 +29,17 @@
           <div class="table-responsive">
             <table class="table" id="datatable_1">
               <thead class="thead-light">
-                <tr class="text-center">
-                  <th class="text-center">No</th>
-                  <th class="text-center">Divisi</th>
-                  <th class="text-center">Level</th>
-                  <th class="text-center">Aksi</th>
+                <tr>
+                  <th>No</th>
+                  <th>Divisi</th>
+                  <th>Level</th>
+                  <th>Aksi</th>
                 </tr>
               </thead>
               <tbody>
                 <?php $no = 1;
                 foreach ($permission as $item) { ?>
-                  <tr class="text-center">
+                  <tr>
                     <td>
                       <?= $no++ ?>
                     </td>

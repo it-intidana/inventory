@@ -32,7 +32,7 @@
               $no = 1;
               foreach ($barang as $item) {
                 ?>
-                <tr class="text-center">
+                <tr>
                   <td><?= $no++; ?></td>
                   <td><?= date('d/m/Y', strtotime($item['tbm_date'])) ?></td>
                   <td><?= $item['tb_name']; ?></td>

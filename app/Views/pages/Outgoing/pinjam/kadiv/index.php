@@ -27,7 +27,7 @@
               $no = 1;
               foreach ($peminjam as $item) {
                 ?>
-                <tr class="text-center">
+                <tr>
                   <td><?= $no++; ?></td>
                   <td><?= $item['tpb_nama']; ?></td>
                   <td><?= $item['tb_jenis']; ?></td>
