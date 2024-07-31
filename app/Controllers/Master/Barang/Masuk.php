@@ -544,16 +544,20 @@ class Masuk extends BaseController
                 $tbm_date = $info['tbm_date'];
                 $year = date('y', strtotime($tbm_date));
     
-                $noinv = $all_noinv[0];
-                $newNumber = $this->extractNumberFromNoinv($noinv);
+                if (!empty($all_noinv[0])) {
+                    $noinv = $all_noinv[0];
+                    $newNumber = $this->extractNumberFromNoinv($noinv);
+                } else {
+                    $newNumber = $this->generateNextNumber($tbm_date);
+                    $noinv = "{$tbm_kantor}.{$tb_kode}.{$year}.{$newNumber}";
+                }
     
                 for ($i = 0; $i < $jumlahMasuk; $i++) {
                     if ($i > 0) {
-                        $newNumber++;
-                        $newNumber = str_pad($newNumber, 4, '0', STR_PAD_LEFT);
+                        $newNumber = str_pad(intval($newNumber) + 1, 4, '0', STR_PAD_LEFT);
                         $noinv = "{$tbm_kantor}.{$tb_kode}.{$year}.{$newNumber}";
                     }
-
+    
                     if ($this->tBarangInv->where('tbi_noinv', $noinv)->first()) {
                         session()->setFlashdata('error', "Maaf nomor inventaris ini ({$noinv}) sudah ada di database.");
                         return redirect()->to(base_url('barang/masuk/penomoran/' . $id))
@@ -723,7 +727,7 @@ class Masuk extends BaseController
 
     public function getInvetarisById($id)
     {
-        $documents = $this->tBarangInv->where('tbi_tbm_id', $id)->orderBy('tbi_tbm_id')->findAll();
+        $documents = $this->tBarangInv->where('tbi_tbm_id', $id)->findAll();
         return $this->response->setJSON($documents);
     }
 

@@ -16,6 +16,21 @@ class TBarangInventaris extends Model
     protected $protectFields = true;
     protected $allowedFields = ['tbi_id', 'tbi_tb_id', 'tbi_tbm_id', 'tbi_tbk_id', 'tbi_user_at', 'tbi_noinv', 'tbi_namainv', 'tbi_kondisi', 'tbi_noseri', 'tbi_nomor', 'tbi_progress', 'tbi_active', 'tbi_status'];
 
+    public function getAllInventaris()
+    {
+        return $this->db->table('t_barang_inventaris')
+            ->select('t_barang_inventaris.*, t_users.tu_nama')
+            ->join('t_users', 't_users.tu_id = t_barang_inventaris.tbi_user_at', 'left')            
+            ->groupStart()
+            ->where('tbi_progress', 2)
+            ->Orwhere('tbi_progress', 3)
+            ->Orwhere('tbi_progress', 4)
+            ->groupEnd()
+            ->orderBy('tbi_noinv', 'asc')
+            ->get()
+            ->getResultArray();
+    }
+
     public function getInvetarisBarang($id)
     {
         return $this->db->table('t_barang_inventaris')
