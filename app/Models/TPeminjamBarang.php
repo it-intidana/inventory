@@ -64,7 +64,7 @@ class TPeminjamBarang extends Model
             ->getResultArray();
     }
 
-    public function getAllPeminjamRoom($id, $department)
+    public function getAllPeminjamRoom($id, $department, $level)
     {
         $pCommon = new PCommonModel();
         if ($pCommon->checkBarangAccess($department)) {
@@ -76,6 +76,18 @@ class TPeminjamBarang extends Model
                 ->join('t_users as user', 'user.tu_id = t_peminjam_barang.tpb_userupde', 'left')
                 ->select('t_peminjam_barang.*, p_common.*, m_barang.*, t_users.*, user.tu_nama as user_update')
                 ->where('tpb_active', 1)
+                ->get()
+                ->getResultArray();
+        } else if ($pCommon->kadivAkses($level)) {
+            return $this->db->table('t_peminjam_barang')
+                ->orderBy('tpb_id', 'DESC')
+                ->join('p_common', 'p_common.pc_fieldcd = t_peminjam_barang.tpb_divisi')
+                ->join('m_barang', 'm_barang.tb_id = t_peminjam_barang.tb_id')
+                ->join('t_users', 't_users.tu_id = t_peminjam_barang.tpb_useride')
+                ->join('t_users as user', 'user.tu_id = t_peminjam_barang.tpb_userupde', 'left')
+                ->select('t_peminjam_barang.*, p_common.*, m_barang.*, t_users.*, user.tu_nama as user_update')
+                ->where('tpb_active', 1)
+                ->where('tpb_divisi', $department)
                 ->get()
                 ->getResultArray();
         } else {

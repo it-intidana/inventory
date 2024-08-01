@@ -63,7 +63,7 @@ class Pinjam extends BaseController
   {
     $data = [
       'title' => $this->title,
-      'category' => $this->mBarang->getAllBarang(),
+      'category' => $this->mBarang->getAllBarangStok(),
     ];
     return view('pages/outgoing/pinjam/request', $data);
   }
@@ -196,7 +196,7 @@ class Pinjam extends BaseController
   {
     $data = [
       'title' => $this->title,
-      'peminjam' => $this->tPeminjamBarang->getAllPeminjamRoom($this->userID, $this->department),
+      'peminjam' => $this->tPeminjamBarang->getAllPeminjamRoom($this->userID, $this->department, $this->level),
     ];
 
     return view('pages/outgoing/pinjam/listRequest', $data);
