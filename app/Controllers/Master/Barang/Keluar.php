@@ -525,6 +525,8 @@ class Keluar extends BaseController
                     $data = [
                         "tbk_progress" => 1,
                         "tbk_status" => 'Reject',
+                        "tbk_userupde" => $this->userID,
+                        "tbk_updated_at" => date('Y-m-d H:i:s'),
                     ];
                     $this->tBarangKeluar->update($id, $data);
                 }
