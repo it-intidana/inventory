@@ -51,7 +51,7 @@ class TBarangMasuk extends Model
             ->getResultArray();
     }
 
-    public function listLaporan($progress)
+    public function listLaporan()
     {
         return $this->db->table('t_barang_masuk')
             ->join('t_users', 't_users.tu_id = t_barang_masuk.tbm_useride')
@@ -60,7 +60,8 @@ class TBarangMasuk extends Model
             ->where('tb_deleted_at', null)
             ->select('tbm_id, m_barang.tb_id as tb_masuk, m_barang.tb_jenis, tb_name, tbm_vendor, tbm_date, tbm_kantor, tbm_jumlahmasuk, tbm_jumlahharga, tbm_satuan, tbm_keterangan, tbm_progress, tbm_status, tbm_created_at, tbm_updated_at, t_users.tu_nama AS tbm_user, t_users2.tu_nama AS td_user_update, tbm_noorder')
             ->orderBy('tbm_updated_at', 'DESC')
-            ->where('tbm_progress', $progress)
+            ->where('tbm_progress', 1)
+            ->orWhere('tbm_progress', 3)
             ->get()
             ->getResultArray();
     }

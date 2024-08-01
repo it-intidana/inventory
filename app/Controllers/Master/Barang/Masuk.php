@@ -651,7 +651,7 @@ class Masuk extends BaseController
     {
         $data = [
             'title' => $this->title,
-            'barang' => $this->tBarangMasuk->listLaporan(3),
+            'barang' => $this->tBarangMasuk->listLaporan(),
             'category' => $this->mBarang->getAllBarang(),
             'vendor' => $this->pCommon->getAllVendor(),
         ];
