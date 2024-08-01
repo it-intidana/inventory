@@ -1,12 +1,11 @@
 <?= $this->extend('layout/main') ?>
 <?= $this->section('content') ?>
-<?= $this->include('pages/master/barang/masuk/pengembalian/filter') ?>
-<div class="row">
-<div class="col-12">
+<div class="row mt-3">
+  <div class="col-12">
     <div class="card">
       <div class="card-header">
-        <h4 class="card-title">List Laporan Pemakaian Barang</h4>        
-      </div>      
+        <h4 class="card-title">List Laporan Pemakaian Barang</h4>
+      </div>
       <div class="card-body">
         <div class="table-responsive">
           <table class="table" id="list_booking">
@@ -41,22 +40,23 @@
                     $status = $item['tbi_status'];
                     $color = '';
 
-                    switch ($status) {                      
-                        case 'Dipinjamkan':
+                    switch ($status) {
+                      case 'Dipinjamkan':
                         $color = 'info';
                         break;
-                        case 'Hilang':
+                      case 'Hilang':
                         $color = 'danger';
                         break;
-                        case 'Musnah':
+                      case 'Musnah':
                         $color = 'danger';
                         break;
                     }
                     ?>
                     <span class="badge rounded-pill badge-soft-<?= $color ?>"><?= $status ?></span>
                   </td>
-                  <td>                  
-                    <a class="btn btn-sm btn-primary" href="<?= base_url('barang/masuk/pengembalian/' . $item['barang_id']) ?>">Pengembalian</a>                                      
+                  <td>
+                    <a class="btn btn-sm btn-primary"
+                      href="<?= base_url('barang/masuk/pengembalian/' . $item['barang_id']) ?>">Pengembalian</a>
                   </td>
                 </tr>
               <?php } ?>

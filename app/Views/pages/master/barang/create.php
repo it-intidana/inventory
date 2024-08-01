@@ -44,13 +44,8 @@
                 </select>
               </div>
             </div>
-              <div class="mb-3 row">
-                <label class="col-sm-3 col-form-label text-end">Stok Barang</label>
-                <div class="col-sm-9">
-                  <input class="form-control" type="number" value="0" name="stok" required>
-                </div>
-              </div>                                         
             </div>
+            <input class="form-control" type="hidden" name="stok" id="stok" value="0">
             <div class="col-lg-6 mt-4">            
             <div class="mb-3 row">
                 <label class="col-sm-3 col-form-label text-end">Min Stock Barang</label>
