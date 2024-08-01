@@ -381,7 +381,7 @@ class Masuk extends BaseController
             if ($action == 'A') {
                 $barangMasuk = $this->tBarangMasuk->find($id);
                 $barangId = $barangMasuk['tb_id'];
-                $barangs = $this->mBarang->find($barangId);                                
+                $barangs = $this->mBarang->find($barangId);
                 if ($barangs["tb_jenis"] == "ATK - ART" && $barangMasuk['tbm_jumlahharga'] < 500000) {
                     $data = [
                         "tbm_status" => 'Disetujui',
@@ -516,24 +516,18 @@ class Masuk extends BaseController
             if (!$barang) {
                 throw new \Exception('Barang tidak ditemukan.');
             }
-            $tb_kode = $barang['tb_kode'];
-            $barang = [
-                'tb_stok' => $stokBaru,
-            ];
-            $this->mBarang->update($barang_id, $barang);
-            $dataDocument = [
-                "tbm_progress" => 3,
-                "tbm_status" => "Disetujui",
-                "tbm_userupde" => $this->userID,
-                "tbm_updated_at" => date('Y-m-d H:i:s'),
-            ];
-            $this->tBarangMasuk->update($id, $dataDocument);
+            $tb_kode = $barang['tb_kode'];            
 
             $all_noinv = $this->request->getPost('noinv');
             $all_namainv = $this->request->getPost('namainv');
             $all_kondisi = $this->request->getPost('kondisi');
             $all_noseri = $this->request->getPost('noseri');
             $shouldApplyToAll = $this->request->getPost('apply_to_all');
+
+            $all_noinv = array_map(function ($noinv) {
+                return str_replace(' ', '', $noinv);
+            }, $all_noinv);
+
             if ($shouldApplyToAll) {
                 $namainv = $all_namainv[0];
                 $kondisi = $all_kondisi[0];
@@ -636,6 +630,18 @@ class Masuk extends BaseController
                 ];
                 $this->hInventaris->insert($logInventaris);
             }
+
+            $barang = [
+                'tb_stok' => $stokBaru,
+            ];
+            $this->mBarang->update($barang_id, $barang);
+            $dataDocument = [
+                "tbm_progress" => 3,
+                "tbm_status" => "Disetujui",
+                "tbm_userupde" => $this->userID,
+                "tbm_updated_at" => date('Y-m-d H:i:s'),
+            ];
+            $this->tBarangMasuk->update($id, $dataDocument);
 
             session()->setFlashdata('message', 'Berhasil menambahkan request barang masuk.');
             return redirect()->to(base_url('barang/masuk/laporan'));
