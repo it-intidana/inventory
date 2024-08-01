@@ -381,24 +381,18 @@ class Masuk extends BaseController
             if ($action == 'A') {
                 $barangMasuk = $this->tBarangMasuk->find($id);
                 $barangId = $barangMasuk['tb_id'];
-                $jumlahMasuk = $barangMasuk['tbm_jumlahmasuk'];
-                $stokSaatIni = $this->mBarang->find($barangId)['tb_stok'];
-                $stokBaru = $stokSaatIni + $jumlahMasuk;
-                $barang = [
-                    'tb_stok' => $stokBaru,
-                ];
-                $this->mBarang->update($barangId, $barang);
-                if ($barangMasuk['tbm_jumlahharga'] >= 500000) {
+                $barangs = $this->mBarang->find($barangId);                                
+                if ($barangs["tb_jenis"] == "ATK - ART" && $barangMasuk['tbm_jumlahharga'] < 500000) {
                     $data = [
-                        "tbm_status" => 'Butuh Penomoran',
-                        "tbm_progress" => 2,
+                        "tbm_status" => 'Disetujui',
+                        "tbm_progress" => 3,
                         "tbm_userupde" => $this->userID,
                         "tbm_updated_at" => date('Y-m-d H:i:s'),
                     ];
                 } else {
                     $data = [
-                        "tbm_status" => 'Disetujui',
-                        "tbm_progress" => 3,
+                        "tbm_status" => 'Butuh Penomoran',
+                        "tbm_progress" => 2,
                         "tbm_userupde" => $this->userID,
                         "tbm_updated_at" => date('Y-m-d H:i:s'),
                     ];
@@ -516,12 +510,17 @@ class Masuk extends BaseController
             $info = $this->tBarangMasuk->findBarangMasuk($id);
             $barang_id = $info['tb_id'];
             $jumlahMasuk = $info['tbm_jumlahmasuk'];
+            $stokSaatIni = $this->mBarang->find($barang_id)['tb_stok'];
+            $stokBaru = $stokSaatIni + $jumlahMasuk;
             $barang = $this->mBarang->getBarangInfoById($barang_id);
             if (!$barang) {
                 throw new \Exception('Barang tidak ditemukan.');
             }
-            $tb_kode = $barang['tb_kode'];            
-
+            $tb_kode = $barang['tb_kode'];
+            $barang = [
+                'tb_stok' => $stokBaru,
+            ];
+            $this->mBarang->update($barang_id, $barang);
             $dataDocument = [
                 "tbm_progress" => 3,
                 "tbm_status" => "Disetujui",
@@ -539,11 +538,11 @@ class Masuk extends BaseController
                 $namainv = $all_namainv[0];
                 $kondisi = $all_kondisi[0];
                 $noseri = $all_noseri[0];
-    
+
                 $tbm_kantor = $info['tbm_kantor'];
                 $tbm_date = $info['tbm_date'];
                 $year = date('y', strtotime($tbm_date));
-    
+
                 if (!empty($all_noinv[0])) {
                     $noinv = $all_noinv[0];
                     $newNumber = $this->extractNumberFromNoinv($noinv);
@@ -551,19 +550,19 @@ class Masuk extends BaseController
                     $newNumber = $this->generateNextNumber($tbm_date);
                     $noinv = "{$tbm_kantor}.{$tb_kode}.{$year}.{$newNumber}";
                 }
-    
+
                 for ($i = 0; $i < $jumlahMasuk; $i++) {
                     if ($i > 0) {
                         $newNumber = str_pad(intval($newNumber) + 1, 4, '0', STR_PAD_LEFT);
                         $noinv = "{$tbm_kantor}.{$tb_kode}.{$year}.{$newNumber}";
                     }
-    
+
                     if ($this->tBarangInv->where('tbi_noinv', $noinv)->first()) {
-                        session()->setFlashdata('error', "Maaf nomor inventaris ini ({$noinv}) sudah ada di database.");
+                        session()->setFlashdata('error', "Maaf nomor inventaris ini ({$noinv}) sudah ada di sistem  .");
                         return redirect()->to(base_url('barang/masuk/penomoran/' . $id))
-                        ->withInput();
+                            ->withInput();
                     }
-    
+
                     $dataInventaris = [
                         "tbi_tb_id" => $barang_id,
                         "tbi_tbm_id" => $id,
@@ -592,9 +591,9 @@ class Masuk extends BaseController
                         }
 
                         if ($this->tBarangInv->where('tbi_noinv', $value)->first()) {
-                            session()->setFlashdata('error', "Maaf nomor inventaris ini ({$value}) sudah ada di database.");
+                            session()->setFlashdata('error', "Maaf nomor inventaris ini ({$value}) sudah ada di sistem  .");
                             return redirect()->to(base_url('barang/masuk/penomoran/' . $id))
-                            ->withInput();
+                                ->withInput();
                         }
 
                         $dataInventaris = [
@@ -629,14 +628,14 @@ class Masuk extends BaseController
 
             $tBarangInv = $this->tBarangInv->where('tbi_tbm_id', $id)->findAll();
 
-                foreach ($tBarangInv as $item) {
-                    $logInventaris = [
-                        'tbi_id' => $item['tbi_id'],
-                        'hi_username' => $this->userName,
-                        'hi_keterangan' => "Masuk",
-                    ];
-                    $this->hInventaris->insert($logInventaris);
-                }
+            foreach ($tBarangInv as $item) {
+                $logInventaris = [
+                    'tbi_id' => $item['tbi_id'],
+                    'hi_username' => $this->userName,
+                    'hi_keterangan' => "Masuk",
+                ];
+                $this->hInventaris->insert($logInventaris);
+            }
 
             session()->setFlashdata('message', 'Berhasil menambahkan request barang masuk.');
             return redirect()->to(base_url('barang/masuk/laporan'));
