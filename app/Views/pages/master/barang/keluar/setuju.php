@@ -178,7 +178,7 @@
                         <td>${doc.tbi_namainv}</td>
                         <td>${doc.tbi_kondisi}</td>
                         <td>${doc.tbi_noseri}</td>
-                        <td>${doc.tu_nama}</td>
+                        <td>${doc.tu_nama} - ${doc.pc_descrip}</td>
                     `;
                         tbodyElement.appendChild(rowElement);
                     });
