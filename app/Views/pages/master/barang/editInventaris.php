@@ -14,11 +14,12 @@
                         <div class="row">
                             <div class="col-md-6">
                                 <h6><b>Nama Barang :</b> <?= $barang['tb_name'] ?></h6>
+                                <h6><b>Kode Barang :</b> <?= $barang['tb_kode'] ?></h6>
                                 <h6><b>Deskripsi Barang :</b> <?= $barang['tb_desc'] ?></h6>
                                 <h6><b>Category Barang :</b> <?= $barang['tb_category'] ?></h6>
-                                <h6><b>Barang :</b> <?= $barang['tb_jenis'] ?></h6>
                             </div>
                             <div class="col-md-6">
+                                <h6><b>Barang :</b> <?= $barang['tb_jenis'] ?></h6>
                                 <h6><b>Stok Barang Yang Tersisa :</b> <?= $barang['tb_stok'] ?></h6>
                                 <h6><b>Minimum Stok :</b> <?= $barang['tb_minstok'] ?></h6>
                                 <h6><b>Data Di input Oleh :</b> <?= $barang['tb_user'] ?></h6>
@@ -65,7 +66,8 @@
                                     <select class="form-select" name="kondisi">
                                         <option value="Baru" <?= $room['tbi_kondisi'] == 'Baru' ? 'selected' : '' ?>>Baru
                                         </option>
-                                        <option value="Bekas" <?= $room['tbi_kondisi'] == 'Bekas' ? 'selected' : '' ?>>Bekas
+                                        <option value="Bekas" <?= $room['tbi_kondisi'] == 'Bekas' ? 'selected' : '' ?>>
+                                            Bekas
                                         </option>
                                     </select>
                                 </div>

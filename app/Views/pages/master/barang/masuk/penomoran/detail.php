@@ -13,15 +13,16 @@
                         <div class="row">
                             <div class="col-md-6">
                                 <h6><b>Nama Barang :</b> <?= $barang['tb_name'] ?></h6>
+                                <h6><b>Kode Barang :</b> <?= $barang['tb_kode'] ?></h6>
                                 <h6><b>Merek :</b> <?= $room['tbm_merek'] ?></h6>
                                 <h6><b>Kantor :</b> <?= $room['pb_brnnm'] ?></h6>
                                 <h6><b>Harga Satuan :</b> <?= number_format($room['tbm_satuan'], 0, ',', '.') ?>
                                 </h6>
                                 <h6><b>Harga Jumlah :</b>
-                                    <?= number_format($room['tbm_jumlahharga'], 0, ',', '.') ?> </h6>
-                                <h6><b>Jumlah Masuk :</b> <?= $room['tbm_jumlahmasuk'] ?> </h6>
+                                    <?= number_format($room['tbm_jumlahharga'], 0, ',', '.') ?> </h6>                                
                             </div>
-                            <div class="col-md-6">                            
+                            <div class="col-md-6">
+                            <h6><b>Jumlah Masuk :</b> <?= $room['tbm_jumlahmasuk'] ?> </h6>
                                 <h6><b>No Memo :</b> <?= $room['tbm_noorder'] ?> </h6>
                                 <h6><b>Vendor :</b> <?= $room['tbm_vendor'] ?> </h6>
                                 <h6><b>Tanggal Masuk :</b> <?= date('d/m/Y', strtotime($room['tbm_date'])) ?></h6>

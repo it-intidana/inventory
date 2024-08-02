@@ -513,10 +513,7 @@ class Masuk extends BaseController
             $stokSaatIni = $this->mBarang->find($barang_id)['tb_stok'];
             $stokBaru = $stokSaatIni + $jumlahMasuk;
             $barang = $this->mBarang->getBarangInfoById($barang_id);
-            if (!$barang) {
-                throw new \Exception('Barang tidak ditemukan.');
-            }
-            $tb_kode = $barang['tb_kode'];            
+            $tb_kode = $barang['tb_kode'];
 
             $all_noinv = $this->request->getPost('noinv');
             $all_namainv = $this->request->getPost('namainv');
@@ -524,18 +521,14 @@ class Masuk extends BaseController
             $all_noseri = $this->request->getPost('noseri');
             $shouldApplyToAll = $this->request->getPost('apply_to_all');
 
-            $all_noinv = array_map(function ($noinv) {
-                return str_replace(' ', '', $noinv);
-            }, $all_noinv);
+            $tbm_kantor = $info['tbm_kantor'];
+            $tbm_date = $info['tbm_date'];
+            $year = date('y', strtotime($tbm_date));
 
             if ($shouldApplyToAll) {
                 $namainv = $all_namainv[0];
                 $kondisi = $all_kondisi[0];
                 $noseri = $all_noseri[0];
-
-                $tbm_kantor = $info['tbm_kantor'];
-                $tbm_date = $info['tbm_date'];
-                $year = date('y', strtotime($tbm_date));
 
                 if (!empty($all_noinv[0])) {
                     $noinv = $all_noinv[0];
@@ -545,6 +538,14 @@ class Masuk extends BaseController
                     $noinv = "{$tbm_kantor}.{$tb_kode}.{$year}.{$newNumber}";
                 }
 
+                $noinvPattern = "/^{$tbm_kantor}\.{$tb_kode}\.{$year}\.\d{4}$/";
+
+                if (!preg_match($noinvPattern, $noinv)) {
+                    session()->setFlashdata('error', "Format nomor inventaris tidak valid: {$noinv}, Cek kembali nomor inventaris.");
+                    return redirect()->to(base_url('barang/masuk/penomoran/' . $id))
+                        ->withInput();
+                }
+
                 for ($i = 0; $i < $jumlahMasuk; $i++) {
                     if ($i > 0) {
                         $newNumber = str_pad(intval($newNumber) + 1, 4, '0', STR_PAD_LEFT);
@@ -552,7 +553,7 @@ class Masuk extends BaseController
                     }
 
                     if ($this->tBarangInv->where('tbi_noinv', $noinv)->first()) {
-                        session()->setFlashdata('error', "Maaf nomor inventaris ini ({$noinv}) sudah ada di sistem  .");
+                        session()->setFlashdata('error', "Maaf nomor inventaris ini ({$noinv}) sudah ada di sistem.");
                         return redirect()->to(base_url('barang/masuk/penomoran/' . $id))
                             ->withInput();
                     }
@@ -576,16 +577,20 @@ class Masuk extends BaseController
                         if (!empty($value)) {
                             $newNumber = $this->extractNumberFromNoinv($value);
                         } else {
-                            $tbm_kantor = $info['tbm_kantor'];
-                            $tbm_date = $info['tbm_date'];
-                            $year = date('y', strtotime($tbm_date));
-
                             $newNumber = $this->generateNextNumber($tbm_date);
                             $value = "{$tbm_kantor}.{$tb_kode}.{$year}.{$newNumber}";
                         }
 
+                        $noinvPattern = "/^{$tbm_kantor}\.{$tb_kode}\.{$year}\.\d{4}$/";
+
+                        if (!preg_match($noinvPattern, $value)) {
+                            session()->setFlashdata('error', "Format nomor inventaris tidak valid: {$value}, Cek kembali nomor inventaris.");
+                            return redirect()->to(base_url('barang/masuk/penomoran/' . $id))
+                                ->withInput();
+                        }
+
                         if ($this->tBarangInv->where('tbi_noinv', $value)->first()) {
-                            session()->setFlashdata('error', "Maaf nomor inventaris ini ({$value}) sudah ada di sistem  .");
+                            session()->setFlashdata('error', "Maaf nomor inventaris ini ({$value}) sudah ada di sistem.");
                             return redirect()->to(base_url('barang/masuk/penomoran/' . $id))
                                 ->withInput();
                         }
@@ -621,7 +626,6 @@ class Masuk extends BaseController
             }
 
             $tBarangInv = $this->tBarangInv->where('tbi_tbm_id', $id)->findAll();
-
             foreach ($tBarangInv as $item) {
                 $logInventaris = [
                     'tbi_id' => $item['tbi_id'],
@@ -635,6 +639,7 @@ class Masuk extends BaseController
                 'tb_stok' => $stokBaru,
             ];
             $this->mBarang->update($barang_id, $barang);
+
             $dataDocument = [
                 "tbm_progress" => 3,
                 "tbm_status" => "Disetujui",
@@ -643,12 +648,11 @@ class Masuk extends BaseController
             ];
             $this->tBarangMasuk->update($id, $dataDocument);
 
-            session()->setFlashdata('message', 'Berhasil menambahkan request barang masuk.');
-            return redirect()->to(base_url('barang/masuk/laporan'));
+            session()->setFlashdata('message', 'Berhasil melakukan penomoran inventaris.');
+            return redirect()->to(base_url('barang/inventaris'));
         } catch (\Exception $e) {
-            log_message('error', $e->getMessage());
-            session()->setFlashdata('error', 'Error menambahkan penomoran inventaris.');
-            return redirect()->back();
+            session()->setFlashdata('error', $e->getMessage());
+            return redirect()->back()->withInput();
         }
     }
 
@@ -851,7 +855,7 @@ class Masuk extends BaseController
             ->select('t_barang_inventaris.*')
             ->join('t_barang_masuk', 't_barang_masuk.tbm_id = t_barang_inventaris.tbi_tbm_id')
             ->where('YEAR(t_barang_masuk.tbm_date)', $year)
-            ->whereIn('t_barang_inventaris.tbi_progress', [0, 2])
+            ->whereIn('t_barang_inventaris.tbi_progress', [0, 2, 3, 4])
             ->orderBy('t_barang_inventaris.tbi_nomor', 'DESC')
             ->first();
 
