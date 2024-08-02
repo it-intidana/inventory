@@ -76,7 +76,7 @@
                                 <label class="col-sm-3 col-form-label text-end">No Seri Inventaris</label>
                                 <div class="col-sm-9">
                                     <input class="form-control" type="text" value="<?= $room['tbi_noseri'] ?>"
-                                        name="seri" required>
+                                        name="seri">
                                 </div>
                             </div>
                         </div>

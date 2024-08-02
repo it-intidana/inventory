@@ -438,13 +438,7 @@ class Barang extends BaseController
                 'errors' => [
                     'required' => 'Kondisi barang harus diisi.'
                 ]
-            ],
-            'seri' => [
-                'rules' => 'required',
-                'errors' => [
-                    'required' => 'No Seri barang harus diisi.'
-                ]
-            ],
+            ],            
         ]);
         if (!$validation) {
             $barang = $this->tBarangInv->find($id);
@@ -459,15 +453,7 @@ class Barang extends BaseController
         }
         try {
             $barang = $this->tBarangInv->find($id);
-            $tbi_noseri = $this->request->getVar('seri');
-            $existingNoseri = $this->tBarangInv->where('tbi_noseri', $tbi_noseri)
-                ->where('tbi_id !=', $id)
-                ->first();
-
-            if ($existingNoseri) {
-                session()->setFlashdata('error', 'Nomor seri ' . $tbi_noseri . ' sudah ada di database.');
-                return redirect()->to(base_url('barang/inventaris/edit/' . $id));
-            }
+            $tbi_noseri = $this->request->getVar('seri');                        
 
             $tbi_noinv = $this->request->getVar('nomor');
             $tbi_nomor = $this->extractNumberFromNoinv($tbi_noinv);

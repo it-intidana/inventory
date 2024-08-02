@@ -293,6 +293,7 @@ class Pinjam extends BaseController
           'tpb_jumlah' => $jumlah_keluar,          
           "tpb_keperluan" => $this->request->getVar('keperluan'),
           "tpb_nip" => $this->request->getVar('nip'),
+          'tpb_active' => 0,
           "tpb_userupde" => $this->userID,
           "tpb_updated_at" => date('Y-m-d H:i:s')
         ];
