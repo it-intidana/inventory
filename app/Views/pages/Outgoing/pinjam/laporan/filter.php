@@ -9,7 +9,7 @@
         <div class="card-body">
           <div class="row">
             <div class="col-lg-6 mt-4">
-            <div class="mb-3 row">
+              <div class="mb-3 row">
                 <label for="start_date" class="col-sm-3 col-form-label text-end">Tanggal Awal</label>
                 <div class="col-sm-9">
                   <input class="form-control" type="date" value="<?= set_value('start_date', date('Y-m-01')) ?>"
@@ -27,13 +27,37 @@
             </div>
             <div class="col-lg-6 mt-4">
               <div class="mb-3 row">
-                <label for="jenis" class="col-sm-3 col-form-label text-end">Barang</label>
+                <label class="col-sm-3 col-form-label text-end">Barang</label>
                 <div class="col-sm-9">
-                  <select class="form-select" name="jenis" id="jenis">
-                    <option selected disabled>Pilih</option>
-                    <option value="Semua" <?= set_select('jenis', 'Semua') ?>>Semua</option>
-                    <option value="ATK - ART" <?= set_select('jenis', 'ATK - ART') ?>>ATK</option>
-                    <option value="NON - ATK" <?= set_select('jenis', 'NON - ATK') ?>>NON - ATK</option>
+                  <select class="form-select select2" name="nama" required>
+                    <option value="0">Semua</option>
+                    <?php
+                    $jenisBarang = [];
+                    foreach ($category as $item) {
+                      $jenisBarang[$item['tb_jenis']][] = $item;
+                    }
+                    foreach ($jenisBarang as $jenis => $items): ?>
+                      <optgroup label="<?= $jenis ?>">
+                        <?php foreach ($items as $item): ?>
+                          <option value="<?= $item['tb_id'] ?>" data-jenis="<?= $item['tb_jenis'] ?>">
+                            <?= $item['tb_name'] ?>
+                          </option>
+                        <?php endforeach; ?>
+                      </optgroup>
+                    <?php endforeach; ?>
+                  </select>
+                </div>
+              </div>
+              <div class="mb-3 row">
+                <label class="col-sm-3 col-form-label text-end">Divisi</label>
+                <div class="col-sm-9">
+                  <select class="form-select select2" name="divisi">
+                    <option value="0">Semua</option>
+                    <?php foreach ($divisi as $item) { ?>
+                      <option value="<?= $item['pc_fieldcd'] ?>" <?= set_select('divisi', $item['pc_fieldcd']) ?>>
+                        <?= $item['pc_descrip'] ?>
+                      </option>
+                    <?php } ?>
                   </select>
                 </div>
               </div>

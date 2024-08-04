@@ -726,6 +726,8 @@ class Pinjam extends BaseController
   {
     $data = [
       'title' => $this->title,
+      'category' => $this->mBarang->getAllBarang(),
+      'divisi' => $this->pCommon->getAllDepartment(),
       'peminjam' => $this->tPeminjamBarang->getLaporanPeminjamRoom($this->userID, $this->department, $this->level),
     ];
     return view('pages/outgoing/pinjam/laporan/index', $data);
@@ -736,8 +738,8 @@ class Pinjam extends BaseController
     try {
       $startDate = $this->request->getVar('start_date');
       $endDate = $this->request->getVar('end_date');
-      $status = $this->request->getVar('status');
-      $jenis = $this->request->getVar('jenis');
+      $status = $this->request->getVar('status');      
+      $barang = $this->request->getVar('nama');
       $divisi = $this->request->getVar('divisi');
 
       $convStart = date("Y-m-d", strtotime(str_replace('/', '-', $startDate)));
@@ -748,7 +750,7 @@ class Pinjam extends BaseController
         return redirect()->back();
       }
 
-      $laporan = $this->tPeminjamBarang->riwayatPinjam($convStart, $convEnd, $divisi, $jenis, $status, $this->userID, $this->department);
+      $laporan = $this->tPeminjamBarang->riwayatPinjam($convStart, $convEnd, $status, $barang, $divisi, $this->userID, $this->department, $this->level);
 
       if (!$laporan) {
         session()->setFlashdata('error', 'Laporan tidak ditemukan');
@@ -756,7 +758,9 @@ class Pinjam extends BaseController
       }
 
       $data = [
-        'title' => $this->title,        
+        'title' => $this->title,
+        'divisi' => $this->pCommon->getAllDepartment(),
+        'category' => $this->mBarang->getAllBarang(),        
         'peminjam' => $laporan,
       ];
       session()->setFlashdata('message', 'Berhasil laporan peminjaman barang telah ditemukan');
