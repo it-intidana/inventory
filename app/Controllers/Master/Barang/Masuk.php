@@ -534,7 +534,7 @@ class Masuk extends BaseController
                     $noinv = $all_noinv[0];
                     $newNumber = $this->extractNumberFromNoinv($noinv);
                 } else {
-                    $newNumber = $this->generateNextNumber($tbm_date);
+                    $newNumber = $this->generateNextNumber($tbm_date, $tbm_kantor, $tb_kode);
                     $noinv = "{$tbm_kantor}.{$tb_kode}.{$year}.{$newNumber}";
                 }
 
@@ -577,7 +577,7 @@ class Masuk extends BaseController
                         if (!empty($value)) {
                             $newNumber = $this->extractNumberFromNoinv($value);
                         } else {
-                            $newNumber = $this->generateNextNumber($tbm_date);
+                            $newNumber = $this->generateNextNumber($tbm_date, $tbm_kantor, $tb_kode);
                             $value = "{$tbm_kantor}.{$tb_kode}.{$year}.{$newNumber}";
                         }
 
@@ -847,15 +847,18 @@ class Masuk extends BaseController
         }
     }
 
-    private function generateNextNumber($tbm_date)
+    private function generateNextNumber($tbm_date, $tbm_kantor, $tb_kode)
     {
         $year = date('Y', strtotime($tbm_date));
-
+        
         $lastRecord = $this->tBarangInv
             ->select('t_barang_inventaris.*')
             ->join('t_barang_masuk', 't_barang_masuk.tbm_id = t_barang_inventaris.tbi_tbm_id')
+            ->join('m_barang', 'm_barang.tb_id = t_barang_inventaris.tbi_tb_id')
             ->where('YEAR(t_barang_masuk.tbm_date)', $year)
-            ->whereIn('t_barang_inventaris.tbi_progress', [0, 2, 3, 4])
+            ->where('t_barang_masuk.tbm_kantor', $tbm_kantor)
+            ->where('m_barang.tb_kode', $tb_kode)
+            ->whereNotIn('t_barang_inventaris.tbi_progress', [1])
             ->orderBy('t_barang_inventaris.tbi_nomor', 'DESC')
             ->first();
 

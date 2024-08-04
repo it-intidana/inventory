@@ -438,7 +438,7 @@ class Barang extends BaseController
                 'errors' => [
                     'required' => 'Kondisi barang harus diisi.'
                 ]
-            ],            
+            ],
         ]);
         if (!$validation) {
             $barang = $this->tBarangInv->find($id);
@@ -453,10 +453,17 @@ class Barang extends BaseController
         }
         try {
             $barang = $this->tBarangInv->find($id);
-            $tbi_noseri = $this->request->getVar('seri');                        
-
+            $tbi_noseri = $this->request->getVar('seri');
             $tbi_noinv = $this->request->getVar('nomor');
             $tbi_nomor = $this->extractNumberFromNoinv($tbi_noinv);
+            
+            $noinvPattern = "/^\d{1,2}\.[A-Z]{2,3}\.[A-Z]{2,3}\.\d{2}\.\d{4}$/";
+
+            if (!preg_match($noinvPattern, $tbi_noinv)) {
+                session()->setFlashdata('error', "Format nomor inventaris tidak valid: {$tbi_noinv}. Format yang benar adalah 1-2 angka.2-3 huruf kapital.2-3 huruf kapital.2 angka.4 angka.");
+                return redirect()->to(base_url('barang/inventaris/edit/' . $id))->withInput();
+            }
+            
             $existingNoInv = $this->tBarangInv->where('tbi_noinv', $tbi_noinv)
                 ->where('tbi_id !=', $id)
                 ->first();
@@ -489,7 +496,7 @@ class Barang extends BaseController
             return redirect()->to(base_url('barang/inventaris/edit/' . $id));
         } catch (\Exception $e) {
             log_message('error', $e->getMessage());
-            session()->setFlashdata('error', 'Gagal memperbarui barang.');
+            session()->setFlashdata('error', 'Gagal memperbarui inventaris.');
             return redirect()->back();
         }
     }
