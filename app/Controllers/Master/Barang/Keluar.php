@@ -566,7 +566,8 @@ class Keluar extends BaseController
         try {
             $startDate = $this->request->getVar('start_date');
             $endDate = $this->request->getVar('end_date');
-            $barang = $this->request->getVar('nama');            
+            $barang = $this->request->getVar('nama');
+            $status = $this->request->getVar('status');            
 
             $convStart = date("Y-m-d", strtotime(str_replace('/', '-', $startDate)));
             $convEnd = date("Y-m-d", strtotime(str_replace('/', '-', $endDate)));
@@ -576,7 +577,7 @@ class Keluar extends BaseController
                 return redirect()->back();
             }
 
-            $laporan = $this->tBarangKeluar->riwayatRuangan($convStart, $convEnd, $barang);
+            $laporan = $this->tBarangKeluar->riwayatRuangan($convStart, $convEnd, $barang, $status,);
 
             if (!$laporan) {
                 session()->setFlashdata('error', 'Laporan tidak ditemukan');

@@ -57,7 +57,7 @@ class TBarangKeluar extends Model
             ->getRowArray();
     }
 
-    public function riwayatRuangan($startDate, $endDate, $barang)
+    public function riwayatRuangan($startDate, $endDate, $barang, $status)
     {
         $query = $this->db->table('t_barang_keluar')
         ->join('t_users', 't_users.tu_id = t_barang_keluar.tbk_useride')
@@ -78,6 +78,14 @@ class TBarangKeluar extends Model
 
         if (!empty($barang) && $barang != '0') {
             $query->where('t_barang_keluar.tb_id', $barang);
+        }
+
+        if (!empty($status)) {
+            if ($status === 'Semua') {
+                $query = $query->whereIn('tbk_status', ['Disetujui', 'Dibatalkan', 'Reject']);
+            } else {
+                $query->where('tbk_status', $status);
+            }
         }
 
         $query->orderBy('t_barang_keluar.tbk_updated_at', 'DESC');

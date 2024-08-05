@@ -541,9 +541,9 @@ class Pinjam extends BaseController
             'tbk_status' => 'Disetujui',
             'tbk_user' => $user,
             'tbk_useride' => session()->get('user_id'),
-            'tbk_userupde' => null,
             'tbk_created_at' => date('Y-m-d H:i:s'),
-            'tbk_updated_at' => null,
+            'tbk_userupde' => $this->userID,
+            'tbk_updated_at' => date('Y-m-d H:i:s'),
         ];
         $barangKeluar = $this->tBarangKeluar->insert($barang_keluar);                      
         $log = [
@@ -687,9 +687,9 @@ class Pinjam extends BaseController
             'tbk_status' => 'Disetujui',
             'tbk_user' => $user,
             'tbk_useride' => session()->get('user_id'),
-            'tbk_userupde' => null,
+            'tbk_userupde' => $this->userID,
             'tbk_created_at' => date('Y-m-d H:i:s'),
-            'tbk_updated_at' => null,
+            'tbk_updated_at' => date('Y-m-d H:i:s'),
         ];
         $barangKeluar = $this->tBarangKeluar->insert($barang_keluar);
         
