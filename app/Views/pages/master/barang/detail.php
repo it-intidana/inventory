@@ -23,7 +23,8 @@
                 <h6><b>Minimum Stok :</b> <?= $room['tb_minstok'] ?></h6>
                 <h6><b>Data Di input Oleh :</b> <?= $room['tb_user'] ?></h6>
                 <!-- Modal -->
-                <div class="modal fade" id="documentModal" tabindex="-1" aria-labelledby="documentModalLabel" aria-hidden="true">
+                <div class="modal fade" id="documentModal" tabindex="-1" aria-labelledby="documentModalLabel"
+                  aria-hidden="true">
                   <div class="modal-dialog modal-lg">
                     <div class="modal-content">
                       <div class="modal-header">
@@ -49,89 +50,88 @@
   </div>
 </div>
 
-<?php if ($room['tb_jenis'] === 'NON - ATK'): ?>
-<div class="row">
-  <div class="col-lg-12">
-    <div class="card">
-      <div class="card-header">
-        <h4 class="card-title">Inventaris Barang</h4>
-      </div>
-      <div class="card-body">
-        <div class="table-responsive">
-          <table class="table" id="list_booking">
-            <thead class="thead-light">
-              <tr>
-                <th>No</th>
-                <th>No Inventaris</th>
-                <th>Nama Inventaris</th>
-                <th>Kondisi</th>
-                <th>No Seri</th>
-                <th>Status</th>
-                <th>Peminjam</th>
-              </tr>
-            </thead>
-            <tbody>
-              <?php
-              $no = 1;
-              foreach ($inventaris as $item) { ?>
+<?php if ($showInventaris): ?>
+  <div class="row">
+    <div class="col-lg-12">
+      <div class="card">
+        <div class="card-header">
+          <h4 class="card-title">Inventaris Barang</h4>
+        </div>
+        <div class="card-body">
+          <div class="table-responsive">
+            <table class="table" id="list_booking">
+              <thead class="thead-light">
                 <tr>
-                  <td><?= $no++ ?></td>
-                  <td><a href="#" class="text-warning text-decoration-underline" data-id="<?= $item['tbi_id'] ?>"><?= $item['tbi_noinv'] ?></a></td>
-                  <td><?= $item['tbi_namainv'] ?></td>
-                  <td><?= $item['tbi_kondisi'] ?></td>
-                  <td><?= $item['tbi_noseri'] ?></td>
-                  <td><?= $item['tbi_status'] ?></td>
-                  <td><?= $item['tu_nama'] ?? "-" ?></td>
+                  <th>No</th>
+                  <th>No Inventaris</th>
+                  <th>Nama Inventaris</th>
+                  <th>Kondisi</th>
+                  <th>No Seri</th>
+                  <th>Status</th>
+                  <th>Peminjam</th>
                 </tr>
-              <?php } ?>
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                <?php
+                $no = 1;
+                foreach ($inventaris as $item) { ?>
+                  <tr>
+                    <td><?= $no++ ?></td>
+                    <td><a href="#" class="text-warning text-decoration-underline"
+                        data-id="<?= $item['tbi_id'] ?>"><?= $item['tbi_noinv'] ?></a></td>
+                    <td><?= $item['tbi_namainv'] ?></td>
+                    <td><?= $item['tbi_kondisi'] ?></td>
+                    <td><?= $item['tbi_noseri'] ?></td>
+                    <td><?= $item['tbi_status'] ?></td>
+                    <td><?= $item['tu_nama'] ?? "-" ?></td>
+                  </tr>
+                <?php } ?>
+              </tbody>
+            </table>
+          </div>
         </div>
       </div>
     </div>
   </div>
-</div>
+<?php else: ?>
+  <div class="row">
+    <div class="col-lg-12">
+      <div class="card">
+        <div class="card-header">
+          <h4 class="card-title">Laporan Pengambilan ATK</h4>
+        </div>
+        <div class="card-body">
+          <div class="table-responsive">
+            <table class="table" id="list_booking">
+              <thead class="thead-light">
+                <tr>
+                  <th>No</th>
+                  <th>User Request</th>
+                  <th>Jumlah</th>
+                  <th>Keperluan</th>
+                  <th>User Approve</th>
+                </tr>
+              </thead>
+              <tbody>
+                <?php
+                $no = 1;
+                foreach ($atk as $item) { ?>
+                  <tr>
+                    <td><?= $no++ ?></td>
+                    <td><?= $item['tpb_nama'] . " - " . date('d-m-Y H:i:s', strtotime($item['tpb_created_at'])) ?></td>
+                    <td><?= $item['tpb_jumlah'] ?></td>
+                    <td><?= $item['tpb_keperluan'] ?></td>
+                    <td><?= $item['user_update'] . " - " . date('d-m-Y H:i:s', strtotime($item['tpb_updated_at'])) ?></td>
+                  </tr>
+                <?php } ?>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 <?php endif; ?>
-
-<?php if ($room['tb_jenis'] !== 'NON - ATK'): ?>
-<div class="row">
-  <div class="col-lg-12">
-    <div class="card">
-      <div class="card-header">
-        <h4 class="card-title">Laporan Pengambilan ATK</h4>
-      </div>
-      <div class="card-body">
-        <div class="table-responsive">
-          <table class="table" id="list_booking">
-            <thead class="thead-light">
-              <tr>
-                <th>No</th>
-                <th>User Request</th>
-                <th>Jumlah</th>                
-                <th>Keperluan</th>
-                <th>User Approve</th>                
-              </tr>
-            </thead>
-            <tbody>
-              <?php
-              $no = 1;
-              foreach ($atk as $item) { ?>
-                <tr>
-                  <td><?= $no++ ?></td>                  
-                  <td><?= $item['tpb_nama'] . " - " . date('d-m-Y H:i:s', strtotime($item['tpb_created_at'])) ?></td>
-                  <td><?= $item['tpb_jumlah'] ?></td>
-                  <td><?= $item['tpb_keperluan'] ?></td>
-                  <td><?= $item['user_update']. " - " . date('d-m-Y H:i:s', strtotime($item['tpb_updated_at'])) ?></td>                  
-                </tr>
-              <?php } ?>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-<?php endif; ?> 
 
 <?= $this->endSection() ?>
 <?= $this->section('script') ?>
@@ -150,10 +150,10 @@
   })
 </script>
 <script>
-  document.addEventListener("DOMContentLoaded", function() {
+  document.addEventListener("DOMContentLoaded", function () {
     const linksDetail = document.querySelectorAll('.text-warning');
     linksDetail.forEach(link => {
-      link.addEventListener('click', function(e) {
+      link.addEventListener('click', function (e) {
         e.preventDefault();
         const tbi_id = this.getAttribute('data-id');
         fetch(`/getLaporanInventaris/${tbi_id}`)

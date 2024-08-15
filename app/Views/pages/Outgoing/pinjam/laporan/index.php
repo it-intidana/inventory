@@ -13,12 +13,9 @@
             <thead class="thead-light">
               <tr>
                 <th>No</th>
-                <th>Nama Peminjam</th>
+                <th>User Pemakai</th>
                 <th>Barang</th>
-                <th>Barang Direquest</th>
-                <th>Divisi</th>
-                <th>Jumlah</th>
-                <th>Tanggal Request</th>
+                <th>Divisi</th>                
                 <th>Status</th>
                 <th>Aksi</th>
               </tr>
@@ -30,12 +27,9 @@
                 ?>
                 <tr>
                   <td><?= $no++; ?></td>
-                  <td><?= $item['tpb_nama']; ?></td>
-                  <td><?= $item['tb_jenis']; ?></td>
-                  <td><?= $item['tb_name']; ?></td>
-                  <td><?= $item['pc_descrip']; ?></td>
-                  <td><?= $item['tpb_jumlah']; ?></td>
-                  <td><?= date('d/m/Y', strtotime($item['tpb_start_date'])) ?></td>                  
+                  <td><?= $item['tpb_nama']; ?> - <?= date('d/m/Y', strtotime($item['tpb_start_date'])) ?></td>
+                  <td><?= $item['tb_name']; ?></td>                  
+                  <td><?= $item['pc_descrip']; ?></td>                                    
                   <td>
                     <?php
                     $status = $item['tpb_status'];

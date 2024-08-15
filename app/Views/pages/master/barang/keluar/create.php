@@ -46,7 +46,7 @@
               <div class="mb-3 row">
                 <label class="col-sm-3 col-form-label text-end">Tanggal Keluar</label>
                 <div class="col-sm-9">
-                  <input class="form-control" name="date" type="date" id="date" value="<?= date('Y-m-d') ?>">
+                  <input class="form-control" name="date" type="date" id="date" value="<?= date('Y-m-d') ?>" min="<?= date('Y-m-d') ?>">
                 </div>
               </div>
               <div class="mb-3 row" id="sampaiTanggalContainer" style="display: none;">

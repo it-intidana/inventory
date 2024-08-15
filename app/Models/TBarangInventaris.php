@@ -70,6 +70,7 @@ class TBarangInventaris extends Model
     {
         return $this->db->table('t_barang_inventaris')
             ->join('t_users', 't_users.tu_id = t_barang_inventaris.tbi_user_at')
+            ->join('p_common', 'p_common.pc_fieldcd = t_users.tu_department_id', 'left')
             ->where('tbi_tbk_id', $id)
             ->get()
             ->getResultArray();
