@@ -8,7 +8,6 @@ use App\Models\TBarangInventaris;
 use App\Models\TBarangKeluar;
 use App\Models\mBarang;
 use App\Models\TBarangMasuk;
-use App\Models\TLogBarang;
 use App\Models\TLogBarangKeluar;
 use App\Models\HInventaris;
 use App\Models\TUserModel;
@@ -24,7 +23,6 @@ class Keluar extends BaseController
     protected $mBarang;
     protected $tBarangMasuk;
     protected $tBarangKeluar;
-    protected $tLogBarang;
     protected $tLogBarangKeluar;
     protected $tBarangInv;
     protected $hInventaris;
@@ -35,7 +33,6 @@ class Keluar extends BaseController
         $this->mBarang = new Mbarang();
         $this->tBarangMasuk = new TBarangMasuk();
         $this->tBarangKeluar = new TBarangKeluar();
-        $this->tLogBarang = new TLogBarang();
         $this->tLogBarangKeluar = new TLogBarangKeluar();
         $this->tBarangInv = new TBarangInventaris();
         $this->hInventaris = new HInventaris();
@@ -460,13 +457,6 @@ class Keluar extends BaseController
                         'tlbk_status' => "Dipinjamkan"
                     ];
                     $this->tLogBarangKeluar->insert($log);
-                    $logBarang = [
-                        'tb_id' => $barangMasuk['tb_id'],
-                        'tlb_username' => session()->get('user_name'),
-                        'tlb_keterangan' => $this->request->getVar('keterangan'),
-                        'tlb_status' => "Dipinjamkan",
-                    ];
-                    $this->tLogBarang->insert($logBarang);
                     foreach ($tbiIds as $tbiId) {
                         $logInventaris = [
                             'tbi_id' => $tbiId,
@@ -492,13 +482,6 @@ class Keluar extends BaseController
                         'tlbk_status' => "Diminta",
                     ];
                     $this->tLogBarangKeluar->insert($log);
-                    $logBarang = [
-                        'tb_id' => $barangMasuk['tb_id'],
-                        'tlb_username' => session()->get('user_name'),
-                        'tlb_keterangan' => $this->request->getVar('keterangan'),
-                        'tlb_status' => "Diminta",
-                    ];
-                    $this->tLogBarang->insert($logBarang);
                 }
                 $this->tBarangKeluar->db->transCommit();
                 session()->setFlashdata('message', 'Berhasil melakukan penyutujuan data barang keluar');

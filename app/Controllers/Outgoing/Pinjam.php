@@ -7,7 +7,6 @@ use App\Models\PCommonModel;
 use App\Models\MBarang;
 use App\Models\TBarangInventaris;
 use App\Models\TBarangKeluar;
-use App\Models\TLogBarang;
 use App\Models\TLogBarangKeluar;
 use App\Models\HInventaris;
 use App\Models\TLogPeminjamBarang;
@@ -22,7 +21,6 @@ class Pinjam extends BaseController
   protected $department;
   protected $tUser;
   protected $mBarang;
-  protected $tLogBarang;
   protected $tPeminjamBarang;
   protected $tLogPeminjamBarang;
   protected $tBarangKeluar;
@@ -35,7 +33,6 @@ class Pinjam extends BaseController
   {
     $this->pCommon = new PCommonModel();
     $this->mBarang = new Mbarang();
-    $this->tLogBarang = new TLogBarang();
     $this->tPeminjamBarang = new TPeminjamBarang();
     $this->tLogPeminjamBarang = new TLogPeminjamBarang();
     $this->tBarangKeluar = new TBarangKeluar();
@@ -521,13 +518,6 @@ class Pinjam extends BaseController
           ];
           $new_stok = $barang['tb_stok'] - $peminjam['tpb_jumlah'];
           $this->mBarang->update($barang['tb_id'], ['tb_stok' => $new_stok]);
-          $logBarang = [
-            'tb_id' => $barang['tb_id'],
-            'tlb_username' => $peminjam['tpb_nama'],
-            'tlb_keterangan' => $this->request->getVar('keterangan'),
-            'tlb_status' => "Diminta",
-          ];
-          $this->tLogBarang->insert($logBarang);
           $tbk_selesai = is_null($peminjam['tpb_end_date']) ? null : $peminjam['tpb_end_date'];
           $user = json_encode([$peminjam['tpb_useride']]);
           $barang_keluar = [
@@ -661,13 +651,6 @@ class Pinjam extends BaseController
         'tb_dipinjam' => $new_stok
       ];
       $this->mBarang->update($barang['tb_id'], $stokBarang);
-      $logBarang = [
-        'tb_id' => $barang['tb_id'],
-        'tlb_username' => $peminjam['tpb_nama'],
-        'tlb_keterangan' => $this->request->getVar('keterangan'),
-        'tlb_status' => "Dipinjamkan",
-      ];
-      $this->tLogBarang->insert($logBarang);
       $log = [
         'tpb_id' => $id,
         'tlpb_username' => session()->get('user_name'),

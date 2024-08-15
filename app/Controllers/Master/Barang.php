@@ -8,7 +8,7 @@ use App\Models\TBarangInventaris;
 use App\Models\TBarangKeluar;
 use App\Models\TBarangMasuk;
 use App\Models\mBarang;
-use App\Models\TLogBarang;
+use App\Models\HPengembalian;
 use App\Models\HInventaris;
 use App\Models\TPeminjamBarang;
 use App\Models\TUserModel;
@@ -24,7 +24,7 @@ class Barang extends BaseController
     protected $mBarang;
     protected $tBarangMasuk;
     protected $tBarangKeluar;
-    protected $tLogBarang;
+    protected $hPengembalian;
     protected $tPeminjamBarang;
     protected $tBarangInv;
     protected $hInventaris;
@@ -35,7 +35,7 @@ class Barang extends BaseController
         $this->mBarang = new Mbarang();
         $this->tBarangMasuk = new TBarangMasuk();
         $this->tBarangKeluar = new TBarangKeluar();
-        $this->tLogBarang = new TLogBarang();
+        $this->hPengembalian = new HPengembalian();
         $this->tPeminjamBarang = new TPeminjamBarang();
         $this->tBarangInv = new TBarangInventaris();
         $this->hInventaris = new HInventaris();
@@ -60,11 +60,16 @@ class Barang extends BaseController
 
     public function detail($id)
     {
+        $room = $this->mBarang->getBarangInfoById($id);
+        $inventaris = $this->tBarangInv->getInvetarisBarang($id);
+        $showInventaris = $room['tb_jenis'] === 'NON - ATK' || ($room['tb_jenis'] === 'ATK - ART' && !empty($inventaris));
+
         $data = [
             'title' => $this->title,
-            'room' => $this->mBarang->getBarangInfoById($id),
-            'inventaris' => $this->tBarangInv->getInvetarisBarang($id),
+            'room' => $room,
+            'inventaris' => $inventaris,
             'atk' => $this->tPeminjamBarang->findATK($id),
+            'showInventaris' => $showInventaris,
         ];
         return view('pages/master/barang/detail', $data);
     }
@@ -146,15 +151,6 @@ class Barang extends BaseController
             $document = $this->mBarang->insert($dataDocument);
             if (!$document) {
                 throw new \Exception('Gagal menambahkan barang baru.');
-            }
-            $data = [
-                'tb_id' => $document,
-                'tlb_username' => $this->userName,
-                'tlb_keterangan' => 'Master barang telah ditambahkan'
-            ];
-            $log = $this->tLogBarang->insert($data);
-            if (!$log) {
-                throw new \Exception('Gagal menambahkan log barang baru.');
             }
             session()->setFlashdata('message', 'Berhasil menambahkan barang.');
             return redirect()->to(base_url('barang'));
@@ -241,15 +237,6 @@ class Barang extends BaseController
             if (!$document) {
                 throw new \Exception('Gagal mengubah barang baru.');
             }
-            $data = [
-                'tb_id' => $id,
-                'tlb_username' => $this->userName,
-                'tlb_keterangan' => 'Berhasil mengubah data barang'
-            ];
-            $log = $this->tLogBarang->insert($data);
-            if (!$log) {
-                throw new \Exception('Gagal mengubah log barang baru.');
-            }
             session()->setFlashdata('message', 'Berhasil memperbarui barang.');
             return redirect()->to(base_url('barang/edit/' . $id));
         } catch (\Exception $e) {
@@ -326,7 +313,6 @@ class Barang extends BaseController
             'title' => $this->title,
             'room' => $this->mBarang->getBarangInfoById($id),
             'inventaris' => $this->tBarangInv->getInvetarisBarang($id),
-            'histories' => $this->tLogBarang->getAllLog($id),
         ];
         return view('pages/master/barang/detailLaporan', $data);
     }
@@ -456,14 +442,14 @@ class Barang extends BaseController
             $tbi_noseri = $this->request->getVar('seri');
             $tbi_noinv = $this->request->getVar('nomor');
             $tbi_nomor = $this->extractNumberFromNoinv($tbi_noinv);
-            
+
             $noinvPattern = "/^\d{1,2}\.[A-Z]{2,3}\.[A-Z]{2,3}\.\d{2}\.\d{4}$/";
 
             if (!preg_match($noinvPattern, $tbi_noinv)) {
                 session()->setFlashdata('error', "Format nomor inventaris tidak valid: {$tbi_noinv}. Format yang benar adalah 1-2 angka.2-3 huruf kapital.2-3 huruf kapital.2 angka.4 angka.");
                 return redirect()->to(base_url('barang/inventaris/edit/' . $id))->withInput();
             }
-            
+
             $existingNoInv = $this->tBarangInv->where('tbi_noinv', $tbi_noinv)
                 ->where('tbi_id !=', $id)
                 ->first();
@@ -483,15 +469,6 @@ class Barang extends BaseController
                 "tb_updated_at" => date('Y-m-d H:i:s'),
             ];
             $document = $this->tBarangInv->update($id, $dataDocument);
-            $data = [
-                'tb_id' => $barang['tbi_tb_id'],
-                'tlb_username' => $this->userName,
-                'tlb_keterangan' => 'Berhasil mengubah data inventaris barang ' . $this->request->getVar('name'),
-            ];
-            $log = $this->tLogBarang->insert($data);
-            if (!$log) {
-                throw new \Exception('Gagal mengubah log barang baru.');
-            }
             session()->setFlashdata('message', 'Berhasil memperbarui data inventaris barang.');
             return redirect()->to(base_url('barang/inventaris/edit/' . $id));
         } catch (\Exception $e) {
