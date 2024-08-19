@@ -47,6 +47,11 @@ class TBarangKeluar extends Migration
                 'type' => 'varchar',
                 'constraint' => 50
             ],
+            'tbk_username' => [
+                'type' => 'varchar',
+                'constraint' => 50,
+                'null' => true,
+            ],            
             'tbk_user' => [
                 'type' => 'varchar',
                 'constraint' => 50,

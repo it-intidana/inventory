@@ -177,7 +177,13 @@ class SubmenuAbsSeeder extends Seeder
                 'ms_url' => 'pinjam/laporan',
                 'ms_menu_id' => 7,                       
                 'ms_order' => 3,
-            ],            
+            ],
+            [
+                'ms_name' => 'Pengembalian Barang',
+                'ms_url' => 'pengembalian/laporan',
+                'ms_menu_id' => 7,                       
+                'ms_order' => 3,
+            ],
             [
                 'ms_name' => 'List User',
                 'ms_url' => 'user',

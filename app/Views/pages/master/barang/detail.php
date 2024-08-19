@@ -83,7 +83,7 @@
                     <td><?= $item['tbi_kondisi'] ?></td>
                     <td><?= $item['tbi_noseri'] ?></td>
                     <td><?= $item['tbi_status'] ?></td>
-                    <td><?= $item['tu_nama'] ?? "-" ?></td>
+                    <td><?= $item['tbk_username'] ?? $item['tu_nama'] ?? "-" ?></td>
                   </tr>
                 <?php } ?>
               </tbody>

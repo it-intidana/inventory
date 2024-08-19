@@ -212,6 +212,9 @@ $routes->group('barang/masuk', ['filter' => 'auth'], function ($routes) {
 	$routes->post('pengembalian/setuju/(:segment)', 'Master\Barang\Masuk::pengembalianSetuju/$1');
 });
 
+$routes->get('pengembalian/laporan', 'Master\Barang\Masuk::laporanPengembalian');
+$routes->get('pengembalian/detail/(:segment)', 'Master\Barang\Masuk::detailPengembalian/$1');
+
 $routes->get('getBarangInv/(:segment)', 'Master\Barang\Masuk::getInvetarisById/$1');
 $routes->get('getBarang/(:segment)', 'Master\Barang::getInvetarisBarang/$1');
 $routes->get('getLaporanInventaris/(:segment)', 'Master\Barang::getLaporanInventaris/$1');
