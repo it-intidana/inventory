@@ -483,9 +483,4 @@ class Barang extends BaseController
         return substr($noinv, -4);
     }
 
-    public function detailInventaris($id)
-    {
-
-    }
-
 }

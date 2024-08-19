@@ -46,7 +46,7 @@
                     <td><?= $item['tbi_namainv'] ?? '-' ?></td>
                     <td><?= $item['tbi_kondisi'] ?? '-' ?></td>
                     <td><?= $item['tbi_noseri'] ?? '-' ?></td>
-                    <td><?= $item['tbi_user'] ?? '-' ?></td>
+                    <td><?= $item['tbk_username'] ?? $item['tbi_user'] ?? '-' ?></td>
                     <td>
                       <?= $proses_link ?>
                       <?= $edit_button ?>

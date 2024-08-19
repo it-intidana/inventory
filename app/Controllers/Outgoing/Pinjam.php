@@ -668,6 +668,7 @@ class Pinjam extends BaseController
             'tbk_keperluan' => $peminjam['tpb_keperluan'],
             'tbk_progress' => 2,
             'tbk_status' => 'Disetujui',
+            'tbk_username' => $peminjam['tpb_nama'],
             'tbk_user' => $user,
             'tbk_useride' => session()->get('user_id'),
             'tbk_userupde' => $this->userID,

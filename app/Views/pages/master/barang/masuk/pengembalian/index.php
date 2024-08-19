@@ -18,6 +18,7 @@
                 <th>No Inventaris</th>
                 <th>Nama Inventaris</th>
                 <th>Tanggal Request</th>
+                <th>Tanggal Kembali</th>
                 <th>Status</th>
                 <th>Aksi</th>
               </tr>
@@ -29,12 +30,13 @@
                 ?>
                 <tr>
                   <td><?= $no++; ?></td>
-                  <td><?= $item['tu_nama']; ?></td>
+                  <td><?= $item['tbk_username'] ?? $item['tu_nama']; ?></td>
                   <td><?= $item['department_name']; ?></td>
                   <td><?= $item['tb_name']; ?></td>
                   <td><?= $item['tbi_noinv']; ?></td>
                   <td><?= $item['tbi_namainv']; ?></td>
                   <td><?= date('d/m/Y', strtotime($item['tbk_date'])) ?? "-" ?></td>
+                  <td><?= $item['tbk_selesai'] ? date('d/m/Y', strtotime($item['tbk_selesai'])) : '-' ?></td>
                   <td>
                     <?php
                     $status = $item['tbi_status'];
