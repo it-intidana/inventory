@@ -35,6 +35,7 @@ $routes->add('logout', 'Login::logout');
 
 // main
 $routes->get('dashboard', 'Main\Dashboard::index', ['filter' => 'auth']);
+$routes->get('cekpinjam', 'Login::checkNewPinjam', ['filter' => 'auth']);
 
 // master
 $routes->get('user', 'Master\User::index', ['filter' => 'auth']);

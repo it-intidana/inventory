@@ -3,6 +3,7 @@
 namespace App\Controllers;
 
 
+use App\Models\TPeminjamBarang;
 use App\Models\TUserModel;
 use App\Models\PCommonModel;
 
@@ -75,5 +76,31 @@ class Login extends BaseController
         $session = session();
         $session->destroy();
         return redirect()->to('');
+    }
+
+    public function checkNewPinjam()
+    {
+        $session = session();
+        $userDepartment = $session->get('user_department');
+        $lastCheckedPinjam = $session->get('lastCheckedPinjam') ?? 0;
+        $lastCheckedTime = date('Y-m-d H:i:s', strtotime('-1 minutes'));
+
+        $model = new TPeminjamBarang();
+        $newData = $model->where('tpb_created_at >', $lastCheckedTime)
+            ->where('tpb_id >', $lastCheckedPinjam)
+            ->orderBy('tpb_id', 'DESC')
+            ->first();
+
+        if ($newData) {
+            $pCommonModel = new PCommonModel();
+            $userHasAccess = $pCommonModel->notifGA($userDepartment);
+
+            if ($userHasAccess) {
+                $session->set('lastCheckedPinjam', $newData['tpb_id']);
+                return $this->response->setJSON(['newData' => true]);
+            }
+        }
+
+        return $this->response->setJSON(['newData' => false]);
     }
 }

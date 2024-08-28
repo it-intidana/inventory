@@ -135,4 +135,22 @@ class PCommonModel extends Model
             ->orderBy('pc_fieldcd', 'ASC')
             ->get()->getResultArray();
     }
+
+    public function notifGA($userDepartment)
+    {
+        $accessList = $this->db->table('p_common')
+            ->select('pc_descrip')
+            ->where('pc_fieldcd', 'NT01')
+            ->get()
+            ->getRowArray();
+
+        if ($accessList) {
+            $accessArray = json_decode($accessList['pc_descrip'], true);
+            if (in_array($userDepartment, $accessArray)) {
+                return true;
+            }
+        }
+
+        return false;
+    }
 }
