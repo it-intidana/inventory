@@ -137,9 +137,26 @@ class Barang extends BaseController
             session()->setFlashdata('error', 'Gagal melakukan penambahan barang.');
             return view('pages/master/barang/create', $data);
         }
+    
+        $name = $this->request->getVar('name');
+        $cleanName = strtolower(trim($name));        
+        $existingItem = $this->mBarang->where('LOWER(TRIM(tb_name))', $cleanName)->first();
+
+        if ($existingItem) {
+            session()->setFlashdata('error', 'Nama barang sudah ada.');
+            $data = [
+                'title' => $this->title,
+                'category' => $this->pCommon->getAllCategoryBarang(),
+                'jenis' => $this->pCommon->getAllJenisBarang(),
+                'kode' => $this->pCommon->getAllKodeBarang(),
+                'validation' => $this->validator,
+            ];
+            return view('pages/master/barang/create', $data);
+        }
+
         try {
             $dataDocument = [
-                "tb_name" => $this->request->getVar('name'),
+                "tb_name" => $name,
                 "tb_desc" => $this->request->getVar('desc'),
                 "tb_category" => $this->request->getVar('category'),
                 "tb_kode" => $this->request->getVar('kode'),

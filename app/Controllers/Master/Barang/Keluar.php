@@ -109,12 +109,17 @@ class Keluar extends BaseController
             $barang = $this->mBarang->find($tb_id);
             $pengguna = $this->request->getVar('pengguna');
             $penggunaJSON = json_encode([$pengguna]);
+            $stok_sisa = $barang['tb_stok'] - $jumlah_keluar;
             if (!$barang) {
                 throw new \Exception('Barang tidak ditemukan.');
             }
             if ($jumlah_keluar > $barang['tb_stok']) {
                 session()->setFlashdata('error', 'Maaf stok barang tidak tercukupi.');
-                return redirect()->back()->withInput();
+                return redirect()->to(base_url('barang/keluar/create'));
+            }
+            if ($stok_sisa < $barang['tb_minstok']) {
+                session()->setFlashdata('error', 'Maaf barang ini sudah mencapai stok minimum.');
+                return redirect()->to(base_url('barang/keluar/create'));
             }
 
             if ($barang['tb_jenis'] === "NON - ATK") {
@@ -253,7 +258,7 @@ class Keluar extends BaseController
             $penggunaArray = [];
             $penggunaJSON = json_encode([$pengguna]);
             $barang = $this->mBarang->find($tb_id);
-
+            $stok_sisa = $barang['tb_stok'] - $jumlah_keluar;
             if (!$barang) {
                 throw new \Exception('Barang tidak ditemukan.');
             }
@@ -261,6 +266,11 @@ class Keluar extends BaseController
             if ($jumlah_keluar > $barang['tb_stok']) {
                 session()->setFlashdata('error', 'Maaf stok barang tidak tercukupi.');
                 return redirect()->back()->withInput();
+            }
+
+            if ($stok_sisa < $barang['tb_minstok']) {
+                session()->setFlashdata('error', 'Maaf barang ini sudah mencapai stok minimum.');
+                return redirect()->to(base_url('barang/keluar/create'));
             }
             if ($barang['tb_jenis'] === 'ATK - ART') {
                 $dataDocument = [

@@ -69,6 +69,7 @@ class MBarang extends Model
     {
         return $this->db->table('m_barang')
             ->where('tb_stok >', 0)
+            ->where('tb_stok != tb_minstok')
             ->where('tb_deleted_at', null)
             ->get()->getResultArray();
     }
