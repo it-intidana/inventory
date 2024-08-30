@@ -192,6 +192,8 @@ class Keluar extends BaseController
         $allInventaris = $this->tBarangInv->findAll();
         $barang = $this->tBarangKeluar->findBarangKeluar($id);
         $tbk_users = json_decode($barang['tbk_user'], true);
+        
+        $hasInventaris = !empty($this->tBarangInv->where('tbi_tb_id', $barang['tb_id'])->findAll());
 
         $data = [
             'title' => $this->title,
@@ -206,6 +208,7 @@ class Keluar extends BaseController
             'inventaris' => $inventaris,
             'allInventaris' => $allInventaris,
             'tbk_users' => $tbk_users,
+            'hasInventaris' => $hasInventaris,
         ];
         return view('pages/master/barang/keluar/edit', $data);
     }
@@ -560,7 +563,7 @@ class Keluar extends BaseController
             $startDate = $this->request->getVar('start_date');
             $endDate = $this->request->getVar('end_date');
             $barang = $this->request->getVar('nama');
-            $status = $this->request->getVar('status');            
+            $status = $this->request->getVar('status');
 
             $convStart = date("Y-m-d", strtotime(str_replace('/', '-', $startDate)));
             $convEnd = date("Y-m-d", strtotime(str_replace('/', '-', $endDate)));
@@ -570,7 +573,7 @@ class Keluar extends BaseController
                 return redirect()->back();
             }
 
-            $laporan = $this->tBarangKeluar->riwayatRuangan($convStart, $convEnd, $barang, $status,);
+            $laporan = $this->tBarangKeluar->riwayatRuangan($convStart, $convEnd, $barang, $status, );
 
             if (!$laporan) {
                 session()->setFlashdata('error', 'Laporan tidak ditemukan');
@@ -720,4 +723,13 @@ class Keluar extends BaseController
 
         return $this->response->setJSON($result);
     }
+
+    public function checkTbIdInInventaris()
+    {
+        $tb_id = $this->request->getPost('tb_id');
+        $exists = $this->tBarangInv->where('tbi_tb_id', $tb_id)->countAllResults() > 0;
+
+        return $this->response->setJSON(['exists' => $exists]);
+    }
+
 }

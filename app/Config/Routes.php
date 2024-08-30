@@ -225,6 +225,7 @@ $routes->post('getNoInventarisOptionsEdit', 'Master\Barang\Keluar::getNoInventar
 $routes->get('getbarangInvKeluar/(:segment)', 'Master\Barang\Keluar::getInvetarisById/$1');
 $routes->get('getBarangInventarisKeluar/(:segment)', 'Master\Barang\Keluar::getBarangInventarisKeluar/$1');
 $routes->get('getUserKeluar/(:segment)', 'Master\Barang\Keluar::getUserKeluar/$1');
+$routes->post('checkTbIdInInventaris', 'Master\Barang\Keluar::checkTbIdInInventaris');
 
 $routes->group('barang/keluar', ['filter' => 'auth'], function ($routes) {
 	$routes->get('', 'Master\Barang\Keluar::index');	
