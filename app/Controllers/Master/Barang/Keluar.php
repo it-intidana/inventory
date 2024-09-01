@@ -188,12 +188,9 @@ class Keluar extends BaseController
 
     public function edit($id)
     {
-        $inventaris = $this->tBarangInv->where('tbi_tbk_id', $id)->findAll();
-        $allInventaris = $this->tBarangInv->findAll();
         $barang = $this->tBarangKeluar->findBarangKeluar($id);
-        $tbk_users = json_decode($barang['tbk_user'], true);
-        
         $hasInventaris = !empty($this->tBarangInv->where('tbi_tb_id', $barang['tb_id'])->findAll());
+        $tbk_users = json_decode($barang['tbk_user'], true);
 
         $data = [
             'title' => $this->title,
@@ -205,10 +202,10 @@ class Keluar extends BaseController
             'atk' => $this->mBarang->getAllBarangATK(),
             'nonatk' => $this->mBarang->getAllBarangNONATK(),
             'user' => $this->tUser->getAllUser(),
-            'inventaris' => $inventaris,
-            'allInventaris' => $allInventaris,
-            'tbk_users' => $tbk_users,
+            'inventaris' => $this->tBarangInv->where('tbi_tbk_id', $id)->findAll(),
             'hasInventaris' => $hasInventaris,
+            'tbk_users' => $tbk_users,
+            'isATK_ART' => $barang['tb_jenis'] == "ATK - ART",
         ];
         return view('pages/master/barang/keluar/edit', $data);
     }
