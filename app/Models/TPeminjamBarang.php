@@ -108,6 +108,10 @@ class TPeminjamBarang extends Model
     public function list_approve($progress, $department)
     {
         $pCommon = new PCommonModel();
+        $subquery = $this->db->table('t_barang_inventaris')
+            ->select('tbi_tb_id')
+            ->getCompiledSelect();
+
         if ($pCommon->checkBarangAccess($department)) {
             return $this->db->table('t_peminjam_barang')
                 ->join('m_barang', 'm_barang.tb_id = t_peminjam_barang.tb_id')
@@ -117,7 +121,7 @@ class TPeminjamBarang extends Model
                 ->select('t_peminjam_barang.*, p_common.*, m_barang.*, t_users.*, user.tu_nama as user_update')
                 ->orderBy('tpb_id', 'DESC')
                 ->whereIn('tpb_progress', [$progress])
-                ->where('tb_jenis', "NON - ATK")
+                ->where("m_barang.tb_id IN ($subquery)", null, false)
                 ->where('tpb_active', 1)
                 ->get()
                 ->getResultArray();
@@ -131,7 +135,7 @@ class TPeminjamBarang extends Model
                 ->orderBy('tpb_id', 'DESC')
                 ->where('tpb_divisi', $department)
                 ->whereIn('tpb_progress', [$progress])
-                ->where('tb_jenis', "NON - ATK")
+                ->where("m_barang.tb_id IN ($subquery)", null, false)
                 ->where('tpb_active', 1)
                 ->get()
                 ->getResultArray();
@@ -141,6 +145,10 @@ class TPeminjamBarang extends Model
     public function listga($department)
     {
         $pCommon = new PCommonModel();
+        $subquery = $this->db->table('t_barang_inventaris')
+            ->select('tbi_tb_id')
+            ->getCompiledSelect();
+
         if ($pCommon->checkBarangAccess($department)) {
             return $this->db->table('t_peminjam_barang')
                 ->join('m_barang', 'm_barang.tb_id = t_peminjam_barang.tb_id')
@@ -151,12 +159,12 @@ class TPeminjamBarang extends Model
                 ->orderBy('tpb_id', 'DESC')
                 ->groupStart()
                 ->groupStart()
-                ->where('tb_jenis', "ATK - ART")
+                ->where("m_barang.tb_id NOT IN ($subquery)", null, false)
                 ->where('tpb_progress', 0)
                 ->where('tpb_active', 1)
                 ->groupEnd()
                 ->orGroupStart()
-                ->where('tb_jenis', "NON - ATK")
+                ->where("m_barang.tb_id IN ($subquery)", null, false)
                 ->where('tpb_progress', 1)
                 ->Orwhere('tpb_progress', 2)
                 ->where('tpb_active', 1)
@@ -286,14 +294,14 @@ class TPeminjamBarang extends Model
             return $query->get()->getResultArray();
         } else {
             $query = $this->db->table('t_peminjam_barang')
-            ->join('m_barang', 'm_barang.tb_id = t_peminjam_barang.tb_id')
-            ->join('p_common', 'p_common.pc_fieldcd = t_peminjam_barang.tpb_divisi')
-            ->join('t_users', 't_users.tu_id = t_peminjam_barang.tpb_useride')
-            ->join('t_users as user', 'user.tu_id = t_peminjam_barang.tpb_userupde', 'left')
-            ->select('t_peminjam_barang.*, p_common.*, m_barang.*, t_users.*, user.tu_nama as user_update')
-            ->where('tpb_useride', $id)
-            ->where('tpb_active', 0)
-            ->orderBy('tpb_created_at', 'DESC');
+                ->join('m_barang', 'm_barang.tb_id = t_peminjam_barang.tb_id')
+                ->join('p_common', 'p_common.pc_fieldcd = t_peminjam_barang.tpb_divisi')
+                ->join('t_users', 't_users.tu_id = t_peminjam_barang.tpb_useride')
+                ->join('t_users as user', 'user.tu_id = t_peminjam_barang.tpb_userupde', 'left')
+                ->select('t_peminjam_barang.*, p_common.*, m_barang.*, t_users.*, user.tu_nama as user_update')
+                ->where('tpb_useride', $id)
+                ->where('tpb_active', 0)
+                ->orderBy('tpb_created_at', 'DESC');
 
             if (!empty($startDate)) {
                 $query->where('tpb_start_date >=', $startDate);

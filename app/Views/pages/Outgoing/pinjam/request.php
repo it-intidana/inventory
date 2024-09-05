@@ -56,7 +56,7 @@
             </div>
             <div class="col-md-6 mb-3" id="jumlahReadonlyContainer">
               <label class="form-label">Jumlah</label>
-              <input class="form-control" type="text" name="jumlah" id="jumlahReadonly" value="1" readonly>              
+              <input class="form-control" type="text" name="jumlah" id="jumlahReadonly" value="1" readonly>
               <input class="form-control" type="hidden" name="jumlahReadonly" id="jumlahReadonly" value="1">
             </div>
             <div class="col-md-6 mb-3" id="jumlahInputContainer">
@@ -100,40 +100,54 @@
   });
 </script>
 <script>
-    $(document).ready(function () {
-        $('.select2').select2({
-            placeholder: '-Pilih-',
-            allowClear: true
-        });
-
-        const barangSelect = $('#barangSelect');
-        const tanggalPengembalianContainer = $('#tanggalPengembalianContainer');
-        const nipContainer = $('#nipContainer');
-        const jumlahReadonlyContainer = $('#jumlahReadonlyContainer');
-        const jumlahInputContainer = $('#jumlahInputContainer');
-
-        function handleBarangChange() {
-            const selectedOption = barangSelect.find('option:selected');
-            const jenis = selectedOption.data('jenis');
-
-            if (jenis === 'NON - ATK') {
-                tanggalPengembalianContainer.show();
-                nipContainer.show();
-                jumlahReadonlyContainer.show();
-                jumlahInputContainer.hide();
-            } else {
-                tanggalPengembalianContainer.hide();
-                nipContainer.hide();
-                jumlahReadonlyContainer.hide();
-                jumlahInputContainer.show();
-            }
-        }
-
-        // Inisialisasi tampilan berdasarkan nilai yang dipilih saat ini
-        handleBarangChange();
-
-        // Tambahkan event listener untuk perubahan pada select2
-        barangSelect.on('change', handleBarangChange);
+  $(document).ready(function () {
+    $('.select2').select2({
+      placeholder: '-Pilih-',
+      allowClear: true
     });
+
+    const barangSelect = $('#barangSelect');
+    const tanggalPengembalianContainer = $('#tanggalPengembalianContainer');
+    const nipContainer = $('#nipContainer');
+    const jumlahReadonlyContainer = $('#jumlahReadonlyContainer');
+    const jumlahInputContainer = $('#jumlahInputContainer');
+
+    function handleBarangChange() {
+      const selectedOption = barangSelect.find('option:selected');
+      const tb_id = selectedOption.val();
+      const jenis = selectedOption.data('jenis');
+
+      if (!tb_id) {
+        return;
+      }
+
+      $.ajax({
+        url: `/checkHasInventory/${tb_id}`,
+        method: 'GET',
+        dataType: 'json',
+        success: function (response) {
+          const hasInventory = response.hasInventory;
+
+          if (hasInventory) {            
+            tanggalPengembalianContainer.show();
+            nipContainer.show();
+            jumlahReadonlyContainer.show();
+            jumlahInputContainer.hide();
+          } else {            
+            tanggalPengembalianContainer.hide();
+            nipContainer.hide();
+            jumlahReadonlyContainer.hide();
+            jumlahInputContainer.show();
+          }
+        },
+        error: function () {
+          console.error('Error checking inventory status');
+        }
+      });
+    }
+
+    handleBarangChange();
+    barangSelect.on('change', handleBarangChange);
+  });
 </script>
 <?= $this->endSection() ?>

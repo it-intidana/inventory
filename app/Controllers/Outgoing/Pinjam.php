@@ -121,6 +121,7 @@ class Pinjam extends BaseController
       session()->setFlashdata('error', 'Barang tidak dapat ditemukan');
       return redirect()->back();
     }
+    $hasInventaris = $this->tBarangInv->where('tbi_tb_id', $selected_barang_id)->countAllResults() > 0;
     try {
       $db = \Config\Database::connect();
       $db->transBegin();
@@ -135,7 +136,7 @@ class Pinjam extends BaseController
         return redirect()->to(base_url('pinjam/form'));
       }
 
-      if ($room['tb_jenis'] === 'NON - ATK') {
+      if ($hasInventaris) {
         $data = [
           "tb_id" => $room['tb_id'],
           "tpb_start_date" => $start_date,
@@ -207,10 +208,14 @@ class Pinjam extends BaseController
   public function edit($id)
   {
     $peminjam = $this->tPeminjamBarang->findPeminjamRoom($id);
+    $barang = $this->mBarang->find($peminjam['tb_id']);
+    $hasInventory = $this->tBarangInv->where('tbi_tb_id', $peminjam['tb_id'])->countAllResults() > 0;
+
     $data = [
       'title' => $this->title,
       'peminjam' => $peminjam,
-      'barang' => $this->mBarang->find($peminjam['tb_id']),
+      'barang' => $barang,
+      'hasInventory' => $hasInventory,
       'histories' => $this->tLogPeminjamBarang->getAllLog($id),
     ];
     return view('pages/outgoing/pinjam/edit', $data);
@@ -256,10 +261,14 @@ class Pinjam extends BaseController
 
     if (!$validation) {
       $peminjam = $this->tPeminjamBarang->findPeminjamRoom($id);
+      $barang = $this->mBarang->find($peminjam['tb_id']);
+      $hasInventory = $this->tBarangInv->where('tbi_tb_id', $peminjam['tb_id'])->countAllResults() > 0;
+
       $data = [
         'title' => $this->title,
         'peminjam' => $peminjam,
-        'barang' => $this->mBarang->find($peminjam['tb_id']),
+        'barang' => $barang,
+        'hasInventory' => $hasInventory,
         'histories' => $this->tLogPeminjamBarang->getAllLog($id),
         'validation' => $this->validator,
       ];
@@ -300,7 +309,6 @@ class Pinjam extends BaseController
           'tpb_jumlah' => $jumlah_keluar,
           "tpb_keperluan" => $this->request->getVar('keperluan'),
           "tpb_nip" => $this->request->getVar('nip'),
-          'tpb_active' => 0,
           "tpb_userupde" => $this->userID,
           "tpb_updated_at" => date('Y-m-d H:i:s')
         ];
@@ -444,19 +452,24 @@ class Pinjam extends BaseController
   public function approvalGA($id)
   {
     $peminjam = $this->tPeminjamBarang->findPeminjamRoom($id);
+    $barang = $this->mBarang->find($peminjam['tb_id']);
+    $hasInventory = $this->tBarangInv->hasInventory($barang['tb_id']);
+
     $tbi_ids = json_decode($peminjam['tbi_id'], true);
 
     $inventaris = [];
     if (!empty($tbi_ids)) {
       $inventaris = $this->tBarangInv->whereIn('tbi_id', $tbi_ids)->findAll();
     }
+
     $data = [
       'title' => $this->title,
       'peminjam' => $peminjam,
-      'barang' => $this->mBarang->find($peminjam['tb_id']),
+      'barang' => $barang,
       'histories' => $this->tLogPeminjamBarang->getAllLog($id),
-      'inventaris' => $this->tBarangInv->getReadyInventaris($peminjam['tb_id']),
+      'inventaris' => $this->tBarangInv->getReadyInventaris($barang['tb_id']),
       'invenbarang' => $inventaris,
+      'hasInventory' => $hasInventory, // Menambahkan flag untuk view
     ];
     return view('pages/outgoing/pinjam/ga/setuju', $data);
   }
@@ -467,6 +480,8 @@ class Pinjam extends BaseController
     $action = $this->request->getVar('action');
     $peminjam = $this->tPeminjamBarang->findPeminjamRoom($id);
     $noinv = $this->request->getVar('noinv');
+    $barang = $this->mBarang->find($peminjam['tb_id']);
+    $hasInventory = $this->tBarangInv->hasInventory($barang['tb_id']);
     if (!$peminjam) {
       session()->setFlashdata('error', 'Peminjam barang tidak ditemukan');
       return redirect()->back();
@@ -497,9 +512,8 @@ class Pinjam extends BaseController
       $db = \Config\Database::connect();
       $db->transBegin();
       $message = ($action == 'A') ? 'Approve' : 'Reject';
-      if ($action == 'A') {
-        $barang = $this->mBarang->find($peminjam['tb_id']);
-        if ($barang['tb_jenis'] === 'NON - ATK') {
+      if ($action == 'A') {        
+        if ($hasInventory) {
           $data = [
             "tpb_progress" => 2,
             "tpb_status" => "Proses",
@@ -794,5 +808,12 @@ class Pinjam extends BaseController
     }
     return $this->response->setStatusCode(400, 'Invalid Request');
   }
+
+  public function checkHasInventory($id)
+  {
+    $hasInventory = $this->tBarangInv->where('tbi_tb_id', $id)->countAllResults() > 0;
+    return $this->response->setJSON(['hasInventory' => $hasInventory]);
+  }
+
 
 }

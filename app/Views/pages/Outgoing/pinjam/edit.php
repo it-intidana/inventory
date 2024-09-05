@@ -44,33 +44,35 @@
                 <input class="form-control" name="start_date" type="date" id="start_date"
                   value="<?= $peminjam['tpb_start_date'] ?>" min="<?= date('Y-m-d') ?>" required>
               </div>
-              <?php if ($barang['tb_jenis'] == "NON - ATK") { ?>
+              <?php if ($hasInventory) { ?>
                 <div class="col-md-6 mb-3">
                   <label class="form-label">Tanggal Kembali Barang</label>
                   <input class="form-control" name="end_date" type="date" id="end_date"
                     value="<?= $peminjam['tpb_end_date'] ?>" min="<?= date('Y-m-d') ?>">
-                    <small class="text-danger mt-2">* Notes :</small><small class="text-muted mt-2"> Diisi jika untuk pemakaian jangka pendek</small>
+                  <small class="text-danger mt-2">* Notes :</small><small class="text-muted mt-2"> Diisi jika untuk
+                    pemakaian jangka pendek</small>
                 </div>
               <?php } ?>
               <div class="col-md-6 mb-3">
                 <label class="form-label">Nama Peminjam</label>
                 <input class="form-control" type="text" name="nama" value="<?= $peminjam['tpb_nama'] ?>" required>
-              </div>              
-              <?php if ($barang['tb_jenis'] == "NON - ATK") { ?>
+              </div>
+              <?php if ($hasInventory) { ?>
                 <div class="col-md-6 mb-3">
                   <label class="form-label">NIP</label>
                   <input class="form-control" type="text" name="nip" id="nip" value="<?= $peminjam['tpb_nip'] ?>">
                 </div>
                 <div class="col-md-6 mb-3">
-                <label class="form-label">Jumlah</label>
-                <input class="form-control" type="text" name="jumlah" value="1" readonly>
-              </div>
+                  <label class="form-label">Jumlah</label>
+                  <input class="form-control" type="text" name="jumlah" value="1" readonly>
+                </div>
               <?php } ?>
-              <?php if ($barang['tb_jenis'] == "ATK - ART") { ?>
-              <div class="col-md-6 mb-3">
-                <label class="form-label">Jumlah</label>
-                <input class="form-control" type="number" id="jumlahInput" name="jumlah" min="1" max="100" value="<?= $peminjam['tpb_jumlah'] ?>" required>
-              </div>
+              <?php if (!$hasInventory) { ?>
+                <div class="col-md-6 mb-3">
+                  <label class="form-label">Jumlah</label>
+                  <input class="form-control" type="number" id="jumlahInput" name="jumlah" min="1" max="100"
+                    value="<?= $peminjam['tpb_jumlah'] ?>" required>
+                </div>
               <?php } ?>
               <div class="col-md-12 mb-3">
                 <label class="form-label">Keperluan</label>
@@ -97,7 +99,7 @@
                 <input class="form-control" name="start_date" type="date" id="start_date" value="<?= date('Y-m-d') ?>"
                   min="<?= date('Y-m-d') ?>" disabled>
               </div>
-              <?php if ($barang['tb_jenis'] == "NON - ATK") { ?>
+              <?php if ($hasInventory) { ?>
                 <div class="col-md-6 mb-3">
                   <label class="form-label">Tanggal Kembali Barang</label>
                   <input class="form-control" name="end_date" type="date" id="end_date" value="<?= date('Y-m-d') ?>"
@@ -107,8 +109,8 @@
               <div class="col-md-6 mb-3">
                 <label class="form-label">Nama Peminjam</label>
                 <input class="form-control" type="text" name="nama" value="<?= $peminjam['tpb_nama'] ?>" disabled>
-              </div>              
-              <?php if ($barang['tb_jenis'] == "NON - ATK") { ?>
+              </div>
+              <?php if ($hasInventory) { ?>
                 <div class="col-md-6 mb-3">
                   <label class="form-label">NIP</label>
                   <input class="form-control" type="text" name="nip" value="<?= $peminjam['tpb_nip'] ?>" disabled>
@@ -185,27 +187,26 @@
 </script>
 <script>
   document.addEventListener("DOMContentLoaded", function () {
-    var tbJenis = "<?= $barang['tb_jenis'] ?>";
+    var hasInventory = <?= $hasInventory ? 'true' : 'false' ?>;
     var endDate = document.getElementById('end_date');
     var nip = document.getElementById('nip');
 
-    if (tbJenis === "NON - ATK") {
-      // endDate.setAttribute('required', 'required');
+    if (hasInventory) {      
       nip.setAttribute('required', 'required');
-    } else {
-      // endDate.removeAttribute('required');
+    } else {      
       nip.removeAttribute('required');
     }
   });
 </script>
+
 <script>
-    document.getElementById('jumlahInput').addEventListener('input', function (event) {
-      const value = parseInt(event.target.value);
-      if (value < 1) {
-        event.target.value = 1;
-      } else if (value > 100) {
-        event.target.value = 100;
-      }
-    });
-  </script>
+  document.getElementById('jumlahInput').addEventListener('input', function (event) {
+    const value = parseInt(event.target.value);
+    if (value < 1) {
+      event.target.value = 1;
+    } else if (value > 100) {
+      event.target.value = 100;
+    }
+  });
+</script>
 <?= $this->endSection() ?>

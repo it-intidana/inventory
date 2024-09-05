@@ -146,4 +146,11 @@ class TBarangInventaris extends Model
             ->get()
             ->getResultArray();
     }
+
+    public function hasInventory($tb_id)
+    {
+        return $this->db->table('t_barang_inventaris')
+            ->where('tbi_tb_id', $tb_id)
+            ->countAllResults() > 0;
+    }
 }

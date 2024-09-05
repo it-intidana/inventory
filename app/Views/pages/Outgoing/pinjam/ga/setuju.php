@@ -104,7 +104,7 @@
   </div>
   <?php if ($peminjam['tpb_progress'] === '1' || $peminjam['tpb_progress'] === '0'): ?>
     <form action="<?= base_url('pinjam/setuju/ga/save/' . $peminjam['tpb_id']) ?>" class="row mb-4" method="POST" enctype="multipart/form-data">
-  <?php if ($barang['tb_jenis'] === 'NON - ATK'): ?>
+  <?php if ($hasInventory): ?>
     <?php for ($i = 0; $i < $peminjam['tpb_jumlah']; $i++): ?>
       <div class="col-lg-6">
         <div class="card">
@@ -152,10 +152,10 @@
       <div class="card-header">
         <div class="row align-items-center">
           <div class="col">
-            <?php if ($barang['tb_jenis'] === 'ATK - ART'): ?>
+            <?php if (!$hasInventory): ?>
               <h4 class="card-title">Konfirmasi Request Barang</h4>
             <?php endif; ?>
-            <?php if ($barang['tb_jenis'] === 'NON - ATK'): ?>
+            <?php if ($hasInventory): ?>
               <h4 class="card-title">Konfirmasi Peminjaman Barang</h4>
             <?php endif; ?>
           </div>
@@ -277,13 +277,13 @@
 </script>
 <script>
   document.addEventListener("DOMContentLoaded", function () {
-    var jenisBarang = '<?= $barang['tb_jenis'] ?>';
-    if (jenisBarang !== 'NON - ATK') {
-      document.querySelectorAll("select[name^='noinv']").forEach(function (select) {
-        select.removeAttribute("required");
-      });
+    var hasInventory = <?= json_encode($hasInventory) ?>;
+    if (!hasInventory) {
+        document.querySelectorAll("select[name^='noinv']").forEach(function (select) {
+            select.removeAttribute("required");
+        });
     }
-  });
+});
 </script>
 <script>
   document.addEventListener('DOMContentLoaded', function() {
