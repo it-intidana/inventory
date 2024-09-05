@@ -110,6 +110,7 @@ class Keluar extends BaseController
             $pengguna = $this->request->getVar('pengguna');
             $penggunaJSON = json_encode([$pengguna]);
             $stok_sisa = $barang['tb_stok'] - $jumlah_keluar;
+
             if (!$barang) {
                 throw new \Exception('Barang tidak ditemukan.');
             }
@@ -122,7 +123,9 @@ class Keluar extends BaseController
                 return redirect()->to(base_url('barang/keluar/create'));
             }
 
-            if ($barang['tb_jenis'] === "NON - ATK") {
+            $is_inventaris = $this->tBarangInv->where('tbi_tb_id', $tb_id)->countAllResults() > 0;
+
+            if ($is_inventaris) {
                 $dataDocument = [
                     "tb_id" => $tb_id,
                     "tbk_keperluan" => $this->request->getVar('desc'),
@@ -168,6 +171,7 @@ class Keluar extends BaseController
                     throw new \Exception('Gagal menambahkan request barang keluar.');
                 }
             }
+
             $data = [
                 'tbk_id' => $document,
                 'tlbk_username' => $this->userName,
@@ -177,6 +181,7 @@ class Keluar extends BaseController
             if (!$log) {
                 throw new \Exception('Gagal menambahkan log barang baru.');
             }
+
             session()->setFlashdata('message', 'Berhasil menambahkan request barang keluar.');
             return redirect()->to(base_url('barang/keluar'));
         } catch (\Exception $e) {
@@ -191,6 +196,7 @@ class Keluar extends BaseController
         $barang = $this->tBarangKeluar->findBarangKeluar($id);
         $hasInventaris = !empty($this->tBarangInv->where('tbi_tb_id', $barang['tb_id'])->findAll());
         $tbk_users = json_decode($barang['tbk_user'], true);
+        $allInventaris = $this->tBarangInv->findAll();
 
         $data = [
             'title' => $this->title,
@@ -206,6 +212,7 @@ class Keluar extends BaseController
             'hasInventaris' => $hasInventaris,
             'tbk_users' => $tbk_users,
             'isATK_ART' => $barang['tb_jenis'] == "ATK - ART",
+            'allInventaris' => $allInventaris,
         ];
         return view('pages/master/barang/keluar/edit', $data);
     }
@@ -272,21 +279,9 @@ class Keluar extends BaseController
                 session()->setFlashdata('error', 'Maaf barang ini sudah mencapai stok minimum.');
                 return redirect()->to(base_url('barang/keluar/create'));
             }
-            if ($barang['tb_jenis'] === 'ATK - ART') {
-                $dataDocument = [
-                    "tbk_keperluan" => $this->request->getVar('desc'),
-                    "tbk_jumlahkeluar" => $jumlah_keluar,
-                    "tbk_date" => $this->request->getVar('date'),
-                    "tbk_user" => $penggunaJSON,
-                    "tbk_selesai" => $this->request->getVar('dateselesai') ? $this->request->getVar('dateselesai') : null,
-                    "tbk_userupde" => $this->userID,
-                    "tbk_updated_at" => date('Y-m-d H:i:s'),
-                ];
-                $document = $this->tBarangKeluar->update($id, $dataDocument);
-                if (!$document) {
-                    throw new \Exception('Gagal memperbarui barang keluar.');
-                }
-            } else {
+            $is_inventaris = $this->tBarangInv->where('tbi_tb_id', $tb_id)->countAllResults() > 0;
+
+            if ($is_inventaris) {
                 $dataDocument = [
                     "tbk_keperluan" => $this->request->getVar('desc'),
                     "tbk_jumlahkeluar" => $jumlah_keluar,
@@ -356,6 +351,20 @@ class Keluar extends BaseController
                         'tbk_user' => $penggunaJSON,
                     ])
                     ->update();
+            } else {
+                $dataDocument = [
+                    "tbk_keperluan" => $this->request->getVar('desc'),
+                    "tbk_jumlahkeluar" => $jumlah_keluar,
+                    "tbk_date" => $this->request->getVar('date'),
+                    "tbk_user" => $penggunaJSON,
+                    "tbk_selesai" => $this->request->getVar('dateselesai') ? $this->request->getVar('dateselesai') : null,
+                    "tbk_userupde" => $this->userID,
+                    "tbk_updated_at" => date('Y-m-d H:i:s'),
+                ];
+                $document = $this->tBarangKeluar->update($id, $dataDocument);
+                if (!$document) {
+                    throw new \Exception('Gagal memperbarui barang keluar.');
+                }
             }
             $data = [
                 'tbk_id' => $id,
@@ -387,11 +396,14 @@ class Keluar extends BaseController
     public function approval($id)
     {
         $info = $this->tBarangKeluar->findBarangKeluar($id);
+        $hasInventaris = $this->tBarangInv->where('tbi_tb_id', $info['tb_id'])->findAll();
+
         $data = [
             'title' => $this->title,
             'barang' => $this->mBarang->getBarangInfoById($info['tb_id']),
             'histories' => $this->tLogBarangKeluar->getAllLog($id),
             'room' => $this->tBarangKeluar->find($id),
+            'hasInventaris' => !empty($hasInventaris)
         ];
         return view('pages/master/barang/keluar/setuju', $data);
     }
@@ -436,8 +448,9 @@ class Keluar extends BaseController
             $tbDipinjamSaatIni = $barangInfo['tb_dipinjam'];
             $stokBaru = $stokSaatIni - $jumlahMasuk;
             $tbDipinjamBaru = $tbDipinjamSaatIni + $jumlahMasuk;
+            $is_inventaris = $this->tBarangInv->where('tbi_tb_id', $barangId)->countAllResults() > 0;
             if ($action == 'A') {
-                if ($barangInfo['tb_jenis'] === "NON - ATK") {
+                if ($is_inventaris) {
                     $barang = [
                         'tb_stok' => $stokBaru,
                         'tb_dipinjam' => $tbDipinjamBaru,
@@ -483,6 +496,8 @@ class Keluar extends BaseController
                     $data = [
                         "tbk_status" => 'Disetujui',
                         "tbk_progress" => 2,
+                        "tbk_userupde" => $this->userID,
+                        "tbk_updated_at" => date('Y-m-d H:i:s'),
                     ];
                     $this->tBarangKeluar->update($id, $data);
                     $log = [
@@ -497,14 +512,16 @@ class Keluar extends BaseController
                 session()->setFlashdata('message', 'Berhasil melakukan penyutujuan data barang keluar');
                 return redirect()->to(base_url('barang/keluar/setuju'));
             } else if ($action == 'B') {
-                if ($barangInfo['tb_jenis'] === "NON - ATK") {
+                if ($is_inventaris) {
                     $inventaris = $this->tBarangInv->where('tbi_tbk_id', $id)->findAll();
                     $tbiIds = array_column($inventaris, 'tbi_id');
                     $tbiIdValue = json_encode($tbiIds);
                     $data = [
                         "tbk_progress" => 1,
                         "tbk_status" => 'Reject',
-                        "tbi_id" => $tbiIdValue
+                        "tbi_id" => $tbiIdValue,
+                        "tbk_userupde" => $this->userID,
+                        "tbk_updated_at" => date('Y-m-d H:i:s'),
                     ];
                     $this->tBarangKeluar->update($id, $data);
                     $updateData = [
@@ -687,8 +704,7 @@ class Keluar extends BaseController
             $tb_id = $this->request->getVar('tb_id');
             $no_inventaris = $this->tBarangInv
                 ->where('tbi_tb_id', $tb_id)
-                ->where('tbi_progress', 2)
-                ->Orwhere('tbi_progress', 3)
+                ->whereIn('tbi_progress', [2, 3])
                 ->findAll();
 
             return $this->response->setJSON($no_inventaris);
