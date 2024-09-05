@@ -156,6 +156,8 @@
       link.addEventListener('click', function (e) {
         e.preventDefault();
         const tbi_id = this.getAttribute('data-id');
+        const noinv = this.getAttribute('data-noinv');
+
         fetch(`/getLaporanInventaris/${tbi_id}`)
           .then(response => response.json())
           .then(data => {
@@ -165,54 +167,52 @@
             const cardElement = document.createElement('div');
             cardElement.classList.add('card', 'mb-3', 'border', 'shadow-none');
             cardElement.innerHTML = `
-              <div class="card-header">
-                <h4 class="card-title">Informasi Inventaris</h4>
-              </div>
-              <div class="card-body">
-                <div class="row">
-                  <div class="col-md-6">
-                    <h6><b>No. Inventaris :</b> ${data.inventaris.tbi_noinv}</h6>
-                    <h6><b>Nama :</b> ${data.inventaris.tbi_namainv}</h6>
-                  </div>
-                  <div class="col-md-6">
-                    <h6><b>Kondisi :</b> ${data.inventaris.tbi_kondisi}</h6>
-                    <h6><b>No. Seri :</b> ${data.inventaris.tbi_noseri}</h6>
-                  </div>
+            <div class="card-header">
+              <h4 class="card-title">Informasi Inventaris</h4>
+            </div>
+            <div class="card-body">
+              <div class="row">
+                <div class="col-md-6">
+                  <h6><b>No. Inventaris :</b> ${data.inventaris.tbi_noinv}</h6>
+                  <h6><b>Nama :</b> ${data.inventaris.tbi_namainv}</h6>
+                </div>
+                <div class="col-md-6">
+                  <h6><b>Kondisi :</b> ${data.inventaris.tbi_kondisi}</h6>
+                  <h6><b>No. Seri :</b> ${data.inventaris.tbi_noseri}</h6>
                 </div>
               </div>
-            `;
+            </div>
+          `;
+
             const divTable = document.createElement('div');
             divTable.classList.add('card', 'mb-3', 'border', 'shadow-none');
 
-            // Create card header
             const cardHeader = document.createElement('div');
             cardHeader.classList.add('card-header');
             cardHeader.innerHTML = `<h4 class="card-title">Riwayat Inventaris</h4>`;
             divTable.appendChild(cardHeader);
 
-            // Create card body
             const cardBody = document.createElement('div');
             cardBody.classList.add('card-body');
             divTable.appendChild(cardBody);
 
-            // Create table and append to card body
             const tableElement = document.createElement('table');
             tableElement.classList.add('table', 'table-bordered');
-            tableElement.setAttribute('id', 'list_booking');
             cardBody.appendChild(tableElement);
 
             const theadElement = document.createElement('thead');
             theadElement.innerHTML = `
-                <tr>
-                    <th>No</th>
-                    <th>Status</th>
-                    <th>Proses</th>
-                </tr>
-            `;
+              <tr>
+                  <th>No</th>
+                  <th>Status</th>
+                  <th>Proses</th>
+              </tr>
+          `;
             tableElement.appendChild(theadElement);
 
             const tbodyElement = document.createElement('tbody');
             tableElement.appendChild(tbodyElement);
+
             if (data.histories.length) {
               data.histories.forEach((history, index) => {
                 const formattedDate = new Date(history.hi_created_at).toLocaleString('id-ID', {
@@ -222,27 +222,27 @@
                   hour: '2-digit',
                   minute: '2-digit',
                   second: '2-digit',
-                }).replace(/\D/g, ':').replace(/(\d+:\d+:\d+:\d+:\d+:\d+:\d+):(\d+):(\d+)/, '$1 $2:$3');
+                });
                 const rowElement = document.createElement('tr');
                 rowElement.innerHTML = `
-                  <td>${index + 1}</td>
-                  <td>${history.hi_keterangan}</td>
-                  <td>${history.hi_username} - ${formattedDate}</td>
-                `;
+                <td>${index + 1}</td>
+                <td>${history.hi_keterangan}</td>
+                <td>${history.hi_username} - ${formattedDate}</td>
+              `;
                 tbodyElement.appendChild(rowElement);
               });
             } else {
               const rowElement = document.createElement('tr');
               rowElement.innerHTML = `
-                <td colspan="3" class="text-center">Belum ada history</td>
-              `;
+              <td colspan="3" class="text-center">Belum ada history</td>
+            `;
               tbodyElement.appendChild(rowElement);
             }
 
             documentList.appendChild(cardElement);
-            tableElement.appendChild(tbodyElement);
             documentList.appendChild(divTable);
           });
+
         var documentModal = new bootstrap.Modal(document.getElementById('documentModal'));
         documentModal.show();
       });

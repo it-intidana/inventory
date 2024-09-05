@@ -61,8 +61,8 @@ class Barang extends BaseController
     public function detail($id)
     {
         $room = $this->mBarang->getBarangInfoById($id);
-        $inventaris = $this->tBarangInv->getInvetarisBarang($id);
-        $showInventaris = $room['tb_jenis'] === 'NON - ATK' || ($room['tb_jenis'] === 'ATK - ART' && !empty($inventaris));
+        $inventaris = $this->tBarangInv->where('tbi_tb_id', $id)->findAll();
+        $showInventaris = !empty($inventaris);
 
         $data = [
             'title' => $this->title,
@@ -137,9 +137,9 @@ class Barang extends BaseController
             session()->setFlashdata('error', 'Gagal melakukan penambahan barang.');
             return view('pages/master/barang/create', $data);
         }
-    
+
         $name = $this->request->getVar('name');
-        $cleanName = strtolower(trim($name));        
+        $cleanName = strtolower(trim($name));
         $existingItem = $this->mBarang->where('LOWER(TRIM(tb_name))', $cleanName)->first();
 
         if ($existingItem) {
