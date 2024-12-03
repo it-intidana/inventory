@@ -382,7 +382,7 @@ class Masuk extends BaseController
                 $barangMasuk = $this->tBarangMasuk->find($id);
                 $barangId = $barangMasuk['tb_id'];
                 $barangs = $this->mBarang->find($barangId);
-                if ($barangs["tb_jenis"] == "ATK - ART" && $barangMasuk['tbm_jumlahharga'] < 500000) {
+                if ($barangs["tb_jenis"] == "JB1" && $barangMasuk['tbm_jumlahharga'] < 500000) {
                     $data = [
                         "tbm_status" => 'Disetujui',
                         "tbm_progress" => 3,

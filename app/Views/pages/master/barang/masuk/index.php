@@ -1,12 +1,9 @@
 <?= $this->extend('layout/main') ?>
 <?= $this->section('content') ?>
-<div class="row">
-  <div class="page-title-box">
-    <h4 class="page-title"><?= $title ?></h4>
+<div class="row mt-3">
+  <div class="align-self-center mb-3">
+    <a class="btn btn-md btn-primary" href="<?= base_url('barang/masuk/create') ?>">Tambah Barang Masuk</a>
   </div>
-</div>
-<div class="align-self-center mb-3">
-  <a class="btn btn-md btn-primary" href="<?= base_url('barang/masuk/create') ?>">Tambah Barang Masuk</a>
 </div>
 <div class="row">
   <div class="col-12">
@@ -26,7 +23,7 @@
                 <th>Harga Satuan</th>
                 <th>Jumlah Harga</th>
                 <th>No Memo</th>
-                <th>Vendor</th>                
+                <th>Vendor</th>
                 <th>Data Entry</th>
                 <th>Status</th>
                 <th>Aksi</th>
@@ -43,9 +40,9 @@
                   <td><?= $item['tb_name']; ?></td>
                   <td><?= $item['tbm_jumlahmasuk']; ?></td>
                   <td><?= number_format($item['tbm_satuan'], 0, ',', '.'); ?></td>
-                  <td><?= number_format($item['tbm_jumlahharga'], 0, ',', '.'); ?></td>                  
+                  <td><?= number_format($item['tbm_jumlahharga'], 0, ',', '.'); ?></td>
                   <td><?= $item['tbm_noorder']; ?></td>
-                  <td><?= $item['tbm_vendor']; ?></td>
+                  <td><?= $item['pc_vendor']; ?></td>
                   <td><?= $item['tbm_user'] . ' - ' ?><?= date('d/m/Y H:i:s', strtotime($item['tbm_created_at'])) ?></td>
                   <td>
                     <?php
@@ -61,19 +58,20 @@
                     <span class="badge rounded-pill badge-soft-<?= $color ?>"><?= $status ?></span>
                   </td>
                   <td class="row">
-                    <div class="d-flex ">                      
-                        <a href="<?= base_url('barang/masuk/edit/' . $item['tbm_id']) ?>" class="btn btn-primary btn-sm me-2">
-                          Edit
-                        </a>                      
+                    <div class="d-flex ">
+                      <a href="<?= base_url('barang/masuk/edit/' . $item['tbm_id']) ?>"
+                        class="btn btn-primary btn-sm me-2">
+                        Edit
+                      </a>
                       <form action="<?= base_url('barang/masuk/delete/' . $item['tbm_id']) ?>" method="POST"
                         id="formDelete<?= $item['tbm_id'] ?>" class="d-inline-block">
                         <?= csrf_field() ?>
                         <input type="hidden" name="_method" value="DELETE">
-                        </form>
-                        <button type="button" onclick="konfirmasiHapus(<?= $item['tbm_id'] ?>)" id="konfirmasiHapus"
-                          class="btn btn-danger btn-sm me-2">
-                          Delete
-                        </button>                      
+                      </form>
+                      <button type="button" onclick="konfirmasiHapus(<?= $item['tbm_id'] ?>)" id="konfirmasiHapus"
+                        class="btn btn-danger btn-sm me-2">
+                        Delete
+                      </button>
                     </div>
                   </td>
                 </tr>

@@ -13,14 +13,14 @@
             <div class="row">
               <div class="col-md-6">
                 <h6><b>Nama Barang :</b> <?= $room['tb_name'] ?></h6>
-                <h6><b>Deskripsi Barang :</b> <?= $room['tb_desc'] ?></h6>
-                <h6><b>Category Barang :</b> <?= $room['tb_category'] ?></h6>
-                <h6><b>Kode Barang :</b> <?= $room['tb_kode'] ?></h6>
-                <h6><b>Barang :</b> <?= $room['tb_jenis'] ?></h6>
+                <h6><b>Barang :</b> <?= $room['pc_jenis'] ?></h6>
+                <h6><b>Kategori :</b> <?= $room['pc_category'] ?></h6>
+                <h6><b>Kode :</b> <?= $room['tb_kode'] ?></h6>
               </div>
               <div class="col-md-6">
-                <h6><b>Stok Barang Yang Tersisa :</b> <?= $room['tb_stok'] ?></h6>
+                <h6><b>Stok Barang Saat Ini :</b> <?= $room['tb_stok'] ?></h6>
                 <h6><b>Minimum Stok :</b> <?= $room['tb_minstok'] ?></h6>
+                <h6><b>Deskripsi :</b> <?= $room['tb_desc'] ?></h6>
                 <h6><b>Data Di input Oleh :</b> <?= $room['tb_user'] ?></h6>
                 <!-- Modal -->
                 <div class="modal fade" id="documentModal" tabindex="-1" aria-labelledby="documentModalLabel"

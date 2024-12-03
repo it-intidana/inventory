@@ -49,7 +49,7 @@
                       <?php
                       $jenisBarang = [];
                       foreach ($category as $item) {
-                        $jenisBarang[$item['tb_jenis']][] = $item;
+                        $jenisBarang[$item['pc_jenis']][] = $item;
                       }
                       foreach ($jenisBarang as $jenis => $items): ?>
                         <optgroup label="<?= $jenis ?>">
@@ -82,7 +82,7 @@
                     <select class="form-select select2" name="merek[]">
                       <option selected disabled>-PILIH-</option>
                       <?php foreach ($merek as $item) { ?>
-                        <option value="<?= $item['pc_descrip'] ?>" <?= set_select('merek', $item['pc_descrip']) ?>>
+                        <option value="<?= $item['pc_fieldcd'] ?>" <?= set_select('merek', $item['pc_fieldcd']) ?>>
                           <?= $item['pc_descrip'] ?>
                         </option>
                       <?php } ?>
@@ -95,7 +95,7 @@
                     <select class="form-select select2" name="vendor[]">
                       <option selected disabled>-PILIH-</option>
                       <?php foreach ($vendor as $item) { ?>
-                        <option value="<?= $item['pc_descrip'] ?>" <?= set_select('vendor', $item['pc_descrip']) ?>>
+                        <option value="<?= $item['pc_fieldcd'] ?>" <?= set_select('vendor', $item['pc_fieldcd']) ?>>
                           <?= $item['pc_descrip'] ?>
                         </option>
                       <?php } ?>

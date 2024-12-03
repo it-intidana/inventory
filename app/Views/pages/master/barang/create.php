@@ -28,7 +28,7 @@
                 <select class="form-select" name="category" required>
                   <option value="">-Pilih-</option>
                   <?php foreach ($category as $item) { ?>
-                    <option value="<?= $item['pc_descrip'] ?>" <?= set_select('category', $item['pc_fieldcd']) ?>><?= $item['pc_descrip'] ?></option>
+                    <option value="<?= $item['pc_fieldcd'] ?>" <?= set_select('category', $item['pc_fieldcd']) ?>><?= $item['pc_descrip'] ?></option>
                   <?php  } ?>
                 </select>
               </div>
@@ -59,7 +59,7 @@
               <select class="form-select" name="jenis" required>
                   <option value="">-Pilih-</option>
                   <?php foreach ($jenis as $item) { ?>
-                    <option value="<?= $item['pc_descrip'] ?>" <?= set_select('jenis', $item['pc_descrip']) ?>><?= $item['pc_descrip'] ?></option>
+                    <option value="<?= $item['pc_fieldcd'] ?>" <?= set_select('jenis', $item['pc_fieldcd']) ?>><?= $item['pc_descrip'] ?></option>
                   <?php  } ?>
                 </select>
               </div>

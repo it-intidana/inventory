@@ -44,7 +44,7 @@
                                     <td><?= number_format($item['tbm_satuan'], 0, ',', '.'); ?></td>
                                     <td><?= number_format($item['tbm_jumlahharga'], 0, ',', '.'); ?></td>
                                     <td><?= $item['tbm_noorder']; ?></td>
-                                    <td><?= $item['tbm_vendor']; ?></td>
+                                    <td><?= $item['pc_vendor']; ?></td>
                                     <td><?= $item['tbm_user'] . ' - ' ?><?= date('d/m/Y H:i:s', strtotime($item['tbm_created_at'])) ?>                                    
                                     </td>
                                     <td>

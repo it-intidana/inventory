@@ -41,8 +41,8 @@
                       <?= $status_message ?>
                     </td>
                     <td><?= $item['tb_name'] ?? '-' ?></td>
-                    <td><?= $item['tbm_vendor'] ?? '-' ?></td>
-                    <td><?= $item['tbm_merek'] ?? '-' ?></td>
+                    <td><?= $item['pc_vendor'] ?? '-' ?></td>
+                    <td><?= $item['pc_merek'] ?? '-' ?></td>
                     <td><?= $item['tbi_namainv'] ?? '-' ?></td>
                     <td><?= $item['tbi_kondisi'] ?? '-' ?></td>
                     <td><?= $item['tbi_noseri'] ?? '-' ?></td>
