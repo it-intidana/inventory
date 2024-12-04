@@ -5,19 +5,19 @@
   <div class="col-lg-12">
     <div class="card">
       <div class="card-header">
-        <h4 class="card-title">Informasi Request Peminjaman</h4>
+        <h4 class="card-title">Informasi Peminjaman</h4>
       </div>
       <div class="card-body">
         <div class="row">
           <div class="col-md-12 ">
             <div class="row">
               <div class="col-md-6">
-                <h6><b>Nama Barang :</b> <?= $barang['tb_name'] ?></h6>
-                <h6><b>Barang :</b> <?= $barang['tb_jenis'] ?></h6>
+                <h6><b>Nama Barang :</b> <?= $peminjam['tb_name'] ?></h6>
+                <h6><b>Barang :</b> <?= $peminjam['pc_jenis'] ?></h6>
               </div>
               <div class="col-md-6">
-                <h6><b>Kategori :</b> <?= $barang['tb_category'] ?></h6>
-                <h6><b>Deskripsi Barang :</b> <?= $barang['tb_desc'] ?></h6>
+                <h6><b>Kategori :</b> <?= $peminjam['pc_kategori'] ?></h6>
+                <h6><b>Deskripsi Barang :</b> <?= $peminjam['tb_desc'] ?></h6>
               </div>
             </div>
           </div>
@@ -42,7 +42,7 @@
               <div class="col-md-6 mb-3">
                 <label class="form-label">Tanggal Request Barang</label>
                 <input class="form-control" name="start_date" type="date" id="start_date"
-                  value="<?= $peminjam['tpb_start_date'] ?>" min="<?= date('Y-m-d') ?>" required>
+                  value="<?= $peminjam['tpb_start_date'] ?>" min="<?= date('Y-m-d') ?>" readonly>
               </div>
               <?php if ($hasInventory) { ?>
                 <div class="col-md-6 mb-3">
@@ -62,13 +62,13 @@
                   <label class="form-label">NIP</label>
                   <input class="form-control" type="text" name="nip" id="nip" value="<?= $peminjam['tpb_nip'] ?>">
                 </div>
-                <div class="col-md-6 mb-3">
+                <div class="col-md-12 mb-3">
                   <label class="form-label">Jumlah</label>
                   <input class="form-control" type="text" name="jumlah" value="1" readonly>
                 </div>
               <?php } ?>
               <?php if (!$hasInventory) { ?>
-                <div class="col-md-6 mb-3">
+                <div class="col-md-12 mb-3">
                   <label class="form-label">Jumlah</label>
                   <input class="form-control" type="number" id="jumlahInput" name="jumlah" min="1" max="100"
                     value="<?= $peminjam['tpb_jumlah'] ?>" required>

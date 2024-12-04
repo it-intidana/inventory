@@ -6,7 +6,7 @@
   <div class="col-lg-12">
     <div class="card">
       <div class="card-header">
-        <h4 class="card-title">Informasi Request Barang</h4>
+        <h4 class="card-title">Informasi Barang</h4>
       </div>
       <div class="card-body">
         <div class="row">
@@ -14,11 +14,13 @@
             <div class="row">
               <div class="col-md-6">
                 <h6><b>Nama Peminjam :</b> <?= $peminjam['tpb_nama'] ?></h6>                
+                <h6><b>Divisi :</b> <?= $peminjam['pc_descrip'] ?></h6>   
                 <?php if (!is_null($peminjam['tpb_nip'])): ?>
                   <h6><b>NIP :</b> <?= $peminjam['tpb_nip'] ?></h6>
                 <?php endif; ?>
-                <h6><b>Barang Direquest :</b> <?= $barang['tb_name'] ?></h6>
-                <h6><b>Barang :</b> <?= $barang['tb_jenis'] ?></h6>                
+                <h6><b>Barang Direquest :</b> <?= $peminjam['tb_name'] ?></h6>
+                <h6><b>Barang :</b> <?= $peminjam['pc_jenis'] ?></h6>                
+                <h6><b>Kategori :</b> <?= $peminjam['pc_kategori'] ?></h6>
               </div>
               <div class="col-md-6">
               <h6><b>Jumlah Barang :</b> <?= $peminjam['tpb_jumlah'] ?></h6>
@@ -153,7 +155,7 @@
         <div class="row align-items-center">
           <div class="col">
             <?php if (!$hasInventory): ?>
-              <h4 class="card-title">Konfirmasi Request Barang</h4>
+              <h4 class="card-title">Konfirmasi Permintaan Barang</h4>
             <?php endif; ?>
             <?php if ($hasInventory): ?>
               <h4 class="card-title">Konfirmasi Peminjaman Barang</h4>
@@ -168,9 +170,9 @@
               <textarea type="text" class="form-control" name="keterangan" rows="2" required></textarea>
             </div>
             <div class="col-sm-12 text-end">
-              <button type="submit" name="action" value="A" class="btn btn-success px-4 me-2">Setujui</button>
+              <button type="submit" name="action" value="A" class="btn btn-success px-4 me-2">Setuju</button>
               <button type="submit" name="action" value="B" class="btn btn-danger px-4 me-2"
-                id="cancel-btn">Reject</button>
+                id="cancel-btn">Tolak</button>
               <a href="<?= base_url('pinjam/setuju/ga') ?>" class="btn btn-secondary px-4">Kembali</a>
             </div>          
         </div>

@@ -22,12 +22,12 @@
                 <?php
                 $jenisBarang = [];
                 foreach ($category as $item) {
-                  $jenisBarang[$item['tb_jenis']][] = $item;
+                  $jenisBarang[$item['pc_jenis']][] = $item;
                 }
                 foreach ($jenisBarang as $jenis => $items): ?>
                   <optgroup label="<?= $jenis ?>">
                     <?php foreach ($items as $item): ?>
-                      <option value="<?= $item['tb_id'] ?>" data-jenis="<?= $item['tb_jenis'] ?>">
+                      <option value="<?= $item['tb_id'] ?>" data-jenis="<?= $item['pc_jenis'] ?>">
                         <?= $item['tb_name'] ?>
                       </option>
                     <?php endforeach; ?>
@@ -38,7 +38,7 @@
             <div class="col-md-6 mb-3">
               <label class="form-label">Tanggal Request Barang</label>
               <input class="form-control" name="start_date" type="date" id="start_date" value="<?= date('Y-m-d') ?>"
-                min="<?= date('Y-m-d') ?>" required>
+                min="<?= date('Y-m-d') ?>" readonly>
             </div>
             <div class="col-md-6 mb-3" id="tanggalPengembalianContainer">
               <label class="form-label">Tanggal Pengembalian Barang</label>

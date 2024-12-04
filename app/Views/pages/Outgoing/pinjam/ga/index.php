@@ -4,7 +4,7 @@
   <div class="col-12">
     <div class="card">
       <div class="card-header">
-        <h4 class="card-title">List Penyutujuan</h4>
+        <h4 class="card-title">List Persetujuan GA</h4>
       </div>
       <div class="card-body">
         <div class="table-responsive">
@@ -30,7 +30,7 @@
                 <tr>
                   <td><?= $no++; ?></td>
                   <td><?= $item['tpb_nama']; ?></td>
-                  <td><?= $item['tb_jenis']; ?></td>
+                  <td><?= $item['pc_jenis']; ?></td>
                   <td><?= $item['tb_name']; ?></td>
                   <td><?= $item['pc_descrip']; ?></td>
                   <td><?= $item['tpb_jumlah']; ?></td>                  

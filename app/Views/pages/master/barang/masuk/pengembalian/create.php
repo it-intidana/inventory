@@ -15,11 +15,12 @@
                                 <h6><b>Nama Peminjam :</b> <?= $info['tbk_username'] ?? $info['tu_nama'] ?></h6>
                                 <h6><b>Divisi :</b> <?= $info['department_name'] ?></h6>
                                 <h6><b>Posisi :</b> <?= $info['level_name'] ?? "-" ?></h6>
-                                <h6><b>Barang Direquest :</b> <?= $barang['tb_name'] ?></h6>
-                                <h6><b>Barang :</b> <?= $barang['tb_jenis'] ?></h6>
-                                <h6><b>Nama Inventaris Barang :</b> <?= $info['tbi_namainv'] ?></h6>
+                                <h6><b>Barang Dipinjam :</b> <?= $barang['tb_name'] ?></h6>
+                                <h6><b>Barang :</b> <?= $barang['pc_jenis'] ?></h6>
+                                <h6><b>Kategori :</b> <?= $barang['pc_category'] ?></h6>
                             </div>
                             <div class="col-md-6">
+                            <h6><b>Nama Inventaris Barang :</b> <?= $info['tbi_namainv'] ?></h6>
                             <h6><b>No Inventaris Barang :</b> <?= $info['tbi_noinv'] ?></h6>
                             <h6><b>No Seri Barang :</b> <?= $info['tbi_noseri'] ?? "-" ?></h6>
                             <h6><b>Tanggal Request Barang :</b> <?= $info['tbk_date'] ?></h6>

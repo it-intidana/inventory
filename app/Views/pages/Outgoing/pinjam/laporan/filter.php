@@ -34,12 +34,12 @@
                     <?php
                     $jenisBarang = [];
                     foreach ($category as $item) {
-                      $jenisBarang[$item['tb_jenis']][] = $item;
+                      $jenisBarang[$item['pc_jenis']][] = $item;
                     }
                     foreach ($jenisBarang as $jenis => $items): ?>
                       <optgroup label="<?= $jenis ?>">
                         <?php foreach ($items as $item): ?>
-                          <option value="<?= $item['tb_id'] ?>" data-jenis="<?= $item['tb_jenis'] ?>">
+                          <option value="<?= $item['tb_id'] ?>" data-jenis="<?= $item['pc_jenis'] ?>">
                             <?= $item['tb_name'] ?>
                           </option>
                         <?php endforeach; ?>
@@ -69,7 +69,7 @@
                     <option value="Semua" <?= set_select('status', 'Semua') ?>>Semua</option>
                     <option value="Selesai" <?= set_select('status', 'Selesai') ?>>Selesai</option>
                     <option value="Dibatalkan" <?= set_select('status', 'Dibatalkan') ?>>Dibatalkan</option>
-                    <option value="Reject" <?= set_select('status', 'Reject') ?>>Reject</option>
+                    <option value="Reject" <?= set_select('status', 'Reject') ?>>Ditolak</option>
                   </select>
                 </div>
               </div>

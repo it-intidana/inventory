@@ -15,7 +15,7 @@
                 <th>Barang</th>
                 <th>No Inventaris</th>
                 <th>Nama Inventaris</th>
-                <th>User Entry</th>
+                <th>User Peminjam</th>
                 <th>Divisi</th>
                 <th>User Approve</th>
                 <th>Aksi</th>
