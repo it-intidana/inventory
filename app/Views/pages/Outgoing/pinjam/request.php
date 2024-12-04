@@ -22,12 +22,12 @@
                 <?php
                 $jenisBarang = [];
                 foreach ($category as $item) {
-                  $jenisBarang[$item['pc_descrip']][] = $item;
+                  $jenisBarang[$item['pc_jenis']][] = $item;
                 }
                 foreach ($jenisBarang as $jenis => $items): ?>
                   <optgroup label="<?= $jenis ?>">
                     <?php foreach ($items as $item): ?>
-                      <option value="<?= $item['tb_id'] ?>" data-jenis="<?= $item['pc_descrip'] ?>">
+                      <option value="<?= $item['tb_id'] ?>" data-jenis="<?= $item['pc_jenis'] ?>">
                         <?= $item['tb_name'] ?>
                       </option>
                     <?php endforeach; ?>
