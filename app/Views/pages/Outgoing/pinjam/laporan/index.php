@@ -13,7 +13,7 @@
             <thead class="thead-light">
               <tr>
                 <th>No</th>
-                <th>User Pemakai</th>
+                <th>User Penerima</th>
                 <th>Barang</th>
                 <th>Divisi</th>                
                 <th>Status</th>

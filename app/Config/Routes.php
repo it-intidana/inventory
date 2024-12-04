@@ -102,73 +102,6 @@ $routes->group('pinjam', ['filter' => 'auth'], function ($routes) {
 	$routes->post('laporan', 'Outgoing\Pinjam::riwayatFind');			
 });
 
-// Barang Mutasi
-$routes->group('mutasi', ['filter' => 'auth'], function ($routes) {
-	$routes->get('form', 'Outgoing\Mutasi::form');
-	$routes->post('form/save', 'Outgoing\Mutasi::formRequest');
-	$routes->get('list', 'Outgoing\Mutasi::listPeminjaman');
-	$routes->get('detail/(:segment)', 'Outgoing\Mutasi::detail/$1');	
-	$routes->post('form/update/(:segment)', 'Outgoing\Mutasi::updateRequest/$1');
-	$routes->get('setuju', 'Outgoing\Mutasi::listApproval');
-	$routes->get('setuju/kadiv/form/(:segment)', 'Outgoing\Mutasi::approvalKadiv/$1');
-	$routes->post('setuju/kadiv/save/(:segment)', 'Outgoing\Mutasi::approvalKadivSave/$1');
-	$routes->get('setuju-cabang', 'Outgoing\Mutasi::listApprovalCabang');
-	$routes->get('setuju/cabang/form/(:segment)', 'Outgoing\Mutasi::approvalCabang/$1');
-	$routes->post('setuju/cabang/save/(:segment)', 'Outgoing\Mutasi::approvalCabangSave/$1');
-	$routes->get('list-mutasi', 'Outgoing\Mutasi::listMutasi');
-	$routes->get('mutasi/form/(:segment)', 'Outgoing\Mutasi::formMutasi/$1');
-	$routes->post('mutasi/form/save/(:segment)', 'Outgoing\Mutasi::mutasiSave/$1');
-	$routes->get('laporan', 'Outgoing\Mutasi::laporanMutasi');
-	$routes->get('detailLaporan/(:segment)', 'Outgoing\Mutasi::detailLaporan/$1');	
-	$routes->post('laporan', 'Outgoing\Mutasi::riwayatFind');	
-});
-
-// Barang Musnah
-$routes->group('musnah', ['filter' => 'auth'], function ($routes) {
-	$routes->get('form', 'Outgoing\Musnah::form');
-	$routes->post('form/save', 'Outgoing\Musnah::formRequest');
-	$routes->get('list', 'Outgoing\Musnah::listPeminjaman');
-	$routes->get('detail/(:segment)', 'Outgoing\Musnah::detail/$1');	
-	$routes->post('form/update/(:segment)', 'Outgoing\Musnah::updateRequest/$1');	
-	$routes->get('check/detail/(:segment)', 'Outgoing\Musnah::checkDetail/$1');	
-	$routes->post('check/save/(:segment)', 'Outgoing\Musnah::checkSave/$1');	
-	$routes->get('list-musnah', 'Outgoing\Musnah::listMusnah');
-	$routes->get('detail/musnah/(:segment)', 'Outgoing\Musnah::musnahDetail/$1');	
-	$routes->post('musnah/save/(:segment)', 'Outgoing\Musnah::musnahSave/$1');	
-	$routes->get('setuju', 'Outgoing\Musnah::listApproval');
-	$routes->get('setuju/form/(:segment)', 'Outgoing\Musnah::approval/$1');
-	$routes->post('setuju/save/(:segment)', 'Outgoing\Musnah::approvalSave/$1');
-	$routes->get('laporan', 'Outgoing\Musnah::laporanMusnah');
-	$routes->get('detailLaporan/(:segment)', 'Outgoing\Musnah::detailLaporan/$1');	
-	$routes->post('laporan', 'Outgoing\Musnah::riwayatFind');	
-});
-
-// Missing
-$routes->group('hilang', ['filter' => 'auth'], function ($routes) {
-	$routes->get('form', 'Missing\Hilang::request');
-	// $routes->post('form/save', 'Missing\Hilang::formRequest');
-	$routes->get('list', 'Missing\Hilang::listPeminjaman');
-	$routes->get('detail', 'Missing\Hilang::details');	
-	// $routes->get('detail/(:segment)', 'Missing\Hilang::detail/$1');
-	// $routes->post('form/update/(:segment)', 'Missing\Hilang::updateRequest/$1');	
-	$routes->get('memo', 'Missing\Hilang::listMemo');	
-	$routes->get('memo/form', 'Missing\Hilang::memoForm');	
-	// $routes->get('memo/form/(:segment)', 'Missing\Hilang::memoForm/$1');	
-	// $routes->post('memo/form/save/(:segment)', 'Missing\Hilang::memoSave/$1');	
-	$routes->get('setuju', 'Missing\Hilang::listApproval');
-	$routes->get('setuju/form', 'Missing\Hilang::approval');
-	// $routes->get('setuju/form/(:segment)', 'Missing\Hilang::approval/$1');
-	// $routes->post('setuju/save/(:segment)', 'Missing\Hilang::approvalSave/$1');
-	$routes->get('nilai-inventaris', 'Missing\Hilang::listInventaris');	
-	$routes->get('inventaris/form', 'Missing\Hilang::inventarisForm');
-	// $routes->get('inventaris/form/(:segment)', 'Missing\Hilang::inventarisForm/$1');
-	// $routes->post('inventaris/form/save/(:segment)', 'Missing\Hilang::inventarisSave/$1');
-	$routes->get('laporan', 'Missing\Hilang::laporanHilang');
-	$routes->get('detailLaporan', 'Missing\Hilang::detailLaporan');	
-	// $routes->get('detailLaporan/(:segment)', 'Missing\Hilang::detailLaporan/$1');	
-	$routes->post('laporan', 'Missing\Hilang::riwayatFind');	
-});
-
 // Master Barang 
 $routes->group('barang', ['filter' => 'auth'], function ($routes) {
 	$routes->get('', 'Master\Barang::index');	
@@ -181,6 +114,7 @@ $routes->group('barang', ['filter' => 'auth'], function ($routes) {
 	$routes->get('laporan', 'Master\Barang::laporan');
 	$routes->post('laporan', 'Master\Barang\Barang::riwayatFind');	
 	$routes->get('detailLaporan/(:segment)', 'Master\Barang::detailLaporan/$1');
+	$routes->get('getUserInfoKeluar/(:segment)', 'Master\Barang\Keluar::getUserInfoKeluar/$1');
 });
 
 $routes->group('barang/inventaris', ['filter' => 'auth'], function ($routes) {
@@ -225,6 +159,7 @@ $routes->post('getNoInventarisOptionsEdit', 'Master\Barang\Keluar::getNoInventar
 $routes->get('getbarangInvKeluar/(:segment)', 'Master\Barang\Keluar::getInvetarisById/$1');
 $routes->get('getBarangInventarisKeluar/(:segment)', 'Master\Barang\Keluar::getBarangInventarisKeluar/$1');
 $routes->get('getUserKeluar/(:segment)', 'Master\Barang\Keluar::getUserKeluar/$1');
+$routes->get('getUserInfoKeluar/(:segment)', 'Master\Barang\Keluar::getUserInfoKeluar/$1');
 $routes->post('checkTbIdInInventaris', 'Master\Barang\Keluar::checkTbIdInInventaris');
 $routes->get('checkHasInventory/(:segment)', 'Outgoing\Pinjam::checkHasInventory/$1');
 
@@ -242,6 +177,7 @@ $routes->group('barang/keluar', ['filter' => 'auth'], function ($routes) {
 	$routes->post('laporan', 'Master\Barang\Keluar::riwayatFind');	
 	$routes->get('detailLaporan/(:segment)', 'Master\Barang\Keluar::detailLaporan/$1');
 	$routes->get('detail/(:segment)', 'Master\Barang\Keluar::detail/$1');
+	$routes->get('getUserInfoKeluar/(:segment)', 'Master\Barang\Keluar::getUserInfoKeluar/$1');
 });
 
 /*

@@ -23,7 +23,7 @@
                 </div>
               </div>
               <div class="mb-3 row">
-                <label class="col-sm-3 col-form-label text-end">Category Barang</label>
+                <label class="col-sm-3 col-form-label text-end">Kategori</label>
                 <div class="col-sm-9">
                   <select class="form-select" name="category" required>
                     <option value="">-Pilih-</option>

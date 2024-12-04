@@ -42,4 +42,15 @@ class TUserModel extends Model
             ->select('tu_id, tu_nama, department.pc_descrip as department_name')
             ->get()->getResultArray();
     }
+
+    public function getUserNamesByIds(array $userIds)
+    {
+        return $this->db->table('t_users')
+            ->join('p_common AS department', 'department.pc_fieldcd = t_users.tu_department_id')
+            ->whereIn('tu_id', $userIds)
+            ->select('tu_id, tu_nama, department.pc_descrip as department_name')
+            ->get()
+            ->getResultArray();
+    }
+
 }

@@ -19,7 +19,7 @@
                 <th>No</th>
                 <th>Nama Barang</th>
                 <th>Barang</th>
-                <th>Category Barang</th>
+                <th>Kategori</th>
                 <th>Jumlah Stok</th>
                 <th>Min Stok</th>
                 <!-- <th>Barang Keluar</th> -->

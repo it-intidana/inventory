@@ -16,7 +16,7 @@
                                 <h6><b>Barang :</b> <?= $barang['tb_jenis'] ?></h6>
                             </div>
                             <div class="col-md-6">
-                                <h6><b>Category Barang :</b> <?= $barang['tb_category'] ?></h6>
+                                <h6><b>Kategori :</b> <?= $barang['tb_category'] ?></h6>
                                 <h6><b>Deskripsi Barang :</b> <?= $barang['tb_desc'] ?></h6>
                                 <?php if (!is_null($peminjam['user_update'] & $peminjam['tpb_updated_at'])): ?>
                                 <h6><b>Proses :</b> <?= $peminjam['user_update'] !== null ? $peminjam['user_update'] : '-'; ?> -
