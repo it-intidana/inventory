@@ -57,6 +57,8 @@ class MBarang extends Model
     public function getAllBarangATK()
     {
         return $this->db->table('m_barang')
+            ->where('tb_stok >', 0)
+            ->where('tb_stok != tb_minstok')
             ->join('p_common', 'p_common.pc_fieldcd = m_barang.tb_jenis')
             ->where('tb_deleted_at', null)
             ->where('tb_jenis', "JB1")
@@ -66,9 +68,24 @@ class MBarang extends Model
     public function getAllBarangNONATK()
     {
         return $this->db->table('m_barang')
-            ->join('p_common', 'p_common.pc_fieldcd = m_barang.tb_jenis')
+            ->where('tb_stok >', 0)
+            ->where('tb_stok != tb_minstok')
+            ->join('p_common', 'p_common.pc_fieldcd = m_barang.tb_category')
+            ->join('p_common as pCommon', 'pCommon.pc_fieldcd = m_barang.tb_jenis')
             ->where('tb_deleted_at', null)
             ->where('tb_jenis', "JB2")
+            ->select('m_barang.*, p_common.pc_descrip as pc_category, pCommon.pc_descrip as pc_jenis')
+            ->get()->getResultArray();
+    }
+
+    public function getLaporanNONATK()
+    {
+        return $this->db->table('m_barang')            
+            ->join('p_common', 'p_common.pc_fieldcd = m_barang.tb_category')
+            ->join('p_common as pCommon', 'pCommon.pc_fieldcd = m_barang.tb_jenis')
+            ->where('tb_deleted_at', null)
+            ->where('tb_jenis', "JB2")
+            ->select('m_barang.*, p_common.pc_descrip as pc_category, pCommon.pc_descrip as pc_jenis')
             ->get()->getResultArray();
     }
 

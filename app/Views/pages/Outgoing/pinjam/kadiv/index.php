@@ -4,7 +4,7 @@
   <div class="col-12">
     <div class="card">
       <div class="card-header">
-        <h4 class="card-title">List Persetujuan Kadiv</h4>
+        <h4 class="card-title">List Persetujuan Level 1</h4>
       </div>
       <div class="card-body">
         <div class="table-responsive">

@@ -60,7 +60,7 @@ class Pinjam extends BaseController
   {
     $data = [
       'title' => $this->title,
-      'category' => $this->mBarang->getAllBarangStok(),
+      'category' => $this->mBarang->getAllBarangNONATK(),
     ];
     return view('pages/outgoing/pinjam/request', $data);
   }
@@ -99,7 +99,7 @@ class Pinjam extends BaseController
     if (!$validation) {
       $data = [
         'title' => $this->title,
-        'category' => $this->mBarang->getAllBarang(),
+        'category' => $this->mBarang->getAllBarangNONATK(),
         'validation' => $this->validator,
       ];
       session()->setFlashdata('error', 'Gagal melakukan peminjaman barang');
@@ -216,6 +216,7 @@ class Pinjam extends BaseController
       'peminjam' => $peminjam,
       'barang' => $barang,
       'hasInventory' => $hasInventory,
+      'category' => $this->mBarang->getAllBarangNONATK(),
       'histories' => $this->tLogPeminjamBarang->getAllLog($id),
     ];
     return view('pages/outgoing/pinjam/edit', $data);
@@ -303,6 +304,7 @@ class Pinjam extends BaseController
       }
       if ($action == 'A') {
         $data = [
+          "tb_id" => $this->request->getVar('barang'),
           "tpb_start_date" => $start_date,
           "tpb_end_date" => $end_date,
           'tpb_nama' => $this->request->getVar('nama'),
@@ -405,11 +407,11 @@ class Pinjam extends BaseController
     try {
       $db = \Config\Database::connect();
       $db->transBegin();
-      $message = ($action == 'A') ? 'Approve' : 'Reject';
+      $message = ($action == 'A') ? 'Menyetujui' : 'Penolakan';
       if ($action == 'A') {
         $data = [
           "tpb_progress" => 1,
-          "tpb_status" => "Disetujui Kadiv",
+          "tpb_status" => "Disetujui Atasan",
           "tpb_userupde" => $this->userID,
           "tpb_updated_at" => date('Y-m-d H:i:s')
         ];
@@ -511,7 +513,7 @@ class Pinjam extends BaseController
     try {
       $db = \Config\Database::connect();
       $db->transBegin();
-      $message = ($action == 'A') ? 'Approve' : 'Reject';
+      $message = ($action == 'A') ? 'Menyetujui' : 'Penolakan';
       if ($action == 'A') {        
         if ($hasInventory) {
           $data = [
@@ -659,7 +661,7 @@ class Pinjam extends BaseController
       $db = \Config\Database::connect();
       $db->transBegin();
       $barang = $this->mBarang->find($peminjam['tb_id']);
-      $message = ($action == 'A') ? 'Approve' : 'Reject';
+      $message = ($action == 'A') ? 'Menyetujui' : 'Penolakan';
       $data = [
         "tpb_progress" => 3,
         "tpb_status" => "Selesai",
@@ -734,7 +736,7 @@ class Pinjam extends BaseController
   {
     $data = [
       'title' => $this->title,
-      'category' => $this->mBarang->getAllBarang(),
+      'category' => $this->mBarang->getLaporanNONATK(),
       'divisi' => $this->pCommon->getAllDepartment(),
       'peminjam' => $this->tPeminjamBarang->getLaporanPeminjamRoom($this->userID, $this->department, $this->level),
     ];
@@ -768,7 +770,7 @@ class Pinjam extends BaseController
       $data = [
         'title' => $this->title,
         'divisi' => $this->pCommon->getAllDepartment(),
-        'category' => $this->mBarang->getAllBarang(),
+        'category' => $this->mBarang->getLaporanNONATK(),
         'peminjam' => $laporan,
       ];
       session()->setFlashdata('message', 'Berhasil laporan peminjaman barang telah ditemukan');

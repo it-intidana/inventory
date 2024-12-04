@@ -238,7 +238,7 @@ class TPeminjamBarang extends Model
                 ->join('p_common as pCommon', 'pCommon.pc_fieldcd = m_barang.tb_jenis')
                 ->join('t_users', 't_users.tu_id = t_peminjam_barang.tpb_useride')
                 ->join('t_users as user', 'user.tu_id = t_peminjam_barang.tpb_userupde', 'left')
-                ->select('t_peminjam_barang.*, p_common.*, m_barang.*, t_users.*, user.tu_nama as user_update')
+                ->select('t_peminjam_barang.*, p_common.*, m_barang.*, t_users.*, user.tu_nama as user_update, pCommon.pc_descrip as pc_jenis')
                 ->where('tpb_active', 0)
                 ->orderBy('tpb_created_at', 'DESC');
 
@@ -272,9 +272,10 @@ class TPeminjamBarang extends Model
             $query = $this->db->table('t_peminjam_barang')
                 ->join('m_barang', 'm_barang.tb_id = t_peminjam_barang.tb_id')
                 ->join('p_common', 'p_common.pc_fieldcd = t_peminjam_barang.tpb_divisi')
+                ->join('p_common as pCommon', 'pCommon.pc_fieldcd = m_barang.tb_jenis')
                 ->join('t_users', 't_users.tu_id = t_peminjam_barang.tpb_useride')
                 ->join('t_users as user', 'user.tu_id = t_peminjam_barang.tpb_userupde', 'left')
-                ->select('t_peminjam_barang.*, p_common.*, m_barang.*, t_users.*, user.tu_nama as user_update')
+                ->select('t_peminjam_barang.*, p_common.*, m_barang.*, t_users.*, user.tu_nama as user_update, pCommon.pc_descrip as pc_jenis')
                 ->where('tpb_active', 0)
                 ->where('tpb_divisi', $department)
                 ->orderBy('tpb_created_at', 'DESC');
@@ -309,9 +310,10 @@ class TPeminjamBarang extends Model
             $query = $this->db->table('t_peminjam_barang')
                 ->join('m_barang', 'm_barang.tb_id = t_peminjam_barang.tb_id')
                 ->join('p_common', 'p_common.pc_fieldcd = t_peminjam_barang.tpb_divisi')
+                ->join('p_common as pCommon', 'pCommon.pc_fieldcd = m_barang.tb_jenis')
                 ->join('t_users', 't_users.tu_id = t_peminjam_barang.tpb_useride')
                 ->join('t_users as user', 'user.tu_id = t_peminjam_barang.tpb_userupde', 'left')
-                ->select('t_peminjam_barang.*, p_common.*, m_barang.*, t_users.*, user.tu_nama as user_update')
+                ->select('t_peminjam_barang.*, p_common.*, m_barang.*, t_users.*, user.tu_nama as user_update, pCommon.pc_descrip as pc_jenis')
                 ->where('tpb_useride', $id)
                 ->where('tpb_active', 0)
                 ->orderBy('tpb_created_at', 'DESC');
