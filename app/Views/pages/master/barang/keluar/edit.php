@@ -17,17 +17,17 @@
                 <div class="mb-3 row">
                   <label class="col-sm-3 col-form-label text-end">Barang</label>
                   <div class="col-sm-9">
-                    <select class="form-select select2" name="nama" id="pilih-barang" disabled>
+                    <select class="form-select select2" name="nama" id="pilih-barang">
                       <option selected disabled>-PILIH-</option>
                       <?php
                       $jenisBarang = [];
                       foreach ($atk as $item) {
-                        $jenisBarang[$item['tb_jenis']][] = $item;
+                        $jenisBarang[$item['pc_descrip']][] = $item;
                       }
                       foreach ($jenisBarang as $jenis => $items): ?>
                         <optgroup label="<?= $jenis ?>">
                           <?php foreach ($items as $item): ?>
-                            <option value="<?= $item['tb_id'] ?>" data-jenis="<?= $item['tb_jenis'] ?>"
+                            <option value="<?= $item['tb_id'] ?>" data-jenis="<?= $item['pc_descrip'] ?>"
                               <?= $room['tb_id'] == $item['tb_id'] ? 'selected' : '' ?>>
                               <?= $item['tb_name'] ?>
                             </option>
@@ -111,6 +111,8 @@
                   <div class="col-sm-9">
                     <input class="form-control" name="dateselesai" type="date" id="dateselesai"
                       value="<?= $room['tbk_selesai'] ?>" min="<?= date('Y-m-d') ?>">
+                      <small class="text-danger mt-2">* Notes :</small><small class="text-muted mt-2"> Diisi jika untuk
+                pemakaian jangka pendek</small>
                   </div>
                 </div>
               </div>

@@ -57,16 +57,18 @@ class MBarang extends Model
     public function getAllBarangATK()
     {
         return $this->db->table('m_barang')
+            ->join('p_common', 'p_common.pc_fieldcd = m_barang.tb_jenis')
             ->where('tb_deleted_at', null)
-            ->where('tb_jenis', "ATK - ART")
+            ->where('tb_jenis', "JB1")
             ->get()->getResultArray();
     }
 
     public function getAllBarangNONATK()
     {
         return $this->db->table('m_barang')
+            ->join('p_common', 'p_common.pc_fieldcd = m_barang.tb_jenis')
             ->where('tb_deleted_at', null)
-            ->where('tb_jenis', "NON - ATK")
+            ->where('tb_jenis', "JB2")
             ->get()->getResultArray();
     }
 

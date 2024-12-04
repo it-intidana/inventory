@@ -55,6 +55,8 @@
                 <div class="col-sm-9">
                   <input class="form-control" name="dateselesai" type="date" id="dateselesai"
                     value="<?= set_value('dateselesai') ?>" min="<?= date('Y-m-d') ?>">
+                    <small class="text-danger mt-2">* Notes :</small><small class="text-muted mt-2"> Diisi jika untuk
+                pemakaian jangka pendek</small>
                 </div>
               </div>
               <div class="mb-3 row" id="pengguna" style="display: none;">
