@@ -410,7 +410,7 @@ class Masuk extends BaseController
             } else if ($action == 'B') {
                 $data = [
                     "tbm_progress" => 1,
-                    "tbm_status" => 'Reject',
+                    "tbm_status" => 'Ditolak',
                     "tbm_userupde" => $this->userID,
                     "tbm_updated_at" => date('Y-m-d H:i:s'),
                 ];

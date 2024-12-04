@@ -54,7 +54,7 @@
                     <option selected disabled>Pilih</option>
                     <option value="Semua" <?= set_select('status', 'Semua') ?>>Semua</option>
                     <option value="Disetujui" <?= set_select('status', 'Disetujui') ?>>Disetujui</option>                    
-                    <option value="Reject" <?= set_select('status', 'Reject') ?>>Ditolak</option>
+                    <option value="Ditolak" <?= set_select('status', 'Ditolak') ?>>Ditolak</option>
                   </select>
                 </div>
               </div>              

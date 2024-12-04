@@ -32,7 +32,7 @@
                                 $color = '';
 
                                 switch ($status) {
-                                    case 'Reject':
+                                    case 'Ditolak':
                                         $color = 'danger';
                                         break;
                                     default:

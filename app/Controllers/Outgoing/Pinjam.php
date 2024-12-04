@@ -416,7 +416,7 @@ class Pinjam extends BaseController
       } else {
         $data = [
           "tpb_progress" => 1,
-          "tpb_status" => 'Reject',
+          "tpb_status" => 'Ditolak',
           "tpb_active" => 0,
           "tpb_userupde" => $this->userID,
           "tpb_updated_at" => date('Y-m-d H:i:s')
@@ -571,7 +571,7 @@ class Pinjam extends BaseController
       } else {
         $data = [
           "tpb_progress" => 2,
-          "tpb_status" => 'Reject',
+          "tpb_status" => 'Ditolak',
           "tpb_active" => 0,
           "tpb_userupde" => $this->userID,
           "tpb_updated_at" => date('Y-m-d H:i:s')

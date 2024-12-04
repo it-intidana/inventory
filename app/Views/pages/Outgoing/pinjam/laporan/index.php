@@ -43,7 +43,7 @@
                         case 'Selesai':
                         $color = 'success';
                         break;
-                        case 'Reject':
+                        case 'Ditolak':
                           $color = 'danger';
                           break;
                           case 'Dibatalkan':

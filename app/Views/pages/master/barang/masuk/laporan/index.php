@@ -55,7 +55,7 @@
                   <td>
                     <?php
                     $status = $item['tbm_status'];
-                    $color = ($status === 'Reject') ? 'danger' : 'success';
+                    $color = ($status === 'Ditolak') ? 'danger' : 'success';
                     ?>
                     <span class="badge rounded-pill badge-soft-<?= $color ?>"><?= $status ?></span>
                   </td>

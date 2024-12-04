@@ -525,7 +525,7 @@ class Keluar extends BaseController
                     $tbiIdValue = json_encode($tbiIds);
                     $data = [
                         "tbk_progress" => 1,
-                        "tbk_status" => 'Reject',
+                        "tbk_status" => 'Ditolak',
                         "tbi_id" => $tbiIdValue,
                         "tbk_userupde" => $this->userID,
                         "tbk_updated_at" => date('Y-m-d H:i:s'),
@@ -541,7 +541,7 @@ class Keluar extends BaseController
                 } else {
                     $data = [
                         "tbk_progress" => 1,
-                        "tbk_status" => 'Reject',
+                        "tbk_status" => 'Ditolak',
                         "tbk_userupde" => $this->userID,
                         "tbk_updated_at" => date('Y-m-d H:i:s'),
                     ];
