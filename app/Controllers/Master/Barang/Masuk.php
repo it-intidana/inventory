@@ -382,6 +382,9 @@ class Masuk extends BaseController
                 $barangMasuk = $this->tBarangMasuk->find($id);
                 $barangId = $barangMasuk['tb_id'];
                 $barangs = $this->mBarang->find($barangId);
+                $jumlahMasuk = $barangMasuk['tbm_jumlahmasuk'];
+                $stokSaatIni = $this->mBarang->find($barangId)['tb_stok'];
+                $stokBaru = $stokSaatIni + $jumlahMasuk;
                 if ($barangs["tb_jenis"] == "JB1" && $barangMasuk['tbm_jumlahharga'] < 500000) {
                     $data = [
                         "tbm_status" => 'Disetujui',
@@ -389,6 +392,10 @@ class Masuk extends BaseController
                         "tbm_userupde" => $this->userID,
                         "tbm_updated_at" => date('Y-m-d H:i:s'),
                     ];
+                    $barang = [
+                        'tb_stok' => $stokBaru,
+                    ];
+                    $this->mBarang->update($barangId, $barang);
                 } else {
                     $data = [
                         "tbm_status" => 'Butuh Penomoran',
@@ -843,7 +850,7 @@ class Masuk extends BaseController
                 'hi_username' => $this->userName,
                 'hi_keterangan' => "Pengembalian",
             ];
-            $this->hInventaris->insert($logInventaris);            
+            $this->hInventaris->insert($logInventaris);
             $db->transCommit(); // Commit transaction
             session()->setFlashdata('message', 'Berhasil melakukan ' . $message . ' pengembalian barang');
             return redirect()->to(base_url('barang/masuk/pengembalian'));
