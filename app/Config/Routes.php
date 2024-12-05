@@ -78,24 +78,27 @@ $routes->get('getDepartMenu/(:segment)/(:segment)', 'Master\User::getDepartmentL
 $routes->get('getSub/(:segment)', 'Master\User::getSub/$1');;
 
 // Incoming
+$routes->group('atk', ['filter' => 'auth'], function ($routes) {
+	$routes->get('listBarang', 'Outgoing\ATK::listBarang');
+	$routes->get('form', 'Outgoing\ATK::request');
+	$routes->post('form/save', 'Outgoing\ATK::formRequest');
+	$routes->get('list', 'Outgoing\ATK::listPeminjaman');
+	$routes->get('edit/(:segment)', 'Outgoing\ATK::edit/$1');		
+	$routes->post('update/(:segment)', 'Outgoing\ATK::update/$1');	
+	$routes->get('setuju', 'Outgoing\ATK::listApproval');
+	$routes->get('setuju/form/(:segment)', 'Outgoing\ATK::approvalGA/$1');
+	$routes->post('setuju/form/save/(:segment)', 'Outgoing\ATK::setujuiGA/$1');
+	$routes->get('terima/form/(:segment)', 'Outgoing\ATK::formTerima/$1');
+	$routes->post('terima/form/save/(:segment)', 'Outgoing\ATK::terimaBarang/$1');
+	$routes->get('laporan', 'Outgoing\ATK::laporanPeminjaman');
+	$routes->get('detailLaporan/(:segment)', 'Outgoing\ATK::detailLaporan/$1');	
+	$routes->post('laporan', 'Outgoing\ATK::riwayatFind');			
+});
+
 $routes->group('minta', ['filter' => 'auth'], function ($routes) {
-	$routes->get('listBarang', 'Incoming\ATK::listBarang');
-	$routes->get('form', 'Incoming\ATK::request');
-	$routes->post('form/save', 'Incoming\ATK::formRequest');
-	$routes->get('list', 'Incoming\ATK::listPeminjaman');
-	$routes->get('edit/(:segment)', 'Incoming\ATK::edit/$1');		
-	$routes->post('update/(:segment)', 'Incoming\ATK::update/$1');	
-	$routes->get('setuju', 'Incoming\ATK::listApproval');
-	$routes->get('setuju/kadiv/form/(:segment)', 'Incoming\ATK::approvalKadiv/$1');
-	$routes->post('setuju/kadiv/save/(:segment)', 'Incoming\ATK::setujuiKadiv/$1');
-	$routes->get('setuju/ga', 'Incoming\ATK::listApprovalGA');
-	$routes->get('setuju/ga/form/(:segment)', 'Incoming\ATK::approvalGA/$1');
-	$routes->post('setuju/ga/save/(:segment)', 'Incoming\ATK::setujuiGA/$1');	
-	$routes->get('terima/form/(:segment)', 'Incoming\ATK::formTerima/$1');
-	$routes->post('terima/form/save/(:segment)', 'Incoming\ATK::terimaBarang/$1');
-	$routes->get('laporan', 'Incoming\ATK::laporanPeminjaman');
-	$routes->get('detailLaporan/(:segment)', 'Incoming\ATK::detailLaporan/$1');	
-	$routes->post('laporan', 'Incoming\ATK::riwayatFind');			
+	$routes->get('laporan', 'Outgoing\ATK::laporanPeminjaman');
+	$routes->get('detailLaporan/(:segment)', 'Outgoing\ATK::detailLaporan/$1');	
+	$routes->post('laporan', 'Outgoing\ATK::riwayatFind');			
 });
 
 // Outgoing
