@@ -62,10 +62,10 @@
                       <a class="btn btn-sm btn-primary" href="<?= base_url('pinjam/edit/' . $item['tpb_id']) ?>">Edit</a>
                     <?php } ?>
                     <?php if ($item['tpb_progress'] == 1 && $item['tpb_active'] == 1) { ?>
-                      <a class="btn btn-sm btn-info" href="<?= base_url('pinjam/edit/' . $item['tpb_id']) ?>">Detail</a>
+                      <a class="btn btn-sm btn-primary" href="<?= base_url('pinjam/edit/' . $item['tpb_id']) ?>">Detail</a>
                     <?php } ?>
                     <?php if ($item['tpb_progress'] == 2 && $item['tpb_active'] == 1) { ?>
-                      <a class="btn btn-sm btn-info"
+                      <a class="btn btn-sm btn-primary"
                         href="<?= base_url('pinjam/terima/form/' . $item['tpb_id']) ?>">Proses</a>
                     <?php } ?>
                   </td>

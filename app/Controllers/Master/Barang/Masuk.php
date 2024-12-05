@@ -13,6 +13,8 @@ use App\Models\HPengembalian;
 use App\Models\TLogBarangKeluar;
 use App\Models\TLogBarangMasuk;
 use App\Models\HInventaris;
+use App\Models\TLogPeminjamBarang;
+use App\Models\TPeminjamBarang;
 use App\Models\TUserModel;
 
 class Masuk extends BaseController
@@ -32,6 +34,8 @@ class Masuk extends BaseController
     protected $tLogBarangKeluar;
     protected $tBarangInv;
     protected $hInventaris;
+    protected $tPeminjamBarang;
+    protected $tLogPeminjamBarang;
 
     public function __construct()
     {
@@ -45,6 +49,8 @@ class Masuk extends BaseController
         $this->tLogBarangKeluar = new TLogBarangKeluar();
         $this->tBarangInv = new TBarangInventaris();
         $this->hInventaris = new HInventaris();
+        $this->tPeminjamBarang = new TPeminjamBarang();
+        $this->tLogPeminjamBarang = new TLogPeminjamBarang();
         $this->userID = session()->get('user_id');
         $this->userName = session()->get('user_name');
         $this->title = "Barang Masuk";
@@ -852,8 +858,8 @@ class Masuk extends BaseController
             ];
             $this->hInventaris->insert($logInventaris);
             $db->transCommit(); // Commit transaction
-            session()->setFlashdata('message', 'Berhasil melakukan ' . $message . ' pengembalian barang');
-            return redirect()->to(base_url('barang/masuk/pengembalian'));
+            session()->setFlashdata('message', 'Berhasil mengembalikan barang');
+            return redirect()->to(base_url('pengembalian/laporan'));
         } catch (\Exception $e) {
             $db->transRollback(); // rollback data
             log_message('error', $e->getMessage()); // Log the error
@@ -872,12 +878,20 @@ class Masuk extends BaseController
 
     public function detailPengembalian($id)
     {
-        $info = $this->hPengembalian->getLogById($id);
+        $peminjam = $this->tPeminjamBarang->findPeminjamRoom($id);
+        $tbi_ids = json_decode($peminjam['tbi_id'], true);
+
+        $inventaris = [];
+        if (!empty($tbi_ids)) {
+            $inventaris = $this->tBarangInv->whereIn('tbi_id', $tbi_ids)->findAll();
+        }
+
         $data = [
-            'barang' => $this->mBarang->getBarangInfoById($info['tbi_tb_id']),
-            'inventaris' => $this->tBarangInv->find($id),
-            'info' => $info,
-            'histories' => $this->tLogBarangKeluar->getAllLog($info['tbk_id']),
+            'title' => $this->title,
+            'peminjam' => $peminjam,
+            'barang' => $this->mBarang->find($peminjam['tb_id']),            
+            'inventaris' => $inventaris,
+            'histories' => $this->tLogPeminjamBarang->getAllLog($id),
         ];
         return view('pages/master/barang/masuk/pengembalian/detail', $data);
     }

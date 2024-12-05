@@ -61,7 +61,7 @@ class Barang extends BaseController
     public function detail($id)
     {
         $room = $this->mBarang->getBarangInfoById($id);
-        $inventaris = $this->tBarangInv->where('tbi_tb_id', $id)->findAll();
+        $inventaris = $this->tBarangInv->getInventarisDetail($id);
         $showInventaris = !empty($inventaris);
 
         $data = [

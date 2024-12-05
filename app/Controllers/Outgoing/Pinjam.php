@@ -319,7 +319,7 @@ class Pinjam extends BaseController
         $log = [
           'tpb_id' => $id,
           'tlpb_username' => $this->request->getVar('nama'),
-          'tlpb_keterangan' => 'Update Request Peminjaman Barang',
+          'tlpb_keterangan' => 'Update Peminjaman Barang',
         ];
         $this->tLogPeminjamBarang->insert($log);
         $db->transCommit(); // Commit transaction

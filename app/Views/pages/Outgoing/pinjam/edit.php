@@ -38,7 +38,12 @@
         <div class="card-body">
           <form action="<?= base_url('pinjam/update/' . $peminjam['tpb_id']) ?>" class="mb-4" method="POST">
             <?= csrf_field() ?>
-            <div class="row">
+            <div class="row">              
+              <div class="col-md-6 mb-3">
+                <label class="form-label">Tanggal Request Barang</label>
+                <input class="form-control" name="start_date" type="date" id="start_date"
+                  value="<?= $peminjam['tpb_start_date'] ?>" min="<?= date('Y-m-d') ?>" readonly>
+              </div>
               <div class="col-md-6 mb-3 ">
                 <label class="form-label">Barang</label>
                 <div class="col-sm-12">
@@ -61,11 +66,6 @@
                     <?php endforeach; ?>
                   </select>
                 </div>
-              </div>
-              <div class="col-md-6 mb-3">
-                <label class="form-label">Tanggal Request Barang</label>
-                <input class="form-control" name="start_date" type="date" id="start_date"
-                  value="<?= $peminjam['tpb_start_date'] ?>" min="<?= date('Y-m-d') ?>" readonly>
               </div>
               <?php if ($hasInventory) { ?>
                 <div class="col-md-6 mb-3">
@@ -107,8 +107,13 @@
         <div class="card-body">
           <form action="<?= base_url('pinjam/update/' . $peminjam['tpb_id']) ?>" class="mb-4" method="POST">
             <?= csrf_field() ?>
-            <div class="row">
-            <div class="col-md-6 mb-3 ">
+            <div class="row">            
+              <div class="col-md-6 mb-3">
+                <label class="form-label">Tanggal Peminjaman Barang</label>
+                <input class="form-control" name="start_date" type="date" id="start_date" value="<?= date('Y-m-d') ?>"
+                  min="<?= date('Y-m-d') ?>" disabled>
+              </div>
+              <div class="col-md-6 mb-3 ">
                 <label class="form-label">Barang</label>
                 <div class="col-sm-12">
                   <select class="form-select select2" name="barang" id="pilih-barang" disabled>
@@ -129,11 +134,6 @@
                     <?php endforeach; ?>
                   </select>
                 </div>
-              </div>
-              <div class="col-md-6 mb-3">
-                <label class="form-label">Tanggal Peminjaman Barang</label>
-                <input class="form-control" name="start_date" type="date" id="start_date" value="<?= date('Y-m-d') ?>"
-                  min="<?= date('Y-m-d') ?>" disabled>
               </div>
               <?php if ($hasInventory) { ?>
                 <div class="col-md-6 mb-3">
