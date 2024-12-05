@@ -22,7 +22,7 @@
                                 </h6>
                                 <h6><b>Catatan :</b> <?= $room['tbm_keterangan'] ?></h6>
                             </div>
-                            <div class="col-md-6">                                
+                            <div class="col-md-6">
                                 <h6><b>No Memo :</b> <?= $room['tbm_noorder'] ?> </h6>
                                 <h6><b>Vendor :</b> <?= $room['pc_vendor'] ?></h6>
                                 <h6><b>Tanggal Masuk :</b> <?= date('d/m/Y', strtotime($room['tbm_date'])) ?></h6>
@@ -40,8 +40,10 @@
                                 }
                                 ?>
                                 <h6><b>Status Laporan : </b> <span class="badge rounded badge-soft-<?= $color ?>">
-                                        <?= $status ?></span></h6>                                
-                                    <h6><b>Detail Inventaris : </b><a class="text-warning" href="#">Lihat</a></h6>                                
+                                        <?= $status ?></span></h6>
+                                <?php if ($barang['tb_jenis'] === 'JB2'): ?>
+                                    <h6><b>Detail Inventaris : </b><a class="text-warning" href="#">Lihat</a></h6>
+                                <?php endif; ?>
                                 <!-- Modal -->
                                 <div class="modal fade" id="documentModal" tabindex="-1"
                                     aria-labelledby="documentModalLabel" aria-hidden="true">

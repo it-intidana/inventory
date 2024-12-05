@@ -150,12 +150,14 @@ class Masuk extends BaseController
             $tbm_noorder = $this->request->getVar('ref');
 
             $dataDocuments = [];
+            $logData = [];
+
             foreach ($tb_id as $key => $id) {
                 $jumlah = str_replace('.', '', $tbm_jumlahmasuk[$key]);
                 $satuan = str_replace('.', '', $tbm_satuan[$key]);
                 $jumlah_harga = $jumlah * $satuan;
 
-                $dataDocuments[] = [
+                $document = [
                     'tb_id' => $id,
                     'tbm_date' => $tbm_date,
                     'tbm_noorder' => $tbm_noorder,
@@ -169,19 +171,17 @@ class Masuk extends BaseController
                     'tbm_useride' => $this->userID,
                     'tbm_status' => 'Menunggu',
                 ];
-            }
 
-            $this->tBarangMasuk->insertBatch($dataDocuments);
+                $tbmID = $this->tBarangMasuk->insert($document);
 
-            foreach ($dataDocuments as $document) {
-                $dataLog = [
-                    'tbm_id' => $document['tb_id'],
+                $logData[] = [
+                    'tbm_id' => $tbmID,
                     'tlbm_username' => $this->userName,
                     'tlbm_keterangan' => 'Berhasil menambahkan request barang masuk',
                 ];
-                $this->tLogBarangMasuk->insert($dataLog);
             }
 
+            $this->tLogBarangMasuk->insertBatch($logData);
             session()->setFlashdata('message', 'Berhasil menambahkan request barang masuk.');
             return redirect()->to(base_url('barang/masuk'));
         } catch (\Exception $e) {
@@ -618,7 +618,7 @@ class Masuk extends BaseController
             $data = [
                 'tbm_id' => $id,
                 'tlbm_username' => $this->userName,
-                'tlbm_keterangan' => 'Berhasil menambahkan request barang masuk',
+                'tlbm_keterangan' => 'Berhasil memberikan nomor inventaris',
             ];
             $log = $this->tLogBarangMasuk->insert($data);
             if (!$log) {
