@@ -463,8 +463,8 @@ class ATK extends BaseController
       $this->mBarang->update($barang['tb_id'], $stokBarang);
       $log = [
         'tmb_id' => $id,
-        'tlpb_username' => session()->get('user_name'),
-        'tlpb_keterangan' => $this->request->getVar('keterangan'),
+        'tlmb_username' => session()->get('user_name'),
+        'tlmb_keterangan' => $this->request->getVar('keterangan'),
       ];
       $this->tLogMintaBarang->insert($log);
       $user = json_encode([$peminjam['tmb_useride']]);

@@ -46,7 +46,7 @@
                         $color = 'warning';
                         break;
                       case 'Disetujui':
-                        $color = 'success';
+                        $color = 'info';
                         break;
                       case 'Proses':
                         $color = 'primary';
@@ -60,10 +60,10 @@
                       <a class="btn btn-sm btn-primary" href="<?= base_url('atk/edit/' . $item['tmb_id']) ?>">Edit</a>
                     <?php } ?>
                     <?php if ($item['tmb_progress'] == 1 && $item['tmb_active'] == 1) { ?>
-                      <a class="btn btn-sm btn-info" href="<?= base_url('atk/edit/' . $item['tmb_id']) ?>">Detail</a>
+                      <a class="btn btn-sm btn-primary" href="<?= base_url('atk/edit/' . $item['tmb_id']) ?>">Detail</a>
                     <?php } ?>
                     <?php if ($item['tmb_progress'] == 2 && $item['tmb_active'] == 1) { ?>
-                      <a class="btn btn-sm btn-info"
+                      <a class="btn btn-sm btn-primary"
                         href="<?= base_url('atk/terima/form/' . $item['tmb_id']) ?>">Proses</a>
                     <?php } ?>
                   </td>
