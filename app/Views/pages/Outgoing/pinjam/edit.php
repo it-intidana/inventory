@@ -47,12 +47,12 @@
                     <?php
                     $jenisBarang = [];
                     foreach ($category as $item) {
-                      $jenisBarang[$item['pc_descrip']][] = $item;
+                      $jenisBarang[$item['pc_jenis']][] = $item;
                     }
                     foreach ($jenisBarang as $jenis => $items): ?>
                       <optgroup label="<?= $jenis ?>">
                         <?php foreach ($items as $item): ?>
-                          <option value="<?= $item['tb_id'] ?>" data-jenis="<?= $item['pc_descrip'] ?>"
+                          <option value="<?= $item['tb_id'] ?>" data-jenis="<?= $item['pc_jenis'] ?>"
                             <?= $peminjam['tb_id'] == $item['tb_id'] ? 'selected' : '' ?>>
                             <?= $item['tb_name'] ?>
                           </option>
@@ -108,6 +108,28 @@
           <form action="<?= base_url('pinjam/update/' . $peminjam['tpb_id']) ?>" class="mb-4" method="POST">
             <?= csrf_field() ?>
             <div class="row">
+            <div class="col-md-6 mb-3 ">
+                <label class="form-label">Barang</label>
+                <div class="col-sm-12">
+                  <select class="form-select select2" name="barang" id="pilih-barang" disabled>
+                    <?php
+                    $jenisBarang = [];
+                    foreach ($category as $item) {
+                      $jenisBarang[$item['pc_jenis']][] = $item;
+                    }
+                    foreach ($jenisBarang as $jenis => $items): ?>
+                      <optgroup label="<?= $jenis ?>">
+                        <?php foreach ($items as $item): ?>
+                          <option value="<?= $item['tb_id'] ?>" data-jenis="<?= $item['pc_jenis'] ?>"
+                            <?= $peminjam['tb_id'] == $item['tb_id'] ? 'selected' : '' ?>>
+                            <?= $item['tb_name'] ?>
+                          </option>
+                        <?php endforeach; ?>
+                      </optgroup>
+                    <?php endforeach; ?>
+                  </select>
+                </div>
+              </div>
               <div class="col-md-6 mb-3">
                 <label class="form-label">Tanggal Peminjaman Barang</label>
                 <input class="form-control" name="start_date" type="date" id="start_date" value="<?= date('Y-m-d') ?>"

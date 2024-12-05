@@ -345,7 +345,7 @@ class ATK extends BaseController
       if (!$validation) {
         $peminjam = $this->tMintaBarang->findPeminjamRoom($id);
         $barang = $this->mBarang->find($peminjam['tb_id']);
-    
+
         $data = [
           'title' => $this->title,
           'peminjam' => $peminjam,
@@ -363,38 +363,13 @@ class ATK extends BaseController
       $db->transBegin();
       $message = ($action == 'A') ? 'Menyetujui' : 'Menolak';
       if ($action == 'A') {
-          $data = [
-            "tmb_progress" => 3,
-            "tmb_status" => "Selesai",
-            "tmb_active" => 0,
-            "tmb_userupde" => $this->userID,
-            "tmb_updated_at" => date('Y-m-d H:i:s')
-          ];
-          $new_stok = $barang['tb_stok'] - $peminjam['tmb_jumlah'];
-          $this->mBarang->update($barang['tb_id'], ['tb_stok' => $new_stok]);          
-          $user = json_encode([$peminjam['tmb_useride']]);
-          $barang_keluar = [
-            'tb_id' => $barang['tb_id'],
-            'tbk_date' => $peminjam['tmb_start_date'],
-            'tbk_jumlahkeluar' => $peminjam['tmb_jumlah'],
-            'tbk_keperluan' => $peminjam['tmb_keperluan'],
-            'tbk_selesai' => null,
-            'tbk_progress' => 2,
-            'tbk_status' => 'Disetujui',
-            'tbk_user' => $user,
-            'tbk_useride' => session()->get('user_id'),
-            'tbk_created_at' => date('Y-m-d H:i:s'),
-            'tbk_userupde' => $this->userID,
-            'tbk_updated_at' => date('Y-m-d H:i:s'),
-          ];
-          $barangKeluar = $this->tBarangKeluar->insert($barang_keluar);
-          $log = [
-            'tbk_id' => $barangKeluar,
-            'tlbk_username' => $peminjam['tmb_nama'],
-            'tlbk_keterangan' => "Barang diminta dari request user sejumlah " . $peminjam['tmb_jumlah'] . " dengan keterangan " . $peminjam['tmb_keperluan'],
-            'tlbk_status' => "Diminta",
-          ];
-          $this->tLogBarangKeluar->insert($log);
+        $data = [
+          "tmb_progress" => 2,
+          "tmb_status" => "Disetujui",
+          "tmb_active" => 1,
+          "tmb_userupde" => $this->userID,
+          "tmb_updated_at" => date('Y-m-d H:i:s')
+        ];        
       } else {
         $data = [
           "tmb_progress" => 2,
@@ -418,6 +393,113 @@ class ATK extends BaseController
       $db->transRollback(); // rollback data
       log_message('error', $e->getMessage()); // Log the error
       session()->setFlashdata('error', 'Gagal melakukan pemprosesan permintaan barang');
+      return redirect()->back();
+    }
+  }
+
+  public function formTerima($id)
+  {
+    $peminjam = $this->tMintaBarang->findPeminjamRoom($id);
+    $barang = $this->mBarang->find($peminjam['tb_id']);
+    $data = [
+      'title' => $this->title,
+      'peminjam' => $peminjam,
+      'barang' => $barang,
+      'atk' => $this->mBarang->getAllBarangATK(),
+      'histories' => $this->tLogMintaBarang->getAllLog($id),
+    ];
+    return view('pages/outgoing/atk/terimaForm', $data);
+  }
+
+  public function terimaBarang($id)
+  {
+    helper(['form', 'url']);
+    $action = $this->request->getVar('action');
+    $peminjam = $this->tMintaBarang->findPeminjamRoom($id);
+
+    if ($action == 'A') {
+      $validation = $this->validate([
+        'keterangan' => [
+          'rules' => 'required',
+          'errors' => [
+            'required' => 'Keterangan persetujuan harus diisi.'
+          ]
+        ],
+      ]);
+      if (!$validation) {
+        $peminjam = $this->tMintaBarang->findPeminjamRoom($id);
+        $barang = $this->mBarang->find($peminjam['tb_id']);
+        $data = [
+          'title' => $this->title,
+          'peminjam' => $peminjam,
+          'barang' => $barang,
+          'atk' => $this->mBarang->getAllBarangATK(),
+          'histories' => $this->tLogMintaBarang->getAllLog($id),
+          'validation' => $this->validator,
+        ];
+        session()->setFlashdata('error', 'Gagal melakukan approval peminjaman barang');
+        return view('pages/outgoing/atk/terimaForm', $data);
+      }
+    }
+    try {
+      $db = \Config\Database::connect();
+      $db->transBegin();
+      $barang = $this->mBarang->find($peminjam['tb_id']);
+      $message = ($action == 'A') ? 'menyetujui' : 'menolak';
+      $data = [
+        "tmb_progress" => 3,
+        "tmb_status" => "Selesai",
+        "tmb_active" => 0,
+        "tmb_userupde" => $this->userID,
+        "tmb_updated_at" => date('Y-m-d H:i:s')
+      ];
+      $this->tMintaBarang->update($id, $data);
+      $new_stok = $barang['tb_dipinjam'] + $peminjam['tmb_jumlah'];
+      $stok = $barang['tb_stok'] - $peminjam['tmb_jumlah'];
+      $stokBarang = [
+        'tb_stok' => $stok,
+        'tb_dipinjam' => $new_stok
+      ];
+      $this->mBarang->update($barang['tb_id'], $stokBarang);
+      $log = [
+        'tmb_id' => $id,
+        'tlpb_username' => session()->get('user_name'),
+        'tlpb_keterangan' => $this->request->getVar('keterangan'),
+      ];
+      $this->tLogMintaBarang->insert($log);
+      $user = json_encode([$peminjam['tmb_useride']]);
+      $barang_keluar = [
+        'tb_id' => $barang['tb_id'],
+        'tbi_id' => null,
+        'tbk_date' => $peminjam['tmb_start_date'],
+        'tbk_selesai' => null,
+        'tbk_jumlahkeluar' => $peminjam['tmb_jumlah'],
+        'tbk_keperluan' => $peminjam['tmb_keperluan'],
+        'tbk_progress' => 2,
+        'tbk_status' => 'Disetujui',
+        'tbk_username' => $peminjam['tmb_nama'],
+        'tbk_user' => $user,
+        'tbk_useride' => session()->get('user_id'),
+        'tbk_userupde' => $this->userID,
+        'tbk_created_at' => date('Y-m-d H:i:s'),
+        'tbk_updated_at' => date('Y-m-d H:i:s'),
+      ];
+      $barangKeluar = $this->tBarangKeluar->insert($barang_keluar);
+
+      $log = [
+        'tbk_id' => $barangKeluar,
+        'tlbk_username' => $peminjam['tmb_nama'],
+        'tlbk_keterangan' => $peminjam['tmb_keperluan'],
+        'tlbk_status' => "Dipinjamkan",
+      ];
+      $this->tLogBarangKeluar->insert($log);
+      $db->transCommit(); // Commit transaction
+      session()->setFlashdata('message', 'Berhasil menerima permintaan barang');
+      return redirect()->to(base_url('minta/laporan'));
+    } catch (\Exception $e) {
+      $db->transRollback(); // rollback data
+      log_message('error', $e->getMessage()); // Log the error
+      session()->setFlashdata('error', 'Gagal melakukan pemprosesan peminjaman barang');
       return redirect()->back();
     }
   }

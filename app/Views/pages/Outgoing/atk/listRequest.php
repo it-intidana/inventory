@@ -45,8 +45,8 @@
                       case 'Menunggu':
                         $color = 'warning';
                         break;
-                      case 'Disetujui Atasan':
-                        $color = 'info';
+                      case 'Disetujui':
+                        $color = 'success';
                         break;
                       case 'Proses':
                         $color = 'primary';

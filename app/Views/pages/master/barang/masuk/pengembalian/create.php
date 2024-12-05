@@ -14,17 +14,16 @@
                             <div class="col-md-6">
                                 <h6><b>Nama Peminjam :</b> <?= $info['tbk_username'] ?? $info['tu_nama'] ?></h6>
                                 <h6><b>Divisi :</b> <?= $info['department_name'] ?></h6>
-                                <h6><b>Posisi :</b> <?= $info['level_name'] ?? "-" ?></h6>
                                 <h6><b>Barang Dipinjam :</b> <?= $barang['tb_name'] ?></h6>
                                 <h6><b>Barang :</b> <?= $barang['pc_jenis'] ?></h6>
                                 <h6><b>Kategori :</b> <?= $barang['pc_category'] ?></h6>
                             </div>
                             <div class="col-md-6">
                             <h6><b>Nama Inventaris Barang :</b> <?= $info['tbi_namainv'] ?></h6>
-                            <h6><b>No Inventaris Barang :</b> <?= $info['tbi_noinv'] ?></h6>
-                            <h6><b>No Seri Barang :</b> <?= $info['tbi_noseri'] ?? "-" ?></h6>
+                            <h6><b>No Inventaris :</b> <?= $info['tbi_noinv'] ?></h6>
+                            <h6><b>No Seri :</b> <?= $info['tbi_noseri'] ?? "-" ?></h6>
                             <h6><b>Tanggal Request Barang :</b> <?= $info['tbk_date'] ?></h6>
-                            <h6><b>Tanggal Request Barang :</b> <?= $info['tbk_selesai'] ?? "-" ?></h6>
+                            <h6><b>Tanggal Selesai Barang :</b> <?= $info['tbk_selesai'] ?? "-" ?></h6>
                             <h6><b>Keperluan :</b> <?= $info['tbk_keperluan'] ?></h6>
                             </div>
                         </div>
@@ -52,7 +51,7 @@
                         </div>
                         <div class="col-sm-12 text-end">
                             <button type="submit" name="action" value="A"
-                                class="btn btn-success px-4 me-2">Setujui</button>
+                                class="btn btn-success px-4 me-2">Setuju</button>
                             <a href="<?= base_url('barang/masuk/pengembalian') ?>" class="btn btn-secondary px-4">Kembali</a>
                         </div>
                     </form>

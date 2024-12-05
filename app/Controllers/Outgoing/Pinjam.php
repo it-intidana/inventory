@@ -185,7 +185,7 @@ class Pinjam extends BaseController
       }
 
       $db->transCommit(); // Commit transaction
-      session()->setFlashdata('message', 'Berhasil melakukan request barang');
+      session()->setFlashdata('message', 'Berhasil melakukan permintaan barang');
       return redirect()->to(base_url('pinjam/list'));
     } catch (\Exception $e) {
       $db->transRollback(); // rollback data
@@ -323,7 +323,7 @@ class Pinjam extends BaseController
         ];
         $this->tLogPeminjamBarang->insert($log);
         $db->transCommit(); // Commit transaction
-        session()->setFlashdata('message', 'Berhasil melakukan perubahan request peminjaman barang');
+        session()->setFlashdata('message', 'Berhasil merubah permintaan peminjaman barang');
         return redirect()->to(base_url('pinjam/edit/' . $peminjam['tpb_id']));
       } else {
         $data = [
@@ -407,7 +407,7 @@ class Pinjam extends BaseController
     try {
       $db = \Config\Database::connect();
       $db->transBegin();
-      $message = ($action == 'A') ? 'Menyetujui' : 'Penolakan';
+      $message = ($action == 'A') ? 'menyetujui' : 'menolak';
       if ($action == 'A') {
         $data = [
           "tpb_progress" => 1,
@@ -432,7 +432,7 @@ class Pinjam extends BaseController
       ];
       $this->tLogPeminjamBarang->insert($log);
       $db->transCommit(); // Commit transaction
-      session()->setFlashdata('message', 'Berhasil melakukan ' . $message . ' peminjaman barang');
+      session()->setFlashdata('message', 'Berhasil ' . $message . ' peminjaman barang');
       return redirect()->to(base_url('pinjam/setuju'));
     } catch (\Exception $e) {
       $db->transRollback(); // rollback data
@@ -496,14 +496,33 @@ class Pinjam extends BaseController
             'required' => 'Keterangan persetujuan harus diisi.'
           ]
         ],
+        'noinv' => [
+          'rules' => 'required',
+          'errors' => [
+            'required' => 'Data inventaris harus dipilih.'
+          ]
+        ],
       ]);
       if (!$validation) {
         $peminjam = $this->tPeminjamBarang->findPeminjamRoom($id);
+        $barang = $this->mBarang->find($peminjam['tb_id']);
+        $hasInventory = $this->tBarangInv->hasInventory($barang['tb_id']);
+
+        $tbi_ids = json_decode($peminjam['tbi_id'], true);
+
+        $inventaris = [];
+        if (!empty($tbi_ids)) {
+          $inventaris = $this->tBarangInv->whereIn('tbi_id', $tbi_ids)->findAll();
+        }
+
         $data = [
           'title' => $this->title,
           'peminjam' => $peminjam,
-          'barang' => $this->mBarang->find($peminjam['tb_id']),
+          'barang' => $barang,
           'histories' => $this->tLogPeminjamBarang->getAllLog($id),
+          'inventaris' => $this->tBarangInv->getReadyInventaris($barang['tb_id']),
+          'invenbarang' => $inventaris,
+          'hasInventory' => $hasInventory,
           'validation' => $this->validator,
         ];
         session()->setFlashdata('error', 'Gagal melakukan approval peminjaman barang');
@@ -513,8 +532,8 @@ class Pinjam extends BaseController
     try {
       $db = \Config\Database::connect();
       $db->transBegin();
-      $message = ($action == 'A') ? 'Menyetujui' : 'Penolakan';
-      if ($action == 'A') {        
+      $message = ($action == 'A') ? 'menyetujui' : 'menolak';
+      if ($action == 'A') {
         if ($hasInventory) {
           $data = [
             "tpb_progress" => 2,
@@ -661,7 +680,7 @@ class Pinjam extends BaseController
       $db = \Config\Database::connect();
       $db->transBegin();
       $barang = $this->mBarang->find($peminjam['tb_id']);
-      $message = ($action == 'A') ? 'Menyetujui' : 'Penolakan';
+      $message = ($action == 'A') ? 'menyetujui' : 'menolak';
       $data = [
         "tpb_progress" => 3,
         "tpb_status" => "Selesai",
@@ -717,7 +736,7 @@ class Pinjam extends BaseController
       $log = [
         'tbk_id' => $barangKeluar,
         'tlbk_username' => $peminjam['tpb_nama'],
-        'tlbk_keterangan' => "Barang dipinjamkan dari request user sejumlah " . $peminjam['tpb_jumlah'] . " dengan keterangan " . $peminjam['tpb_keperluan'],
+        'tlbk_keterangan' => $peminjam['tpb_keperluan'],
         'tlbk_status' => "Dipinjamkan",
       ];
       $this->tLogBarangKeluar->insert($log);
