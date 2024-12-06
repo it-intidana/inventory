@@ -6,6 +6,7 @@ namespace App\Controllers;
 use App\Models\TPeminjamBarang;
 use App\Models\TUserModel;
 use App\Models\PCommonModel;
+use DateTime;
 
 class Login extends BaseController
 {
@@ -60,6 +61,17 @@ class Login extends BaseController
                 ];
                 $this->tUser->update($id, $update_data);
                 $session->set($ses_data);
+
+                $expiredDays = $this->pCommon->where('pc_fieldcd', 'ET1')->first();
+                $days_limit = isset($expiredDays['pc_descrip']) ? $expiredDays['pc_descrip'] : 90;
+                $last_login = new DateTime($data['tu_last_login']);
+                $lastdate_pass = $data['tu_last_updated_password'] ? new DateTime($data['tu_last_updated_password']) : null;
+                $limit_date = (clone $last_login)->modify("-{$days_limit} days");
+
+                if (is_null($lastdate_pass) || $lastdate_pass < $limit_date) {
+                    return redirect()->to(base_url('user/password'));
+                }
+
                 return redirect()->to('dashboard');
             } else {
                 $session->setFlashdata('message', 'Wrong Password');

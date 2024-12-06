@@ -37,6 +37,9 @@ $routes->add('logout', 'Login::logout');
 $routes->get('dashboard', 'Main\Dashboard::index', ['filter' => 'auth']);
 $routes->get('cekpinjam', 'Login::checkNewPinjam', ['filter' => 'auth']);
 
+$routes->get('user/password', 'Master\User::password');
+$routes->post('user/updateForcePassword', 'Master\User::updateForcePassword');
+
 // master
 $routes->get('user', 'Master\User::index', ['filter' => 'auth']);
 $routes->group('user', ['filter' => 'auth'], function ($routes) {
