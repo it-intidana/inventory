@@ -10,7 +10,7 @@ class TUserModel extends Model
     protected $primaryKey = 'tu_id';
 
     protected $useAutoIncrement = true;
-    protected $allowedFields = ['tu_nama', 'tu_email', 'tu_password', 'tu_department_id', 'tu_kode_cabang', 'tu_employee_id', 'tu_level', 'tu_last_login'];
+    protected $allowedFields = ['tu_nama', 'tu_email', 'tu_password', 'tu_department_id', 'tu_kode_cabang', 'tu_employee_id', 'tu_level', 'tu_last_login', 'tu_last_updated_password'];
     protected $useTimestamps = true;
     protected $createdField = 'created_at';
     protected $updatedField = 'updated_at';

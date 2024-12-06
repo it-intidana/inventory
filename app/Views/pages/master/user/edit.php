@@ -22,7 +22,7 @@
                 </div>
               </div>
               <div class="mb-4 row">
-                <label for="email" class="col-sm-3 col-form-label text-end">Email</label>
+                <label for="email" class="col-sm-3 col-form-label text-end">User ID</label>
                 <div class="col-sm-8">
                   <input class="form-control" type="text" value="<?= $user['tu_email'] ?>" disabled id="email" name="email" placeholder="Masukkan Email">
                 </div>
@@ -33,12 +33,19 @@
                 <label for="password" class="col-sm-3 col-form-label text-end">Password Baru</label>
                 <div class="col-sm-8">
                   <input class="form-control" type="password" id="password" name="password" placeholder="Masukkan Password Baru">
+                  <img src="<?= base_url(''); ?>/assets/images/eye-off.png" alt="Toggle Password" id="togglePassword"
+                    style="position: absolute; top: 50%; right: 20px; cursor: pointer; transform: translateY(-50%); width: 20px;">
                 </div>
               </div>
               <div class="mb-4 row">
                 <label for="confpassword" class="col-sm-3 col-form-label text-end">Konfirmasi Password Baru</label>
                 <div class="col-sm-8">
                   <input class="form-control" type="password" id="confpassword" name="confpassword" placeholder="Masukkan Konfirmasi Password Baru">
+                  <img src="<?= base_url(''); ?>/assets/images/eye-off.png" alt="Toggle Password" id="toggleConfPassword"
+                    style="position: absolute; top: 14%; right: 20px; cursor: pointer; transform: translateY(-50%); width: 20px;">
+                  <small class="text-danger mt-2">* Notes :</small><small class="mt-2"> <br>1. Password minimal 8 karakter<br>
+                    2. Password harus mengandung huruf besar, huruf kecil, dan spesial karakter. <br>
+                     Contoh: BPRintidana123!</small>
                 </div>
               </div>
             </div>
@@ -51,4 +58,29 @@
   </form>
 </div>
 </div>
+<?= $this->endSection() ?>
+<?= $this->section('script') ?>
+<script>
+  const passwordInput = document.getElementById('password');
+  const togglePassword = document.getElementById('togglePassword');
+
+  togglePassword.addEventListener('click', () => {
+    const isPassword = passwordInput.getAttribute('type') === 'password';
+    passwordInput.setAttribute('type', isPassword ? 'text' : 'password');
+    togglePassword.src = isPassword
+      ? "<?= base_url(''); ?>/assets/images/eye.png"
+      : "<?= base_url(''); ?>/assets/images/eye-off.png";
+  });
+
+  const confPasswordInput = document.getElementById('confpassword');
+  const toggleConfPassword = document.getElementById('toggleConfPassword');
+
+  toggleConfPassword.addEventListener('click', () => {
+    const isPassword = confPasswordInput.getAttribute('type') === 'password';
+    confPasswordInput.setAttribute('type', isPassword ? 'text' : 'password');
+    toggleConfPassword.src = isPassword
+      ? "<?= base_url(''); ?>/assets/images/eye.png"
+      : "<?= base_url(''); ?>/assets/images/eye-off.png";
+  });
+</script>
 <?= $this->endSection() ?>
