@@ -15,6 +15,7 @@
                 <th>Nama Peminta</th>
                 <th>Barang Diminta</th>
                 <th>Divisi</th>
+                <th>Keperluan</th>
                 <th>Jumlah</th>
                 <th>Tanggal Request</th>                
                 <th>Status</th>
@@ -31,6 +32,7 @@
                   <td><?= $item['tmb_nama']; ?></td>
                   <td><?= $item['tb_name']; ?></td>
                   <td><?= $item['pc_descrip']; ?></td>
+                  <td><?= $item['tmb_keperluan']; ?></td>
                   <td><?= $item['tmb_jumlah']; ?></td>
                   <td><?= date('d/m/Y', strtotime($item['tmb_start_date'])) ?></td>                  
                   <td>

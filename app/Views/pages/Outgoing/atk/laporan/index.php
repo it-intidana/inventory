@@ -17,6 +17,7 @@
                 <th>Barang</th>
                 <th>Barang Diminta</th>
                 <th>Divisi</th>
+                <th>Keperluan</th>
                 <th>Jumlah</th>
                 <th>Status</th>
                 <th>Aksi</th>
@@ -33,6 +34,7 @@
                   <td><?= $item['pc_jenis']; ?></td>
                   <td><?= $item['tb_name']; ?></td>
                   <td><?= $item['pc_descrip']; ?></td>
+                  <td><?= $item['tmb_keperluan']; ?></td>
                   <td><?= $item['tmb_jumlah']; ?></td>                                    
                   <td>
                     <?php
