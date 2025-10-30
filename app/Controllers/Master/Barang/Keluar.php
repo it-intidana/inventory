@@ -396,6 +396,7 @@ class Keluar extends BaseController
     public function approval($id)
     {
         $info = $this->tBarangKeluar->findBarangKeluar($id);
+        $tbkPenerima = $this->getUserNames($info['tbk_user']);
         $hasInventaris = $this->tBarangInv->where('tbi_tb_id', $info['tb_id'])->findAll();
 
         $data = [
@@ -403,6 +404,7 @@ class Keluar extends BaseController
             'barang' => $this->mBarang->getBarangInfoById($info['tb_id']),
             'histories' => $this->tLogBarangKeluar->getAllLog($id),
             'room' => $this->tBarangKeluar->find($id),
+            'tbk_penerima' => $tbkPenerima,
             'hasInventaris' => !empty($hasInventaris)
         ];
         return view('pages/master/barang/keluar/setuju', $data);
@@ -429,11 +431,16 @@ class Keluar extends BaseController
             }
             if (!$validation) {
                 $info = $this->tBarangKeluar->findBarangKeluar($id);
+                $tbkPenerima = $this->getUserNames($info['tbk_user']);
+                $hasInventaris = $this->tBarangInv->where('tbi_tb_id', $info['tb_id'])->findAll();
+
                 $data = [
                     'title' => $this->title,
                     'barang' => $this->mBarang->getBarangInfoById($info['tb_id']),
                     'histories' => $this->tLogBarangKeluar->getAllLog($id),
-                    'room' => $this->tBarangKeluar->find($id),
+                    'room' => $info,
+                    'tbk_penerima' => $tbkPenerima,
+                    'hasInventaris' => !empty($hasInventaris),
                     'validation' => $this->validator,
                 ];
                 session()->setFlashdata('error', 'Gagal melakukan penyutujuan barang keluar');
@@ -518,7 +525,7 @@ class Keluar extends BaseController
                     $tbiIdValue = json_encode($tbiIds);
                     $data = [
                         "tbk_progress" => 1,
-                        "tbk_status" => 'Reject',
+                        "tbk_status" => 'Ditolak',
                         "tbi_id" => $tbiIdValue,
                         "tbk_userupde" => $this->userID,
                         "tbk_updated_at" => date('Y-m-d H:i:s'),
@@ -534,7 +541,7 @@ class Keluar extends BaseController
                 } else {
                     $data = [
                         "tbk_progress" => 1,
-                        "tbk_status" => 'Reject',
+                        "tbk_status" => 'Ditolak',
                         "tbk_userupde" => $this->userID,
                         "tbk_updated_at" => date('Y-m-d H:i:s'),
                     ];
@@ -611,6 +618,7 @@ class Keluar extends BaseController
     {
         $info = $this->tBarangKeluar->findBarangKeluar($id);
         $tbi_ids = json_decode($info['tbi_id'], true);
+        $tbkPenerima = $this->getUserNames($info['tbk_user']);
 
         $inventaris = [];
         if (!empty($tbi_ids)) {
@@ -635,6 +643,7 @@ class Keluar extends BaseController
             'histories' => $this->tLogBarangKeluar->getAllLog($id),
             'room' => $this->tBarangKeluar->find($id),
             'category' => $this->mBarang->getAllBarang(),
+            'tbk_penerima' => $tbkPenerima,
             'inventaris' => $inventaris,
             'user' => $user,
         ];
@@ -737,6 +746,30 @@ class Keluar extends BaseController
         return $this->response->setJSON($result);
     }
 
+    public function getUserInfoKeluar($tbk_id)
+    {
+        $barangKeluar = $this->tBarangKeluar->find($tbk_id);
+        if (!$barangKeluar) {
+            return $this->response->setJSON(['error' => 'Data tidak ditemukan.']);
+        }
+
+        $userIds = json_decode($barangKeluar['tbk_user'], true);
+
+        if (json_last_error() !== JSON_ERROR_NONE || empty($userIds)) {
+            return $this->response->setJSON(['error' => 'Format data pengguna tidak valid.']);
+        }
+
+        $users = $this->tUser->getUsersByIds($userIds);
+        $result = array_map(function ($user) {
+            return [
+                'tu_nama' => $user['tu_nama'],
+                'department_name' => $user['department_name'],
+            ];
+        }, $users);
+
+        return $this->response->setJSON($result);
+    }
+
     public function checkTbIdInInventaris()
     {
         $tb_id = $this->request->getPost('tb_id');
@@ -745,4 +778,19 @@ class Keluar extends BaseController
         return $this->response->setJSON(['exists' => $exists]);
     }
 
+    public function getUserNames($userJson)
+    {
+        $userIds = json_decode($userJson, true);
+        if (json_last_error() !== JSON_ERROR_NONE || !is_array($userIds)) {
+            return 'Data tidak valid';
+        }
+ 
+        $userData = $this->tUser->getUserNamesByIds($userIds);
+
+        $names = array_map(function ($user) {
+            return "{$user['tu_nama']} - {$user['department_name']}";
+        }, $userData);
+
+        return implode(', ', $names);
+    }
 }

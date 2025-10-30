@@ -12,26 +12,93 @@
                     <div class="col-md-12 ">
                         <div class="row">
                             <div class="col-md-6">
-                                <h6><b>Nama Peminjam :</b> <?= $info['tbk_username'] ?? $info['tu_nama'] ?></h6>
-                                <h6><b>Divisi :</b> <?= $info['pc_descrip'] ?></h6>
-                                <h6><b>Posisi :</b> <?= $info['level_name'] ?? "-" ?></h6>
-                                <h6><b>Barang Direquest :</b> <?= $barang['tb_name'] ?></h6>
-                                <h6><b>Barang :</b> <?= $barang['tb_jenis'] ?></h6>
-                                <h6><b>Nama Inventaris Barang :</b> <?= $info['tbi_namainv'] ?></h6>
+                                <h6><b>Nama Peminjam :</b> <?= $peminjam['tpb_nama'] ?></h6>
+                                <h6><b>Divisi :</b> <?= $peminjam['pc_descrip'] ?></h6>
+                                <?php if (!is_null($peminjam['tpb_nip'])): ?>
+                                    <h6><b>NIP :</b> <?= $peminjam['tpb_nip'] ?></h6>
+                                <?php endif; ?>
+                                <h6><b>Barang Direquest :</b> <?= $peminjam['tb_name'] ?></h6>
+                                <h6><b>Barang :</b> <?= $peminjam['pc_jenis'] ?></h6>
+                                <h6><b>Kategori :</b> <?= $peminjam['pc_kategori'] ?></h6>
                             </div>
                             <div class="col-md-6">
-                                <h6><b>No Inventaris Barang :</b> <?= $info['tbi_noinv'] ?></h6>
-                                <h6><b>No Seri Barang :</b> <?= $info['tbi_noseri'] ?? "-" ?></h6>
-                                <h6><b>Tanggal Request Barang :</b> <?= $info['tbk_date'] ?></h6>
-                                <h6><b>Tanggal Request Barang :</b> <?= $info['tbk_selesai'] ?? "-" ?></h6>
-                                <h6><b>Keperluan :</b> <?= $info['tbk_keperluan'] ?></h6>
+                                <h6><b>Jumlah Barang :</b> <?= $peminjam['tpb_jumlah'] ?></h6>
+                                <h6><b>Tanggal Request Barang :</b> <?= $peminjam['tpb_start_date'] ?></h6>
+                                <?php if (!is_null($peminjam['tpb_end_date'])): ?>
+                                    <h6><b>Tanggal Kembali Barang :</b> <?= $peminjam['tpb_end_date'] ?></h6>
+                                <?php endif; ?>
+                                <?php if (!is_null($peminjam['user_update'] & $peminjam['tpb_updated_at'])): ?>
+                                    <h6><b>Proses :</b>
+                                        <?php if ($peminjam['user_update'] !== null && $peminjam['tpb_updated_at'] !== null): ?>
+                                            <?= $peminjam['user_update']; ?> -
+                                            <?= date('d/m/Y', strtotime($peminjam['tpb_updated_at'])); ?>
+                                        <?php else: ?>
+                                            -
+                                        <?php endif; ?>
+                                    </h6>
+                                <?php endif; ?>
+                                <h6><b>Keperluan :</b> <?= $peminjam['tpb_keperluan'] ?></h6>
+                                <?php if ($barang['tb_jenis'] == "JB2") { ?>
+                                    <h6><b>Detail Inventaris : </b><a class="text-warning" href="">Lihat</a></h6>
+                                <?php } ?>
+                                <div class="modal fade" id="documentModal" tabindex="-1"
+                                    aria-labelledby="documentModalLabel" aria-hidden="true">
+                                    <div class="modal-dialog modal-lg">
+                                        <div class="modal-content">
+                                            <div class="modal-header">
+                                                <h5 class="modal-title" id="documentModalLabel">Detail Inventaris</h5>
+                                                <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                                    aria-label="Close"></button>
+                                            </div>
+                                            <div class="card">
+                                                <div class="card-header">
+                                                    <h4 class="card-title">Data Inventaris</h4>
+                                                </div>
+                                                <div class="card-body">
+                                                    <div class="table-responsive">
+                                                        <table class="table table-bordered">
+                                                            <thead>
+                                                                <tr>
+                                                                    <th>Nomor</th>
+                                                                    <th>Nama Inventaris</th>
+                                                                    <th>No Inventaris</th>
+                                                                    <th>Kondisi</th>
+                                                                    <th>No Seri</th>
+                                                                </tr>
+                                                            </thead>
+                                                            <tbody>
+                                                                <?php if (!empty($inventaris)): ?>
+                                                                    <?php $no = 1;
+                                                                    foreach ($inventaris as $item): ?>
+                                                                        <tr>
+                                                                            <td><?= $no++; ?></td>
+                                                                            <td><?= $item['tbi_namainv'] ?></td>
+                                                                            <td><?= $item['tbi_noinv'] ?></td>
+                                                                            <td><?= $item['tbi_kondisi'] ?></td>
+                                                                            <td><?= $item['tbi_noseri'] ?></td>
+                                                                        </tr>
+                                                                    <?php endforeach; ?>
+                                                                <?php else: ?>
+                                                                    <tr>
+                                                                        <td colspan="4" class="text-center">Tidak ada data
+                                                                            inventaris yang ditemukan.</td>
+                                                                    </tr>
+                                                                <?php endif; ?>
+                                                            </tbody>
+                                                        </table>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                     </div>
                 </div>
-                <div class="col-sm-12 text-end mb-3">
-                <a href="<?= base_url('pengembalian/laporan') ?>" class="btn btn-secondary px-4">Kembali</a>
-            </div>
+                <div class="col-sm-12 mt-2 text-end">
+                    <a href="<?= base_url('pengembalian/laporan') ?>" class="btn btn-secondary px-4">Kembali</a>
+                </div>
             </div>
         </div>
     </div>
@@ -57,9 +124,9 @@
                             foreach ($histories as $item) { ?>
                                 <tr>
                                     <td><?= $no++ ?></td>
-                                    <td><?= $item['tlbk_username'] ?></td>
-                                    <td><?= $item['tlbk_keterangan'] ?></td>
-                                    <td><?= date('d/m/Y H:i', strtotime($item['tlbk_created_at'])) ?></td>
+                                    <td><?= $item['tlpb_username'] ?></td>
+                                    <td><?= $item['tlpb_keterangan'] ?></td>
+                                    <td><?= date('d/m/Y H:i', strtotime($item['tlpb_created_at'])) ?></td>
                                 </tr>
                             <?php } ?>
                         </tbody>

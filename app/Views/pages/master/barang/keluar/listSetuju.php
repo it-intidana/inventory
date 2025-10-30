@@ -22,6 +22,7 @@
                                 <th>Tanggal</th>
                                 <th>Nama Barang</th>
                                 <th>Jumlah</th>
+                                <th>User Penerima</th>
                                 <th>Keperluan</th>
                                 <th>Data Entry</th>
                                 <th>Status</th>
@@ -38,8 +39,12 @@
                                     <td><?= date('d/m/Y', strtotime($item['tbk_date'])) ?></td>
                                     <td><?= $item['tb_name']; ?></td>
                                     <td><?= $item['tbk_jumlahkeluar']; ?></td>
+                                    <td>
+                                        <a class="text-warning text-decoration-underline lihat-detail"
+                                            data-tbk-id="<?= $item['tbk_id']; ?>">Lihat</a>
+                                    </td>
                                     <td><?= $item['tbk_keperluan']; ?></td>
-                                    <td><?= $item['tbk_user'] . ' - ' ?><?= date('d/m/Y H:i:s', strtotime($item['tbk_created_at'])) ?>
+                                    <td><?= $item['tu_nama'] . ' - ' ?><?= date('d/m/Y H:i:s', strtotime($item['tbk_created_at'])) ?>
                                     </td>
                                     <td>
                                         <?php
@@ -71,6 +76,28 @@
         </div>
     </div>
 </div>
+<!-- Modal -->
+<div class="modal fade" id="documentModal" tabindex="-1" aria-labelledby="documentModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <!-- <h5 class="modal-title" id="documentModalLabel">Detail User</h5> -->
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <div class="card">
+          <div class="card-header">
+            <h4 class="card-title">Detail User Penerima</h4>
+          </div>
+          <div class="card-body">
+            <div class="row" id="documentList">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
 <?= $this->endSection() ?>
 <?= $this->section('script') ?>
 <script src="<?= base_url(''); ?>/assets/plugins/datatables/simple-datatables.js"></script>
@@ -80,5 +107,62 @@
         fixedWidth: true,
         sortable: true
     })
+</script>
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const linkDetails = document.querySelectorAll('.lihat-detail');
+
+    linkDetails.forEach(link => {
+      link.addEventListener('click', function (e) {
+        e.preventDefault();
+        const tbkId = this.getAttribute('data-tbk-id');
+
+        fetch(`getUserInfoKeluar/${tbkId}`)
+          .then(response => response.json())
+          .then(data => {
+            const documentList = document.getElementById('documentList');
+            documentList.innerHTML = '';
+
+            if (data.error) {
+              documentList.innerHTML = `<p>${data.error}</p>`;
+              return;
+            }
+
+            if (data.length === 0) {
+              documentList.innerHTML = '<p>Tidak ada data user</p>';
+              return;
+            }
+
+            const tableElement = document.createElement('table');
+            tableElement.classList.add('table', 'table-striped', 'table-bordered');
+            tableElement.innerHTML = `
+      <thead>
+        <tr>
+          <th>No</th>
+          <th>Nama</th>
+          <th>Divisi</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    `;
+            const tbodyElement = tableElement.querySelector('tbody');
+            data.forEach((user, index) => {
+              const rowElement = document.createElement('tr');
+              rowElement.innerHTML = `
+        <td>${index + 1}</td>
+        <td>${user.tu_nama}</td>
+        <td>${user.department_name}</td>
+      `;
+              tbodyElement.appendChild(rowElement);
+            });
+            documentList.appendChild(tableElement);
+          });
+
+
+        const documentModal = new bootstrap.Modal(document.getElementById('documentModal'));
+        documentModal.show();
+      });
+    });
+  });
 </script>
 <?= $this->endSection() ?>

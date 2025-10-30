@@ -3,68 +3,56 @@
 namespace App\Database\Migrations;
 
 use CodeIgniter\Database\Migration;
-use CodeIgniter\Database\RawSql;
 
-class TUsersTable extends Migration
+class TUSer extends Migration
 {
     public function up()
     {
         $this->forge->addField([
             'tu_id' => [
-                'type' => 'bigint',
-                'constraint' => 20,
-                'unsigned' => true,
+                'type'           => 'BIGINT',
+                'constraint'     => "20",
+                'unsigned'       => true,
                 'auto_increment' => true,
             ],
-            'tu_password' => [
-                'type' => 'varchar',
-                'constraint' => 255,
-            ],
             'tu_nama' => [
-                'type' => 'varchar',
-                'constraint' => 50,
+                'type'       => 'VARCHAR',
+                'constraint' => '50',
             ],
             'tu_employee_id' => [
-                'type' => 'varchar',
-                'constraint' => 30,
+                'type'       => 'VARCHAR',
+                'constraint' => '30',
             ],
             'tu_email' => [
-                'type' => 'varchar',
-                'constraint' => 50,
+                'type'       => 'VARCHAR',
+                'constraint' => '50',
+            ],
+            'tu_password' => [
+                'type' => 'VARCHAR',
+                'constraint' => '255',
             ],
             'tu_department_id' => [
-                'type' => 'varchar',
-                'constraint' => 50,
-                'null' => true,
+                'type' => 'VARCHAR',
+                'constraint' => '5',
+                'NULL' => true,
             ],
             'tu_kode_cabang' => [
-                'type' => 'varchar',
-                'constraint' => 5,
-                'null' => true,
-            ],
-            'tu_level' => [
-                'type' => 'varchar',
-                'constraint' => 11,
-                'null' => true,
-            ],
-            'tu_status' => [
-                'type' => 'int',
-                'constraint' => 1,
-            ],
-            'tu_created_at' => [
-                'type' => 'timestamp',
-                'default' => new RawSql('CURRENT_TIMESTAMP')
-            ],
-            'tu_updated_at' => [
-                'type' => 'timestamp',
-                'default' => new RawSql('CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP'),
+                'type' => 'VARCHAR',
+                'constraint' => '5',
+                'NULL' => true,
             ],
             'tu_last_login' => [
+                'type' => 'DATETIME',
+                'NULL' => true,
+            ],
+            'tu_last_updated_password' => [
                 'type' => 'datetime',
                 'null' => true,
             ],
+            'created_at datetime default current_timestamp',
+            'updated_at datetime default current_timestamp on update current_timestamp'
         ]);
-        $this->forge->addPrimaryKey('tu_id');
+        $this->forge->addKey('tu_id', true);
         $this->forge->createTable('t_users');
     }
 

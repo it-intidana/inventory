@@ -40,7 +40,7 @@
                   <td><?= number_format($item['tbm_satuan'], 0, ',', '.'); ?></td>
                   <td><?= number_format($item['tbm_jumlahharga'], 0, ',', '.'); ?></td>
                   <td><?= $item['tbm_noorder']; ?></td>
-                  <td><?= $item['tbm_vendor']; ?></td>
+                  <td><?= $item['pc_descrip']; ?></td>
                   <td>
                     <?php if ($item['tbm_jumlahharga'] >= 500000): ?>
                       <a class="text-warning text-decoration-underline lihat-detail"
@@ -55,7 +55,7 @@
                   <td>
                     <?php
                     $status = $item['tbm_status'];
-                    $color = ($status === 'Reject') ? 'danger' : 'success';
+                    $color = ($status === 'Ditolak') ? 'danger' : 'success';
                     ?>
                     <span class="badge rounded-pill badge-soft-<?= $color ?>"><?= $status ?></span>
                   </td>

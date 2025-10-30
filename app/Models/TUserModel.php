@@ -10,7 +10,7 @@ class TUserModel extends Model
     protected $primaryKey = 'tu_id';
 
     protected $useAutoIncrement = true;
-    protected $allowedFields = ['tu_nama', 'tu_email', 'tu_password', 'tu_department_id', 'tu_kode_cabang', 'tu_employee_id', 'tu_level', 'tu_last_login'];
+    protected $allowedFields = ['tu_nama', 'tu_email', 'tu_password', 'tu_department_id', 'tu_kode_cabang', 'tu_employee_id', 'tu_level', 'tu_last_login', 'tu_last_updated_password'];
     protected $useTimestamps = true;
     protected $createdField = 'created_at';
     protected $updatedField = 'updated_at';
@@ -42,4 +42,15 @@ class TUserModel extends Model
             ->select('tu_id, tu_nama, department.pc_descrip as department_name')
             ->get()->getResultArray();
     }
+
+    public function getUserNamesByIds(array $userIds)
+    {
+        return $this->db->table('t_users')
+            ->join('p_common AS department', 'department.pc_fieldcd = t_users.tu_department_id')
+            ->whereIn('tu_id', $userIds)
+            ->select('tu_id, tu_nama, department.pc_descrip as department_name')
+            ->get()
+            ->getResultArray();
+    }
+
 }

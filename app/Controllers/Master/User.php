@@ -31,6 +31,7 @@ class User extends BaseController
   protected $route;
 
   protected $tPermission;
+  protected $userID;
 
   public function __construct()
   {
@@ -40,13 +41,13 @@ class User extends BaseController
     $this->tPermission = new TPermission();
     $this->mMenu = new MMenuModel();
     $this->msMenu = new MSubMenuModel();
-    $this->mDepartLevel = new ModuleDepartLevel();    
+    $this->mDepartLevel = new ModuleDepartLevel();
     $this->title = "User";
     $this->department = "Department";
+    $this->userID = session()->get('user_id');
     $this->akses = "Akses";
     $this->route = "user";
     $this->role = session()->get('user_department');
-    $this->tu_level = session()->get('tu_level');
   }
 
   public function index()
@@ -70,8 +71,8 @@ class User extends BaseController
     $data = [
       'title' => $this->title,
       'department' => $this->tDepartment->getAllDepartment(),
-      'branch' => $this->pBranch->getAllBranchName(),
       'level' => $this->tDepartment->getAllLevel(),
+      'branch' => $this->pBranch->getAllBranch(),
     ];
 
     return view('pages/master/user/register', $data);
@@ -90,7 +91,13 @@ class User extends BaseController
           'is_unique' => 'User ID sudah terdaftar'
         ]
       ],
-      'password' => 'required|min_length[6]|max_length[200]',
+      'password' => [
+        'rules' => 'required|min_length[8]|max_length[200]|regex_match[/^(?=.*[a-z])(?=.*[A-Z])(?=.*[!@#$%^&*()_+\[\]{}|;:,.<>\/?\\-]).+$/]',
+        'errors' => [
+          'required' => 'Masukkan Password Baru.',
+          'regex_match' => 'Password harus mengandung huruf besar, huruf kecil, dan karakter spesial seperti !#$%&'
+        ]
+      ],
       'confpassword' => [
         'rules' => 'required|matches[password]',
         'errors' => [
@@ -106,12 +113,7 @@ class User extends BaseController
         ]
       ],
       'department' => 'required',
-      'level' => [
-        'rules' => 'required',
-        'errors' => [
-          'required' => 'Masukkan level user.',
-        ]
-      ],
+      'level' => 'required',
     ];
 
     if ($this->validate($rules)) {
@@ -121,8 +123,8 @@ class User extends BaseController
         'tu_employee_id' => $this->request->getVar('employee_id'),
         'tu_password' => password_hash($this->request->getVar('password'), PASSWORD_DEFAULT),
         'tu_department_id' => $this->request->getVar('department'),
-        'tu_kode_cabang' => $this->request->getVar('cabang'),
         'tu_level' => $this->request->getVar('level'),
+        'tu_kode_cabang' => $this->request->getVar('cabang'),
       ];
 
       $this->tUser->save($data);
@@ -133,9 +135,63 @@ class User extends BaseController
         'validation' => $this->validator,
         'title' => $this->title,
         'department' => $this->tDepartment->getAllDepartment(),
+        'level' => $this->tDepartment->getAllLevel(),
         'branch' => $this->pBranch->getAllBranchName(),
       ];
       echo view('pages/master/user/register', $data);
+    }
+  }
+
+  public function password()
+  {
+    $data = array(
+      'user' => $this->tUser->find($this->userID),
+      'title' => $this->title,
+    );
+    session()->setFlashdata('info', 'Password expired, ubah password anda sekarang');
+    return view('pages/master/user/password', $data);
+  }
+
+  public function updateForcePassword()
+  {
+    $user = $this->tUser->find($this->userID);
+    $validation = $this->validate([
+      'password' => [
+        'rules' => 'required|min_length[8]|max_length[200]|regex_match[/^(?=.*[a-z])(?=.*[A-Z])(?=.*[!@#$%^&*()_+\[\]{}|;:,.<>\/?\\-]).+$/]',
+        'errors' => [
+          'required' => 'Masukkan Password Baru.',
+          'min_length' => 'Password harus memiliki panjang minimal 8 karakter.',
+          'max_length' => 'Password tidak boleh lebih dari 200 karakter.',
+          'regex_match' => 'Password harus mengandung huruf besar, huruf kecil, dan spesial karakter seperti !@#$%^&*()_+/\[]{}|;:?. Contoh: BPRintidana123!'
+        ]
+      ],
+      'confpassword' => [
+        'rules' => 'matches[password]',
+        'errors' => [
+          'matches' => 'Password yang anda masukkan berbeda'
+        ]
+      ],
+    ]);
+
+    if ($validation && password_verify($this->request->getVar('password'), $user['tu_password'])) {
+      $validation = false;
+      $this->validator->setError('password', 'Password baru tidak boleh sama dengan password lama.');
+    }
+
+    if (!$validation) {
+      $user = $this->userID;
+      return view('pages/master/user/password', [
+        'user' => $this->tUser->find($user),
+        'validation' => $this->validator,
+        'title' => $this->title,
+      ]);
+    } else {
+      $this->tUser->update($user['tu_id'], [
+        "tu_password" => password_hash($this->request->getVar('password'), PASSWORD_DEFAULT),
+        "tu_last_updated_password" => date('Y-m-d H:i:s'),
+      ]);
+      session()->setFlashdata('message', 'Password Berhasil Diubah');
+      return redirect()->to(base_url('dashboard'));
     }
   }
 
@@ -153,11 +209,13 @@ class User extends BaseController
 
   public function update($id)
   {
+    $user = $this->tUser->find($id);
     $validation = $this->validate([
       'password' => [
-        'rules' => 'required|min_length[8]|max_length[200]',
+        'rules' => 'required|min_length[8]|max_length[200]|regex_match[/^(?=.*[a-z])(?=.*[A-Z])(?=.*[!@#$%^&*()_+\[\]{}|;:,.<>\/?\\-]).+$/]',
         'errors' => [
-          'required' => 'Masukkan Password Baru.'
+          'required' => 'Masukkan Password Baru.',
+          'regex_match' => 'Password harus mengandung huruf besar, huruf kecil, dan karakter spesial seperti !#$%&'
         ]
       ],
       'confpassword' => [
@@ -167,6 +225,11 @@ class User extends BaseController
         ]
       ],
     ]);
+
+    if ($validation && password_verify($this->request->getVar('password'), $user['tu_password'])) {
+      $validation = false;
+      $this->validator->setError('password', 'Password baru tidak boleh sama dengan password lama.');
+    }
 
     if (!$validation) {
       return view('pages/master/user/edit', [
@@ -183,15 +246,63 @@ class User extends BaseController
     }
   }
 
+  public function editPassword()
+  {
+    $data = array(
+      'user' => $this->tUser->find($this->userID),
+      'title' => $this->title,
+    );
+    return view('pages/master/user/changePass', $data);
+  }
+
+  public function updatePassword()
+  {
+    $user = $this->tUser->find($this->userID);
+    $validation = $this->validate([
+      'password' => [
+        'rules' => 'required|min_length[8]|max_length[200]|regex_match[/^(?=.*[a-z])(?=.*[A-Z])(?=.*[!@#$%^&*()_+\[\]{}|;:,.<>\/?\\-]).+$/]',
+        'errors' => [
+          'required' => 'Masukkan Password Baru.',
+          'regex_match' => 'Password harus mengandung huruf besar, huruf kecil, dan karakter spesial seperti !#$%&'
+        ]
+      ],
+      'confpassword' => [
+        'rules' => 'matches[password]',
+        'errors' => [
+          'matches' => 'Password yang anda masukkan berbeda'
+        ]
+      ],
+    ]);
+
+    if ($validation && password_verify($this->request->getVar('password'), $user['tu_password'])) {
+      $validation = false;
+      $this->validator->setError('password', 'Password baru tidak boleh sama dengan password lama.');
+    }
+
+    if (!$validation) {
+      return view('pages/master/user/changePass', [
+        'user' => $this->tUser->find($this->userID),
+        'validation' => $this->validator,
+        'title' => $this->title,
+      ]);
+    } else {
+      $this->tUser->update($user['tu_id'], [
+        "tu_password" => password_hash($this->request->getVar('password'), PASSWORD_DEFAULT),
+      ]);
+      session()->setFlashdata('message', 'Password Berhasil Diubah');
+      return redirect()->to(base_url('dashboard'));
+    }
+  }
+
   public function profile($id)
   {
     if (session('user_id') == $id || $this->role == '0000') {
       $data = array(
         'user' => $this->tUser->find($id),
         'department' => $this->tDepartment->getAllDepartment(),
-        'title' => $this->title,
-        'cabang' => $this->pBranch->getAllBranchName(),
         'level' => $this->tDepartment->getAllLevel(),
+        'title' => $this->title,
+        'cabang' => $this->pBranch->getAllBranch()
       );
       return view('pages/master/user/profile', $data);
     }
@@ -231,17 +342,13 @@ class User extends BaseController
           'required' => 'Masukkan Employee ID'
         ]
       ],
-      'level' => [
-        'rules' => 'required',
-        'errors' => [
-          'required' => 'Masukkan level user.',
-        ]
-      ],
     ];
 
     if (!$validation) {
       $data = array(
         'user' => $this->tUser->find($id),
+        'level' => $this->tDepartment->getAllLevel(),
+        'department' => $this->tDepartment->getAllDepartment(),
         'title' => $this->title,
         'validation' => $this->validator,
       );
@@ -250,9 +357,9 @@ class User extends BaseController
       $data = [
         'tu_nama' => $this->request->getVar('nama'),
         'tu_department_id' => $this->request->getVar('department'),
+        'tu_level' => $this->request->getVar('level'),
         'tu_employee_id' => $this->request->getVar('employee'),
         'tu_kode_cabang' => $this->request->getVar('cabang'),
-        'tu_level' => $this->request->getVar('level'),
       ];
 
       $this->tUser->update($id, $data);
@@ -268,7 +375,7 @@ class User extends BaseController
     }
     $data = [
       'akses' => $this->akses,
-      'permission' => $this->tPermission->getPermission(),
+      'permission' => $this->mDepartLevel->getPermission(),
     ];
     return view('pages/master/user/permission', $data);
   }
@@ -281,18 +388,13 @@ class User extends BaseController
 
   public function akses($id)
   {
-    $perm = $this->tPermission->find($id);
+    $perm = $this->mDepartLevel->find($id);
     if (!$perm) {
       return redirect()->back()->with('error', 'Permission not found.');
     }
 
-    $departLevel = $this->mDepartLevel->find($perm['tp_mdl_id']);
-    if (!$departLevel) {
-      return redirect()->back()->with('error', 'Department Level not found.');
-    }
-
-    $selectedDepartment = $departLevel['mdl_depart_id'];
-    $selectedLevel = $departLevel['mdl_level_id'];
+    $selectedDepartment = $perm['mdl_depart_id'];
+    $selectedLevel = $perm['mdl_level_id'];
 
     $perms = $this->tPermission
       ->join('m_depart_level', 'm_depart_level.mdl_id = t_permission.tp_mdl_id')
@@ -317,31 +419,16 @@ class User extends BaseController
 
   public function updateAkses($id)
   {
-    $perm = $this->tPermission->find($id);
+    $perm = $this->mDepartLevel->find($id);
     $menu_ids = $this->request->getPost('menu');
     $submenu_ids = $this->request->getPost('submenu');
 
-    // $validation = [
-    //   'menu' => [
-    //     'rules' => 'required',
-    //     'errors' => [
-    //       'required' => 'Tambahkan setidaknya 1 menu'
-    //     ]
-    //   ],
-    // ];
-
-    // if (!$this->validate($validation)) {
-    //   $errors = $this->validator->getErrors();
-    //   session()->setFlashdata('error', 'Tambahkan setidaknya 1 menu');
-    //   return redirect()->back()->withInput()->with('errors', $errors);
-    // }
-
-    $this->tPermission->where('tp_mdl_id', $perm['tp_mdl_id'])
+    $this->tPermission->where('tp_mdl_id', $perm['mdl_id'])
       ->delete();
 
     if (empty($menu_ids)) {
       $this->tPermission->insert([
-        'tp_mdl_id' => $perm['tp_mdl_id'],
+        'tp_mdl_id' => $perm['mdl_id'],
         'tp_menu_id' => null,
         'tp_submenu_id' => null,
       ]);
@@ -350,7 +437,7 @@ class User extends BaseController
         $submenus = $this->msMenu->where('ms_menu_id', $menu_id)->findAll();
         if (empty($submenus)) {
           $this->tPermission->insert([
-            'tp_mdl_id' => $perm['tp_mdl_id'],
+            'tp_mdl_id' => $perm['mdl_id'],
             'tp_menu_id' => $menu_id,
             'tp_submenu_id' => null
           ]);
@@ -359,7 +446,7 @@ class User extends BaseController
             $submenu = $this->msMenu->find($submenu_id);
             if ($submenu && $submenu['ms_menu_id'] === $menu_id) {
               $this->tPermission->insert([
-                'tp_mdl_id' => $perm['tp_mdl_id'],
+                'tp_mdl_id' => $perm['mdl_id'],
                 'tp_menu_id' => $menu_id,
                 'tp_submenu_id' => $submenu_id
               ]);
@@ -369,7 +456,7 @@ class User extends BaseController
       }
     }
     session()->setFlashdata('message', 'Berhasil mengubah akses');
-    return redirect()->to(base_url('user/permission'));
+    return redirect()->to(base_url('user/akses/' . $id));
   }
 
   public function getSub($id)
@@ -382,4 +469,6 @@ class User extends BaseController
 
     return $this->respond($subMenus);
   }
+
+  //TODO: Code here ft force update password
 }

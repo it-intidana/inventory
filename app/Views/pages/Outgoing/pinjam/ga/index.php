@@ -4,7 +4,7 @@
   <div class="col-12">
     <div class="card">
       <div class="card-header">
-        <h4 class="card-title">List Penyutujuan</h4>
+        <h4 class="card-title">List Persetujuan Level 2</h4>
       </div>
       <div class="card-body">
         <div class="table-responsive">
@@ -16,6 +16,7 @@
                 <th>Barang</th>
                 <th>Barang Direquest</th>
                 <th>Divisi</th>
+                <th>Keperluan</th>
                 <th>Jumlah</th>
                 <th>Tanggal Request</th>
                 <th>Status</th>
@@ -30,9 +31,10 @@
                 <tr>
                   <td><?= $no++; ?></td>
                   <td><?= $item['tpb_nama']; ?></td>
-                  <td><?= $item['tb_jenis']; ?></td>
+                  <td><?= $item['pc_jenis']; ?></td>
                   <td><?= $item['tb_name']; ?></td>
                   <td><?= $item['pc_descrip']; ?></td>
+                  <td><?= $item['tpb_keperluan']; ?></td>
                   <td><?= $item['tpb_jumlah']; ?></td>                  
                   <td><?= date('d/m/Y', strtotime($item['tpb_start_date'])) ?></td>
                   <td>
@@ -44,7 +46,7 @@
                       case 'Menunggu':
                         $color = 'warning';
                         break;
-                      case 'Disetujui Kadiv':
+                      case 'Disetujui Atasan':
                         $color = 'info';
                         break;
                       case 'Proses':

@@ -22,12 +22,12 @@
                 <?php
                 $jenisBarang = [];
                 foreach ($category as $item) {
-                  $jenisBarang[$item['tb_jenis']][] = $item;
+                  $jenisBarang[$item['pc_jenis']][] = $item;
                 }
                 foreach ($jenisBarang as $jenis => $items): ?>
                   <optgroup label="<?= $jenis ?>">
                     <?php foreach ($items as $item): ?>
-                      <option value="<?= $item['tb_id'] ?>" data-jenis="<?= $item['tb_jenis'] ?>">
+                      <option value="<?= $item['tb_id'] ?>" data-jenis="<?= $item['pc_jenis'] ?>">
                         <?= $item['tb_name'] ?>
                       </option>
                     <?php endforeach; ?>
@@ -38,9 +38,9 @@
             <div class="col-md-6 mb-3">
               <label class="form-label">Tanggal Request Barang</label>
               <input class="form-control" name="start_date" type="date" id="start_date" value="<?= date('Y-m-d') ?>"
-                min="<?= date('Y-m-d') ?>" required>
+                min="<?= date('Y-m-d') ?>" readonly>
             </div>
-            <div class="col-md-6 mb-3" id="tanggalPengembalianContainer">
+            <div class="col-md-6 mb-3">
               <label class="form-label">Tanggal Pengembalian Barang</label>
               <input class="form-control" name="end_date" type="date" id="end_date" min="<?= date('Y-m-d') ?>">
               <small class="text-danger mt-2">* Notes :</small><small class="text-muted mt-2"> Diisi jika untuk
@@ -50,18 +50,14 @@
               <label class="form-label">Nama Peminjam</label>
               <input class="form-control" type="text" name="nama" value="<?= session()->get('user_name') ?>" required>
             </div>
-            <div class="col-md-6 mb-3" id="nipContainer">
+            <div class="col-md-6 mb-3">
               <label class="form-label">NIP</label>
               <input class="form-control" type="text" name="nip" id="nip">
             </div>
-            <div class="col-md-6 mb-3" id="jumlahReadonlyContainer">
+            <div class="col-md-6 mb-3">
               <label class="form-label">Jumlah</label>
               <input class="form-control" type="text" name="jumlah" id="jumlahReadonly" value="1" readonly>
               <input class="form-control" type="hidden" name="jumlahReadonly" id="jumlahReadonly" value="1">
-            </div>
-            <div class="col-md-6 mb-3" id="jumlahInputContainer">
-              <label class="form-label">Jumlah</label>
-              <input class="form-control" id="jumlahInput" type="number" name="jumlah" min="1" max="100" value="1">
             </div>
             <div class="col-md-12 mb-3">
               <label class="form-label">Keperluan</label>
@@ -105,49 +101,6 @@
       placeholder: '-Pilih-',
       allowClear: true
     });
-
-    const barangSelect = $('#barangSelect');
-    const tanggalPengembalianContainer = $('#tanggalPengembalianContainer');
-    const nipContainer = $('#nipContainer');
-    const jumlahReadonlyContainer = $('#jumlahReadonlyContainer');
-    const jumlahInputContainer = $('#jumlahInputContainer');
-
-    function handleBarangChange() {
-      const selectedOption = barangSelect.find('option:selected');
-      const tb_id = selectedOption.val();
-      const jenis = selectedOption.data('jenis');
-
-      if (!tb_id) {
-        return;
-      }
-
-      $.ajax({
-        url: `/checkHasInventory/${tb_id}`,
-        method: 'GET',
-        dataType: 'json',
-        success: function (response) {
-          const hasInventory = response.hasInventory;
-
-          if (hasInventory) {            
-            tanggalPengembalianContainer.show();
-            nipContainer.show();
-            jumlahReadonlyContainer.show();
-            jumlahInputContainer.hide();
-          } else {            
-            tanggalPengembalianContainer.hide();
-            nipContainer.hide();
-            jumlahReadonlyContainer.hide();
-            jumlahInputContainer.show();
-          }
-        },
-        error: function () {
-          console.error('Error checking inventory status');
-        }
-      });
-    }
-
-    handleBarangChange();
-    barangSelect.on('change', handleBarangChange);
   });
 </script>
 <?= $this->endSection() ?>

@@ -20,16 +20,19 @@
                         <div class="row">
                             <div class="col-md-6">
                                 <h6><b>Nama Barang :</b> <?= $barang['tb_name'] ?> </h6>
-                                <h6><b>Category Barang :</b> <?= $barang['tb_category'] ?> </h6>
-                                <h6><b>Barang :</b> <?= $barang['tb_jenis'] ?> </h6>
+                                <h6><b>Barang :</b> <?= $barang['pc_jenis'] ?> </h6>
+                                <h6><b>Kategori :</b> <?= $barang['pc_category'] ?> </h6>
                                 <h6><b>Stok Barang Tersisa :</b> <?= $barang['tb_stok'] ?> </h6>
                             </div>
                             <div class="col-md-6">
-                                <h6><b>Jumlah Keluar Barang :</b> <?= $room['tbk_jumlahkeluar'] ?> </h6>
+                                <h6><b>Jumlah Keluar :</b> <?= $room['tbk_jumlahkeluar'] ?> </h6>
                                 <h6><b>Tanggal Keluar Barang :</b><?= $room['tbk_date'] ?></h6>
                                 <?php if ($hasInventaris): ?>
                                     <h6><b>Tanggal Janji Pengembalian Barang :</b><?= $room['tbk_selesai'] ?></h6>
                                     <h6><b>Detail Inventaris : </b><a class="text-warning" href="#">Lihat</a></h6>
+                                <?php endif; ?>
+                                <?php if (!$hasInventaris): ?>
+                                    <h6><b>User Penerima: </b> <?= $tbk_penerima ?></h6>
                                 <?php endif; ?>
                                 <h6><b>Keperluan Keluar : </b> <?= $room['tbk_keperluan'] ?></h6>
                                 <!-- Modal -->
@@ -83,9 +86,9 @@
                         </div>
                         <div class="col-sm-12 text-end">
                             <button type="submit" name="action" value="A"
-                                class="btn btn-success px-4 me-2">Setujui</button>
+                                class="btn btn-success px-4 me-2">Setuju</button>
                             <button type="submit" name="action" value="B" class="btn btn-danger px-4 me-2"
-                                id="konfirmasiHapus">Reject</button>
+                                id="konfirmasiHapus">Tolak</button>
                             <a href="<?= base_url('barang/keluar/setuju') ?>" class="btn btn-secondary px-4">Kembali</a>
                         </div>
                     </div>
@@ -163,7 +166,7 @@
                             <th>Nama Inventaris</th>
                             <th>Kondisi</th>
                             <th>No Seri</th>
-                            <th>User Pemakai</th>
+                            <th>User Penerima</th>
                         </tr>
                     </thead>
                     <tbody>

@@ -49,7 +49,7 @@
                       <?php
                       $jenisBarang = [];
                       foreach ($category as $item) {
-                        $jenisBarang[$item['tb_jenis']][] = $item;
+                        $jenisBarang[$item['pc_jenis']][] = $item;
                       }
                       foreach ($jenisBarang as $jenis => $items): ?>
                         <optgroup label="<?= $jenis ?>">
@@ -66,7 +66,7 @@
                 <div class="mb-3 row">
                   <label class="col-sm-3 col-form-label text-end">Kantor</label>
                   <div class="col-sm-9">
-                    <select class="form-select select2" name="kantor[]">                      
+                    <select class="form-select select2" name="kantor[]">
                       <option selected disabled>-PILIH-</option>
                       <?php foreach ($kantor as $item) { ?>
                         <option value="<?= $item['pb_shrtnm'] ?>" <?= set_select('kantor', $item['pb_shrtnm']) ?>>
@@ -75,14 +75,14 @@
                       <?php } ?>
                     </select>
                   </div>
-                </div>                
+                </div>
                 <div class="mb-3 row">
                   <label class="col-sm-3 col-form-label text-end">Merek</label>
                   <div class="col-sm-9">
                     <select class="form-select select2" name="merek[]">
                       <option selected disabled>-PILIH-</option>
                       <?php foreach ($merek as $item) { ?>
-                        <option value="<?= $item['pc_descrip'] ?>" <?= set_select('merek', $item['pc_descrip']) ?>>
+                        <option value="<?= $item['pc_fieldcd'] ?>" <?= set_select('merek', $item['pc_fieldcd']) ?>>
                           <?= $item['pc_descrip'] ?>
                         </option>
                       <?php } ?>
@@ -95,7 +95,7 @@
                     <select class="form-select select2" name="vendor[]">
                       <option selected disabled>-PILIH-</option>
                       <?php foreach ($vendor as $item) { ?>
-                        <option value="<?= $item['pc_descrip'] ?>" <?= set_select('vendor', $item['pc_descrip']) ?>>
+                        <option value="<?= $item['pc_fieldcd'] ?>" <?= set_select('vendor', $item['pc_fieldcd']) ?>>
                           <?= $item['pc_descrip'] ?>
                         </option>
                       <?php } ?>
@@ -126,8 +126,8 @@
                 </div>
                 <div class="mb-3 row">
                   <div class="col-sm-12 text-end">
-                    <button type="button" class="btn btn-success btn-add" onclick="addForm()">+</button>
-                    <button type="button" class="btn btn-danger btn-remove" onclick="removeForm(this)">-</button>
+                    <button type="button" class="btn btn-success btn-add" onclick="addForm()"><i class="ti ti-plus"></i></button>
+                    <button type="button" class="btn btn-danger btn-remove" onclick="removeForm(this)"><i class="ti ti-trash"></i></button>
                   </div>
                 </div>
               </div>
@@ -184,8 +184,9 @@
   function addForm() {
     var container = document.getElementById('dataBarangContainer');
     var newForm = container.querySelector('.data-barang').cloneNode(true);
+    
     newForm.querySelectorAll('input').forEach(input => input.value = '');
-    newForm.querySelectorAll('textarea').forEach(textarea => textarea.value = '');        
+    newForm.querySelectorAll('textarea').forEach(textarea => textarea.value = '');
     newForm.querySelectorAll('select').forEach(select => {
       select.selectedIndex = 0;
       select.style.width = '100%';
@@ -197,7 +198,10 @@
         allowClear: true
       });
     });
-    
+    container.querySelectorAll('.data-barang').forEach(form => {
+      form.querySelector('.btn-add').style.display = 'none';
+    });
+
     $(newForm).ready(function () {
       $('input[name="satuan[]"]').on('input', function () {
         var num = $(this).val().replace(/\./g, '');
@@ -210,14 +214,22 @@
     function formatNumber(num) {
       return num.toString().replace(/(\d)(?=(\d{3})+(?!\d))/g, '$1.');
     }
-    
+
     container.appendChild(newForm);
+    newForm.querySelector('.btn-add').style.display = 'inline-block';
   }
-  
+
   function removeForm(button) {
     var container = document.getElementById('dataBarangContainer');
+    var formToRemove = button.closest('.data-barang');
+
     if (container.querySelectorAll('.data-barang').length > 1) {
-      button.closest('.data-barang').remove();
+      formToRemove.remove();
+    }
+
+    var forms = container.querySelectorAll('.data-barang');
+    if (forms.length > 0) {
+      forms[forms.length - 1].querySelector('.btn-add').style.display = 'inline-block';
     }
   }
 </script>

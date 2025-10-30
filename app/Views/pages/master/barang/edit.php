@@ -23,12 +23,12 @@
                 </div>
               </div>
               <div class="mb-3 row">
-                <label class="col-sm-3 col-form-label text-end">Category Barang</label>
+                <label class="col-sm-3 col-form-label text-end">Kategori</label>
                 <div class="col-sm-9">
                   <select class="form-select" name="category" required>
                     <option value="">-Pilih-</option>
                     <?php foreach ($category as $item) { ?>
-                      <option value="<?= $item['pc_descrip'] ?>" <?= $room['tb_category'] == $item['pc_descrip'] ? 'selected' : '' ?>>
+                      <option value="<?= $item['pc_fieldcd'] ?>" <?= $room['tb_category'] == $item['pc_fieldcd'] ? 'selected' : '' ?>>
                         <?= $item['pc_descrip'] ?>
                       </option>
                     <?php } ?>
@@ -68,7 +68,7 @@
                 <select class="form-select" name="jenis" required>
                     <option value="">-Pilih-</option>
                     <?php foreach ($jenis as $item) { ?>
-                      <option value="<?= $item['pc_descrip'] ?>" <?= $room['tb_jenis'] == $item['pc_descrip'] ? 'selected' : '' ?>>
+                      <option value="<?= $item['pc_fieldcd'] ?>" <?= $room['tb_jenis'] == $item['pc_fieldcd'] ? 'selected' : '' ?>>
                         <?= $item['pc_descrip'] ?>
                       </option>
                     <?php } ?>

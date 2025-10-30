@@ -20,7 +20,7 @@
                     <?php
                     $jenisBarang = [];
                     foreach ($category as $item) {
-                      $jenisBarang[$item['tb_jenis']][] = $item;
+                      $jenisBarang[$item['pc_jenis']][] = $item;
                     }
                     foreach ($jenisBarang as $jenis => $items): ?>
                       <optgroup label="<?= $jenis ?>">
@@ -55,6 +55,8 @@
                 <div class="col-sm-9">
                   <input class="form-control" name="dateselesai" type="date" id="dateselesai"
                     value="<?= set_value('dateselesai') ?>" min="<?= date('Y-m-d') ?>">
+                    <small class="text-danger mt-2">* Notes :</small><small class="text-muted mt-2"> Diisi jika untuk
+                pemakaian jangka pendek</small>
                 </div>
               </div>
               <div class="mb-3 row" id="pengguna" style="display: none;">
@@ -73,8 +75,8 @@
               <div class="mb-3 row">
                 <label class="col-sm-3 col-form-label text-end">Keperluan</label>
                 <div class="col-sm-9">
-                  <textarea class="form-control" type="text" value="<?= set_value('desc') ?>" name="desc"
-                    rows="3"></textarea>
+                  <textarea class="form-control" type="text" value="<?= set_value('desc') ?>" name="desc" rows="3"
+                    required></textarea>
                 </div>
               </div>
             </div>
@@ -116,68 +118,47 @@
   $(document).ready(function () {
     $('.select2').select2({
       placeholder: '-Pilih-',
-      allowClear: true
+      allowClear: true,
     });
 
-    $('#pilih-barang').on('change', function () {
-      var selectedOption = $(this).find('option:selected');
-      var jenis = selectedOption.data('jenis');
-      var tb_id = selectedOption.val();
+    let formContainer = $('#formContainer');
+    let jumlahBarangMasuk = $('#jumlahBarangMasuk');
+    let pilihBarang = $('#pilih-barang');
+    let sampaiTanggalContainer = $('#sampaiTanggalContainer');
+    let pengguna = $('#pengguna');
 
-      if (jenis === 'ATK - ART') {
-        checkTbIdInInventaris(tb_id);
+    pilihBarang.on('change', function () {
+      let selectedOption = $(this).find('option:selected');
+      let jenis = selectedOption.data('jenis');
+      let tb_id = selectedOption.val();
+
+      jumlahBarangMasuk.val(null);
+      formContainer.html('');
+
+      if (jenis === 'JB1') {
+        pengguna.show();
+        sampaiTanggalContainer.hide();
       } else {
-        $('#pengguna').hide();
-        $('#sampaiTanggalContainer').show();
+        pengguna.hide();
+        sampaiTanggalContainer.show();
       }
     });
 
-    function checkTbIdInInventaris(tb_id) {
-      $.ajax({
-        url: '<?= base_url('checkTbIdInInventaris') ?>',
-        type: 'POST',
-        data: { tb_id: tb_id },
-        success: function (response) {
-          if (response.exists) {
-            $('#pengguna').hide();
-          } else {
-            $('#pengguna').show();
-          }
-        },
-        error: function () {
-          console.error('Error checking tb_id in t_barang_inventaris.');
-          $('#pengguna').show();
-        }
-      });
-    }
-  });
-
-</script>
-<script>
-  document.addEventListener("DOMContentLoaded", function () {
-    let formContainer = document.getElementById("formContainer");
-    let jumlahBarangMasuk = document.getElementById("jumlahBarangMasuk");
-    let pilihBarang = document.getElementById("pilih-barang");
-
-    pilihBarang.addEventListener("change", function () {
-      updateForms();
-    });
-
-    jumlahBarangMasuk.addEventListener("input", function () {
+    jumlahBarangMasuk.on('input', function () {
       updateForms();
     });
 
     function updateForms() {
-      formContainer.innerHTML = '';
-      let selectedOption = pilihBarang.options[pilihBarang.selectedIndex];
-      let tb_id = selectedOption.value;
-      let jumlah = parseInt(jumlahBarangMasuk.value) || 0;
+      formContainer.html('');
+      let selectedOption = pilihBarang.find('option:selected');
+      let tb_id = selectedOption.val();
+      let jumlah = parseInt(jumlahBarangMasuk.val()) || 0;
 
       if (tb_id) {
         checkTbIdInInventaris(tb_id, function (exists) {
           if (exists) {
             for (let i = 1; i <= jumlah; i++) {
-              formContainer.insertAdjacentHTML('beforeend', createInventarisForm(i));
+              formContainer.append(createInventarisForm(i));
               fetchInventarisOptions(tb_id, i);
             }
             initializeSelect2();
@@ -192,48 +173,48 @@
         type: 'POST',
         data: { tb_id: tb_id },
         success: function (response) {
-          callback(response.exists);
+          if (callback) callback(response.exists);
         },
         error: function () {
           console.error('Error checking tb_id in t_barang_inventaris.');
-          callback(false);
-        }
+          if (callback) callback(false);
+        },
       });
     }
 
     function createInventarisForm(number) {
       return `
-            <div class="card mb-3" id="form-${number}">
-                <div class="card-header">
-                    <div class="row align-items-center">
-                        <div class="col">
-                            <h4 class="card-title">Input Data Inventaris ${number}</h4>
-                        </div>
-                    </div>
-                </div>
-                <div class="card-body">
-                    <div class="row">
-                        <div class="col-md-6 mb-3">
-                            <label class="form-label">No Inventaris</label>
-                            <select class="form-select no-inventaris" name="no_inventaris_${number}" id="no-inventaris-${number}" required>
-                                <option selected disabled>-PILIH-</option>
-                            </select>
-                        </div>
-                        <div class="col-md-6 mb-3">
-                            <label class="form-label">User Penerima Barang</label>
-                            <select class="form-select select2" name="user_${number}" id="user-${number}" required>
-                                <option selected disabled>-PILIH-</option>
-                                <?php foreach ($user as $item) { ?>
-                                      <option value="<?= $item['tu_id'] ?>" <?= set_select('user', $item['tu_id']) ?>>
-                                          <?= $item['tu_nama'] ?> - <?= $item['department_name'] ?>
-                                      </option>
-                                <?php } ?>
-                            </select>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        `;
+      <div class="card mb-3" id="form-${number}">
+          <div class="card-header">
+              <div class="row align-items-center">
+                  <div class="col">
+                      <h4 class="card-title">Input Data Inventaris ${number}</h4>
+                  </div>
+              </div>
+          </div>
+          <div class="card-body">
+              <div class="row">
+                  <div class="col-md-6 mb-3">
+                      <label class="form-label">No Inventaris</label>
+                      <select class="form-select no-inventaris" name="no_inventaris_${number}" id="no-inventaris-${number}" required>
+                          <option selected disabled>-PILIH-</option>
+                      </select>
+                  </div>
+                  <div class="col-md-6 mb-3">
+                      <label class="form-label">User Penerima Barang</label>
+                      <select class="form-select select2" name="user_${number}" id="user-${number}" required>
+                          <option selected disabled>-PILIH-</option>
+                          <?php foreach ($user as $item) { ?>
+                                  <option value="<?= $item['tu_id'] ?>" <?= set_select('user', $item['tu_id']) ?>>
+                                      <?= $item['tu_nama'] ?> - <?= $item['department_name'] ?>
+                                  </option>
+                          <?php } ?>
+                      </select>
+                  </div>
+              </div>
+          </div>
+      </div>
+    `;
     }
 
     function fetchInventarisOptions(tb_id, formNumber) {
@@ -246,12 +227,12 @@
           response.forEach(function (item) {
             options += `<option value="${item.tbi_id}">${item.tbi_noinv}</option>`;
           });
-          document.getElementById(`no-inventaris-${formNumber}`).innerHTML = options;
+          $(`#no-inventaris-${formNumber}`).html(options);
           $(`#no-inventaris-${formNumber}`).select2();
         },
         error: function () {
-          document.getElementById(`no-inventaris-${formNumber}`).innerHTML = '<option selected disabled>Error loading options</option>';
-        }
+          $(`#no-inventaris-${formNumber}`).html('<option selected disabled>Error loading options</option>');
+        },
       });
     }
 

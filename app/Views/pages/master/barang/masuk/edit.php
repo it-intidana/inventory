@@ -1,19 +1,44 @@
 <?= $this->extend('layout/main') ?>
 <?= $this->section('content') ?>
-<div class="row">
-  <div class="col-sm-12">
-    <div class="page-title-box">
-      <h4 class="page-title">Edit Request Barang Masuk</h4>
-    </div>
-  </div>
-</div>
 <?= $this->include('layout/listErrors') ?>
-<div class="row">
-  <form action="<?= base_url('barang/masuk/update/' . $room['tbm_id']) ?>" class="mb-4" method="POST"
+<form action="<?= base_url('barang/masuk/update/' . $room['tbm_id']) ?>" class="mb-4" method="POST"
     enctype="multipart/form-data">
     <?= csrf_field() ?>
+    <div class="col-lg-12 mt-3">
+      <div class="card">
+        <div class="card-header">
+          <h4 class="card-title">Tanggal Barang Masuk</h4>
+        </div>
+        <div class="card-body">
+          <div class="row">
+            <div class="col-lg-6 mt-4">
+            <div class="mb-3 row">
+                <label class="col-sm-3 col-form-label text-end">Tanggal Masuk</label>
+                <div class="col-sm-9">
+                  <input class="form-control" name="date" type="date" id="date" value="<?= $room['tbm_date'] ?>"
+                    required>
+                </div>
+              </div>
+            </div>
+            <div class="col-lg-6 mt-4">
+            <div class="mb-3 row">
+                <label class="col-sm-3 col-form-label text-end">No Memo</label>
+                <div class="col-sm-9">
+                  <input class="form-control" type="text" value="<?= $room['tbm_noorder'] ?>" name="ref" required>
+                </div>
+              </div> 
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+<div class="row mt-3"> 
     <div class="col-lg-12">
       <div class="card">
+      <div class="card-header">
+          <h4 class="card-title">Data Barang</h4>
+        </div>
         <div class="card-body">
           <div class="row">
             <div class="col-lg-6 mt-4">                            
@@ -25,13 +50,13 @@
                     <?php
                     $jenisBarang = [];
                     foreach ($category as $item) {
-                      $jenisBarang[$item['tb_jenis']][] = $item;
+                      $jenisBarang[$item['pc_jenis']][] = $item;
                     }
                     foreach ($jenisBarang as $jenis => $items): ?>
                       <optgroup label="<?= $jenis ?>">
                         <?php foreach ($items as $item): ?>
                           <option value="<?= $item['tb_id'] ?>" <?= $room['tb_id'] == $item['tb_id'] ? 'selected' : '' ?>
-                            data-jenis="<?= $item['tb_jenis'] ?>">
+                            data-jenis="<?= $item['pc_jenis'] ?>">
                             <?= $item['tb_name'] ?>
                           </option>
                         <?php endforeach; ?>
@@ -59,7 +84,7 @@
                   <select class="form-select select2" name="merek">
                     <option value="">-Pilih-</option>
                     <?php foreach ($merek as $item) { ?>
-                      <option value="<?= $item['pc_descrip'] ?>" <?= $room['tbm_merek'] == $item['pc_descrip'] ? 'selected' : '' ?>>
+                      <option value="<?= $item['pc_fieldcd'] ?>" <?= $room['tbm_merek'] == $item['pc_fieldcd'] ? 'selected' : '' ?>>
                         <?= $item['pc_descrip'] ?>
                       </option>
                     <?php } ?>
@@ -72,35 +97,22 @@
                   <select class="form-select select2" name="vendor">
                     <option value="">-Pilih-</option>
                     <?php foreach ($vendor as $item) { ?>
-                      <option value="<?= $item['pc_descrip'] ?>" <?= $room['tbm_vendor'] == $item['pc_descrip'] ? 'selected' : '' ?>>
+                      <option value="<?= $item['pc_fieldcd'] ?>" <?= $room['tbm_vendor'] == $item['pc_fieldcd'] ? 'selected' : '' ?>>
                         <?= $item['pc_descrip'] ?>
                       </option>
                     <?php } ?>
                   </select>
                 </div>
               </div>
-              <div class="mb-3 row">
-                <label class="col-sm-3 col-form-label text-end">Tanggal Masuk</label>
-                <div class="col-sm-9">
-                  <input class="form-control" name="date" type="date" id="date" value="<?= $room['tbm_date'] ?>"
-                    required>
-                </div>
-              </div>
             </div>
-            <div class="col-lg-6 mt-4">            
+            <div class="col-lg-6 mt-4">
               <div class="mb-3 row">
                 <label class="col-sm-3 col-form-label text-end">Jumlah Masuk</label>
                 <div class="col-sm-9">
                   <input class="form-control" type="number" value="<?= $room['tbm_jumlahmasuk'] ?>" name="jumlah" id="jumlahBarangMasuk"
                     min="1" max="100" required>
                 </div>
-              </div>                          
-              <div class="mb-3 row">
-                <label class="col-sm-3 col-form-label text-end">No Memo</label>
-                <div class="col-sm-9">
-                  <input class="form-control" type="text" value="<?= $room['tbm_noorder'] ?>" name="ref" required>
-                </div>
-              </div>              
+              </div>                                       
               <div class="mb-3 row">
                 <label class="col-sm-3 col-form-label text-end">Harga Satuan Barang</label>
                 <div class="col-sm-9">
@@ -131,8 +143,8 @@
           </div>
         </div>
       </div>
+    </div>
   </form>
-</div>
 
 <?= $this->endSection() ?>
 <?= $this->section('script') ?>

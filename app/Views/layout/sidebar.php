@@ -52,13 +52,13 @@
                 <li class="menu-label mt-0 text-primary font-12 fw-semibold">M<span>ain</span><br><span class="font-10 text-secondary fw-normal"></span></li>
                 <?php $mainLabelDisplayed = true; ?>
               <?php } elseif ($menu['m_module_id'] == 'MD3' && !$incomingLabelDisplayed) { ?>
-                <li class="menu-label mt-0 text-primary font-12 fw-semibold">I<span>ncoming Item</span><br><span class="font-10 text-secondary fw-normal"></span></li>
+                <li class="menu-label mt-0 text-primary font-12 fw-semibold">B<span>arang Masuk</span><br><span class="font-10 text-secondary fw-normal"></span></li>
                 <?php $incomingLabelDisplayed = true; ?>
               <?php } elseif ($menu['m_module_id'] == 'MD4' && !$outgoingLabelDisplayed) { ?>
-                <li class="menu-label mt-0 text-primary font-12 fw-semibold">O<span>utgoing Item</span><br><span class="font-10 text-secondary fw-normal"></span></li>
+                <li class="menu-label mt-0 text-primary font-12 fw-semibold">B<span>arang Keluar</span><br><span class="font-10 text-secondary fw-normal"></span></li>
                 <?php $outgoingLabelDisplayed = true; ?>
                 <?php } elseif ($menu['m_module_id'] == 'MD5' && !$missingLabelDisplayed) { ?>
-                <li class="menu-label mt-0 text-primary font-12 fw-semibold">M<span>issing Item</span><br><span class="font-10 text-secondary fw-normal"></span></li>
+                <li class="menu-label mt-0 text-primary font-12 fw-semibold">M<span>utasi Barang</span><br><span class="font-10 text-secondary fw-normal"></span></li>
                 <?php $missingLabelDisplayed = true; ?>
               <?php } elseif ($menu['m_module_id'] == 'MD2' && !$masterLabelDisplayed) { ?>
                 <li class="menu-label mt-0 text-primary font-12 fw-semibold">M<span>aster</span><br><span class="font-10 text-secondary fw-normal"></span></li>
@@ -108,13 +108,13 @@
                 <li class="menu-label mt-0 text-primary font-12 fw-semibold">M<span>ain</span><br><span class="font-10 text-secondary fw-normal"></span></li>
                 <?php $mainLabelDisplayed = true; ?>
               <?php } elseif ($uMenu['m_module_id'] == 'MD3' && !$incomingLabelDisplayed) { ?>
-                <li class="menu-label mt-0 text-primary font-12 fw-semibold">Incoming Item</span><br><span class="font-10 text-secondary fw-normal"></span></li>
+                <li class="menu-label mt-0 text-primary font-12 fw-semibold">B<span>arang Masuk</span><br><span class="font-10 text-secondary fw-normal"></span></li>
                 <?php $incomingLabelDisplayed = true; ?>
               <?php } elseif ($uMenu['m_module_id'] == 'MD4' && !$outgoingLabelDisplayed) { ?>
-                <li class="menu-label mt-0 text-primary font-12 fw-semibold">Outgoing Item</span><br><span class="font-10 text-secondary fw-normal"></span></li>
+                <li class="menu-label mt-0 text-primary font-12 fw-semibold">B<span>arang Keluar</span><br><span class="font-10 text-secondary fw-normal"></span></li>
                 <?php $outgoingLabelDisplayed = true; ?>
                 <?php } elseif ($uMenu['m_module_id'] == 'MD5' && !$missingLabelDisplayed) { ?>
-                <li class="menu-label mt-0 text-primary font-12 fw-semibold">Missing Item</span><br><span class="font-10 text-secondary fw-normal"></span></li>
+                <li class="menu-label mt-0 text-primary font-12 fw-semibold">M<span>utasi Barang</span><br><span class="font-10 text-secondary fw-normal"></span></li>
                 <?php $missingLabelDisplayed = true; ?>
               <?php } elseif ($uMenu['m_module_id'] == 'MD2' && !$masterLabelDisplayed) { ?>
                 <li class="menu-label mt-0 text-primary font-12 fw-semibold">M<span>aster</span><br><span class="font-10 text-secondary fw-normal"></span></li>
