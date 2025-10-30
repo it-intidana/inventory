@@ -5,7 +5,7 @@
 <div class="col-12">
     <div class="card">
       <div class="card-header">
-        <h4 class="card-title">List Laporan Peminjaman Barang</h4>        
+        <h4 class="card-title">Laporan Peminjaman Barang</h4>        
       </div>      
       <div class="card-body">
         <div class="table-responsive">
@@ -13,9 +13,12 @@
             <thead class="thead-light">
               <tr>
                 <th>No</th>
-                <th>User Pemakai</th>
+                <th>User Penerima</th>
                 <th>Barang</th>
-                <th>Divisi</th>                
+                <th>Barang Diminta</th>
+                <th>Divisi</th>
+                <th>Keperluan</th>
+                <th>Jumlah</th>
                 <th>Status</th>
                 <th>Aksi</th>
               </tr>
@@ -28,8 +31,11 @@
                 <tr>
                   <td><?= $no++; ?></td>
                   <td><?= $item['tpb_nama']; ?> - <?= date('d/m/Y', strtotime($item['tpb_start_date'])) ?></td>
-                  <td><?= $item['tb_name']; ?></td>                  
-                  <td><?= $item['pc_descrip']; ?></td>                                    
+                  <td><?= $item['pc_jenis']; ?></td>
+                  <td><?= $item['tb_name']; ?></td>
+                  <td><?= $item['pc_descrip']; ?></td>
+                  <td><?= $item['tpb_keperluan']; ?></td>
+                  <td><?= $item['tpb_jumlah']; ?></td>                                    
                   <td>
                     <?php
                     $status = $item['tpb_status'];
@@ -39,7 +45,7 @@
                         case 'Selesai':
                         $color = 'success';
                         break;
-                        case 'Reject':
+                        case 'Ditolak':
                           $color = 'danger';
                           break;
                           case 'Dibatalkan':

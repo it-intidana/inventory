@@ -2,7 +2,7 @@
 <?= $this->section('content') ?>
 <?= $this->include('layout/listErrors') ?>
 <div class="row mt-3">
-    <div class="col-lg-12">
+<div class="col-lg-12">
         <div class="card">
             <div class="card-header">
                 <h4 class="card-title">Informasi Barang Masuk</h4>
@@ -13,23 +13,18 @@
                         <div class="row">
                             <div class="col-md-6">
                                 <h6><b>Nama Barang :</b> <?= $barang['tb_name'] ?></h6>
-                                <h6><b>Kode Barang :</b> <?= $barang['tb_kode'] ?></h6>
-                                <h6><b>Merek :</b> <?= $room['tbm_merek'] ?></h6>
-                                <h6><b>Kantor :</b> <?= $room['pb_brnnm'] ?></h6>
-                                <h6><b>Harga Satuan :</b> <?= number_format($room['tbm_satuan'], 0, ',', '.') ?>
-                                </h6>
-                                <h6><b>Harga Jumlah :</b>
-                                    <?= number_format($room['tbm_jumlahharga'], 0, ',', '.') ?> </h6>                                
+                                <h6><b>Merek :</b> <?= $room['pc_merek'] ?></h6> 
+                                <h6><b>Vendor :</b> <?= $room['pc_vendor'] ?> </h6>                               
+                                <h6><b>Jumlah Masuk :</b> <?= $room['tbm_jumlahmasuk'] ?> </h6>
+                                <h6><b>Harga Satuan :</b> <?= number_format($room['tbm_satuan'], 0, ',', '.') ?> </h6>
+                                <h6><b>Harga Jumlah :</b> <?= number_format($room['tbm_jumlahharga'], 0, ',', '.') ?> </h6>
                             </div>
-                            <div class="col-md-6">
-                            <h6><b>Jumlah Masuk :</b> <?= $room['tbm_jumlahmasuk'] ?> </h6>
+                            <div class="col-md-6">                                
                                 <h6><b>No Memo :</b> <?= $room['tbm_noorder'] ?> </h6>
-                                <h6><b>Vendor :</b> <?= $room['tbm_vendor'] ?> </h6>
+                                <h6><b>Kantor :</b> <?= $room['pb_brnnm'] ?></h6>
                                 <h6><b>Tanggal Masuk :</b> <?= date('d/m/Y', strtotime($room['tbm_date'])) ?></h6>
                                 <h6><b>Catatan :</b> <?= $room['tbm_keterangan'] ?></h6>
-                                <h6><b>Proses :</b>
-                                    <?= $room['tbm_user'] . ' - ' . date('d/m/Y H:i:s', strtotime($room['tbm_created_at'])) ?>
-                                </h6>
+                                <h6><b>Data Entry :</b> <?= $room['tbm_user'] . ' - ' . date('d/m/Y H:i:s', strtotime($room['tbm_created_at'])) ?></h6>
                             </div>
                         </div>
                     </div>

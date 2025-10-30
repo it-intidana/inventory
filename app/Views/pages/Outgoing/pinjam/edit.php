@@ -5,19 +5,19 @@
   <div class="col-lg-12">
     <div class="card">
       <div class="card-header">
-        <h4 class="card-title">Informasi Request Peminjaman</h4>
+        <h4 class="card-title">Informasi Peminjaman</h4>
       </div>
       <div class="card-body">
         <div class="row">
           <div class="col-md-12 ">
             <div class="row">
               <div class="col-md-6">
-                <h6><b>Nama Barang :</b> <?= $barang['tb_name'] ?></h6>
-                <h6><b>Barang :</b> <?= $barang['tb_jenis'] ?></h6>
+                <h6><b>Nama Barang :</b> <?= $peminjam['tb_name'] ?></h6>
+                <h6><b>Barang :</b> <?= $peminjam['pc_jenis'] ?></h6>
               </div>
               <div class="col-md-6">
-                <h6><b>Category Barang :</b> <?= $barang['tb_category'] ?></h6>
-                <h6><b>Deskripsi Barang :</b> <?= $barang['tb_desc'] ?></h6>
+                <h6><b>Kategori :</b> <?= $peminjam['pc_kategori'] ?></h6>
+                <h6><b>Deskripsi Barang :</b> <?= $peminjam['tb_desc'] ?></h6>
               </div>
             </div>
           </div>
@@ -38,11 +38,34 @@
         <div class="card-body">
           <form action="<?= base_url('pinjam/update/' . $peminjam['tpb_id']) ?>" class="mb-4" method="POST">
             <?= csrf_field() ?>
-            <div class="row">
+            <div class="row">              
               <div class="col-md-6 mb-3">
                 <label class="form-label">Tanggal Request Barang</label>
                 <input class="form-control" name="start_date" type="date" id="start_date"
-                  value="<?= $peminjam['tpb_start_date'] ?>" min="<?= date('Y-m-d') ?>" required>
+                  value="<?= $peminjam['tpb_start_date'] ?>" min="<?= date('Y-m-d') ?>" readonly>
+              </div>
+              <div class="col-md-6 mb-3 ">
+                <label class="form-label">Barang</label>
+                <div class="col-sm-12">
+                  <select class="form-select select2" name="barang" id="pilih-barang">
+                    <option selected disabled>-PILIH-</option>
+                    <?php
+                    $jenisBarang = [];
+                    foreach ($category as $item) {
+                      $jenisBarang[$item['pc_jenis']][] = $item;
+                    }
+                    foreach ($jenisBarang as $jenis => $items): ?>
+                      <optgroup label="<?= $jenis ?>">
+                        <?php foreach ($items as $item): ?>
+                          <option value="<?= $item['tb_id'] ?>" data-jenis="<?= $item['pc_jenis'] ?>"
+                            <?= $peminjam['tb_id'] == $item['tb_id'] ? 'selected' : '' ?>>
+                            <?= $item['tb_name'] ?>
+                          </option>
+                        <?php endforeach; ?>
+                      </optgroup>
+                    <?php endforeach; ?>
+                  </select>
+                </div>
               </div>
               <?php if ($hasInventory) { ?>
                 <div class="col-md-6 mb-3">
@@ -57,23 +80,14 @@
                 <label class="form-label">Nama Peminjam</label>
                 <input class="form-control" type="text" name="nama" value="<?= $peminjam['tpb_nama'] ?>" required>
               </div>
-              <?php if ($hasInventory) { ?>
-                <div class="col-md-6 mb-3">
-                  <label class="form-label">NIP</label>
-                  <input class="form-control" type="text" name="nip" id="nip" value="<?= $peminjam['tpb_nip'] ?>">
-                </div>
-                <div class="col-md-6 mb-3">
-                  <label class="form-label">Jumlah</label>
-                  <input class="form-control" type="text" name="jumlah" value="1" readonly>
-                </div>
-              <?php } ?>
-              <?php if (!$hasInventory) { ?>
-                <div class="col-md-6 mb-3">
-                  <label class="form-label">Jumlah</label>
-                  <input class="form-control" type="number" id="jumlahInput" name="jumlah" min="1" max="100"
-                    value="<?= $peminjam['tpb_jumlah'] ?>" required>
-                </div>
-              <?php } ?>
+              <div class="col-md-6 mb-3">
+                <label class="form-label">NIP</label>
+                <input class="form-control" type="text" name="nip" id="nip" value="<?= $peminjam['tpb_nip'] ?>">
+              </div>
+              <div class="col-md-6 mb-3">
+                <label class="form-label">Jumlah</label>
+                <input class="form-control" type="text" name="jumlah" value="1" readonly>
+              </div>
               <div class="col-md-12 mb-3">
                 <label class="form-label">Keperluan</label>
                 <textarea class="form-control" type="text" name="keperluan" rows="3"
@@ -93,11 +107,33 @@
         <div class="card-body">
           <form action="<?= base_url('pinjam/update/' . $peminjam['tpb_id']) ?>" class="mb-4" method="POST">
             <?= csrf_field() ?>
-            <div class="row">
+            <div class="row">            
               <div class="col-md-6 mb-3">
                 <label class="form-label">Tanggal Peminjaman Barang</label>
                 <input class="form-control" name="start_date" type="date" id="start_date" value="<?= date('Y-m-d') ?>"
                   min="<?= date('Y-m-d') ?>" disabled>
+              </div>
+              <div class="col-md-6 mb-3 ">
+                <label class="form-label">Barang</label>
+                <div class="col-sm-12">
+                  <select class="form-select select2" name="barang" id="pilih-barang" disabled>
+                    <?php
+                    $jenisBarang = [];
+                    foreach ($category as $item) {
+                      $jenisBarang[$item['pc_jenis']][] = $item;
+                    }
+                    foreach ($jenisBarang as $jenis => $items): ?>
+                      <optgroup label="<?= $jenis ?>">
+                        <?php foreach ($items as $item): ?>
+                          <option value="<?= $item['tb_id'] ?>" data-jenis="<?= $item['pc_jenis'] ?>"
+                            <?= $peminjam['tb_id'] == $item['tb_id'] ? 'selected' : '' ?>>
+                            <?= $item['tb_name'] ?>
+                          </option>
+                        <?php endforeach; ?>
+                      </optgroup>
+                    <?php endforeach; ?>
+                  </select>
+                </div>
               </div>
               <?php if ($hasInventory) { ?>
                 <div class="col-md-6 mb-3">
@@ -191,9 +227,9 @@
     var endDate = document.getElementById('end_date');
     var nip = document.getElementById('nip');
 
-    if (hasInventory) {      
+    if (hasInventory) {
       nip.setAttribute('required', 'required');
-    } else {      
+    } else {
       nip.removeAttribute('required');
     }
   });

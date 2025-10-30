@@ -36,8 +36,10 @@ class MBarang extends Model
         return $this->db->table('m_barang')
             ->join('t_users', 't_users.tu_id = m_barang.tb_useride')
             ->join('t_users as t_users2', 't_users2.tu_id = m_barang.tb_userupde', 'left')
+            ->join('p_common', 'p_common.pc_fieldcd = m_barang.tb_category')
+            ->join('p_common as pCommon', 'pCommon.pc_fieldcd = m_barang.tb_jenis')
             ->where('tb_deleted_at', null)
-            ->select('tb_id, tb_name, tb_desc, tb_category, tb_kode, tb_jenis, tb_minstok, tb_stok, tb_dipinjam, tb_created_at, tb_updated_at, t_users.tu_nama AS tb_user, t_users2.tu_nama AS td_user_update, tb_deleted_at')
+            ->select('tb_id, tb_name, tb_desc, tb_category, tb_kode, tb_jenis, tb_minstok, tb_stok, tb_dipinjam, tb_created_at, tb_updated_at, t_users.tu_nama AS tb_user, t_users2.tu_nama AS td_user_update, tb_deleted_at, p_common.pc_descrip as pc_category, pCommon.pc_descrip as pc_jenis')
             ->orderBy('tb_stok', 'DESC')
             ->get()->getResultArray();
     }
@@ -46,22 +48,55 @@ class MBarang extends Model
     {
         return $this->db->table('m_barang')
             ->where('tb_deleted_at', null)
+            ->join('p_common', 'p_common.pc_fieldcd = m_barang.tb_category')
+            ->join('p_common as pCommon', 'pCommon.pc_fieldcd = m_barang.tb_jenis')
+            ->select('m_barang.*, p_common.pc_descrip as pc_category, pCommon.pc_descrip as pc_jenis')
             ->get()->getResultArray();
     }
 
     public function getAllBarangATK()
     {
         return $this->db->table('m_barang')
+            ->where('tb_stok >', 0)
+            ->where('tb_stok != tb_minstok')
+            ->join('p_common', 'p_common.pc_fieldcd = m_barang.tb_jenis')
             ->where('tb_deleted_at', null)
-            ->where('tb_jenis', "ATK - ART")
+            ->where('tb_jenis', "JB1")
             ->get()->getResultArray();
     }
 
     public function getAllBarangNONATK()
     {
         return $this->db->table('m_barang')
+            ->where('tb_stok >', 0)
+            ->where('tb_stok != tb_minstok')
+            ->join('p_common', 'p_common.pc_fieldcd = m_barang.tb_category')
+            ->join('p_common as pCommon', 'pCommon.pc_fieldcd = m_barang.tb_jenis')
             ->where('tb_deleted_at', null)
-            ->where('tb_jenis', "NON - ATK")
+            ->where('tb_jenis', "JB2")
+            ->select('m_barang.*, p_common.pc_descrip as pc_category, pCommon.pc_descrip as pc_jenis')
+            ->get()->getResultArray();
+    }
+
+    public function getLaporanATK()
+    {
+        return $this->db->table('m_barang')            
+            ->join('p_common', 'p_common.pc_fieldcd = m_barang.tb_category')
+            ->join('p_common as pCommon', 'pCommon.pc_fieldcd = m_barang.tb_jenis')
+            ->where('tb_deleted_at', null)
+            ->where('tb_jenis', "JB1")
+            ->select('m_barang.*, p_common.pc_descrip as pc_category, pCommon.pc_descrip as pc_jenis')
+            ->get()->getResultArray();
+    }
+
+    public function getLaporanNONATK()
+    {
+        return $this->db->table('m_barang')            
+            ->join('p_common', 'p_common.pc_fieldcd = m_barang.tb_category')
+            ->join('p_common as pCommon', 'pCommon.pc_fieldcd = m_barang.tb_jenis')
+            ->where('tb_deleted_at', null)
+            ->where('tb_jenis', "JB2")
+            ->select('m_barang.*, p_common.pc_descrip as pc_category, pCommon.pc_descrip as pc_jenis')
             ->get()->getResultArray();
     }
 
@@ -70,6 +105,8 @@ class MBarang extends Model
         return $this->db->table('m_barang')
             ->where('tb_stok >', 0)
             ->where('tb_stok != tb_minstok')
+            ->join('p_common', 'p_common.pc_fieldcd = m_barang.tb_jenis')
+            ->select('m_barang.*, p_common.pc_descrip as pc_jenis')
             ->where('tb_deleted_at', null)
             ->get()->getResultArray();
     }
@@ -90,7 +127,9 @@ class MBarang extends Model
     {
         return $this->db->table('m_barang')
             ->join('t_users', 't_users.tu_id = m_barang.tb_useride')
-            ->select('tb_id, tb_name, tb_desc, tb_stok, tb_dipinjam, tb_minstok, tb_category, tb_kode, tb_jenis, tb_created_at, tb_updated_at, t_users.tu_nama AS tb_user')
+            ->join('p_common', 'p_common.pc_fieldcd = m_barang.tb_category')
+            ->join('p_common as pCommon', 'pCommon.pc_fieldcd = m_barang.tb_jenis')
+            ->select('tb_id, tb_name, tb_desc, tb_stok, tb_dipinjam, tb_minstok, tb_category, tb_kode, tb_jenis, tb_created_at, tb_updated_at, t_users.tu_nama AS tb_user, p_common.pc_descrip as pc_category, pCommon.pc_descrip as pc_jenis')
             ->where('tb_id', $id)
             ->get()
             ->getRowArray();

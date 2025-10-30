@@ -1,14 +1,7 @@
 <?= $this->extend('layout/main') ?>
 <?= $this->section('content') ?>
-<div class="row">
-    <div class="col-sm-12">
-        <div class="page-title-box">
-            <h4 class="page-title"><?= $title ?></h4>
-        </div>
-    </div>
-</div>
 <?= $this->include('layout/listErrors') ?>
-<div class="row">
+<div class="row mt-3">
     <div class="col-lg-12">
         <div class="card">
             <div class="card-header">
@@ -20,25 +13,26 @@
                         <div class="row">
                             <div class="col-md-6">
                                 <h6><b>Nama Barang :</b> <?= $barang['tb_name'] ?></h6>
-                                <h6><b>Merek :</b> <?= $room['tbm_merek'] ?></h6>
+                                <h6><b>Merek :</b> <?= $room['pc_merek'] ?></h6>
                                 <h6><b>Kantor :</b> <?= $room['pb_brnnm'] ?></h6>
+                                <h6><b>Jumlah Masuk :</b> <?= $room['tbm_jumlahmasuk'] ?> </h6>
                                 <h6><b>Harga Satuan :</b> <?= number_format($room['tbm_satuan'], 0, ',', '.') ?>
                                 </h6>
                                 <h6><b>Harga Jumlah :</b> <?= number_format($room['tbm_jumlahharga'], 0, ',', '.') ?>
                                 </h6>
-                                <h6><b>Jumlah Masuk :</b> <?= $room['tbm_jumlahmasuk'] ?> </h6>
-                            </div>
-                            <div class="col-md-6">                                
-                                <h6><b>No Memo :</b> <?= $room['tbm_noorder'] ?> </h6>
-                                <h6><b>Tanggal Masuk :</b> <?= $room['tbm_date'] ?></h6>
                                 <h6><b>Catatan :</b> <?= $room['tbm_keterangan'] ?></h6>
+                            </div>
+                            <div class="col-md-6">
+                                <h6><b>No Memo :</b> <?= $room['tbm_noorder'] ?> </h6>
+                                <h6><b>Vendor :</b> <?= $room['pc_vendor'] ?></h6>
+                                <h6><b>Tanggal Masuk :</b> <?= date('d/m/Y', strtotime($room['tbm_date'])) ?></h6>
                                 <h6><b>Input Data Oleh :</b> <?= $room['tbm_user'] ?></h6>
                                 <?php
                                 $status = $room['tbm_status'];
                                 $color = '';
 
                                 switch ($status) {
-                                    case 'Reject':
+                                    case 'Ditolak':
                                         $color = 'danger';
                                         break;
                                     default:
@@ -46,8 +40,10 @@
                                 }
                                 ?>
                                 <h6><b>Status Laporan : </b> <span class="badge rounded badge-soft-<?= $color ?>">
-                                        <?= $status ?></span></h6>                                
-                                    <h6><b>Detail Inventaris : </b><a class="text-warning" href="#">Lihat</a></h6>                                
+                                        <?= $status ?></span></h6>
+                                <?php if ($barang['tb_jenis'] === 'JB2'): ?>
+                                    <h6><b>Detail Inventaris : </b><a class="text-warning" href="#">Lihat</a></h6>
+                                <?php endif; ?>
                                 <!-- Modal -->
                                 <div class="modal fade" id="documentModal" tabindex="-1"
                                     aria-labelledby="documentModalLabel" aria-hidden="true">

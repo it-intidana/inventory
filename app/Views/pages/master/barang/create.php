@@ -23,12 +23,12 @@
                 </div>
               </div>                        
               <div class="mb-3 row">
-              <label class="col-sm-3 col-form-label text-end">Category Barang</label>
+              <label class="col-sm-3 col-form-label text-end">Kategori</label>
               <div class="col-sm-9">
                 <select class="form-select" name="category" required>
                   <option value="">-Pilih-</option>
                   <?php foreach ($category as $item) { ?>
-                    <option value="<?= $item['pc_descrip'] ?>" <?= set_select('category', $item['pc_fieldcd']) ?>><?= $item['pc_descrip'] ?></option>
+                    <option value="<?= $item['pc_fieldcd'] ?>" <?= set_select('category', $item['pc_fieldcd']) ?>><?= $item['pc_descrip'] ?></option>
                   <?php  } ?>
                 </select>
               </div>
@@ -50,7 +50,7 @@
             <div class="mb-3 row">
                 <label class="col-sm-3 col-form-label text-end">Min Stock Barang</label>
                 <div class="col-sm-9">
-                  <input class="form-control" type="number" value="<?= set_value('minstok') ?>" name="minstok" required>
+                  <input class="form-control" type="number" value="0"  name="minstok" required>
                 </div>
               </div>        
               <div class="mb-3 row">
@@ -59,7 +59,7 @@
               <select class="form-select" name="jenis" required>
                   <option value="">-Pilih-</option>
                   <?php foreach ($jenis as $item) { ?>
-                    <option value="<?= $item['pc_descrip'] ?>" <?= set_select('jenis', $item['pc_descrip']) ?>><?= $item['pc_descrip'] ?></option>
+                    <option value="<?= $item['pc_fieldcd'] ?>" <?= set_select('jenis', $item['pc_fieldcd']) ?>><?= $item['pc_descrip'] ?></option>
                   <?php  } ?>
                 </select>
               </div>

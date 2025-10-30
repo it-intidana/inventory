@@ -1,12 +1,9 @@
 <?= $this->extend('layout/main') ?>
 <?= $this->section('content') ?>
-<div class="row">
-  <div class="page-title-box">
-    <h4 class="page-title"><?= $title ?></h4>
-  </div>
-</div>
+<div class="row mt-3">
 <div class="align-self-center mb-3">
   <a class="btn btn-md btn-primary" href="<?= base_url('barang/create') ?>">Tambah Barang</a>
+</div>
 </div>
 <div class="row">
   <div class="col-12">
@@ -22,7 +19,7 @@
                 <th>No</th>
                 <th>Nama Barang</th>
                 <th>Barang</th>
-                <th>Category Barang</th>
+                <th>Kategori</th>
                 <th>Jumlah Stok</th>
                 <th>Min Stok</th>
                 <!-- <th>Barang Keluar</th> -->
@@ -40,8 +37,8 @@
                 <tr>
                   <td><?= $no++; ?></td>
                   <td><?= $item['tb_name']; ?></td>
-                  <td><?= $item['tb_jenis']; ?></td>
-                  <td><?= $item['tb_category']; ?></td>
+                  <td><?= $item['pc_jenis']; ?></td>
+                  <td><?= $item['pc_category']; ?></td>
                   <td><?= $item['tb_stok'] !== null ? $item['tb_stok'] : '-'; ?>
                   </td>
                   <td><?= $item['tb_minstok'] !== null ? $item['tb_minstok'] : '-'; ?></td>

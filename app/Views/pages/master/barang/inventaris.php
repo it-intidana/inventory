@@ -15,7 +15,7 @@
                   <h6><b>Nama Barang :</b> <?= $room['tb_name'] ?></h6>
                   <h6><b>Barang :</b> <?= $room['tb_jenis'] ?></h6>
                 <h6><b>Deskripsi Barang :</b> <?= $room['tb_desc'] ?></h6>
-                <h6><b>Category Barang :</b> <?= $room['tb_category'] ?></h6>
+                <h6><b>Kategori :</b> <?= $room['tb_category'] ?></h6>
               </div>
               <div class="col-md-6">
                 <h6><b>Stok Barang Yang Tersisa :</b> <?= $room['tb_stok'] ?></h6>

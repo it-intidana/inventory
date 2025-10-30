@@ -14,10 +14,10 @@
               <tr>
                 <th>No</th>
                 <th>Tanggal</th>
-                <th>Nama Barang</th>                
+                <th>Nama Barang</th>
                 <th>Jumlah</th>
                 <th>Keperluan</th>
-                <th>User Pemakai</th>
+                <th>User Penerima</th>
                 <th>User Entry</th>
                 <th>User Approve</th>
                 <th>Status</th>
@@ -32,9 +32,9 @@
                 <tr>
                   <td><?= $no++; ?></td>
                   <td><?= date('d/m/Y', strtotime($item['tbk_date'])) ?></td>
-                  <td><?= $item['tb_name']; ?></td>                  
+                  <td><?= $item['tb_name']; ?></td>
                   <td><?= $item['tbk_jumlahkeluar']; ?></td>
-                  <td><?= $item['tbk_keperluan']; ?></td>                  
+                  <td><?= $item['tbk_keperluan']; ?></td>
                   <td>
                     <a class="text-warning text-decoration-underline lihat-detail"
                       data-tbk-id="<?= $item['tbk_id']; ?>">Lihat</a>
@@ -48,7 +48,7 @@
                     $color = '';
 
                     switch ($status) {
-                      case 'Reject':
+                      case 'Ditolak':
                         $color = 'danger';
                         break;
                       default:
@@ -81,7 +81,7 @@
       <div class="modal-body">
         <div class="card">
           <div class="card-header">
-            <h4 class="card-title">Detail User Pemakai</h4>
+            <h4 class="card-title">Detail User Penerima</h4>
           </div>
           <div class="card-body">
             <div class="row" id="documentList">
@@ -125,6 +125,44 @@
         e.preventDefault();
         const tbkId = this.getAttribute('data-tbk-id');
 
+        const fetchFallback = () => {
+          fetch(`/getUserInfoKeluar/${tbkId}`)
+            .then(response => response.json())
+            .then(data => {
+              const documentList = document.getElementById('documentList');
+              documentList.innerHTML = '';
+
+              if (data.length === 0) {
+                documentList.innerHTML = '<p>Tidak ada data pengguna.</p>';
+                return;
+              }
+
+              const tableElement = document.createElement('table');
+              tableElement.classList.add('table', 'table-striped', 'table-bordered');
+              tableElement.innerHTML = `
+              <thead>
+                <tr>
+                  <th>No</th>
+                  <th>Nama User</th>
+                  <th>Divisi</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            `;
+              const tbodyElement = tableElement.querySelector('tbody');
+              data.forEach((doc, index) => {
+                const rowElement = document.createElement('tr');
+                rowElement.innerHTML = `
+                <td>${index + 1}</td>
+                <td>${doc.tu_nama}</td>
+                <td>${doc.department_name}</td>
+              `;
+                tbodyElement.appendChild(rowElement);
+              });
+              documentList.appendChild(tableElement);
+            });
+        };
+
         fetch(`/getUserKeluar/${tbkId}`)
           .then(response => response.json())
           .then(data => {
@@ -132,32 +170,32 @@
             documentList.innerHTML = '';
 
             if (data.length === 0) {
-              documentList.innerHTML = '<p>Tidak ada data inventaris</p>';
+              fetchFallback();
               return;
             }
 
             const tableElement = document.createElement('table');
             tableElement.classList.add('table', 'table-striped', 'table-bordered');
             tableElement.innerHTML = `
-              <thead>
-                <tr>
-                  <th>No</th>
-                  <th>Nama User</th>
-                  <th>Divisi</th>
-                  <th>No Inventaris</th>
-                </tr>
-              </thead>
-              <tbody></tbody>
-            `;
+            <thead>
+              <tr>
+                <th>No</th>
+                <th>Nama User</th>
+                <th>Divisi</th>
+                <th>No Inventaris</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          `;
             const tbodyElement = tableElement.querySelector('tbody');
             data.forEach((doc, index) => {
               const rowElement = document.createElement('tr');
               rowElement.innerHTML = `
-                <td>${index + 1}</td>
-                <td>${doc.tu_nama}</td>
-                <td>${doc.department_name}</td>
-                <td>${doc.tbi_noinv}</td>
-              `;
+              <td>${index + 1}</td>
+              <td>${doc.tu_nama}</td>
+              <td>${doc.department_name}</td>
+              <td>${doc.tbi_noinv}</td>
+            `;
               tbodyElement.appendChild(rowElement);
             });
             documentList.appendChild(tableElement);
